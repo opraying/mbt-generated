@@ -14843,10 +14843,10 @@ pub fn HMHome::manage_users_raw(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated (SDK): iOS 9.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 9.0, visionOS 1.0. Use -manageUsersWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhome/adduser(completionhandler:)
-#deprecated("Apple SDK: iOS 9.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 9.0, visionOS 1.0. Use -manageUsersWithCompletionHandler: instead.")
 pub fn HMHome::add_user(
   self : HMHome,
   completion : (HMUser?, @Objc2Runtime.CocoaError?) -> Unit,
@@ -14886,10 +14886,10 @@ pub fn HMHome::add_user_raw(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated (SDK): iOS 9.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 9.0, visionOS 1.0. Use -manageUsersWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhome/removeuser(_:completionhandler:)
-#deprecated("Apple SDK: iOS 9.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 9.0, visionOS 1.0. Use -manageUsersWithCompletionHandler: instead.")
 pub fn HMHome::remove_user(
   self : HMHome,
   user : HMUser,
@@ -16125,10 +16125,10 @@ pub async fn HMHome::manage_users_async(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated (SDK): iOS 9.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 9.0, visionOS 1.0. Use -manageUsersWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhome/adduser(completionhandler:)
-#deprecated("Apple SDK: iOS 9.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 9.0, visionOS 1.0. Use -manageUsersWithCompletionHandler: instead.")
 pub async fn HMHome::add_user_async(
   self : HMHome,
 ) -> HMUser? raise @Objc2Runtime.CocoaError {
@@ -16151,10 +16151,10 @@ pub async fn HMHome::add_user_async(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated (SDK): iOS 9.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 9.0, visionOS 1.0. Use -manageUsersWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhome/removeuser(_:completionhandler:)
-#deprecated("Apple SDK: iOS 9.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 9.0, visionOS 1.0. Use -manageUsersWithCompletionHandler: instead.")
 pub async fn HMHome::remove_user_async(
   self : HMHome,
   user : HMUser,
@@ -20116,10 +20116,10 @@ pub fn[S : @Foundation.ToNSString] HMTimerTrigger::init_with_name(
 }
 
 ///|
-/// Deprecated (SDK): iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0.
+/// Deprecated (SDK): iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. Use -initWithName:fireDate:recurrence: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmtimertrigger/init(name:firedate:timezone:recurrence:recurrencecalendar:)
-#deprecated("Apple SDK: iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. Use -initWithName:fireDate:recurrence: instead.")
 pub fn[S : @Foundation.ToNSString] HMTimerTrigger::init_with_name_fire_date(
   self : HMTimerTrigger,
   name : S,
@@ -33633,10 +33633,10 @@ pub fn HMCameraStream::audio_stream_setting(
 /// Parameters:
 /// - `audioStreamSetting`: New audio stream setting.
 ///
-/// Deprecated (SDK): iOS 10.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0, visionOS 1.0. Use updateAudioStreamSetting:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmcamerastream/setaudiostreamsetting(_:)
-#deprecated("Apple SDK: iOS 10.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0, visionOS 1.0. Use updateAudioStreamSetting:completionHandler: instead.")
 pub fn HMCameraStream::set_audio_stream_setting(
   self : HMCameraStream,
   audio_stream_setting : HMCameraAudioStreamSetting,

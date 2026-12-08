@@ -555,7 +555,7 @@ pub fn[S : @Foundation.ToNSString] DDDevice::set_identifier(
 ///|
 /// Current state of media playback on this device.
 ///
-/// Deprecated on iOS 27.0, visionOS 27.0; still current on the other platforms. Please use MediaDeviceExtension.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Please use MediaDeviceExtension.
 ///
 /// Docs: https://developer.apple.com/documentation/devicediscoveryextension/dddevice/mediaplaybackstate-swift.property
 pub fn DDDevice::media_playback_state(
@@ -573,7 +573,7 @@ pub fn DDDevice::media_playback_state(
 ///|
 /// Current state of media playback on this device.
 ///
-/// Deprecated on iOS 27.0, visionOS 27.0; still current on the other platforms. Please use MediaDeviceExtension.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Please use MediaDeviceExtension.
 ///
 /// Docs: https://developer.apple.com/documentation/devicediscoveryextension/dddevice/mediaplaybackstate-swift.property
 pub fn DDDevice::set_media_playback_state(
@@ -590,7 +590,7 @@ pub fn DDDevice::set_media_playback_state(
 ///|
 /// Title of the media content being played.
 ///
-/// Deprecated on iOS 27.0, visionOS 27.0; still current on the other platforms. Please use MediaDeviceExtension.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Please use MediaDeviceExtension.
 ///
 /// Docs: https://developer.apple.com/documentation/devicediscoveryextension/dddevice/mediacontenttitle
 pub fn DDDevice::media_content_title(self : DDDevice) -> String? {
@@ -604,7 +604,7 @@ pub fn DDDevice::media_content_title(self : DDDevice) -> String? {
 ///|
 /// Title of the media content being played.
 ///
-/// Deprecated on iOS 27.0, visionOS 27.0; still current on the other platforms. Please use MediaDeviceExtension.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Please use MediaDeviceExtension.
 ///
 /// Docs: https://developer.apple.com/documentation/devicediscoveryextension/dddevice/mediacontenttitle
 pub fn DDDevice::set_media_content_title(
@@ -626,7 +626,7 @@ pub fn DDDevice::set_media_content_title(
 ///|
 /// Subtitle of the media content being played. It can be used to display extra information about the content, such as the name of the artist.
 ///
-/// Deprecated on iOS 27.0, visionOS 27.0; still current on the other platforms. Please use MediaDeviceExtension.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Please use MediaDeviceExtension.
 ///
 /// Docs: https://developer.apple.com/documentation/devicediscoveryextension/dddevice/mediacontentsubtitle
 pub fn DDDevice::media_content_subtitle(self : DDDevice) -> String? {
@@ -640,7 +640,7 @@ pub fn DDDevice::media_content_subtitle(self : DDDevice) -> String? {
 ///|
 /// Subtitle of the media content being played. It can be used to display extra information about the content, such as the name of the artist.
 ///
-/// Deprecated on iOS 27.0, visionOS 27.0; still current on the other platforms. Please use MediaDeviceExtension.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Please use MediaDeviceExtension.
 ///
 /// Docs: https://developer.apple.com/documentation/devicediscoveryextension/dddevice/mediacontentsubtitle
 pub fn DDDevice::set_media_content_subtitle(

@@ -16619,10 +16619,9 @@ pub fn BEMediaEnvironment::init_with_web_page_url(
 ///
 /// Since: iOS 17.4, tvOS 17.4, watchOS 10.4 (floor iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 27.0. Use -[BEProcessCapability activateWithError:] instead.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use -[BEProcessCapability activateWithError:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/browserenginekit/bemediaenvironment-n91a/activatewitherror:
-#deprecated("Apple SDK: iOS 27.0. Use -[BEProcessCapability activateWithError:] instead.")
 pub fn BEMediaEnvironment::activate_with(
   self : BEMediaEnvironment,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -16643,10 +16642,9 @@ pub fn BEMediaEnvironment::activate_with(
 ///
 /// Since: iOS 17.4, tvOS 17.4, watchOS 10.4 (floor iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 27.0. Use -[BEProcessCapability suspendWithError:] instead.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use -[BEProcessCapability suspendWithError:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/browserenginekit/bemediaenvironment-n91a/suspendwitherror:
-#deprecated("Apple SDK: iOS 27.0. Use -[BEProcessCapability suspendWithError:] instead.")
 pub fn BEMediaEnvironment::suspend_with(
   self : BEMediaEnvironment,
 ) -> Unit raise @Objc2Runtime.CocoaError {

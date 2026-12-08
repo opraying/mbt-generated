@@ -6786,10 +6786,9 @@ pub fn[S : @Foundation.ToNSString] CALayer::set_contents_format(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, visionOS 26.0. Use preferredDynamicRange instead.
+/// Deprecated in macOS 26.0, iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use preferredDynamicRange instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/wantsextendeddynamicrangecontent
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, visionOS 26.0. Use preferredDynamicRange instead.")
 pub fn CALayer::wants_extended_dynamic_range_content(self : CALayer) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -6798,10 +6797,9 @@ pub fn CALayer::wants_extended_dynamic_range_content(self : CALayer) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, visionOS 26.0. Use preferredDynamicRange instead.
+/// Deprecated in macOS 26.0, iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use preferredDynamicRange instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/wantsextendeddynamicrangecontent
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, visionOS 26.0. Use preferredDynamicRange instead.")
 pub fn CALayer::set_wants_extended_dynamic_range_content(
   self : CALayer,
   value : Bool,

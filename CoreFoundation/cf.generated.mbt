@@ -20204,10 +20204,9 @@ extern "C" fn objc2_cfp_cf_plug_in_instance_get_interface_function_table(
 ) -> @Objc2Runtime.Ptr = "objc2_CFPlugInInstanceGetInterfaceFunctionTable"
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use UUID-based plugins instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancegetinterfacefunctiontable(_:_:_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.")
 pub fn[S : AsCFString] cf_plug_in_instance_get_interface_function_table(
   instance : CFPlugInInstance,
   interface_name : S,
@@ -20225,10 +20224,9 @@ extern "C" fn objc2_ffi_cf_plug_in_instance_get_factory_name(
 ) -> CFString = "CFPlugInInstanceGetFactoryName"
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use UUID-based plugins instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancegetfactoryname(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.")
 pub fn cf_plug_in_instance_get_factory_name(
   instance : CFPlugInInstance,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
@@ -20238,11 +20236,10 @@ pub fn cf_plug_in_instance_get_factory_name(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use UUID-based plugins instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancegetinstancedata(_:)
 #borrow(instance)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.")
 pub extern "C" fn cf_plug_in_instance_get_instance_data(
   instance : CFPlugInInstance,
 ) -> @Objc2Runtime.Ptr = "CFPlugInInstanceGetInstanceData"
@@ -20251,10 +20248,9 @@ pub extern "C" fn cf_plug_in_instance_get_instance_data(
 extern "C" fn objc2_ffi_cf_plug_in_instance_get_type_id() -> Int64 = "CFPlugInInstanceGetTypeID"
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use UUID-based plugins instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancegettypeid()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.")
 pub fn cf_plug_in_instance_get_type_id() -> UInt64 {
   objc2_ffi_cf_plug_in_instance_get_type_id().reinterpret_as_uint64()
 }
@@ -20270,10 +20266,9 @@ extern "C" fn objc2_ffi_cf_plug_in_instance_create_with_instance_data_size(
 ) -> CFPlugInInstance = "CFPlugInInstanceCreateWithInstanceDataSize"
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use UUID-based plugins instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancecreatewithinstancedatasize(_:_:_:_:_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.")
 pub fn[S : AsCFString] cf_plug_in_instance_create_with_instance_data_size(
   allocator? : CFAllocator,
   instance_data_size : Int64,
@@ -29465,10 +29460,9 @@ pub fn[S : AsCFString] CFPlugInInstance::interface_function_table(
 
 ///|
 /// Method form of `cf_plug_in_instance_get_factory_name`.
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use UUID-based plugins instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancegetfactoryname(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.")
 pub fn CFPlugInInstance::factory_name(
   self : CFPlugInInstance,
 ) -> @Objc2Runtime.CFRetained[CFString]? {

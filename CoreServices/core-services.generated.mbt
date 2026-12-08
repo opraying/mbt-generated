@@ -59743,11 +59743,11 @@ pub fn ae_flatten_desc(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0.
+/// Deprecated (SDK): macOS 11.0. Use AEUnflattenDescFromBytes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448997-aeunflattendesc
 #borrow(buffer, result)
-#deprecated("Apple SDK: macOS 11.0.")
+#deprecated("Apple SDK: macOS 11.0. Use AEUnflattenDescFromBytes instead.")
 pub extern "C" fn ae_unflatten_desc_status(
   buffer : Bytes,
   result : @Objc2Runtime.Ptr,
@@ -72984,10 +72984,10 @@ extern "C" fn objc2_ffi_ls_shared_file_list_insert_item_fs_ref(
 ) -> LSSharedFileListItem = "objc2_LSSharedFileListInsertItemFSRef"
 
 ///|
-/// Deprecated (SDK): macOS 10.10.
+/// Deprecated (SDK): macOS 10.10. Use LSSharedFileListInsertItemURL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449884-lssharedfilelistinsertitemfsref
-#deprecated("Apple SDK: macOS 10.10.")
+#deprecated("Apple SDK: macOS 10.10. Use LSSharedFileListInsertItemURL instead.")
 pub fn ls_shared_file_list_insert_item_fs_ref(
   in_list : LSSharedFileList,
   insert_after_this_item : LSSharedFileListItem,
@@ -73163,7 +73163,7 @@ extern "C" fn objc2_ffi_ls_shared_file_list_item_resolve(
 ) -> @CoreFoundation.CFURL = "objc2_LSSharedFileListItemResolve"
 
 ///|
-/// Deprecated (SDK): macOS 10.10.
+/// Deprecated (SDK): macOS 10.10. Use LSSharedFileListItemCopyResolvedURL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447347-lssharedfilelistitemresolve
 fn objc2_st_ls_shared_file_list_item_resolve(
@@ -73195,12 +73195,12 @@ pub fn ls_shared_file_list_item_resolve_status(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10.
+/// Deprecated (SDK): macOS 10.10. Use LSSharedFileListItemCopyResolvedURL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447347-lssharedfilelistitemresolve
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_shared_file_list_item_resolve_status` returns the raw code.
-#deprecated("Apple SDK: macOS 10.10.")
+#deprecated("Apple SDK: macOS 10.10. Use LSSharedFileListItemCopyResolvedURL instead.")
 pub fn ls_shared_file_list_item_resolve(
   in_item : LSSharedFileListItem,
   in_flags : UInt32,
@@ -80558,10 +80558,10 @@ pub fn LSSharedFileList::insert_item_url(
 
 ///|
 /// Method form of `ls_shared_file_list_insert_item_fs_ref`.
-/// Deprecated (SDK): macOS 10.10.
+/// Deprecated (SDK): macOS 10.10. Use LSSharedFileListInsertItemURL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449884-lssharedfilelistinsertitemfsref
-#deprecated("Apple SDK: macOS 10.10.")
+#deprecated("Apple SDK: macOS 10.10. Use LSSharedFileListInsertItemURL instead.")
 pub fn LSSharedFileList::insert_item_fs_ref(
   self : LSSharedFileList,
   insert_after_this_item : LSSharedFileListItem,
@@ -80618,12 +80618,12 @@ pub fn LSSharedFileListItem::copy_display_name(
 
 ///|
 /// Method form of `ls_shared_file_list_item_resolve`.
-/// Deprecated (SDK): macOS 10.10.
+/// Deprecated (SDK): macOS 10.10. Use LSSharedFileListItemCopyResolvedURL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447347-lssharedfilelistitemresolve
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_shared_file_list_item_resolve_status` returns the raw code.
-#deprecated("Apple SDK: macOS 10.10.")
+#deprecated("Apple SDK: macOS 10.10. Use LSSharedFileListItemCopyResolvedURL instead.")
 pub fn LSSharedFileListItem::resolve(
   self : LSSharedFileListItem,
   in_flags : UInt32,

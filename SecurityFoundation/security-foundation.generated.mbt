@@ -335,10 +335,10 @@ extern "C" fn sfauthorization_permitWithRights_flags_environment_authorizedRight
 /// - `environment`: (input/optional) An AuthorizationItemSet containing enviroment state used when making the autorization decision.  See the AuthorizationEnvironment type for details.
 /// - `authorizedRights`: (output/optional) A pointer to a newly allocated AuthorizationInfoSet in which the authorized subset of rights are returned (authorizedRights should be deallocated by calling AuthorizationFreeInfoSet() when it is no longer needed).  If NULL the only information returned is the status.  Note that if the kAuthorizationFlagPreAuthorize flag was specified rights that could not be preauthorized are returned in authorizedRights, but their flags contains the kAuthorizationFlagCanNotPreAuthorize bit.
 ///
-/// Deprecated (SDK): macOS 10.5.
+/// Deprecated (SDK): macOS 10.5. Use obtainWithRights:flags:environment:authorizedRights:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/securityfoundation/sfauthorization/permitwithrights:flags:environment:authorizedrights:
-#deprecated("Apple SDK: macOS 10.5.")
+#deprecated("Apple SDK: macOS 10.5. Use obtainWithRights:flags:environment:authorizedRights:error: instead.")
 pub fn SFAuthorization::permit_with_rights(
   self : SFAuthorization,
   rights : @Objc2Runtime.Ptr,
@@ -371,10 +371,10 @@ extern "C" fn sfauthorization_permitWithRight_flags_(
 /// - `rightName`: The name of an authorization right.
 /// - `flags`: Authorization flags.
 ///
-/// Deprecated (SDK): macOS 10.5.
+/// Deprecated (SDK): macOS 10.5. Use obtainWithRight:flags:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/securityfoundation/sfauthorization/permitwithright:flags:
-#deprecated("Apple SDK: macOS 10.5.")
+#deprecated("Apple SDK: macOS 10.5. Use obtainWithRight:flags:error: instead.")
 pub fn SFAuthorization::permit_with_right(
   self : SFAuthorization,
   right_name : Bytes,

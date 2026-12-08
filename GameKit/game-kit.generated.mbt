@@ -2,7 +2,7 @@
 // Object / NullableObject come from opraying/objc2/Objc2Runtime.
 
 ///|
-/// Deprecated in the SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecentercontrollerdelegate
 pub struct GKGameCenterControllerDelegate(Object)
@@ -341,7 +341,7 @@ pub extend GKChallengeEventHandlerDelegate with IsGKChallengeEventHandlerDelegat
 }
 
 ///|
-/// Deprecated in the SDK: macOS 15.4. No longer supported.
+/// Deprecated in macOS 15.4, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallengesviewcontrollerdelegate
 pub struct GKChallengesViewControllerDelegate(Object)
@@ -456,7 +456,7 @@ pub extend GKChallengesViewControllerDelegate with IsGKChallengesViewControllerD
 }
 
 ///|
-/// Deprecated in the SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallengelistener
 pub struct GKChallengeListener(Object)
@@ -1117,7 +1117,7 @@ pub extend GKTurnBasedEventListener with IsGKTurnBasedEventListener::{
 }
 
 ///|
-/// Deprecated in the SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated in the SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedeventhandlerdelegate
 pub struct GKTurnBasedEventHandlerDelegate(Object)
@@ -2741,7 +2741,7 @@ pub impl @Foundation.IsNSObject for GKDialogController with fn as_nsobject(self)
 ///|
 /// View controller that provides the standard user interface for leaderboards, achievements, and challenges. Present modally from the top view controller.
 ///
-/// Deprecated in the SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller
 pub struct GKGameCenterViewController(Object)
@@ -3369,7 +3369,7 @@ pub impl @Foundation.IsNSObject for GKAchievementViewController with fn as_nsobj
 ///|
 /// GKScore represents a score in the leaderboards.
 ///
-/// Deprecated in the SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated in the SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore
 pub struct GKScore(Object)
@@ -3690,7 +3690,7 @@ pub impl @Foundation.IsNSObject for GKLeaderboardScore with fn as_nsobject(self)
 }
 
 ///|
-/// Deprecated in the SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge
 pub struct GKChallenge(Object)
@@ -3801,7 +3801,7 @@ pub impl @Foundation.IsNSObject for GKChallenge with fn as_nsobject(self) {
 }
 
 ///|
-/// Deprecated in the SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscorechallenge
 pub struct GKScoreChallenge(Object)
@@ -3930,7 +3930,7 @@ pub impl @Foundation.IsNSObject for GKScoreChallenge with fn as_nsobject(self) {
 }
 
 ///|
-/// Deprecated in the SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkachievementchallenge
 pub struct GKAchievementChallenge(Object)
@@ -5909,7 +5909,7 @@ pub impl @Foundation.IsNSObject for GKTurnBasedExchangeReply with fn as_nsobject
 }
 
 ///|
-/// Deprecated in the SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated in the SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedeventhandler
 pub struct GKTurnBasedEventHandler(Object)
@@ -7384,7 +7384,7 @@ pub impl @Foundation.IsNSObject for GKTurnBasedMatchmakerViewController with fn 
 ///|
 /// GKVoiceChat represents an instance of a named voice communications channel
 ///
-/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat
 pub struct GKVoiceChat(Object)
@@ -7902,10 +7902,9 @@ pub impl @Foundation.IsNSObject for GKGameSessionSharingViewController with fn a
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecentercontrollerdelegate/gamecenterviewcontrollerdidfinish(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterControllerDelegate::game_center_view_controller_did_finish(
   self : GKGameCenterControllerDelegate,
   game_center_view_controller : GKGameCenterViewController,
@@ -8337,10 +8336,9 @@ pub fn GKChallengeEventHandlerDelegate::on_remote_player_did_complete_challenge(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.4. No longer supported.
+/// Deprecated in macOS 15.4, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallengesviewcontrollerdelegate/challengesviewcontrollerdidfinish(_:)
-#deprecated("Apple SDK: macOS 15.4. No longer supported.")
 pub fn GKChallengesViewControllerDelegate::challenges_view_controller_did_finish(
   self : GKChallengesViewControllerDelegate,
   view_controller : GKChallengesViewController,
@@ -8402,10 +8400,9 @@ pub fn GKChallengesViewControllerDelegate::on_challenges_view_controller_did_fin
 /// player: The player who selected the challenge
 /// challenge: The challenge which was selected
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallengelistener/player(_:wantstoplay:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallengeListener::player_wants_to_play_challenge(
   self : GKChallengeListener,
   player : GKPlayer,
@@ -8424,10 +8421,9 @@ pub fn GKChallengeListener::player_wants_to_play_challenge(
 /// player: The player who received the challenge
 /// challenge: The challenge which was received
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallengelistener/player(_:didreceive:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallengeListener::player_did_receive_challenge(
   self : GKChallengeListener,
   player : GKPlayer,
@@ -8447,10 +8443,9 @@ pub fn GKChallengeListener::player_did_receive_challenge(
 /// challenge: The challenge which the player completed
 /// friendPlayer: The friend who sent the challenge originally
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallengelistener/player(_:didcomplete:issuedbyfriend:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallengeListener::player_did_complete_challenge(
   self : GKChallengeListener,
   player : GKPlayer,
@@ -8473,10 +8468,9 @@ pub fn GKChallengeListener::player_did_complete_challenge(
 /// challenge: The challenge which the player created and sent
 /// friendPlayer: The friend who completed the challenge
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallengelistener/player(_:issuedchallengewascompleted:byfriend:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallengeListener::player_issued_challenge_was_completed(
   self : GKChallengeListener,
   player : GKPlayer,
@@ -9365,10 +9359,10 @@ pub fn GKTurnBasedEventListener::player_wants_to_quit_match(
 ///|
 /// Deprecated
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKTurnBasedEventListener/player(_:didRequestMatchWithOtherPlayers:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedeventlistener/player(_:didrequestmatchwithplayers:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKTurnBasedEventListener/player(_:didRequestMatchWithOtherPlayers:)`` method instead. instead.")
 pub fn GKTurnBasedEventListener::player_did_request_match_with_players(
   self : GKTurnBasedEventListener,
   player : GKPlayer,
@@ -9642,10 +9636,10 @@ pub fn GKTurnBasedEventListener::on_did_request_match_with_players(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedeventhandlerdelegate/handleinvite(fromgamecenter:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandlerDelegate::handle_invite_from_game_center(
   self : GKTurnBasedEventHandlerDelegate,
   players_to_invite : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -9659,10 +9653,10 @@ pub fn GKTurnBasedEventHandlerDelegate::handle_invite_from_game_center(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedeventhandlerdelegate/handleturnevent(for:didbecomeactive:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandlerDelegate::handle_turn_event_for_match_did_become_active(
   self : GKTurnBasedEventHandlerDelegate,
   match_ : GKTurnBasedMatch,
@@ -9677,10 +9671,10 @@ pub fn GKTurnBasedEventHandlerDelegate::handle_turn_event_for_match_did_become_a
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.9, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedeventhandlerdelegate/handleturnevent(for:)
-#deprecated("Apple SDK: macOS 10.9, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandlerDelegate::handle_turn_event_for_match(
   self : GKTurnBasedEventHandlerDelegate,
   match_ : GKTurnBasedMatch,
@@ -9693,10 +9687,10 @@ pub fn GKTurnBasedEventHandlerDelegate::handle_turn_event_for_match(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedeventhandlerdelegate/handlematchended(_:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandlerDelegate::handle_match_ended(
   self : GKTurnBasedEventHandlerDelegate,
   match_ : GKTurnBasedMatch,
@@ -9861,7 +9855,7 @@ pub fn GKInviteEventListener::player_did_request_match_with_recipients(
 ///|
 /// * This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated on macOS 10.10, iOS 8.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.10, iOS 8.0, watchOS 2.0; still current on the other platforms. Use Use the ``GKInviteEventListener/player(_:didRequestMatchWithRecipients:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkinviteeventlistener/player(_:didrequestmatchwithplayers:)
 pub fn GKInviteEventListener::player_did_request_match_with_players(
@@ -10180,10 +10174,10 @@ pub fn GKMatchDelegate::match_should_reinvite_disconnected_player(
 ///|
 /// * These protocol methods are obsoleted. They will never be invoked and their implementation does nothing
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use Use ``GKMatchDelegate/match(_:didReceive:fromRemotePlayer:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatchdelegate/match(_:didreceive:fromplayer:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use Use ``GKMatchDelegate/match(_:didReceive:fromRemotePlayer:)`` instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKMatchDelegate::match_did_receive_data_from_player(
   self : GKMatchDelegate,
   match_ : GKMatch,
@@ -10201,10 +10195,10 @@ pub fn[S : @Foundation.ToNSString] GKMatchDelegate::match_did_receive_data_from_
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.8, iOS 8.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.8, iOS 8.0, visionOS 1.0. Use Use ``GKMatchDelegate/match(_:player:didChange:)-8ohgr`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatchdelegate/match(_:player:didchange:)-4eo7p
-#deprecated("Apple SDK: macOS 10.8, iOS 8.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.8, iOS 8.0, visionOS 1.0. Use Use ``GKMatchDelegate/match(_:player:didChange:)-8ohgr`` instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKMatchDelegate::match_player_did_change_state(
   self : GKMatchDelegate,
   match_ : GKMatch,
@@ -10222,10 +10216,10 @@ pub fn[S : @Foundation.ToNSString] GKMatchDelegate::match_player_did_change_stat
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use Use ``GKMatchDelegate/match(_:shouldReinviteDisconnectedPlayer:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatchdelegate/match(_:shouldreinviteplayer:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use Use ``GKMatchDelegate/match(_:shouldReinviteDisconnectedPlayer:)`` instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKMatchDelegate::match_should_reinvite_player(
   self : GKMatchDelegate,
   match_ : GKMatch,
@@ -10616,7 +10610,7 @@ pub fn GKMatchmakerViewControllerDelegate::matchmaker_view_controller_get_match_
 ///|
 /// * These protocol methods are obsoleted. They will never be invoked and their implementation does nothing
 ///
-/// Deprecated on macOS 10.10, iOS 8.0; still current on the other platforms.
+/// Deprecated on macOS 10.10, iOS 8.0; still current on the other platforms. Use Use ``GKMatchmakerViewControllerDelegate/matchmakerViewController(_:didFindHostedPlayers:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatchmakerviewcontrollerdelegate/matchmakerviewcontroller(_:didfindplayers:)
 pub fn GKMatchmakerViewControllerDelegate::matchmaker_view_controller_did_find_players(
@@ -10634,7 +10628,7 @@ pub fn GKMatchmakerViewControllerDelegate::matchmaker_view_controller_did_find_p
 }
 
 ///|
-/// Deprecated on macOS 10.10, iOS 8.0; still current on the other platforms.
+/// Deprecated on macOS 10.10, iOS 8.0; still current on the other platforms. Use Use ``GKMatchmakerViewControllerDelegate/matchmakerViewController(_:hostedPlayerDidAccept:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatchmakerviewcontrollerdelegate/matchmakerviewcontroller(_:didreceiveacceptfromhostedplayer:)
 pub fn[S : @Foundation.ToNSString] GKMatchmakerViewControllerDelegate::matchmaker_view_controller_did_receive_accept_from_hosted_player(
@@ -11629,10 +11623,10 @@ pub fn GKTurnBasedMatchmakerViewControllerDelegate::turn_based_matchmaker_view_c
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.11, iOS 9.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, visionOS 1.0. Use Use ``GKTurnBasedEventListener`` method ``GKTurnBasedEventListener/player(_:receivedTurnEventFor:didBecomeActive:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedmatchmakerviewcontrollerdelegate/turnbasedmatchmakerviewcontroller(_:didfind:)
-#deprecated("Apple SDK: macOS 10.11, iOS 9.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, visionOS 1.0. Use Use ``GKTurnBasedEventListener`` method ``GKTurnBasedEventListener/player(_:receivedTurnEventFor:didBecomeActive:)`` instead. instead.")
 pub fn GKTurnBasedMatchmakerViewControllerDelegate::turn_based_matchmaker_view_controller_did_find_match(
   self : GKTurnBasedMatchmakerViewControllerDelegate,
   view_controller : GKTurnBasedMatchmakerViewController,
@@ -11649,10 +11643,10 @@ pub fn GKTurnBasedMatchmakerViewControllerDelegate::turn_based_matchmaker_view_c
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.11, iOS 9.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, visionOS 1.0. Use Use ``GKTurnBasedEventListener`` method ``GKTurnBasedEventListener/player(_:wantsToQuitMatch:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedmatchmakerviewcontrollerdelegate/turnbasedmatchmakerviewcontroller(_:playerquitfor:)
-#deprecated("Apple SDK: macOS 10.11, iOS 9.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, visionOS 1.0. Use Use ``GKTurnBasedEventListener`` method ``GKTurnBasedEventListener/player(_:wantsToQuitMatch:)`` instead. instead.")
 pub fn GKTurnBasedMatchmakerViewControllerDelegate::turn_based_matchmaker_view_controller_player_quit_for_match(
   self : GKTurnBasedMatchmakerViewControllerDelegate,
   view_controller : GKTurnBasedMatchmakerViewController,
@@ -12657,7 +12651,7 @@ pub fn GKPlayer::player_id(self : GKPlayer) -> String {
 /// 2. Communications failure
 /// 3. Invalid player identifier
 ///
-/// Deprecated on macOS 11.3, iOS 14.5, tvOS 14.5, watchOS 7.4; still current on the other platforms.
+/// Deprecated on macOS 11.3, iOS 14.5, tvOS 14.5, watchOS 7.4; still current on the other platforms. Use Use ``GKLocalPlayer/loadFriends(identifiedBy:completionHandler:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkplayer/loadplayers(foridentifiers:withcompletionhandler:)
 pub fn GKPlayer::load_players_for_identifiers(
@@ -13055,7 +13049,7 @@ pub async fn GKPlayer::load_photo_for_size_async(
 /// 2. Communications failure
 /// 3. Invalid player identifier
 ///
-/// Deprecated on macOS 11.3, iOS 14.5, tvOS 14.5, watchOS 7.4; still current on the other platforms.
+/// Deprecated on macOS 11.3, iOS 14.5, tvOS 14.5, watchOS 7.4; still current on the other platforms. Use Use ``GKLocalPlayer/loadFriends(identifiedBy:completionHandler:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkplayer/loadplayers(foridentifiers:withcompletionhandler:)
 pub async fn GKPlayer::load_players_for_identifiers_async(
@@ -13631,7 +13625,7 @@ pub fn GKLeaderboard::set_category(
 }
 
 ///|
-/// Deprecated on macOS 10.10, iOS 8.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.10, iOS 8.0, watchOS 2.0; still current on the other platforms. Use Use the ``GKLeaderboard/loadEntries(for:timeScope:completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkleaderboard/init(playerids:)
 pub fn GKLeaderboard::init_with_player_ids(
@@ -13659,7 +13653,7 @@ pub fn GKLeaderboard::init_with_player_ids(
 }
 
 ///|
-/// Deprecated on macOS 10.9, iOS 6.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.9, iOS 6.0, watchOS 2.0; still current on the other platforms. Use Use the ``GKLeaderboard/loadLeaderboards(completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkleaderboard/loadcategories(completionhandler:)
 pub fn GKLeaderboard::load_categories(
@@ -13694,7 +13688,7 @@ pub fn GKLeaderboard::load_categories_raw(
 }
 
 ///|
-/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms. Use Use the ``GKLocalPlayer/setDefaultLeaderboardIdentifier(_:completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkleaderboard/setdefault(_:withcompletionhandler:)
 pub fn GKLeaderboard::set_default_leaderboard(
@@ -13936,7 +13930,7 @@ pub fn GKLeaderboard::is_loading(self : GKLeaderboard) -> Bool {
 /// Specify an array of GKPlayers. For example, the players who are in a match together
 /// Defaults to AllTime score, if you want to change the timeScope, set the property before loading the scores. Range and playerScope are not applicable. players may not be nil.
 ///
-/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0; still current on the other platforms.
+/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0; still current on the other platforms. Use Use the ``GKLeaderboard/loadEntries(for:timeScope:completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkleaderboard/init(players:)
 pub fn GKLeaderboard::init_with_players(
@@ -13963,7 +13957,7 @@ pub fn GKLeaderboard::init_with_players(
 /// 1. Communications problem
 /// 2. Unauthenticated player
 ///
-/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0; still current on the other platforms.
+/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0; still current on the other platforms. Use Use ``GKLeaderboard/loadEntries(for:timeScope:range:completionHandler:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkleaderboard/loadscores(completionhandler:)
 pub fn GKLeaderboard::load_scores(
@@ -14002,7 +13996,7 @@ pub fn GKLeaderboard::load_scores_raw(
 /// 2. Unauthenticated player
 /// 3. Leaderboard not present
 ///
-/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0; still current on the other platforms.
+/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0; still current on the other platforms. Use Use the ``GKLeaderboard/loadLeaderboards(IDs:completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkleaderboard/loadleaderboards(completionhandler:)
 pub fn GKLeaderboard::load_leaderboards(
@@ -14494,7 +14488,7 @@ pub async fn GKLeaderboard::load_entries_for_players_async(
 }
 
 ///|
-/// Deprecated on macOS 10.9, iOS 6.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.9, iOS 6.0, watchOS 2.0; still current on the other platforms. Use Use the ``GKLeaderboard/loadLeaderboards(completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkleaderboard/loadcategories(completionhandler:)
 pub async fn GKLeaderboard::load_categories_async() -> (
@@ -14517,7 +14511,7 @@ pub async fn GKLeaderboard::load_categories_async() -> (
 }
 
 ///|
-/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms. Use Use the ``GKLocalPlayer/setDefaultLeaderboardIdentifier(_:completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkleaderboard/setdefault(_:withcompletionhandler:)
 pub async fn GKLeaderboard::set_default_leaderboard_async(
@@ -14538,7 +14532,7 @@ pub async fn GKLeaderboard::set_default_leaderboard_async(
 /// 1. Communications problem
 /// 2. Unauthenticated player
 ///
-/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0; still current on the other platforms.
+/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0; still current on the other platforms. Use Use ``GKLeaderboard/loadEntries(for:timeScope:range:completionHandler:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkleaderboard/loadscores(completionhandler:)
 pub async fn GKLeaderboard::load_scores_async(
@@ -14560,7 +14554,7 @@ pub async fn GKLeaderboard::load_scores_async(
 /// 2. Unauthenticated player
 /// 3. Leaderboard not present
 ///
-/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0; still current on the other platforms.
+/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0; still current on the other platforms. Use Use the ``GKLeaderboard/loadLeaderboards(IDs:completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkleaderboard/loadleaderboards(completionhandler:)
 pub async fn GKLeaderboard::load_leaderboards_async() -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError {
@@ -14890,7 +14884,7 @@ pub fn GKAchievement::player(self : GKAchievement) -> GKPlayer? {
 }
 
 ///|
-/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms. Use Use ``GKAchievement/report(_:withCompletionHandler:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkachievement/report(completionhandler:)
 pub fn GKAchievement::report_achievement(
@@ -14933,7 +14927,7 @@ pub fn GKAchievement::is_hidden(self : GKAchievement) -> Bool {
 ///|
 /// * This method is obsolete. Calling this initializer does nothing and will return nil
 ///
-/// Deprecated on macOS 10.10, iOS 8.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.10, iOS 8.0, watchOS 2.0; still current on the other platforms. Use Use ``GKAchievement/init(identifier:player:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkachievement/init(identifier:forplayer:)
 pub fn[S : @Foundation.ToNSString] GKAchievement::init_with_identifier_for_player(
@@ -14977,10 +14971,9 @@ pub fn GKAchievement::player_id(self : GKAchievement) -> String? {
 ///|
 /// Given a list of players, return a subset of that list containing only players that are eligible to receive a challenge for the achievement.
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Replaced by developer defined challenges, see ``GKChallengeDefinition`` instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkachievement/selectchallengeableplayers(_:withcompletionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievement::select_challengeable_players(
   self : GKAchievement,
   players : @Foundation.NSArrayOf[GKPlayer],
@@ -15020,10 +15013,9 @@ pub fn GKAchievement::select_challengeable_players_raw(
 ///|
 /// Use this alternative to reportAchievements:withCompletionHandler: to allow only certain specific challenges to be completed. Pass nil to avoid completing any challenges.
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Replaced by developer defined challenges, see ``GKChallengeDefinition`` instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkachievement/report(_:witheligiblechallenges:withcompletionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievement::report_achievements_with_eligible_challenges(
   achievements : @Foundation.NSArrayOf[GKAchievement],
   challenges : @Foundation.NSArrayOf[GKChallenge],
@@ -15062,7 +15054,7 @@ pub fn GKAchievement::report_achievements_with_eligible_challenges_raw(
 ///|
 /// * This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated on macOS 10.10, iOS 7.0; still current on the other platforms.
+/// Deprecated on macOS 10.10, iOS 7.0; still current on the other platforms. Use Use the ``GKAchievement/challengeComposeController(withMessage:players:completionHandler:)`` method of the ``GKAchievement`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkachievement/issuechallenge(toplayers:message:)
 pub fn GKAchievement::issue_challenge_to_players(
@@ -15141,7 +15133,7 @@ pub fn GKAchievement::select_challengeable_player_ids_raw(
 }
 
 ///|
-/// Deprecated on macOS 14.0, iOS 17.0, tvOS 17.0; still current on the other platforms.
+/// Deprecated on macOS 14.0, iOS 17.0, tvOS 17.0; still current on the other platforms. Use Use the ``GKAchievement/challengeComposeController(withMessage:players:completion:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkachievement/challengecomposecontroller(withmessage:players:completionhandler:)
 pub fn GKAchievement::challenge_compose_controller_with_message_players(
@@ -15197,7 +15189,7 @@ pub fn GKAchievement::challenge_compose_controller_with_message_players_raw(
 }
 
 ///|
-/// Deprecated on macOS 26.0, iOS 26.0, tvOS 26.0; still current on the other platforms.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Replaced by developer defined challenges, see ``GKChallengeDefinition`` instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkachievement/challengecomposecontroller(withmessage:players:completion:)
 pub fn GKAchievement::challenge_compose_controller_with_message_players_completion(
@@ -15255,7 +15247,7 @@ pub fn GKAchievement::challenge_compose_controller_with_message_players_completi
 ///|
 /// * This method is obsolete. Calling this method does nothing and will return nil
 ///
-/// Deprecated on iOS 8.0, tvOS 17.0; still current on the other platforms.
+/// Deprecated on iOS 8.0, tvOS 17.0; still current on the other platforms. Use Use the ``GKAchievement/challengeComposeController(withMessage:players:completion:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkachievement/challengecomposecontroller(withplayers:message:completionhandler:)
 pub fn GKAchievement::challenge_compose_controller_with_players(
@@ -15712,7 +15704,7 @@ pub async fn GKAchievement::report_achievements_async(
 }
 
 ///|
-/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms. Use Use ``GKAchievement/report(_:withCompletionHandler:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkachievement/report(completionhandler:)
 pub async fn GKAchievement::report_achievement_async(
@@ -15727,10 +15719,9 @@ pub async fn GKAchievement::report_achievement_async(
 ///|
 /// Given a list of players, return a subset of that list containing only players that are eligible to receive a challenge for the achievement.
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Replaced by developer defined challenges, see ``GKChallengeDefinition`` instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkachievement/selectchallengeableplayers(_:withcompletionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub async fn GKAchievement::select_challengeable_players_async(
   self : GKAchievement,
   players : @Foundation.NSArrayOf[GKPlayer],
@@ -15751,10 +15742,9 @@ pub async fn GKAchievement::select_challengeable_players_async(
 ///|
 /// Use this alternative to reportAchievements:withCompletionHandler: to allow only certain specific challenges to be completed. Pass nil to avoid completing any challenges.
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Replaced by developer defined challenges, see ``GKChallengeDefinition`` instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkachievement/report(_:witheligiblechallenges:withcompletionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub async fn GKAchievement::report_achievements_with_eligible_challenges_async(
   achievements : @Foundation.NSArrayOf[GKAchievement],
   challenges : @Foundation.NSArrayOf[GKChallenge],
@@ -16316,10 +16306,9 @@ pub fn GKDialogController::new_with_coder(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/gamecenterdelegate
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::game_center_delegate(
   self : GKGameCenterViewController,
 ) -> GKGameCenterControllerDelegate? {
@@ -16335,10 +16324,9 @@ pub fn GKGameCenterViewController::game_center_delegate(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/gamecenterdelegate
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::set_game_center_delegate(
   self : GKGameCenterViewController,
   value : GKGameCenterControllerDelegate?,
@@ -16358,10 +16346,9 @@ pub fn GKGameCenterViewController::set_game_center_delegate(
 ///|
 /// Use this to display content associated with the specified state. For example setting the state to GKGameCenterViewControllerStateLeaderboards will display a list of leaderboard sets or leaderboards (if no sets). Setting state to GKGameCenterViewControllerStateAchievements will display a list of achievements.
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/init(state:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::init_with_state(
   self : GKGameCenterViewController,
   state : GKGameCenterViewControllerState,
@@ -16382,10 +16369,9 @@ pub fn GKGameCenterViewController::init_with_state(
 ///|
 /// Use this to display the scores for the specified leaderboardID, player scope and time scope. The time scope is only applicable to classic leaderboards. Recurring leaderboards will always be displayed initially with the results (scores) associated with the current instance of the leaderboard.
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/init(leaderboardid:playerscope:timescope:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::init_with_leaderboard_id(
   self : GKGameCenterViewController,
   leaderboard_id : S,
@@ -16413,10 +16399,9 @@ pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::init_with_leaderb
 ///|
 /// Use this to display the scores for the specified leaderboard and player scope. Both classic and recurring leaderboards can use this method to initialize the view with their scores.
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/init(leaderboard:playerscope:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::init_with_leaderboard(
   self : GKGameCenterViewController,
   leaderboard : GKLeaderboard,
@@ -16441,10 +16426,9 @@ pub fn GKGameCenterViewController::init_with_leaderboard(
 ///
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/init(leaderboardsetid:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::init_with_leaderboard_set_id(
   self : GKGameCenterViewController,
   leaderboard_set_id : S,
@@ -16470,10 +16454,9 @@ pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::init_with_leaderb
 ///|
 /// Use this to display the details associated with the specified achievementID
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/init(achievementid:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::init_with_achievement_id(
   self : GKGameCenterViewController,
   achievement_id : S,
@@ -16497,10 +16480,9 @@ pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::init_with_achieve
 ///
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/init(player:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::init_with_player(
   self : GKGameCenterViewController,
   player : GKPlayer,
@@ -16523,10 +16505,9 @@ pub fn GKGameCenterViewController::init_with_player(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 26.0.
+/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0; still current on the other platforms. Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/viewstate
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::view_state(
   self : GKGameCenterViewController,
 ) -> GKGameCenterViewControllerState {
@@ -16540,10 +16521,9 @@ pub fn GKGameCenterViewController::view_state(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 26.0.
+/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0; still current on the other platforms. Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/viewstate
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::set_view_state(
   self : GKGameCenterViewController,
   value : GKGameCenterViewControllerState,
@@ -16556,10 +16536,9 @@ pub fn GKGameCenterViewController::set_view_state(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, visionOS 26.0.
+/// Deprecated on macOS 11.0, iOS 14.0; still current on the other platforms. Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/leaderboardtimescope
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::leaderboard_time_scope(
   self : GKGameCenterViewController,
 ) -> GKLeaderboardTimeScope {
@@ -16573,10 +16552,9 @@ pub fn GKGameCenterViewController::leaderboard_time_scope(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, visionOS 26.0.
+/// Deprecated on macOS 11.0, iOS 14.0; still current on the other platforms. Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/leaderboardtimescope
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::set_leaderboard_time_scope(
   self : GKGameCenterViewController,
   value : GKLeaderboardTimeScope,
@@ -16589,10 +16567,9 @@ pub fn GKGameCenterViewController::set_leaderboard_time_scope(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 26.0.
+/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0; still current on the other platforms. Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/leaderboardidentifier
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::leaderboard_identifier(
   self : GKGameCenterViewController,
 ) -> String? {
@@ -16604,10 +16581,9 @@ pub fn GKGameCenterViewController::leaderboard_identifier(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 26.0.
+/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0; still current on the other platforms. Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/leaderboardidentifier
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::set_leaderboard_identifier(
   self : GKGameCenterViewController,
   value : @Foundation.NSString?,
@@ -16625,10 +16601,9 @@ pub fn GKGameCenterViewController::set_leaderboard_identifier(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, visionOS 26.0.
+/// Deprecated on macOS 10.10, iOS 7.0; still current on the other platforms. Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/leaderboardcategory
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::leaderboard_category(
   self : GKGameCenterViewController,
 ) -> String? {
@@ -16640,10 +16615,9 @@ pub fn GKGameCenterViewController::leaderboard_category(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, visionOS 26.0.
+/// Deprecated on macOS 10.10, iOS 7.0; still current on the other platforms. Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller/leaderboardcategory
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::set_leaderboard_category(
   self : GKGameCenterViewController,
   value : @Foundation.NSString?,
@@ -16661,10 +16635,9 @@ pub fn GKGameCenterViewController::set_leaderboard_category(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsviewcontroller/init(nibname:bundle:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::init_with_nib_name(
   self : GKGameCenterViewController,
   nib_name_or_nil? : @Foundation.NSString,
@@ -16696,10 +16669,9 @@ pub fn GKGameCenterViewController::init_with_nib_name(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsviewcontroller/init(coder:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::init_with_coder(
   self : GKGameCenterViewController,
   coder : @Foundation.NSCoder,
@@ -16717,10 +16689,9 @@ pub fn GKGameCenterViewController::init_with_coder(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::init(
   self : GKGameCenterViewController,
 ) -> GKGameCenterViewController {
@@ -16737,10 +16708,9 @@ pub fn GKGameCenterViewController::init(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -16758,10 +16728,9 @@ pub fn GKGameCenterViewController::restorable_state_key_paths() -> @Foundation.N
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::allowed_classes_for_restorable_state_key_path(
   key_path : S,
 ) -> @Foundation.NSArray {
@@ -16780,10 +16749,9 @@ pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::allowed_classes_f
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GKGameCenterViewController"),
@@ -16792,10 +16760,9 @@ pub fn GKGameCenterViewController::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GKGameCenterViewController"),
@@ -16804,10 +16771,9 @@ pub fn GKGameCenterViewController::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::new() -> GKGameCenterViewController {
   GKGameCenterViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -16822,10 +16788,9 @@ pub fn GKGameCenterViewController::new() -> GKGameCenterViewController {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::alloc() -> GKGameCenterViewController {
   GKGameCenterViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -16840,10 +16805,9 @@ pub fn GKGameCenterViewController::alloc() -> GKGameCenterViewController {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -16855,10 +16819,9 @@ pub fn GKGameCenterViewController::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -16870,10 +16833,9 @@ pub fn GKGameCenterViewController::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -16890,10 +16852,9 @@ pub fn GKGameCenterViewController::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -16905,10 +16866,9 @@ pub fn GKGameCenterViewController::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKGameCenterViewController"),
@@ -16918,10 +16878,9 @@ pub fn GKGameCenterViewController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKGameCenterViewController"),
@@ -16931,10 +16890,9 @@ pub fn GKGameCenterViewController::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GKGameCenterViewController"),
@@ -16943,10 +16901,9 @@ pub fn GKGameCenterViewController::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKGameCenterViewController"),
@@ -16955,10 +16912,9 @@ pub fn GKGameCenterViewController::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKGameCenterViewController"),
@@ -16967,10 +16923,9 @@ pub fn GKGameCenterViewController::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -16984,10 +16939,9 @@ pub fn GKGameCenterViewController::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -17001,10 +16955,9 @@ pub fn GKGameCenterViewController::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GKGameCenterViewController"),
@@ -17013,10 +16966,9 @@ pub fn GKGameCenterViewController::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"GKGameCenterViewController"),
@@ -17026,10 +16978,9 @@ pub fn GKGameCenterViewController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -17053,10 +17004,9 @@ pub fn GKGameCenterViewController::cancel_previous_perform_requests_with_target_
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -17068,10 +17018,9 @@ pub fn GKGameCenterViewController::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKGameCenterViewController"),
@@ -17080,10 +17029,9 @@ pub fn GKGameCenterViewController::access_instance_variables_directly() -> Bool 
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKGameCenterViewController"),
@@ -17092,10 +17040,9 @@ pub fn GKGameCenterViewController::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -17115,10 +17062,9 @@ pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::key_paths_for_val
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -17131,10 +17077,9 @@ pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::automatically_not
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -17152,10 +17097,9 @@ pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -17173,10 +17117,9 @@ pub fn GKGameCenterViewController::class_fallbacks_for_keyed_archiver() -> @Foun
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKGameCenterViewController"),
@@ -17188,7 +17131,6 @@ pub fn GKGameCenterViewController::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `GKGameCenterViewController::alloc()` then `GKGameCenterViewController::init_with_state`.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::new_with_state(
   state : GKGameCenterViewControllerState,
 ) -> GKGameCenterViewController {
@@ -17235,7 +17177,6 @@ pub fn GKGameCenterViewController::new_with_leaderboard(
 
 ///|
 /// `GKGameCenterViewController::alloc()` then `GKGameCenterViewController::init_with_leaderboard_set_id`.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::new_with_leaderboard_set_id(
   leaderboard_set_id : S,
 ) -> GKGameCenterViewController raise @Objc2Runtime.CocoaError {
@@ -17250,7 +17191,6 @@ pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::new_with_leaderbo
 
 ///|
 /// `GKGameCenterViewController::alloc()` then `GKGameCenterViewController::init_with_achievement_id`.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::new_with_achievement_id(
   achievement_id : S,
 ) -> GKGameCenterViewController {
@@ -17265,7 +17205,6 @@ pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::new_with_achievem
 
 ///|
 /// `GKGameCenterViewController::alloc()` then `GKGameCenterViewController::init_with_player`.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::new_with_player(
   player : GKPlayer,
 ) -> GKGameCenterViewController raise @Objc2Runtime.CocoaError {
@@ -17295,7 +17234,6 @@ pub fn GKGameCenterViewController::new_with_nib_name(
 
 ///|
 /// `GKGameCenterViewController::alloc()` then `GKGameCenterViewController::init_with_coder`.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKGameCenterViewController::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> GKGameCenterViewController? {
@@ -17366,10 +17304,9 @@ pub fn GKAccessPoint::is_presenting_game_center(self : GKAccessPoint) -> Bool {
 ///|
 /// Set this property to true if you wish to show the highlights for most recent achievement, current rank on default leaderboard, etc
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0. No longer supported.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkaccesspoint/showhighlights
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0. No longer supported.")
 pub fn GKAccessPoint::show_highlights(self : GKAccessPoint) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -17380,10 +17317,9 @@ pub fn GKAccessPoint::show_highlights(self : GKAccessPoint) -> Bool {
 ///|
 /// Set this property to true if you wish to show the highlights for most recent achievement, current rank on default leaderboard, etc
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0. No longer supported.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkaccesspoint/showhighlights
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0. No longer supported.")
 pub fn GKAccessPoint::set_show_highlights(
   self : GKAccessPoint,
   value : Bool,
@@ -18554,7 +18490,7 @@ pub fn GKAchievementDescription::activity_properties(
 }
 
 ///|
-/// Deprecated on macOS 14.2, iOS 7.0, tvOS 17.2; still current on the other platforms.
+/// Deprecated on iOS 7.0; still current on the other platforms. Deprecated in macOS 14.2, tvOS 17.2, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkachievementdescription/image
 pub fn GKAchievementDescription::image(
@@ -19838,10 +19774,10 @@ pub fn GKAchievementViewController::new_with_coder(
 ///|
 /// Initialize the score with the local player and current date.
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/init(leaderboardidentifier:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKScore::init_with_leaderboard_identifier(
   self : GKScore,
   identifier : S,
@@ -19863,10 +19799,10 @@ pub fn[S : @Foundation.ToNSString] GKScore::init_with_leaderboard_identifier(
 ///|
 /// Initialize the achievement for a specific player. Use to submit participant scores when ending a turn-based match.
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/init(leaderboardidentifier:player:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKScore::init_with_leaderboard_identifier_player(
   self : GKScore,
   identifier : S,
@@ -19890,10 +19826,10 @@ pub fn[S : @Foundation.ToNSString] GKScore::init_with_leaderboard_identifier_pla
 ///|
 /// The score value as a 64bit integer.
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/value
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::value(self : GKScore) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -19904,10 +19840,10 @@ pub fn GKScore::value(self : GKScore) -> Int64 {
 ///|
 /// The score value as a 64bit integer.
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/value
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::set_value(self : GKScore, value : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64(
     self.as_object(),
@@ -19919,10 +19855,10 @@ pub fn GKScore::set_value(self : GKScore, value : Int64) -> Unit {
 ///|
 /// The score formatted as a string, localized with a label
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/formattedvalue
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::formatted_value(self : GKScore) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -19934,10 +19870,10 @@ pub fn GKScore::formatted_value(self : GKScore) -> String? {
 ///|
 /// leaderboard identifier (required)
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/leaderboardidentifier
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::leaderboard_identifier(self : GKScore) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -19950,10 +19886,10 @@ pub fn GKScore::leaderboard_identifier(self : GKScore) -> String {
 ///|
 /// leaderboard identifier (required)
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/leaderboardidentifier
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKScore::set_leaderboard_identifier(
   self : GKScore,
   value : S,
@@ -19969,10 +19905,10 @@ pub fn[S : @Foundation.ToNSString] GKScore::set_leaderboard_identifier(
 ///|
 /// optional additional context that allows a game to store and retrieve additional data associated with the store.  Default value of zero is returned if no value is set.
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/context
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::context(self : GKScore) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -19983,10 +19919,10 @@ pub fn GKScore::context(self : GKScore) -> UInt64 {
 ///|
 /// optional additional context that allows a game to store and retrieve additional data associated with the store.  Default value of zero is returned if no value is set.
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/context
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::set_context(self : GKScore, value : UInt64) -> Unit {
   @Objc2Runtime.msg_send_void_i64(
     self.as_object(),
@@ -19998,10 +19934,10 @@ pub fn GKScore::set_context(self : GKScore, value : UInt64) -> Unit {
 ///|
 /// The date this score was recorded. A newly initialized, unsubmitted GKScore records the current date at init time.
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/date
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::date(self : GKScore) -> @Foundation.NSDate {
   @Foundation.NSDate::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20018,10 +19954,10 @@ pub fn GKScore::date(self : GKScore) -> @Foundation.NSDate {
 ///|
 /// The player that recorded the score.
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/player
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::player(self : GKScore) -> GKPlayer? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -20037,10 +19973,10 @@ pub fn GKScore::player(self : GKScore) -> GKPlayer? {
 ///|
 /// The rank of the player within the leaderboard, only valid when returned from GKLeaderboard
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/rank
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::rank(self : GKScore) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -20052,10 +19988,10 @@ pub fn GKScore::rank(self : GKScore) -> Int64 {
 /// Convenience property to make the leaderboard associated with this GKScore, the default leaderboard for this player. Default value is false.
 /// If true, reporting that score will make the category this score belongs to, the default leaderboard for this user
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/shouldsetdefaultleaderboard
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::should_set_default_leaderboard(self : GKScore) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -20067,10 +20003,10 @@ pub fn GKScore::should_set_default_leaderboard(self : GKScore) -> Bool {
 /// Convenience property to make the leaderboard associated with this GKScore, the default leaderboard for this player. Default value is false.
 /// If true, reporting that score will make the category this score belongs to, the default leaderboard for this user
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/shouldsetdefaultleaderboard
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::set_should_set_default_leaderboard(
   self : GKScore,
   value : Bool,
@@ -20089,10 +20025,10 @@ pub fn GKScore::set_should_set_default_leaderboard(
 /// 2. Local player not authenticated
 /// 3. Communications problem
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/report(_:withcompletionhandler:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::report_scores(
   scores : @Foundation.NSArrayOf[GKScore],
   completion_handler : (@Objc2Runtime.CocoaError?) -> Unit,
@@ -20122,10 +20058,10 @@ pub fn GKScore::report_scores_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/report(completionhandler:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::report_score(
   self : GKScore,
   completion_handler : (@Objc2Runtime.CocoaError?) -> Unit,
@@ -20153,10 +20089,10 @@ pub fn GKScore::report_score_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/init(category:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::init_with_category(
   self : GKScore,
   category : @Foundation.NSString?,
@@ -20180,10 +20116,10 @@ pub fn GKScore::init_with_category(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/category
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::category(self : GKScore) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -20193,10 +20129,10 @@ pub fn GKScore::category(self : GKScore) -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/category
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::set_category(
   self : GKScore,
   value : @Foundation.NSString?,
@@ -20216,10 +20152,10 @@ pub fn GKScore::set_category(
 ///|
 /// * This method is obsolete. Calling this initialiser does nothing and will return nil
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/init(leaderboardidentifier:forplayer:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] GKScore::init_with_leaderboard_identifier_for_player(
   self : GKScore,
   identifier : S,
@@ -20243,10 +20179,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] GKScore::init_wi
 ///|
 /// * This property is obsolete.
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/playerid
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::player_id(self : GKScore) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -20258,10 +20194,10 @@ pub fn GKScore::player_id(self : GKScore) -> String? {
 ///|
 /// Use this alternative to reportScores:withCompletionHandler: to allow only certain specific challenges to be completed. Pass nil to avoid completing any challenges.
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0. Use Use ``GKScore/report(_:withEligibleChallenges:withCompletionHandler:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/report(_:witheligiblechallenges:withcompletionhandler:)-3c5lh
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0. Use Use ``GKScore/report(_:withEligibleChallenges:withCompletionHandler:)`` instead. instead.")
 pub fn GKScore::report_scores_with_eligible_challenges(
   scores : @Foundation.NSArrayOf[GKScore],
   challenges : @Foundation.NSArrayOf[GKChallenge],
@@ -20298,10 +20234,9 @@ pub fn GKScore::report_scores_with_eligible_challenges_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Replaced by developer defined challenges, see ``GKChallengeDefinition`` instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/report(_:witheligiblechallenges:withcompletionhandler:)-2tycl
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScore::report_leaderboard_scores(
   scores : @Foundation.NSArrayOf[GKLeaderboardScore],
   with_eligible_challenges~ : @Foundation.NSArrayOf[GKChallenge],
@@ -20344,10 +20279,10 @@ pub fn GKScore::report_leaderboard_scores_raw(
 ///|
 /// * This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, visionOS 1.0. Use Use the ``GKAchievement/challengeComposeController(withMessage:players:completionHandler:)`` method of the ``GKAchievement`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/issuechallenge(toplayers:message:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, visionOS 1.0. Use Use the ``GKAchievement/challengeComposeController(withMessage:players:completionHandler:)`` method of the ``GKAchievement`` class instead. instead.")
 pub fn GKScore::issue_challenge_to_players(
   self : GKScore,
   player_ids? : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -20375,10 +20310,10 @@ pub fn GKScore::issue_challenge_to_players(
 }
 
 ///|
-/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0. Use Use the ``GKAchievement/challengeComposeController(withMessage:players:completion:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/challengecomposecontroller(withmessage:players:completionhandler:)
-#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0. Use Use the ``GKAchievement/challengeComposeController(withMessage:players:completion:)`` method instead. instead.")
 pub fn GKScore::challenge_compose_controller_with_message_players(
   self : GKScore,
   message : @Foundation.NSString?,
@@ -20437,10 +20372,9 @@ pub fn GKScore::challenge_compose_controller_with_message_players_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 1.0.
+/// Deprecated on visionOS 1.0; still current on the other platforms. Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Replaced by developer defined challenges, see ``GKChallengeDefinition`` instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/challengecomposecontroller(withmessage:players:completion:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 1.0.")
 pub fn GKScore::challenge_compose_controller_with_message_players_completion(
   self : GKScore,
   message : @Foundation.NSString?,
@@ -20501,10 +20435,10 @@ pub fn GKScore::challenge_compose_controller_with_message_players_completion_raw
 ///|
 /// * This method is obsolete. Calling this method does nothing and will return nil
 ///
-/// Deprecated (SDK): iOS 8.0, tvOS 17.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 8.0, tvOS 17.0, visionOS 1.0. Use Use the ``GKAchievement/challengeComposeController(withMessage:players:completion:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/challengecomposecontroller(withplayers:message:completionhandler:)
-#deprecated("Apple SDK: iOS 8.0, tvOS 17.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 8.0, tvOS 17.0, visionOS 1.0. Use Use the ``GKAchievement/challengeComposeController(withMessage:players:completion:)`` method instead. instead.")
 pub fn GKScore::challenge_compose_controller_with_players(
   self : GKScore,
   player_ids : @Foundation.NSArrayOf[@Foundation.NSString]?,
@@ -20568,8 +20502,8 @@ pub fn GKScore::challenge_compose_controller_with_players_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20578,10 +20512,10 @@ pub fn GKScore::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20590,10 +20524,10 @@ pub fn GKScore::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20602,10 +20536,10 @@ pub fn GKScore::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::init(self : GKScore) -> GKScore {
   GKScore::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20620,10 +20554,10 @@ pub fn GKScore::init(self : GKScore) -> GKScore {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::new() -> GKScore {
   GKScore::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20638,10 +20572,10 @@ pub fn GKScore::new() -> GKScore {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::alloc() -> GKScore {
   GKScore::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20656,10 +20590,10 @@ pub fn GKScore::alloc() -> GKScore {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20669,10 +20603,10 @@ pub fn GKScore::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20682,10 +20616,10 @@ pub fn GKScore::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -20702,10 +20636,10 @@ pub fn GKScore::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20715,10 +20649,10 @@ pub fn GKScore::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20728,10 +20662,10 @@ pub fn GKScore::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20741,10 +20675,10 @@ pub fn GKScore::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20753,10 +20687,10 @@ pub fn GKScore::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20765,10 +20699,10 @@ pub fn GKScore::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20777,10 +20711,10 @@ pub fn GKScore::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -20794,10 +20728,10 @@ pub fn GKScore::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -20811,10 +20745,10 @@ pub fn GKScore::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20823,10 +20757,10 @@ pub fn GKScore::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20836,10 +20770,10 @@ pub fn GKScore::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -20863,10 +20797,10 @@ pub fn GKScore::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -20878,10 +20812,10 @@ pub fn GKScore::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20890,10 +20824,10 @@ pub fn GKScore::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -20902,10 +20836,10 @@ pub fn GKScore::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKScore::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -20925,10 +20859,10 @@ pub fn[S : @Foundation.ToNSString] GKScore::key_paths_for_values_affecting_value
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKScore::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -20941,10 +20875,10 @@ pub fn[S : @Foundation.ToNSString] GKScore::automatically_notifies_observers_for
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKScore::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -20962,10 +20896,10 @@ pub fn[S : @Foundation.ToNSString] GKScore::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -20983,10 +20917,10 @@ pub fn GKScore::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKScore"),
@@ -21001,10 +20935,10 @@ pub fn GKScore::class_for_keyed_unarchiver() -> Class {
 /// 2. Local player not authenticated
 /// 3. Communications problem
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/report(_:withcompletionhandler:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub async fn GKScore::report_scores_async(
   scores : @Foundation.NSArrayOf[GKScore],
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -21015,10 +20949,10 @@ pub async fn GKScore::report_scores_async(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/report(completionhandler:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub async fn GKScore::report_score_async(
   self : GKScore,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -21031,10 +20965,10 @@ pub async fn GKScore::report_score_async(
 ///|
 /// Use this alternative to reportScores:withCompletionHandler: to allow only certain specific challenges to be completed. Pass nil to avoid completing any challenges.
 ///
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0. Use Use ``GKScore/report(_:withEligibleChallenges:withCompletionHandler:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/report(_:witheligiblechallenges:withcompletionhandler:)-3c5lh
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0. Use Use ``GKScore/report(_:withEligibleChallenges:withCompletionHandler:)`` instead. instead.")
 pub async fn GKScore::report_scores_with_eligible_challenges_async(
   scores : @Foundation.NSArrayOf[GKScore],
   challenges : @Foundation.NSArrayOf[GKChallenge],
@@ -21050,10 +20984,9 @@ pub async fn GKScore::report_scores_with_eligible_challenges_async(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Replaced by developer defined challenges, see ``GKChallengeDefinition`` instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscore/report(_:witheligiblechallenges:withcompletionhandler:)-2tycl
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub async fn GKScore::report_leaderboard_scores_async(
   scores : @Foundation.NSArrayOf[GKLeaderboardScore],
   with_eligible_challenges~ : @Foundation.NSArrayOf[GKChallenge],
@@ -21073,7 +21006,7 @@ pub async fn GKScore::report_leaderboard_scores_async(
 
 ///|
 /// `GKScore::alloc()` then `GKScore::init_with_leaderboard_identifier`.
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKScore::new_with_leaderboard_identifier(
   identifier : S,
 ) -> GKScore {
@@ -21085,7 +21018,7 @@ pub fn[S : @Foundation.ToNSString] GKScore::new_with_leaderboard_identifier(
 
 ///|
 /// `GKScore::alloc()` then `GKScore::init_with_leaderboard_identifier_player`.
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKScore::new_with_leaderboard_identifier_player(
   identifier : S,
   player : GKPlayer,
@@ -21102,7 +21035,7 @@ pub fn[S : @Foundation.ToNSString] GKScore::new_with_leaderboard_identifier_play
 
 ///|
 /// `GKScore::alloc()` then `GKScore::init_with_category`.
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn GKScore::new_with_category(category : @Foundation.NSString?) -> GKScore {
   GKScore::init_with_category(GKScore::alloc(), category)
 }
@@ -21111,7 +21044,7 @@ pub fn GKScore::new_with_category(category : @Foundation.NSString?) -> GKScore {
 
 ///|
 /// `GKScore::alloc()` then `GKScore::init_with_leaderboard_identifier_for_player`.
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLeaderboardScore`` instead. instead.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] GKScore::new_with_leaderboard_identifier_for_player(
   identifier : S,
   player_id : S2,
@@ -21196,10 +21129,10 @@ pub fn GKLeaderboardEntry::date(
 }
 
 ///|
-/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0. Use Use the ``GKAchievement/challengeComposeController(withMessage:players:completion:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkleaderboard/entry/challengecomposecontroller(withmessage:players:completionhandler:)
-#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0. Use Use the ``GKAchievement/challengeComposeController(withMessage:players:completion:)`` method instead. instead.")
 pub fn GKLeaderboardEntry::challenge_compose_controller_with_message_players(
   self : GKLeaderboardEntry,
   message : @Foundation.NSString?,
@@ -21258,10 +21191,9 @@ pub fn GKLeaderboardEntry::challenge_compose_controller_with_message_players_raw
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Replaced by developer defined challenges, see ``GKChallengeDefinition`` instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkleaderboard/entry/challengecomposecontroller(withmessage:players:completion:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKLeaderboardEntry::challenge_compose_controller_with_message_players_completion(
   self : GKLeaderboardEntry,
   message : @Foundation.NSString?,
@@ -22102,10 +22034,9 @@ pub fn GKLeaderboardScore::class_for_keyed_unarchiver() -> Class {
 ///|
 /// Query challenges for the current game issued to the local player -- equivalent GKChallenge objects are not guaranteed to be pointer equivalent across calls, but equal GKChallenge objects will have equal hashes
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/loadreceivedchallenges(completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::load_received_challenges(
   completion_handler : (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit,
 ) -> Unit {
@@ -22135,10 +22066,9 @@ pub fn GKChallenge::load_received_challenges_raw(
 ///|
 /// Any GKChallenge object to be declined must be in a state of GKChallengeStatePending in order to be successfully cancelled
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/decline()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::decline(self : GKChallenge) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -22149,10 +22079,9 @@ pub fn GKChallenge::decline(self : GKChallenge) -> Unit {
 ///|
 /// The GKPlayer who issued the challenge
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/issuingplayer
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::issuing_player(self : GKChallenge) -> GKPlayer? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -22168,10 +22097,9 @@ pub fn GKChallenge::issuing_player(self : GKChallenge) -> GKPlayer? {
 ///|
 /// The GKPlayer who has received the challenge
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/receivingplayer
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::receiving_player(self : GKChallenge) -> GKPlayer? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -22187,10 +22115,9 @@ pub fn GKChallenge::receiving_player(self : GKChallenge) -> GKPlayer? {
 ///|
 /// Current state of the challenge
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/state
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::state(self : GKChallenge) -> GKChallengeState {
   (
     @Objc2Runtime.enum_from_i64(
@@ -22204,10 +22131,9 @@ pub fn GKChallenge::state(self : GKChallenge) -> GKChallengeState {
 ///|
 /// Date the challenge was issued
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/issuedate
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::issue_date(self : GKChallenge) -> @Foundation.NSDate {
   @Foundation.NSDate::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22224,10 +22150,9 @@ pub fn GKChallenge::issue_date(self : GKChallenge) -> @Foundation.NSDate {
 ///|
 /// Date the challenge was completed or aborted
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/completiondate
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::completion_date(self : GKChallenge) -> @Foundation.NSDate? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -22243,10 +22168,9 @@ pub fn GKChallenge::completion_date(self : GKChallenge) -> @Foundation.NSDate? {
 ///|
 /// The message sent to receivers of this challenge
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/message
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::message(self : GKChallenge) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -22258,10 +22182,9 @@ pub fn GKChallenge::message(self : GKChallenge) -> String? {
 ///|
 /// * This property is obsolete.
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 26.0.
+/// Deprecated on macOS 10.10, iOS 8.0; still current on the other platforms. Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/issuingplayerid
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 26.0.")
 pub fn GKChallenge::issuing_player_id(self : GKChallenge) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -22273,10 +22196,9 @@ pub fn GKChallenge::issuing_player_id(self : GKChallenge) -> String? {
 ///|
 /// * This property is obsolete.
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 26.0.
+/// Deprecated on macOS 10.10, iOS 8.0; still current on the other platforms. Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/receivingplayerid
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 26.0.")
 pub fn GKChallenge::receiving_player_id(self : GKChallenge) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -22286,8 +22208,7 @@ pub fn GKChallenge::receiving_player_id(self : GKChallenge) -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn GKChallenge::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22296,10 +22217,9 @@ pub fn GKChallenge::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22308,10 +22228,9 @@ pub fn GKChallenge::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22320,10 +22239,9 @@ pub fn GKChallenge::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::init(self : GKChallenge) -> GKChallenge {
   GKChallenge::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22338,10 +22256,9 @@ pub fn GKChallenge::init(self : GKChallenge) -> GKChallenge {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::new() -> GKChallenge {
   GKChallenge::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22356,10 +22273,9 @@ pub fn GKChallenge::new() -> GKChallenge {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::alloc() -> GKChallenge {
   GKChallenge::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22374,10 +22290,9 @@ pub fn GKChallenge::alloc() -> GKChallenge {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22387,10 +22302,9 @@ pub fn GKChallenge::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -22402,10 +22316,9 @@ pub fn GKChallenge::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -22422,10 +22335,9 @@ pub fn GKChallenge::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22435,10 +22347,9 @@ pub fn GKChallenge::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22448,10 +22359,9 @@ pub fn GKChallenge::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22461,10 +22371,9 @@ pub fn GKChallenge::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22473,10 +22382,9 @@ pub fn GKChallenge::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22485,10 +22393,9 @@ pub fn GKChallenge::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22497,10 +22404,9 @@ pub fn GKChallenge::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -22514,10 +22420,9 @@ pub fn GKChallenge::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -22531,10 +22436,9 @@ pub fn GKChallenge::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22543,10 +22447,9 @@ pub fn GKChallenge::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22556,10 +22459,9 @@ pub fn GKChallenge::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -22583,10 +22485,9 @@ pub fn GKChallenge::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -22598,10 +22499,9 @@ pub fn GKChallenge::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22610,10 +22510,9 @@ pub fn GKChallenge::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22622,10 +22521,9 @@ pub fn GKChallenge::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKChallenge::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -22645,10 +22543,9 @@ pub fn[S : @Foundation.ToNSString] GKChallenge::key_paths_for_values_affecting_v
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKChallenge::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -22661,10 +22558,9 @@ pub fn[S : @Foundation.ToNSString] GKChallenge::automatically_notifies_observers
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKChallenge::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -22682,10 +22578,9 @@ pub fn[S : @Foundation.ToNSString] GKChallenge::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -22703,10 +22598,9 @@ pub fn GKChallenge::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayO
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKChallenge::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKChallenge"),
@@ -22717,10 +22611,9 @@ pub fn GKChallenge::class_for_keyed_unarchiver() -> Class {
 ///|
 /// Query challenges for the current game issued to the local player -- equivalent GKChallenge objects are not guaranteed to be pointer equivalent across calls, but equal GKChallenge objects will have equal hashes
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/loadreceivedchallenges(completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub async fn GKChallenge::load_received_challenges_async() -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
   GKChallenge::load_received_challenges_raw(objc2_box.block_id_error())
@@ -22734,10 +22627,9 @@ pub async fn GKChallenge::load_received_challenges_async() -> @Foundation.NSArra
 ///|
 /// The score to meet to satisfy this challenge
 ///
-/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.1.
+/// Deprecated in macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.1, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscorechallenge/score
-#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.1.")
 pub fn GKScoreChallenge::score(self : GKScoreChallenge) -> GKScore? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -22755,10 +22647,9 @@ pub fn GKScoreChallenge::score(self : GKScoreChallenge) -> GKScore? {
 ///
 /// Since: macOS 14.4, iOS 17.4, tvOS 17.4 (floor macOS 14.0, iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkscorechallenge/leaderboardentry
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::leaderboard_entry(
   self : GKScoreChallenge,
 ) -> GKLeaderboardEntry? raise @Objc2Runtime.CocoaError {
@@ -22777,8 +22668,7 @@ pub fn GKScoreChallenge::leaderboard_entry(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 pub fn GKScoreChallenge::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKScoreChallenge"),
@@ -22787,10 +22677,9 @@ pub fn GKScoreChallenge::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/loadreceivedchallenges(completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::load_received_challenges(
   completion_handler : (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit,
 ) -> Unit {
@@ -22818,10 +22707,9 @@ pub fn GKScoreChallenge::load_received_challenges_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GKScoreChallenge"),
@@ -22830,10 +22718,9 @@ pub fn GKScoreChallenge::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GKScoreChallenge"),
@@ -22842,10 +22729,9 @@ pub fn GKScoreChallenge::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::init(self : GKScoreChallenge) -> GKScoreChallenge {
   GKScoreChallenge::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22860,10 +22746,9 @@ pub fn GKScoreChallenge::init(self : GKScoreChallenge) -> GKScoreChallenge {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::new() -> GKScoreChallenge {
   GKScoreChallenge::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22878,10 +22763,9 @@ pub fn GKScoreChallenge::new() -> GKScoreChallenge {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::alloc() -> GKScoreChallenge {
   GKScoreChallenge::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22896,10 +22780,9 @@ pub fn GKScoreChallenge::alloc() -> GKScoreChallenge {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -22911,10 +22794,9 @@ pub fn GKScoreChallenge::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -22926,10 +22808,9 @@ pub fn GKScoreChallenge::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -22946,10 +22827,9 @@ pub fn GKScoreChallenge::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"GKScoreChallenge"),
@@ -22959,10 +22839,9 @@ pub fn GKScoreChallenge::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKScoreChallenge"),
@@ -22972,10 +22851,9 @@ pub fn GKScoreChallenge::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKScoreChallenge"),
@@ -22985,10 +22863,9 @@ pub fn GKScoreChallenge::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GKScoreChallenge"),
@@ -22997,10 +22874,9 @@ pub fn GKScoreChallenge::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKScoreChallenge"),
@@ -23009,10 +22885,9 @@ pub fn GKScoreChallenge::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKScoreChallenge"),
@@ -23021,10 +22896,9 @@ pub fn GKScoreChallenge::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -23038,10 +22912,9 @@ pub fn GKScoreChallenge::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -23055,10 +22928,9 @@ pub fn GKScoreChallenge::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GKScoreChallenge"),
@@ -23067,10 +22939,9 @@ pub fn GKScoreChallenge::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"GKScoreChallenge"),
@@ -23080,10 +22951,9 @@ pub fn GKScoreChallenge::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -23107,10 +22977,9 @@ pub fn GKScoreChallenge::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -23122,10 +22991,9 @@ pub fn GKScoreChallenge::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKScoreChallenge"),
@@ -23134,10 +23002,9 @@ pub fn GKScoreChallenge::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKScoreChallenge"),
@@ -23146,10 +23013,9 @@ pub fn GKScoreChallenge::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKScoreChallenge::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -23169,10 +23035,9 @@ pub fn[S : @Foundation.ToNSString] GKScoreChallenge::key_paths_for_values_affect
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKScoreChallenge::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -23185,10 +23050,9 @@ pub fn[S : @Foundation.ToNSString] GKScoreChallenge::automatically_notifies_obse
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKScoreChallenge::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -23206,10 +23070,9 @@ pub fn[S : @Foundation.ToNSString] GKScoreChallenge::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -23227,10 +23090,9 @@ pub fn GKScoreChallenge::class_fallbacks_for_keyed_archiver() -> @Foundation.NSA
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKScoreChallenge::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKScoreChallenge"),
@@ -23239,10 +23101,9 @@ pub fn GKScoreChallenge::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use Use ``GKChallenge/leaderboardEntry`` instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/loadreceivedchallenges(completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub async fn GKScoreChallenge::load_received_challenges_async() -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
   GKScoreChallenge::load_received_challenges_raw(objc2_box.block_id_error())
@@ -23256,10 +23117,9 @@ pub async fn GKScoreChallenge::load_received_challenges_async() -> @Foundation.N
 ///|
 /// The achievement to achieve to satisfy this challenge
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkachievementchallenge/achievement
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::achievement(
   self : GKAchievementChallenge,
 ) -> GKAchievement? {
@@ -23275,8 +23135,7 @@ pub fn GKAchievementChallenge::achievement(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn GKAchievementChallenge::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKAchievementChallenge"),
@@ -23285,10 +23144,9 @@ pub fn GKAchievementChallenge::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/loadreceivedchallenges(completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::load_received_challenges(
   completion_handler : (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit,
 ) -> Unit {
@@ -23316,10 +23174,9 @@ pub fn GKAchievementChallenge::load_received_challenges_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GKAchievementChallenge"),
@@ -23328,10 +23185,9 @@ pub fn GKAchievementChallenge::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GKAchievementChallenge"),
@@ -23340,10 +23196,9 @@ pub fn GKAchievementChallenge::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::init(
   self : GKAchievementChallenge,
 ) -> GKAchievementChallenge {
@@ -23360,10 +23215,9 @@ pub fn GKAchievementChallenge::init(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::new() -> GKAchievementChallenge {
   GKAchievementChallenge::from_object(
     @Objc2Runtime.nonnull_result(
@@ -23378,10 +23232,9 @@ pub fn GKAchievementChallenge::new() -> GKAchievementChallenge {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::alloc() -> GKAchievementChallenge {
   GKAchievementChallenge::from_object(
     @Objc2Runtime.nonnull_result(
@@ -23396,10 +23249,9 @@ pub fn GKAchievementChallenge::alloc() -> GKAchievementChallenge {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -23411,10 +23263,9 @@ pub fn GKAchievementChallenge::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -23426,10 +23277,9 @@ pub fn GKAchievementChallenge::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -23446,10 +23296,9 @@ pub fn GKAchievementChallenge::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"GKAchievementChallenge"),
@@ -23459,10 +23308,9 @@ pub fn GKAchievementChallenge::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKAchievementChallenge"),
@@ -23472,10 +23320,9 @@ pub fn GKAchievementChallenge::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKAchievementChallenge"),
@@ -23485,10 +23332,9 @@ pub fn GKAchievementChallenge::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GKAchievementChallenge"),
@@ -23497,10 +23343,9 @@ pub fn GKAchievementChallenge::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKAchievementChallenge"),
@@ -23509,10 +23354,9 @@ pub fn GKAchievementChallenge::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKAchievementChallenge"),
@@ -23521,10 +23365,9 @@ pub fn GKAchievementChallenge::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -23538,10 +23381,9 @@ pub fn GKAchievementChallenge::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -23555,10 +23397,9 @@ pub fn GKAchievementChallenge::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GKAchievementChallenge"),
@@ -23567,10 +23408,9 @@ pub fn GKAchievementChallenge::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"GKAchievementChallenge"),
@@ -23580,10 +23420,9 @@ pub fn GKAchievementChallenge::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -23607,10 +23446,9 @@ pub fn GKAchievementChallenge::cancel_previous_perform_requests_with_target_sele
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -23622,10 +23460,9 @@ pub fn GKAchievementChallenge::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKAchievementChallenge"),
@@ -23634,10 +23471,9 @@ pub fn GKAchievementChallenge::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKAchievementChallenge"),
@@ -23646,10 +23482,9 @@ pub fn GKAchievementChallenge::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKAchievementChallenge::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -23669,10 +23504,9 @@ pub fn[S : @Foundation.ToNSString] GKAchievementChallenge::key_paths_for_values_
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKAchievementChallenge::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -23685,10 +23519,9 @@ pub fn[S : @Foundation.ToNSString] GKAchievementChallenge::automatically_notifie
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] GKAchievementChallenge::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -23706,10 +23539,9 @@ pub fn[S : @Foundation.ToNSString] GKAchievementChallenge::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -23727,10 +23559,9 @@ pub fn GKAchievementChallenge::class_fallbacks_for_keyed_archiver() -> @Foundati
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn GKAchievementChallenge::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKAchievementChallenge"),
@@ -23739,10 +23570,9 @@ pub fn GKAchievementChallenge::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkchallenge/loadreceivedchallenges(completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub async fn GKAchievementChallenge::load_received_challenges_async() -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
   GKAchievementChallenge::load_received_challenges_raw(
@@ -30830,7 +30660,7 @@ pub fn GKLeaderboardSet::load_leaderboards_with_handler_raw(
 /// 1. Communications problem
 /// 2. Unauthenticated player
 ///
-/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0; still current on the other platforms.
+/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0; still current on the other platforms. Use Use the ``GKLeaderboardSet/loadLeaderboards(handler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkleaderboardset/loadleaderboards(completionhandler:)
 pub fn GKLeaderboardSet::load_leaderboards(
@@ -31267,7 +31097,7 @@ pub async fn GKLeaderboardSet::load_leaderboard_sets_async() -> @Foundation.NSAr
 /// 1. Communications problem
 /// 2. Unauthenticated player
 ///
-/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0; still current on the other platforms.
+/// Deprecated on macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0; still current on the other platforms. Use Use the ``GKLeaderboardSet/loadLeaderboards(handler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkleaderboardset/loadleaderboards(completionhandler:)
 pub async fn GKLeaderboardSet::load_leaderboards_async(
@@ -33278,10 +33108,10 @@ pub fn GKTurnBasedMatch::end_match_in_turn_with_match_data_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use the ``GKTurnBasedMatch/endMatchInTurn(withMatch:scores:achievements:completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedmatch/endmatchinturn(withmatch:scores:achievements:completionhandler:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use the ``GKTurnBasedMatch/endMatchInTurn(withMatch:scores:achievements:completionHandler:)`` method instead. instead.")
 pub fn GKTurnBasedMatch::end_match_in_turn_with_match_data_scores(
   self : GKTurnBasedMatch,
   match_data : @Foundation.NSData,
@@ -33571,10 +33401,10 @@ pub fn[S : @Foundation.ToNSString] GKTurnBasedMatch::send_reminder_to_participan
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKTurnBasedMatch/endTurn(withNextParticipants:turnTimeout:match:completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedmatch/endturn(withnextparticipant:match:completionhandler:)
-#deprecated("Apple SDK: macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKTurnBasedMatch/endTurn(withNextParticipants:turnTimeout:match:completionHandler:)`` method instead. instead.")
 pub fn GKTurnBasedMatch::end_turn_with_next_participant(
   self : GKTurnBasedMatch,
   next_participant : GKTurnBasedParticipant,
@@ -33612,10 +33442,10 @@ pub fn GKTurnBasedMatch::end_turn_with_next_participant_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0. Use Use the  ``GKTurnBasedMatch/participantQuitInTurn(with:nextParticipants:turnTimeout:match:completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedmatch/participantquitinturn(with:nextparticipant:match:completionhandler:)
-#deprecated("Apple SDK: macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0. Use Use the  ``GKTurnBasedMatch/participantQuitInTurn(with:nextParticipants:turnTimeout:match:completionHandler:)`` method instead. instead.")
 pub fn GKTurnBasedMatch::participant_quit_in_turn_with_outcome(
   self : GKTurnBasedMatch,
   match_outcome : GKTurnBasedMatchOutcome,
@@ -34188,10 +34018,10 @@ pub async fn GKTurnBasedMatch::end_match_in_turn_with_match_data_async(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use the ``GKTurnBasedMatch/endMatchInTurn(withMatch:scores:achievements:completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedmatch/endmatchinturn(withmatch:scores:achievements:completionhandler:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use Use the ``GKTurnBasedMatch/endMatchInTurn(withMatch:scores:achievements:completionHandler:)`` method instead. instead.")
 pub async fn GKTurnBasedMatch::end_match_in_turn_with_match_data_scores_async(
   self : GKTurnBasedMatch,
   match_data : @Foundation.NSData,
@@ -34317,10 +34147,10 @@ pub async fn[S : @Foundation.ToNSString] GKTurnBasedMatch::send_reminder_to_part
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKTurnBasedMatch/endTurn(withNextParticipants:turnTimeout:match:completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedmatch/endturn(withnextparticipant:match:completionhandler:)
-#deprecated("Apple SDK: macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKTurnBasedMatch/endTurn(withNextParticipants:turnTimeout:match:completionHandler:)`` method instead. instead.")
 pub async fn GKTurnBasedMatch::end_turn_with_next_participant_async(
   self : GKTurnBasedMatch,
   next_participant : GKTurnBasedParticipant,
@@ -34338,10 +34168,10 @@ pub async fn GKTurnBasedMatch::end_turn_with_next_participant_async(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0. Use Use the  ``GKTurnBasedMatch/participantQuitInTurn(with:nextParticipants:turnTimeout:match:completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedmatch/participantquitinturn(with:nextparticipant:match:completionhandler:)
-#deprecated("Apple SDK: macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.9, iOS 6.0, watchOS 3.0, visionOS 1.0. Use Use the  ``GKTurnBasedMatch/participantQuitInTurn(with:nextParticipants:turnTimeout:match:completionHandler:)`` method instead. instead.")
 pub async fn GKTurnBasedMatch::participant_quit_in_turn_with_outcome_async(
   self : GKTurnBasedMatch,
   match_outcome : GKTurnBasedMatchOutcome,
@@ -35374,10 +35204,10 @@ pub fn GKTurnBasedExchangeReply::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedeventhandler/shared()
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::shared_turn_based_event_handler() -> GKTurnBasedEventHandler {
   GKTurnBasedEventHandler::from_object(
     @Objc2Runtime.nonnull_result(
@@ -35392,10 +35222,10 @@ pub fn GKTurnBasedEventHandler::shared_turn_based_event_handler() -> GKTurnBased
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedeventhandler/delegate
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::delegate(
   self : GKTurnBasedEventHandler,
 ) -> @Foundation.NSObject? {
@@ -35411,10 +35241,10 @@ pub fn GKTurnBasedEventHandler::delegate(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkturnbasedeventhandler/delegate
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::set_delegate(
   self : GKTurnBasedEventHandler,
   value : @Foundation.NSObject?,
@@ -35432,10 +35262,10 @@ pub fn GKTurnBasedEventHandler::set_delegate(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GKTurnBasedEventHandler"),
@@ -35444,10 +35274,10 @@ pub fn GKTurnBasedEventHandler::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GKTurnBasedEventHandler"),
@@ -35456,10 +35286,10 @@ pub fn GKTurnBasedEventHandler::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::init(
   self : GKTurnBasedEventHandler,
 ) -> GKTurnBasedEventHandler {
@@ -35476,10 +35306,10 @@ pub fn GKTurnBasedEventHandler::init(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::new() -> GKTurnBasedEventHandler {
   GKTurnBasedEventHandler::from_object(
     @Objc2Runtime.nonnull_result(
@@ -35494,10 +35324,10 @@ pub fn GKTurnBasedEventHandler::new() -> GKTurnBasedEventHandler {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::alloc() -> GKTurnBasedEventHandler {
   GKTurnBasedEventHandler::from_object(
     @Objc2Runtime.nonnull_result(
@@ -35512,10 +35342,10 @@ pub fn GKTurnBasedEventHandler::alloc() -> GKTurnBasedEventHandler {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -35527,10 +35357,10 @@ pub fn GKTurnBasedEventHandler::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -35542,10 +35372,10 @@ pub fn GKTurnBasedEventHandler::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -35562,10 +35392,10 @@ pub fn GKTurnBasedEventHandler::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"GKTurnBasedEventHandler"),
@@ -35575,10 +35405,10 @@ pub fn GKTurnBasedEventHandler::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKTurnBasedEventHandler"),
@@ -35588,10 +35418,10 @@ pub fn GKTurnBasedEventHandler::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKTurnBasedEventHandler"),
@@ -35601,10 +35431,10 @@ pub fn GKTurnBasedEventHandler::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GKTurnBasedEventHandler"),
@@ -35613,10 +35443,10 @@ pub fn GKTurnBasedEventHandler::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKTurnBasedEventHandler"),
@@ -35625,10 +35455,10 @@ pub fn GKTurnBasedEventHandler::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKTurnBasedEventHandler"),
@@ -35637,10 +35467,10 @@ pub fn GKTurnBasedEventHandler::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -35654,10 +35484,10 @@ pub fn GKTurnBasedEventHandler::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -35671,10 +35501,10 @@ pub fn GKTurnBasedEventHandler::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GKTurnBasedEventHandler"),
@@ -35683,10 +35513,10 @@ pub fn GKTurnBasedEventHandler::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"GKTurnBasedEventHandler"),
@@ -35696,10 +35526,10 @@ pub fn GKTurnBasedEventHandler::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -35723,10 +35553,10 @@ pub fn GKTurnBasedEventHandler::cancel_previous_perform_requests_with_target_sel
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -35738,10 +35568,10 @@ pub fn GKTurnBasedEventHandler::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKTurnBasedEventHandler"),
@@ -35750,10 +35580,10 @@ pub fn GKTurnBasedEventHandler::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKTurnBasedEventHandler"),
@@ -35762,10 +35592,10 @@ pub fn GKTurnBasedEventHandler::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKTurnBasedEventHandler::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -35785,10 +35615,10 @@ pub fn[S : @Foundation.ToNSString] GKTurnBasedEventHandler::key_paths_for_values
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKTurnBasedEventHandler::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -35801,10 +35631,10 @@ pub fn[S : @Foundation.ToNSString] GKTurnBasedEventHandler::automatically_notifi
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKTurnBasedEventHandler::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -35822,10 +35652,10 @@ pub fn[S : @Foundation.ToNSString] GKTurnBasedEventHandler::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -35843,10 +35673,10 @@ pub fn GKTurnBasedEventHandler::class_fallbacks_for_keyed_archiver() -> @Foundat
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, watchOS 3.0, visionOS 1.0. Use Use the ``GKLocalPlayer/register(_:)`` method of the ``GKLocalPlayer`` class instead. instead.")
 pub fn GKTurnBasedEventHandler::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKTurnBasedEventHandler"),
@@ -38212,10 +38042,10 @@ pub fn GKMatchmaker::set_invite_handler_raw(
 ///|
 /// * This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatchmaker/startBrowsingForNearbyPlayers(handler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatchmaker/startbrowsingfornearbyplayers(reachablehandler:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatchmaker/startBrowsingForNearbyPlayers(handler:)`` method instead. instead.")
 pub fn GKMatchmaker::start_browsing_for_nearby_players_with_reachable_handler(
   self : GKMatchmaker,
   reachable_handler : (@Foundation.NSString, Bool) -> Unit,
@@ -38250,10 +38080,10 @@ pub fn GKMatchmaker::start_browsing_for_nearby_players_with_reachable_handler_ra
 ///|
 /// * This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatchmaker/cancelPendingInvite(to:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatchmaker/cancelinvite(toplayer:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatchmaker/cancelPendingInvite(to:)`` method instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKMatchmaker::cancel_invite_to_player(
   self : GKMatchmaker,
   player_id : S,
@@ -38269,10 +38099,10 @@ pub fn[S : @Foundation.ToNSString] GKMatchmaker::cancel_invite_to_player(
 ///|
 /// * This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatchmaker/findPlayers(forHostedRequest:withCompletionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatchmaker/findplayers(forhostedmatchrequest:withcompletionhandler:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatchmaker/findPlayers(forHostedRequest:withCompletionHandler:)`` method instead. instead.")
 pub fn GKMatchmaker::find_players_for_hosted_match_request(
   self : GKMatchmaker,
   request : GKMatchRequest,
@@ -38831,10 +38661,10 @@ pub async fn[S : @Foundation.ToNSString] GKMatchmaker::query_queue_activity_asyn
 ///|
 /// * This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatchmaker/findPlayers(forHostedRequest:withCompletionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatchmaker/findplayers(forhostedmatchrequest:withcompletionhandler:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatchmaker/findPlayers(forHostedRequest:withCompletionHandler:)`` method instead. instead.")
 pub async fn GKMatchmaker::find_players_for_hosted_match_request_async(
   self : GKMatchmaker,
   request : GKMatchRequest,
@@ -39095,7 +38925,7 @@ pub fn GKLocalPlayer::unregister_all_listeners(self : GKLocalPlayer) -> Unit {
 }
 
 ///|
-/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms. Use Use ``GKLocalPlayer/setDefaultLeaderboardIdentifier(_:completionHandler:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/setdefaultleaderboardcategoryid(_:completionhandler:)
 pub fn GKLocalPlayer::set_default_leaderboard_category_id(
@@ -39136,7 +38966,7 @@ pub fn GKLocalPlayer::set_default_leaderboard_category_id_raw(
 }
 
 ///|
-/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms. Use Use ``GKLocalPlayer/loadDefaultLeaderboardIdentifier(completionHandler:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/loaddefaultleaderboardcategoryid(completionhandler:)
 pub fn GKLocalPlayer::load_default_leaderboard_category_id(
@@ -39171,7 +39001,7 @@ pub fn GKLocalPlayer::load_default_leaderboard_category_id_raw(
 }
 
 ///|
-/// Deprecated on macOS 10.8, iOS 6.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.8, iOS 6.0, watchOS 2.0; still current on the other platforms. Use Use ``GKLocalPlayer/authenticateHandler`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/authenticate(completionhandler:)
 pub fn GKLocalPlayer::authenticate(
@@ -39201,10 +39031,10 @@ pub fn GKLocalPlayer::authenticate_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.11, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.11, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLocalPlayer/loadFriends(_:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/loadfriendplayers(completionhandler:)
-#deprecated("Apple SDK: macOS 10.11, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.11, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLocalPlayer/loadFriends(_:)`` instead. instead.")
 pub fn GKLocalPlayer::load_friend_players(
   self : GKLocalPlayer,
   completion_handler : (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit,
@@ -39240,10 +39070,10 @@ pub fn GKLocalPlayer::load_friend_players_raw(
 /// 1. Communications problem
 /// 2. Unauthenticated player
 ///
-/// Deprecated (SDK): macOS 10.15.5, iOS 13.5, tvOS 13.4.8, watchOS 6.5, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.15.5, iOS 13.5, tvOS 13.4.8, watchOS 6.5, visionOS 1.0. Use Use ``GKLocalPlayer/fetchItems(forIdentityVerificationSignature:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/generateidentityverificationsignature(completionhandler:)
-#deprecated("Apple SDK: macOS 10.15.5, iOS 13.5, tvOS 13.4.8, watchOS 6.5, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.15.5, iOS 13.5, tvOS 13.4.8, watchOS 6.5, visionOS 1.0. Use Use ``GKLocalPlayer/fetchItems(forIdentityVerificationSignature:)`` instead. instead.")
 pub fn GKLocalPlayer::generate_identity_verification_signature(
   self : GKLocalPlayer,
   completion_handler : (
@@ -39297,10 +39127,9 @@ pub fn GKLocalPlayer::generate_identity_verification_signature_raw(
 /// 2. Unauthenticated player
 /// 3. Leaderboard not present
 ///
-/// Deprecated (SDK): macOS 26.2, iOS 26.2, tvOS 26.2, watchOS 26.2, visionOS 26.2. No longer supported.
+/// Deprecated in macOS 26.2, iOS 26.2, tvOS 26.2, watchOS 26.2, visionOS 26.2, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/loaddefaultleaderboardidentifier(completionhandler:)
-#deprecated("Apple SDK: macOS 26.2, iOS 26.2, tvOS 26.2, watchOS 26.2, visionOS 26.2. No longer supported.")
 pub fn GKLocalPlayer::load_default_leaderboard_identifier(
   self : GKLocalPlayer,
   completion_handler : (@Foundation.NSString?, @Objc2Runtime.CocoaError?) -> Unit,
@@ -39339,10 +39168,9 @@ pub fn GKLocalPlayer::load_default_leaderboard_identifier_raw(
 /// 2. Unauthenticated player
 /// 3. Leaderboard not present
 ///
-/// Deprecated (SDK): macOS 26.2, iOS 26.2, tvOS 26.2, watchOS 26.2, visionOS 26.2. No longer supported.
+/// Deprecated in macOS 26.2, iOS 26.2, tvOS 26.2, watchOS 26.2, visionOS 26.2, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/setdefaultleaderboardidentifier(_:completionhandler:)
-#deprecated("Apple SDK: macOS 26.2, iOS 26.2, tvOS 26.2, watchOS 26.2, visionOS 26.2. No longer supported.")
 pub fn[S : @Foundation.ToNSString] GKLocalPlayer::set_default_leaderboard_identifier(
   self : GKLocalPlayer,
   leaderboard_identifier : S,
@@ -39380,10 +39208,10 @@ pub fn[S : @Foundation.ToNSString] GKLocalPlayer::set_default_leaderboard_identi
 ///|
 /// This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLocalPlayer/loadFriends(_:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/loadfriendsobsoleted(completionhandler:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLocalPlayer/loadFriends(_:)`` instead. instead.")
 pub fn GKLocalPlayer::load_friends_with_completion_handler(
   self : GKLocalPlayer,
   completion_handler : (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit,
@@ -40246,7 +40074,7 @@ pub async fn GKLocalPlayer::load_challengable_friends_async(
 }
 
 ///|
-/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms. Use Use ``GKLocalPlayer/setDefaultLeaderboardIdentifier(_:completionHandler:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/setdefaultleaderboardcategoryid(_:completionhandler:)
 pub async fn GKLocalPlayer::set_default_leaderboard_category_id_async(
@@ -40264,7 +40092,7 @@ pub async fn GKLocalPlayer::set_default_leaderboard_category_id_async(
 }
 
 ///|
-/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.10, iOS 7.0, watchOS 2.0; still current on the other platforms. Use Use ``GKLocalPlayer/loadDefaultLeaderboardIdentifier(completionHandler:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/loaddefaultleaderboardcategoryid(completionhandler:)
 pub async fn GKLocalPlayer::load_default_leaderboard_category_id_async(
@@ -40285,7 +40113,7 @@ pub async fn GKLocalPlayer::load_default_leaderboard_category_id_async(
 }
 
 ///|
-/// Deprecated on macOS 10.8, iOS 6.0, watchOS 2.0; still current on the other platforms.
+/// Deprecated on macOS 10.8, iOS 6.0, watchOS 2.0; still current on the other platforms. Use Use ``GKLocalPlayer/authenticateHandler`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/authenticate(completionhandler:)
 pub async fn GKLocalPlayer::authenticate_async(
@@ -40298,10 +40126,10 @@ pub async fn GKLocalPlayer::authenticate_async(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.11, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.11, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLocalPlayer/loadFriends(_:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/loadfriendplayers(completionhandler:)
-#deprecated("Apple SDK: macOS 10.11, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.11, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLocalPlayer/loadFriends(_:)`` instead. instead.")
 pub async fn GKLocalPlayer::load_friend_players_async(
   self : GKLocalPlayer,
 ) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError {
@@ -40321,10 +40149,9 @@ pub async fn GKLocalPlayer::load_friend_players_async(
 /// 2. Unauthenticated player
 /// 3. Leaderboard not present
 ///
-/// Deprecated (SDK): macOS 26.2, iOS 26.2, tvOS 26.2, watchOS 26.2, visionOS 26.2. No longer supported.
+/// Deprecated in macOS 26.2, iOS 26.2, tvOS 26.2, watchOS 26.2, visionOS 26.2, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/loaddefaultleaderboardidentifier(completionhandler:)
-#deprecated("Apple SDK: macOS 26.2, iOS 26.2, tvOS 26.2, watchOS 26.2, visionOS 26.2. No longer supported.")
 pub async fn GKLocalPlayer::load_default_leaderboard_identifier_async(
   self : GKLocalPlayer,
 ) -> String? raise @Objc2Runtime.CocoaError {
@@ -40349,7 +40176,7 @@ pub async fn GKLocalPlayer::load_default_leaderboard_identifier_async(
 /// 2. Unauthenticated player
 /// 3. Leaderboard not present
 ///
-/// Deprecated (SDK): macOS 26.2, iOS 26.2, tvOS 26.2, watchOS 26.2, visionOS 26.2. No longer supported.
+/// Deprecated in macOS 26.2, iOS 26.2, tvOS 26.2, watchOS 26.2, visionOS 26.2, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/setdefaultleaderboardidentifier(_:completionhandler:)
 pub async fn[S : @Foundation.ToNSString] GKLocalPlayer::set_default_leaderboard_identifier_async(
@@ -40370,10 +40197,10 @@ pub async fn[S : @Foundation.ToNSString] GKLocalPlayer::set_default_leaderboard_
 ///|
 /// This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLocalPlayer/loadFriends(_:)`` instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gklocalplayer/loadfriendsobsoleted(completionhandler:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, watchOS 3.0, visionOS 1.0. Use Use ``GKLocalPlayer/loadFriends(_:)`` instead. instead.")
 pub async fn GKLocalPlayer::load_friends_async(
   self : GKLocalPlayer,
 ) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError {
@@ -40763,10 +40590,9 @@ pub fn GKMatch::rematch_raw(
 ///|
 /// * This method is deprecated. GKVoiceChat is no longer supported.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatch/voicechat(withname:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] GKMatch::voice_chat_with_name(
   self : GKMatch,
   name : S,
@@ -40787,10 +40613,10 @@ pub fn[S : @Foundation.ToNSString] GKMatch::voice_chat_with_name(
 ///|
 /// * This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatch/chooseBestHostingPlayer(completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatch/choosebesthostplayer(completionhandler:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatch/chooseBestHostingPlayer(completionHandler:)`` method instead. instead.")
 pub fn GKMatch::choose_best_host_player(
   self : GKMatch,
   completion_handler : (@Foundation.NSString?) -> Unit,
@@ -40822,10 +40648,10 @@ pub fn GKMatch::choose_best_host_player_raw(
 ///|
 /// * This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatch/sendData(toAllPlayers:with:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatch/send(_:toplayers:with:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatch/sendData(toAllPlayers:with:)`` method instead. instead.")
 pub fn GKMatch::send_data_to_players_with_data_mode(
   self : GKMatch,
   data : @Foundation.NSData,
@@ -41241,10 +41067,10 @@ pub async fn GKMatch::rematch_async(
 ///|
 /// * This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatch/chooseBestHostingPlayer(completionHandler:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatch/choosebesthostplayer(completionhandler:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatch/chooseBestHostingPlayer(completionHandler:)`` method instead. instead.")
 pub async fn GKMatch::choose_best_host_player_async(
   self : GKMatch,
 ) -> String? raise @Objc2Runtime.CocoaError {
@@ -41515,10 +41341,10 @@ pub fn GKMatchmakerViewController::set_default_invitation_message(
 ///|
 /// * This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatchmakerViewController/setHostedPlayer(_:didConnect:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatchmakerviewcontroller/sethostedplayer(_:connected:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use Use the ``GKMatchmakerViewController/setHostedPlayer(_:didConnect:)`` method instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKMatchmakerViewController::set_hosted_player_connected(
   self : GKMatchmakerViewController,
   player_id : S,
@@ -41536,10 +41362,10 @@ pub fn[S : @Foundation.ToNSString] GKMatchmakerViewController::set_hosted_player
 ///|
 /// * This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated (SDK): iOS 5.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 5.0, visionOS 1.0. Use Use the ``GKMatchmakerViewController/setHostedPlayer(_:connected:)`` method instead. instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkmatchmakerviewcontroller/sethostedplayerready(_:)
-#deprecated("Apple SDK: iOS 5.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 5.0, visionOS 1.0. Use Use the ``GKMatchmakerViewController/setHostedPlayer(_:connected:)`` method instead. instead.")
 pub fn[S : @Foundation.ToNSString] GKMatchmakerViewController::set_hosted_player_ready(
   self : GKMatchmakerViewController,
   player_id : S,
@@ -44491,10 +44317,9 @@ pub fn GKTurnBasedMatchmakerViewController::new_with_coder(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/start()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::start(self : GKVoiceChat) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -44505,10 +44330,9 @@ pub fn GKVoiceChat::start(self : GKVoiceChat) -> Unit {
 ///|
 /// start receiving audio from the chat
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/stop()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::stop(self : GKVoiceChat) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -44519,10 +44343,9 @@ pub fn GKVoiceChat::stop(self : GKVoiceChat) -> Unit {
 ///|
 /// stop receiving audio from the chat
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/setplayer(_:muted:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::set_player(
   self : GKVoiceChat,
   player : GKPlayer,
@@ -44538,10 +44361,9 @@ pub fn GKVoiceChat::set_player(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/playervoicechatstatedidchangehandler
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::player_voice_chat_state_did_change_handler(
   self : GKVoiceChat,
 ) -> @Objc2Runtime.Block? {
@@ -44552,10 +44374,9 @@ pub fn GKVoiceChat::player_voice_chat_state_did_change_handler(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/playervoicechatstatedidchangehandler
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::set_player_voice_chat_state_did_change_handler(
   self : GKVoiceChat,
   value : (GKPlayer, GKVoiceChatPlayerState) -> Unit,
@@ -44586,10 +44407,9 @@ pub fn GKVoiceChat::set_player_voice_chat_state_did_change_handler_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/name
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::name(self : GKVoiceChat) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -44600,10 +44420,9 @@ pub fn GKVoiceChat::name(self : GKVoiceChat) -> String {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/isactive
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::is_active(self : GKVoiceChat) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -44612,10 +44431,9 @@ pub fn GKVoiceChat::is_active(self : GKVoiceChat) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/isactive
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::set_active(self : GKVoiceChat, value : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -44625,10 +44443,9 @@ pub fn GKVoiceChat::set_active(self : GKVoiceChat, value : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/volume
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::volume(self : GKVoiceChat) -> Double {
   @Objc2Runtime.msg_send_f32(
     self.as_object(),
@@ -44637,10 +44454,9 @@ pub fn GKVoiceChat::volume(self : GKVoiceChat) -> Double {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/volume
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::set_volume(self : GKVoiceChat, value : Double) -> Unit {
   @Objc2Runtime.msg_send_void_f32(
     self.as_object(),
@@ -44650,10 +44466,9 @@ pub fn GKVoiceChat::set_volume(self : GKVoiceChat, value : Double) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/players
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::players(
   self : GKVoiceChat,
 ) -> @Foundation.NSArrayOf[GKPlayer] {
@@ -44671,10 +44486,9 @@ pub fn GKVoiceChat::players(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/isvoipallowed()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::is_vo_ip_allowed() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),
@@ -44683,10 +44497,9 @@ pub fn GKVoiceChat::is_vo_ip_allowed() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 2.0. No longer supported.
+/// Deprecated on macOS 10.10, iOS 8.0; still current on the other platforms. Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/playerstateupdatehandler
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::player_state_update_handler(
   self : GKVoiceChat,
 ) -> @Objc2Runtime.Block? {
@@ -44697,10 +44510,9 @@ pub fn GKVoiceChat::player_state_update_handler(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 2.0. No longer supported.
+/// Deprecated on macOS 10.10, iOS 8.0; still current on the other platforms. Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/playerstateupdatehandler
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::set_player_state_update_handler(
   self : GKVoiceChat,
   value : (@Foundation.NSString, GKVoiceChatPlayerState) -> Unit,
@@ -44733,10 +44545,9 @@ pub fn GKVoiceChat::set_player_state_update_handler_raw(
 ///|
 /// * This property is obsolete.
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 2.0. No longer supported.
+/// Deprecated on macOS 10.10, iOS 8.0; still current on the other platforms. Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/playerids
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::player_ids(
   self : GKVoiceChat,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString]? {
@@ -44755,10 +44566,9 @@ pub fn GKVoiceChat::player_ids(
 ///|
 /// * This method is obsolete. It will never be invoked and its implementation does nothing
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 2.0. No longer supported.
+/// Deprecated on macOS 10.10, iOS 8.0; still current on the other platforms. Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/gamekit/gkvoicechat/setmute(_:forplayer:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 2.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] GKVoiceChat::set_mute(
   self : GKVoiceChat,
   is_muted : Bool,
@@ -44775,10 +44585,9 @@ pub fn[S : @Foundation.ToNSString] GKVoiceChat::set_mute(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),
@@ -44787,10 +44596,9 @@ pub fn GKVoiceChat::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),
@@ -44799,10 +44607,9 @@ pub fn GKVoiceChat::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::init(self : GKVoiceChat) -> GKVoiceChat {
   GKVoiceChat::from_object(
     @Objc2Runtime.nonnull_result(
@@ -44817,10 +44624,9 @@ pub fn GKVoiceChat::init(self : GKVoiceChat) -> GKVoiceChat {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::new() -> GKVoiceChat {
   GKVoiceChat::from_object(
     @Objc2Runtime.nonnull_result(
@@ -44835,10 +44641,9 @@ pub fn GKVoiceChat::new() -> GKVoiceChat {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::alloc() -> GKVoiceChat {
   GKVoiceChat::from_object(
     @Objc2Runtime.nonnull_result(
@@ -44853,10 +44658,9 @@ pub fn GKVoiceChat::alloc() -> GKVoiceChat {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),
@@ -44866,10 +44670,9 @@ pub fn GKVoiceChat::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -44881,10 +44684,9 @@ pub fn GKVoiceChat::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -44901,10 +44703,9 @@ pub fn GKVoiceChat::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),
@@ -44914,10 +44715,9 @@ pub fn GKVoiceChat::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),
@@ -44927,10 +44727,9 @@ pub fn GKVoiceChat::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),
@@ -44940,10 +44739,9 @@ pub fn GKVoiceChat::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),
@@ -44952,10 +44750,9 @@ pub fn GKVoiceChat::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),
@@ -44964,10 +44761,9 @@ pub fn GKVoiceChat::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),
@@ -44976,10 +44772,9 @@ pub fn GKVoiceChat::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -44993,10 +44788,9 @@ pub fn GKVoiceChat::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -45010,10 +44804,9 @@ pub fn GKVoiceChat::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),
@@ -45022,10 +44815,9 @@ pub fn GKVoiceChat::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),
@@ -45035,10 +44827,9 @@ pub fn GKVoiceChat::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -45062,10 +44853,9 @@ pub fn GKVoiceChat::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -45077,10 +44867,9 @@ pub fn GKVoiceChat::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),
@@ -45089,10 +44878,9 @@ pub fn GKVoiceChat::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),
@@ -45101,10 +44889,9 @@ pub fn GKVoiceChat::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] GKVoiceChat::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -45124,10 +44911,9 @@ pub fn[S : @Foundation.ToNSString] GKVoiceChat::key_paths_for_values_affecting_v
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] GKVoiceChat::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -45140,10 +44926,9 @@ pub fn[S : @Foundation.ToNSString] GKVoiceChat::automatically_notifies_observers
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] GKVoiceChat::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -45161,10 +44946,9 @@ pub fn[S : @Foundation.ToNSString] GKVoiceChat::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -45182,10 +44966,9 @@ pub fn GKVoiceChat::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayO
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. No longer supported.")
 pub fn GKVoiceChat::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GKVoiceChat"),

@@ -3428,7 +3428,7 @@ pub fn ICCameraDeviceDelegate::camera_device_did_complete_delete_files_with_erro
 }
 
 ///|
-/// Deprecated on macOS 10.15; still current on the other platforms.
+/// Deprecated on macOS 10.15; still current on the other platforms. Use Implement cameraDevice:didAddItems: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/iccameradevicedelegate/cameradevice(_:didadd:)-9pnzo
 pub fn ICCameraDeviceDelegate::camera_device_did_add_item(
@@ -3445,7 +3445,7 @@ pub fn ICCameraDeviceDelegate::camera_device_did_add_item(
 }
 
 ///|
-/// Deprecated on macOS 10.15; still current on the other platforms.
+/// Deprecated on macOS 10.15; still current on the other platforms. Use Implement cameraDevice:didRemoveItems: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/iccameradevicedelegate/cameradevice(_:didremove:)-9rz34
 pub fn ICCameraDeviceDelegate::camera_device_did_remove_item(
@@ -3462,7 +3462,7 @@ pub fn ICCameraDeviceDelegate::camera_device_did_remove_item(
 }
 
 ///|
-/// Deprecated on macOS 10.15; still current on the other platforms.
+/// Deprecated on macOS 10.15; still current on the other platforms. Use Implement cameraDevice:didReceiveThumbnail:forItem:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/iccameradevicedelegate/cameradevice(_:didreceivethumbnailfor:)
 pub fn ICCameraDeviceDelegate::camera_device_did_receive_thumbnail_for_item(
@@ -3479,7 +3479,7 @@ pub fn ICCameraDeviceDelegate::camera_device_did_receive_thumbnail_for_item(
 }
 
 ///|
-/// Deprecated on macOS 10.15; still current on the other platforms.
+/// Deprecated on macOS 10.15; still current on the other platforms. Use Implement cameraDevice:didReceiveMetadata:forItem:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/iccameradevicedelegate/cameradevice(_:didreceivemetadatafor:)
 pub fn ICCameraDeviceDelegate::camera_device_did_receive_metadata_for_item(
@@ -5466,7 +5466,7 @@ pub fn ICDevice::request_send_message(
 ///|
 /// Eject the media if permitted by the device, or disconnect from a remote device.
 ///
-/// Deprecated on macOS 10.15; still current on the other platforms.
+/// Deprecated on macOS 10.15; still current on the other platforms. Use Use requestEject, or requestEjectWithCompletion: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/icdevice/requestejectordisconnect()
 pub fn ICDevice::request_eject_or_disconnect(self : ICDevice) -> Unit {

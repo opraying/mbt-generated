@@ -6611,8 +6611,7 @@ pub fn PHPhotoLibrary::cloud_identifiers_for_local_identifiers(
 ///
 /// Since: iOS 26.1 (floor iOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 27.0. Use -enableUploadJobExtensionWithOptions:error: and -disableUploadJobExtensionWithError: instead.
-#deprecated("Apple SDK: iOS 27.0. Use -enableUploadJobExtensionWithOptions:error: and -disableUploadJobExtensionWithError: instead.")
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use -enableUploadJobExtensionWithOptions:error: and -disableUploadJobExtensionWithError: instead.
 pub fn PHPhotoLibrary::set_upload_job_extension_enabled(
   self : PHPhotoLibrary,
   enable : Bool,
@@ -19061,7 +19060,7 @@ pub fn PHAssetResourceUploadJob::class_for_keyed_unarchiver() -> Class raise @Ob
 ///
 /// Since: macOS 27.0, iOS 26.1, tvOS 26.1, Mac Catalyst 27.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated on iOS 26.4, tvOS 26.4; still current on the other platforms.
+/// Deprecated in iOS 26.4, tvOS 26.4, newer than the minimum OS (no warning while older systems are supported). Use creationRequestForJobWithDestination:resource: instead.
 pub fn PHAssetResourceUploadJobChangeRequest::create_job_with_destination(
   destination : @Foundation.NSURLRequest,
   resource~ : PHAssetResource,
@@ -23858,8 +23857,7 @@ pub fn PHImageManager::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0. This property is unused and will be removed in a future release.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0. This property is unused and will be removed in a future release.")
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). This property is unused and will be removed in a future release.
 pub fn PHCachingImageManager::allows_caching_high_quality_images(
   self : PHCachingImageManager,
 ) -> Bool {
@@ -23870,8 +23868,7 @@ pub fn PHCachingImageManager::allows_caching_high_quality_images(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0. This property is unused and will be removed in a future release.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0. This property is unused and will be removed in a future release.")
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). This property is unused and will be removed in a future release.
 pub fn PHCachingImageManager::set_allows_caching_high_quality_images(
   self : PHCachingImageManager,
   value : Bool,
@@ -25241,8 +25238,7 @@ pub fn PHAssetResource::asset_local_identifier(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use filename instead.
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use filename instead.")
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use filename instead.
 pub fn PHAssetResource::original_filename(self : PHAssetResource) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -27406,7 +27402,7 @@ pub fn PHProjectChangeRequest::set_project_extension_data(
 /// Sets the key asset representing the project.
 /// Deprecated in macOS 10.14, please use -[PHProjectChangeRequest setProjectPreviewImage:] to provide a rendered preview instead.
 ///
-/// Deprecated on macOS 10.14; still current on the other platforms.
+/// Deprecated on macOS 10.14; still current on the other platforms. Use -setProjectPreviewImage: instead.
 pub fn PHProjectChangeRequest::set_key_asset(
   self : PHProjectChangeRequest,
   key_asset : PHAsset?,
@@ -27876,8 +27872,7 @@ pub fn PHCloudIdentifier::archival_string_value(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use initWithArchivalStringValue: instead.
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use initWithArchivalStringValue: instead.")
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use initWithArchivalStringValue: instead.
 pub fn[S : @Foundation.ToNSString] PHCloudIdentifier::init_with_string_value(
   self : PHCloudIdentifier,
   string_value : S,
@@ -27897,8 +27892,7 @@ pub fn[S : @Foundation.ToNSString] PHCloudIdentifier::init_with_string_value(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0.")
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn PHCloudIdentifier::string_value(self : PHCloudIdentifier) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -28274,7 +28268,6 @@ pub fn[S : @Foundation.ToNSString] PHCloudIdentifier::new_with_archival_string_v
 
 ///|
 /// `PHCloudIdentifier::alloc()` then `PHCloudIdentifier::init_with_string_value`.
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use initWithArchivalStringValue: instead.")
 pub fn[S : @Foundation.ToNSString] PHCloudIdentifier::new_with_string_value(
   string_value : S,
 ) -> PHCloudIdentifier {

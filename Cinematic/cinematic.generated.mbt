@@ -4320,10 +4320,9 @@ pub fn CNAssetInfo::check_cinematic_capability_for_asset_raw(
 /// Asynchronously check if asset is cinematic.
 /// Only Cinematic assets containing a disparity track and a metadata track will return YES.
 ///
-/// Deprecated (SDK): macOS 27.0.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use checkCinematicCapabilityForAsset:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/cinematic/cnassetinfo-8ja4t/checkifcinematic:completionhandler:
-#deprecated("Apple SDK: macOS 27.0.")
 pub fn CNAssetInfo::check_if_cinematic(
   asset : @AVFoundation.AVAsset,
   completion_handler : (Bool) -> Unit,
@@ -5266,10 +5265,9 @@ pub async fn CNAssetInfo::check_cinematic_capability_for_asset_async(
 /// Asynchronously check if asset is cinematic.
 /// Only Cinematic assets containing a disparity track and a metadata track will return YES.
 ///
-/// Deprecated (SDK): macOS 27.0.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use checkCinematicCapabilityForAsset:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/cinematic/cnassetinfo-8ja4t/checkifcinematic:completionhandler:
-#deprecated("Apple SDK: macOS 27.0.")
 pub async fn CNAssetInfo::check_if_cinematic_async(
   asset : @AVFoundation.AVAsset,
 ) -> Bool raise @Objc2Runtime.CocoaError {

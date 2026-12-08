@@ -11774,10 +11774,9 @@ extern "C" fn arcamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__p
 ///
 /// - Returns: The projection matrix for the given parameters.
 ///
-/// Deprecated (SDK): iOS 27.0. Use projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arcamera/projectionmatrixfororientation:viewportsize:znear:zfar:
-#deprecated("Apple SDK: iOS 27.0. Use projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:.")
 pub fn ARCamera::projection_matrix_for_orientation(
   self : ARCamera,
   orientation : @UIKit.UIInterfaceOrientation,
@@ -11940,10 +11939,9 @@ extern "C" fn arcamera_projectPoint_orientation_viewportSize__pack(
 ///
 /// - Returns: 2D point in viewport coordinate system with origin at top-left.
 ///
-/// Deprecated (SDK): iOS 27.0. Use projectPoint:viewRotationAngle:viewportSize:.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use projectPoint:viewRotationAngle:viewportSize:.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arcamera/projectpoint:orientation:viewportsize:
-#deprecated("Apple SDK: iOS 27.0. Use projectPoint:viewRotationAngle:viewportSize:.")
 pub fn ARCamera::project_point_orientation(
   self : ARCamera,
   point : (Double, Double, Double),
@@ -12053,10 +12051,9 @@ extern "C" fn arcamera_unprojectPoint_ontoPlaneWithTransform_orientation_viewpor
 ///
 /// - Returns: 3D position in world coordinates or `NAN` values if unprojection is not possible.
 ///
-/// Deprecated (SDK): iOS 27.0. Use unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arcamera/unprojectpoint:ontoplanewithtransform:orientation:viewportsize:
-#deprecated("Apple SDK: iOS 27.0. Use unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:.")
 pub fn ARCamera::unproject_point_onto_plane_with_transform_orientation(
   self : ARCamera,
   point : @CoreFoundation.CGPoint,
@@ -12228,10 +12225,9 @@ extern "C" fn arcamera_viewMatrixForOrientation__pack(
 ///
 /// - Returns: The view matrix for the given orientation.
 ///
-/// Deprecated (SDK): iOS 27.0. Use viewMatrixForViewRotationAngle:.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use viewMatrixForViewRotationAngle:.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arcamera/viewmatrixfororientation:
-#deprecated("Apple SDK: iOS 27.0. Use viewMatrixForViewRotationAngle:.")
 pub fn ARCamera::view_matrix_for_orientation(
   self : ARCamera,
   orientation : @UIKit.UIInterfaceOrientation,
@@ -19424,10 +19420,9 @@ pub fn ARSession::get_current_world_map_raw(
 ///     referenceObject - The reference object created or `nil` if unavailable.
 ///     error - An error that indicates why creation failed, or `nil` if a reference object was provided.
 ///
-/// Deprecated (SDK): iOS 27.0. Please consider migrating to the new reference object format.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Please consider migrating to the new reference object format.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arsession/createreferenceobject(transform:center:extent:completionhandler:)
-#deprecated("Apple SDK: iOS 27.0. Please consider migrating to the new reference object format.")
 pub fn ARSession::create_reference_object_with_transform(
   self : ARSession,
   transform : (
@@ -20260,10 +20255,9 @@ pub async fn ARSession::get_current_world_map_async(
 ///     referenceObject - The reference object created or `nil` if unavailable.
 ///     error - An error that indicates why creation failed, or `nil` if a reference object was provided.
 ///
-/// Deprecated (SDK): iOS 27.0. Please consider migrating to the new reference object format.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Please consider migrating to the new reference object format.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arsession/createreferenceobject(transform:center:extent:completionhandler:)
-#deprecated("Apple SDK: iOS 27.0. Please consider migrating to the new reference object format.")
 pub async fn ARSession::create_reference_object_with_transform_async(
   self : ARSession,
   transform : (
@@ -23901,10 +23895,9 @@ extern "C" fn arframe_displayTransformForOrientation_viewportSize__pack(
 ///
 /// - Returns: The display transform matrix.
 ///
-/// Deprecated (SDK): iOS 27.0. Use displayTransformForViewRotationAngle:viewportSize:.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use displayTransformForViewRotationAngle:viewportSize:.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arframe/displaytransformfororientation:viewportsize:
-#deprecated("Apple SDK: iOS 27.0. Use displayTransformForViewRotationAngle:viewportSize:.")
 pub fn ARFrame::display_transform_for_orientation(
   self : ARFrame,
   orientation : @UIKit.UIInterfaceOrientation,
@@ -31357,10 +31350,9 @@ pub fn ARReferenceObject::scale(
 /// If this object was loaded via an AR resource group in the Xcode asset catalogue this property will have the name of the resource group,
 /// else be set to `nil`.
 ///
-/// Deprecated (SDK): iOS 27.0. Only supported for legacy reference objects.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Only supported for legacy reference objects.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arreferenceobject/resourcegroupname
-#deprecated("Apple SDK: iOS 27.0. Only supported for legacy reference objects.")
 pub fn ARReferenceObject::resource_group_name(
   self : ARReferenceObject,
 ) -> String? {
@@ -31376,10 +31368,9 @@ pub fn ARReferenceObject::resource_group_name(
 ///
 /// For reference objects loaded from a `.referenceobject` file, this property returns an empty point cloud.
 ///
-/// Deprecated (SDK): iOS 27.0. Only supported for legacy reference objects.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Only supported for legacy reference objects.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arreferenceobject/rawfeaturepoints
-#deprecated("Apple SDK: iOS 27.0. Only supported for legacy reference objects.")
 pub fn ARReferenceObject::raw_feature_points(
   self : ARReferenceObject,
 ) -> ARPointCloud {
@@ -31427,10 +31418,9 @@ pub fn ARReferenceObject::usdz_file(
 ///
 /// - Returns: The set of reference objects or `nil` on error.
 ///
-/// Deprecated (SDK): iOS 27.0. Only supported for legacy reference objects.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Only supported for legacy reference objects.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arreferenceobject/referenceobjects(ingroupnamed:bundle:)
-#deprecated("Apple SDK: iOS 27.0. Only supported for legacy reference objects.")
 pub fn[S : @Foundation.ToNSString] ARReferenceObject::reference_objects_in_group_named(
   name : S,
   bundle? : @Foundation.NSBundle,
@@ -31498,10 +31488,9 @@ pub fn ARReferenceObject::init_with_archive_url(
 ///
 /// - Returns: `YES` if the location is written successfully, otherwise `NO`.
 ///
-/// Deprecated (SDK): iOS 27.0. Only supported for legacy reference objects.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Only supported for legacy reference objects.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arreferenceobject/export(to:previewimage:)
-#deprecated("Apple SDK: iOS 27.0. Only supported for legacy reference objects.")
 pub fn ARReferenceObject::export_object_to_url(
   self : ARReferenceObject,
   url : @Foundation.NSURL,
@@ -31557,10 +31546,9 @@ extern "C" fn arreferenceobject_referenceObjectByApplyingTransform_(
 ///
 /// - Returns: A reference object with updated origin.
 ///
-/// Deprecated (SDK): iOS 27.0. Only supported for legacy reference objects.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Only supported for legacy reference objects.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arreferenceobject/applyingtransform(_:)
-#deprecated("Apple SDK: iOS 27.0. Only supported for legacy reference objects.")
 pub fn ARReferenceObject::reference_object_by_applying_transform(
   self : ARReferenceObject,
   transform : (
@@ -31622,10 +31610,9 @@ pub fn ARReferenceObject::reference_object_by_applying_transform(
 ///
 /// - Returns: A new reference object combining features of both scans or `nil` if the merge was not successful.
 ///
-/// Deprecated (SDK): iOS 27.0. Only supported for legacy reference objects.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Only supported for legacy reference objects.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arreferenceobject/merging(_:)
-#deprecated("Apple SDK: iOS 27.0. Only supported for legacy reference objects.")
 pub fn ARReferenceObject::reference_object_by_merging_object(
   self : ARReferenceObject,
   object : ARReferenceObject,
@@ -50362,10 +50349,9 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_get_detection_rate(
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 27.0. Use ar_reference_object_configuration_enable_high_frame_rate_tracking.
+/// Deprecated in visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ar_reference_object_configuration_enable_high_frame_rate_tracking.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_set_stationary_object_tracking_rate
-#deprecated("Apple SDK: visionOS 27.0. Use ar_reference_object_configuration_enable_high_frame_rate_tracking.")
 pub fn ar_object_tracking_configuration_set_stationary_object_tracking_rate(
   object_tracking_configuration : Object,
   stationary_object_tracking_rate : Double,
@@ -50398,10 +50384,9 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_set_stationary_obje
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 27.0. Use ar_reference_object_configuration_is_high_frame_rate_tracking_enabled.
+/// Deprecated in visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ar_reference_object_configuration_is_high_frame_rate_tracking_enabled.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_get_stationary_object_tracking_rate
-#deprecated("Apple SDK: visionOS 27.0. Use ar_reference_object_configuration_is_high_frame_rate_tracking_enabled.")
 pub fn ar_object_tracking_configuration_get_stationary_object_tracking_rate(
   object_tracking_configuration : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
@@ -50436,10 +50421,9 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_get_stationary_obje
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 27.0. Use ar_reference_object_configuration_enable_high_frame_rate_tracking.
+/// Deprecated in visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ar_reference_object_configuration_enable_high_frame_rate_tracking.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_set_moving_object_tracking_rate
-#deprecated("Apple SDK: visionOS 27.0. Use ar_reference_object_configuration_enable_high_frame_rate_tracking.")
 pub fn ar_object_tracking_configuration_set_moving_object_tracking_rate(
   object_tracking_configuration : Object,
   moving_object_tracking_rate : Double,
@@ -50472,10 +50456,9 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_set_moving_object_t
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 27.0. Use ar_reference_object_configuration_is_high_frame_rate_tracking_enabled.
+/// Deprecated in visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ar_reference_object_configuration_is_high_frame_rate_tracking_enabled.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_get_moving_object_tracking_rate
-#deprecated("Apple SDK: visionOS 27.0. Use ar_reference_object_configuration_is_high_frame_rate_tracking_enabled.")
 pub fn ar_object_tracking_configuration_get_moving_object_tracking_rate(
   object_tracking_configuration : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
@@ -52025,11 +52008,10 @@ pub fn ar_plane_anchor_get_geometry(
 ///
 /// - Returns: The plane anchor's classification.
 ///
-/// Deprecated (SDK): visionOS 26.0.
+/// Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_get_plane_classification
 #borrow(plane_anchor)
-#deprecated("Apple SDK: visionOS 26.0.")
 pub extern "C" fn ar_plane_anchor_get_plane_classification(
   plane_anchor : Object,
 ) -> Int64 = "objc2_ar_plane_anchor_get_plane_classification"
@@ -52868,10 +52850,9 @@ extern "C" fn objc2_ffi_ar_room_anchor_get_mesh_geometries_for_classification(
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 26.0.
+/// Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_get_mesh_geometries_for_classification
-#deprecated("Apple SDK: visionOS 26.0.")
 pub fn ar_room_anchor_get_mesh_geometries_for_classification(
   room_anchor : Object,
   classification : Int64,
@@ -53648,10 +53629,9 @@ extern "C" fn objc2_ffi_ar_coordinate_space_data_copy_recipient_identifers(
 ///
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 27.0.
+/// Deprecated in visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_coordinate_space_data_copy_recipient_identifers
-#deprecated("Apple SDK: visionOS 27.0.")
 pub fn ar_coordinate_space_data_copy_recipient_identifers(
   shared_coordinate_space_data : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {

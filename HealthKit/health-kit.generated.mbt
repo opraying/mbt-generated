@@ -18765,7 +18765,7 @@ pub fn HKWorkoutEvent::metadata(
 }
 
 ///|
-/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms.
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms. Use workoutEventWithType:dateInterval:metadata: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkoutevent/init(type:date:)
 pub fn HKWorkoutEvent::workout_event_with_type(
@@ -18787,7 +18787,7 @@ pub fn HKWorkoutEvent::workout_event_with_type(
 }
 
 ///|
-/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms.
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms. Use workoutEventWithType:dateInterval:metadata: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkoutevent/init(type:date:metadata:)
 pub fn HKWorkoutEvent::workout_event_with_type_date_metadata(
@@ -19259,10 +19259,9 @@ pub fn HKWorkout::duration(self : HKWorkout) -> Double {
 /// This metric should represent the total active energy burned during the course of the workout. It should be a
 ///                quantity with a unit representing energy.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierActiveEnergyBurned.
+/// Deprecated in macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierActiveEnergyBurned.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkout/totalenergyburned
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierActiveEnergyBurned.")
 pub fn HKWorkout::total_energy_burned(self : HKWorkout) -> HKQuantity? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -19300,10 +19299,9 @@ pub fn HKWorkout::total_distance(self : HKWorkout) -> HKQuantity? {
 /// This metric should represent the total count of swimming strokes accumulated during the course of the
 ///                workout. It should be a quantity with a unit representing count.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierSwimmingStrokeCount.
+/// Deprecated in macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierSwimmingStrokeCount.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkout/totalswimmingstrokecount
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierSwimmingStrokeCount.")
 pub fn HKWorkout::total_swimming_stroke_count(self : HKWorkout) -> HKQuantity? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -19322,10 +19320,9 @@ pub fn HKWorkout::total_swimming_stroke_count(self : HKWorkout) -> HKQuantity? {
 /// This metric should represent the total count of flights accumulated during the course of the
 ///                workout. It should be a quantity with a unit representing count.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierFlightClimbed.
+/// Deprecated in macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierFlightClimbed.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkout/totalflightsclimbed
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierFlightClimbed.")
 pub fn HKWorkout::total_flights_climbed(self : HKWorkout) -> HKQuantity? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -20891,10 +20888,9 @@ pub fn HKQuery::predicate_for_workouts_with_operator_type_duration(
 /// - `totalEnergyBurned`: The value that the workout's totalEnergyBurned is being compared to. It is the right hand side of the
 ///   expression. The unit for this value should be of type Energy.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierActiveEnergyBurned.
+/// Deprecated in macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierActiveEnergyBurned.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkquery/predicateforworkouts(with:totalenergyburned:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierActiveEnergyBurned.")
 pub fn HKQuery::predicate_for_workouts_with_operator_type_total_energy_burned(
   operator_type : @Foundation.NSPredicateOperatorType,
   total_energy_burned : HKQuantity,
@@ -20957,10 +20953,9 @@ pub fn HKQuery::predicate_for_workouts_with_operator_type_total_distance(
 ///   It is the right hand side of the expression. The unit for this value should
 ///   be of type Count.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierSwimmingStrokeCount.
+/// Deprecated in macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierSwimmingStrokeCount.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkquery/predicateforworkouts(with:totalswimmingstrokecount:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierSwimmingStrokeCount.")
 pub fn HKQuery::predicate_for_workouts_with_operator_type_total_swimming_stroke_count(
   operator_type : @Foundation.NSPredicateOperatorType,
   total_swimming_stroke_count : HKQuantity,
@@ -20992,10 +20987,9 @@ pub fn HKQuery::predicate_for_workouts_with_operator_type_total_swimming_stroke_
 ///   It is the right hand side of the expression. The unit for this value should
 ///   be of type Count.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierFlightsClimbed.
+/// Deprecated in macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierFlightsClimbed.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkquery/predicateforworkouts(with:totalflightsclimbed:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierFlightsClimbed.")
 pub fn HKQuery::predicate_for_workouts_with_operator_type_total_flights_climbed(
   operator_type : @Foundation.NSPredicateOperatorType,
   total_flights_climbed : HKQuantity,
@@ -36687,7 +36681,7 @@ pub fn HKAnchoredObjectQuery::init_with_type_predicate_anchor_limit_results_hand
 }
 
 ///|
-/// Deprecated on iOS 9.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+/// Deprecated on iOS 9.0, watchOS 2.0, visionOS 1.0; still current on the other platforms. Use initWithType:predicate:anchor:limit:resultsHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkanchoredobjectquery/init(type:predicate:anchor:limit:completionhandler:)
 pub fn HKAnchoredObjectQuery::init_with_type_predicate_anchor_limit(
@@ -40166,7 +40160,7 @@ pub fn HKAudiogramSample::sensitivity_points(
 ///
 /// Returns: A new instance of an audiogram sample.
 ///
-/// Deprecated on iOS 18.1, watchOS 11.1, visionOS 2.1; still current on the other platforms.
+/// Deprecated in iOS 18.1, watchOS 11.1, visionOS 2.1, newer than the minimum OS (no warning while older systems are supported). Use +[HKAudiogramSample audiogramSampleWithSensitivityPoints:startDate:endDate:device:metadata:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkaudiogramsample/init(sensitivitypoints:start:end:metadata:)
 pub fn HKAudiogramSample::audiogram_sample_with_sensitivity_points(
@@ -40625,7 +40619,7 @@ pub fn HKAudiogramSensitivityPoint::frequency(
 ///|
 /// The unit of measurement is `HKUnit.decibelHearingLevelUnit` or "dBHL".
 ///
-/// Deprecated on iOS 18.1, watchOS 11.1, visionOS 2.1; still current on the other platforms. Use tests object which will contain a value for left ear.
+/// Deprecated in iOS 18.1, watchOS 11.1, visionOS 2.1, newer than the minimum OS (no warning while older systems are supported). Use tests object which will contain a value for left ear.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkaudiogramsensitivitypoint/leftearsensitivity
 pub fn HKAudiogramSensitivityPoint::left_ear_sensitivity(
@@ -40645,7 +40639,7 @@ pub fn HKAudiogramSensitivityPoint::left_ear_sensitivity(
 ///|
 /// The unit of measurement is `HKUnit.decibelHearingLevelUnit` or "dBHL".
 ///
-/// Deprecated on iOS 18.1, watchOS 11.1, visionOS 2.1; still current on the other platforms. Use tests object which will contain a value for right ear.
+/// Deprecated in iOS 18.1, watchOS 11.1, visionOS 2.1, newer than the minimum OS (no warning while older systems are supported). Use tests object which will contain a value for right ear.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkaudiogramsensitivitypoint/rightearsensitivity
 pub fn HKAudiogramSensitivityPoint::right_ear_sensitivity(
@@ -40703,7 +40697,7 @@ pub fn HKAudiogramSensitivityPoint::tests(
 ///                            creating the instance.  Errors may include incorrect quantity units
 ///                            or data that is out of an expected range.
 ///
-/// Deprecated on iOS 18.1, watchOS 11.1, visionOS 2.1; still current on the other platforms. Use +[HKAudiogramSensitivityPoint sensitivityPointWithFrequency:tests:error:].
+/// Deprecated in iOS 18.1, watchOS 11.1, visionOS 2.1, newer than the minimum OS (no warning while older systems are supported). Use +[HKAudiogramSensitivityPoint sensitivityPointWithFrequency:tests:error:].
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkaudiogramsensitivitypoint/init(frequency:leftearsensitivity:rightearsensitivity:)
 pub fn HKAudiogramSensitivityPoint::sensitivity_point_with_frequency_left_ear_sensitivity(
@@ -61939,7 +61933,7 @@ pub fn HKHealthStore::split_total_energy_raw(
 }
 
 ///|
-/// Deprecated on iOS 10.0, watchOS 3.0, visionOS 1.0; still current on the other platforms.
+/// Deprecated on iOS 10.0, watchOS 3.0, visionOS 1.0; still current on the other platforms. Use dateOfBirthComponentsWithError: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkhealthstore/dateofbirth()
 pub fn HKHealthStore::date_of_birth_with(
@@ -73790,7 +73784,7 @@ pub fn HKQuantitySeriesSampleQuery::init_with_quantity_type_raw(
 }
 
 ///|
-/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms. Use initWithQuantityType:predicate:quantityHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkquantityseriessamplequery/init(sample:quantityhandler:)
 pub fn HKQuantitySeriesSampleQuery::init_with_sample(
@@ -99119,10 +99113,10 @@ pub fn HKWorkoutSession::stop_mirroring_to_companion_device_raw(
 /// - `activityType`: The activity type of the workout session.
 /// - `locationType`: The type of location where the workout will be performed.
 ///
-/// Deprecated (SDK): watchOS 3.0.
+/// Deprecated (SDK): watchOS 3.0. Use initWithHealthStore:configuration:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkoutsession/init(activitytype:locationtype:)
-#deprecated("Apple SDK: watchOS 3.0.")
+#deprecated("Apple SDK: watchOS 3.0. Use initWithHealthStore:configuration:error: instead.")
 pub fn HKWorkoutSession::init_with_activity_type(
   self : HKWorkoutSession,
   activity_type : HKWorkoutActivityType,
@@ -99148,10 +99142,10 @@ pub fn HKWorkoutSession::init_with_activity_type(
 /// - `error`: If the configuration does not specify valid configuration properties, an
 ///   an NSError describing the error is set and nil is returned.
 ///
-/// Deprecated (SDK): watchOS 5.0.
+/// Deprecated (SDK): watchOS 5.0. Use initWithHealthStore:configuration:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkoutsession/init(configuration:)
-#deprecated("Apple SDK: watchOS 5.0.")
+#deprecated("Apple SDK: watchOS 5.0. Use initWithHealthStore:configuration:error: instead.")
 pub fn HKWorkoutSession::init_with_configuration(
   self : HKWorkoutSession,
   workout_configuration : HKWorkoutConfiguration,
@@ -99607,7 +99601,7 @@ pub fn HKWorkoutSession::new_with_activity_type(
 
 ///|
 /// `HKWorkoutSession::alloc()` then `HKWorkoutSession::init_with_configuration`.
-#deprecated("Apple SDK: watchOS 5.0.")
+#deprecated("Apple SDK: watchOS 5.0. Use initWithHealthStore:configuration:error: instead.")
 pub fn HKWorkoutSession::new_with_configuration(
   workout_configuration : HKWorkoutConfiguration,
 ) -> HKWorkoutSession raise @Objc2Runtime.CocoaError {

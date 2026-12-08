@@ -97,7 +97,7 @@ pub extend NEAppPushDelegate with IsNEAppPushDelegate::{as_neapppushdelegate}
 ///|
 /// Allows the caller to take custom actions on some connection events.
 ///
-/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnectionauthenticationdelegate
 pub struct NWTCPConnectionAuthenticationDelegate(Object)
@@ -5486,7 +5486,7 @@ pub impl @Foundation.IsNSObject for NEHotspotHelperResponse with fn as_nsobject(
 ///   The NEHotspotHelper class allows an application to register itself as a
 ///   HotspotHelper.
 ///
-/// Deprecated in the SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nehotspothelper
 pub struct NEHotspotHelper(Object)
@@ -10264,7 +10264,7 @@ pub impl @Foundation.IsNSObject for NEAppPushProvider with fn as_nsobject(self) 
 ///|
 /// NWEndpoint is a generic class to represent network endpoints, such as a port on a remote server.
 ///
-/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwendpoint
 pub struct NWEndpoint(Object)
@@ -10373,7 +10373,7 @@ pub impl @Foundation.IsNSObject for NWEndpoint with fn as_nsobject(self) {
 /// NWHostEndpoint is a subclass of NWEndpoint. It represents an endpoint backed by a
 ///    hostname and port. Note that a hostname string may be an IP or IPv6 address.
 ///
-/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwhostendpoint
 pub struct NWHostEndpoint(Object)
@@ -10498,7 +10498,7 @@ pub impl @Foundation.IsNSObject for NWHostEndpoint with fn as_nsobject(self) {
 ///    Bonjour service MyMusicStudio._music._tcp.local. has the name "MyMusicStudio",
 ///    the type "_music._tcp", and the domain "local".
 ///
-/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwbonjourserviceendpoint
 pub struct NWBonjourServiceEndpoint(Object)
@@ -10642,7 +10642,7 @@ pub impl @Foundation.IsNSObject for NWBonjourServiceEndpoint with fn as_nsobject
 ///    properties of the path that a networking connection will take on the device. For example,
 ///    if the path status is NWPathStatusSatisfied, then a connection could use that path.
 ///
-/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwpath
 pub struct NWPath(Object)
@@ -10743,7 +10743,7 @@ pub impl @Foundation.IsNSObject for NWPath with fn as_nsobject(self) {
 ///|
 /// Establish TCP connections to an endpoint, and send and receive data on the TCP connection.
 ///
-/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection
 pub struct NWTCPConnection(Object)
@@ -10848,7 +10848,7 @@ pub impl @Foundation.IsNSObject for NWTCPConnection with fn as_nsobject(self) {
 ///|
 /// Open UDP datagram sessions to an endpoint, and send and receive datagrams.
 ///
-/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession
 pub struct NWUDPSession(Object)
@@ -10952,7 +10952,7 @@ pub impl @Foundation.IsNSObject for NWUDPSession with fn as_nsobject(self) {
 /// NW object wrappers are hidden in Swift 6. To continue accessing them, you
 /// can prepend double underscores to the symbol name.
 ///
-/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtlsparameters
 pub struct NWTLSParameters(Object)
@@ -11235,10 +11235,9 @@ pub fn NEAppPushDelegate::on_did_receive_incoming_call_with_user_info(
 /// Returns: YES to provide the identity for this connection, in which case, the delegate method
 ///    provideIdentityForConnection:completionHandler: will be called.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_challenge_block` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_set_challenge_block` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnectionauthenticationdelegate/shouldprovideidentity(for:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_challenge_block` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnectionAuthenticationDelegate::should_provide_identity_for_connection(
   self : NWTCPConnectionAuthenticationDelegate,
   connection : NWTCPConnection,
@@ -11265,10 +11264,9 @@ pub fn NWTCPConnectionAuthenticationDelegate::should_provide_identity_for_connec
 ///    The caller is responsible for keeping the argument object(s) alive for the duration of the
 ///    completion handler invocation.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_challenge_block` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_set_challenge_block` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnectionauthenticationdelegate/provideidentity(for:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_challenge_block` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnectionAuthenticationDelegate::provide_identity_for_connection(
   self : NWTCPConnectionAuthenticationDelegate,
   connection : NWTCPConnection,
@@ -11313,10 +11311,9 @@ pub fn NWTCPConnectionAuthenticationDelegate::provide_identity_for_connection_ra
 /// Returns: YES to take over the default trust evaluation, in which case, the delegate method
 ///    evaluateTrustForConnection:peerCertificateChain:completionHandler: will be called.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_verify_block` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_set_verify_block` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnectionauthenticationdelegate/shouldevaluatetrust(for:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_verify_block` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnectionAuthenticationDelegate::should_evaluate_trust_for_connection(
   self : NWTCPConnectionAuthenticationDelegate,
   connection : NWTCPConnection,
@@ -11342,10 +11339,9 @@ pub fn NWTCPConnectionAuthenticationDelegate::should_evaluate_trust_for_connecti
 ///   SecTrustEvaluate() if necessary. The caller is responsible for keeping the argument object
 ///   alive for the duration of the completion handler invocation.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_verify_block` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_set_verify_block` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnectionauthenticationdelegate/evaluatetrust(for:peercertificatechain:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_verify_block` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnectionAuthenticationDelegate::evaluate_trust_for_connection(
   self : NWTCPConnectionAuthenticationDelegate,
   connection : NWTCPConnection,
@@ -11569,10 +11565,9 @@ pub fn NEAppProxyFlow::open_with_local_flow_endpoint_raw(
 /// - `localEndpoint`: The address and port that should be used as the local endpoint of the socket associated with this flow. If the source application already specified a local endpoint by binding the socket then this parameter is ignored.
 /// - `completionHandler`: A block that is called when the process of opening flow is complete. A nil value passed to this block indicates that the flow was opened successfully. A non-nil NSError value indicates that the flow failed to open successfully.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use openWithLocalFlowEndpoint:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/neappproxyflow/open(withlocalendpoint:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn NEAppProxyFlow::open_with_local_endpoint(
   self : NEAppProxyFlow,
   local_endpoint : NWHostEndpoint?,
@@ -12127,10 +12122,9 @@ pub async fn NEAppProxyFlow::open_with_local_flow_endpoint_async(
 /// - `localEndpoint`: The address and port that should be used as the local endpoint of the socket associated with this flow. If the source application already specified a local endpoint by binding the socket then this parameter is ignored.
 /// - `completionHandler`: A block that is called when the process of opening flow is complete. A nil value passed to this block indicates that the flow was opened successfully. A non-nil NSError value indicates that the flow failed to open successfully.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use openWithLocalFlowEndpoint:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/neappproxyflow/open(withlocalendpoint:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub async fn NEAppProxyFlow::open_with_local_endpoint_async(
   self : NEAppProxyFlow,
   local_endpoint : NWHostEndpoint?,
@@ -12208,10 +12202,9 @@ extern "C" fn neprovider_createTCPConnectionToEndpoint_enableTLS_TLSParameters_d
 ///
 /// Returns: An NWTCPConnection object.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_connection_t in Network framework instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_connection_t in Network framework instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/neprovider/createtcpconnection(to:enabletls:tlsparameters:delegate:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_connection_t in Network framework instead.")
 pub fn NEProvider::create_tcp_connection_to_endpoint(
   self : NEProvider,
   remote_endpoint : NWEndpoint,
@@ -12252,10 +12245,9 @@ pub fn NEProvider::create_tcp_connection_to_endpoint(
 ///
 /// Returns: An NWUDPSession object.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_connection_t in Network framework instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_connection_t in Network framework instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/neprovider/createudpsession(to:from:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_connection_t in Network framework instead.")
 pub fn NEProvider::create_udp_session_to_endpoint(
   self : NEProvider,
   remote_endpoint : NWEndpoint,
@@ -12288,10 +12280,10 @@ pub fn NEProvider::create_udp_session_to_endpoint(
 /// - `message`: The message to be displayed.
 /// - `completionHandler`: A block that is executed when the user acknowledges the message. If this method is called on a NEFilterDataProvider instance or the message cannot be displayed, then the completion handler block will be executed immediately with success parameter set to NO. If the message was successfully displayed to the user, then the completion handler block is executed with the success parameter set to YES when the user dismisses the message.
 ///
-/// Deprecated (SDK): macOS 10.14, iOS 12.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, visionOS 1.0. Use UILocalNotification instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/neprovider/displaymessage(_:completionhandler:)
-#deprecated("Apple SDK: macOS 10.14, iOS 12.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, visionOS 1.0. Use UILocalNotification instead.")
 pub fn[S : @Foundation.ToNSString] NEProvider::display_message(
   self : NEProvider,
   message : S,
@@ -12358,10 +12350,9 @@ pub fn NEProvider::start_system_extension_mode() -> Unit {
 ///|
 /// The current default path for connections created by the provider. Use KVO to watch for network changes.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_path_monitor_t in Network framework instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_path_monitor_t in Network framework instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/neprovider/defaultpath
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_path_monitor_t in Network framework instead.")
 pub fn NEProvider::default_path(self : NEProvider) -> NWPath? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -12735,7 +12726,7 @@ pub async fn NEProvider::sleep_async(
 /// - `message`: The message to be displayed.
 /// - `completionHandler`: A block that is executed when the user acknowledges the message. If this method is called on a NEFilterDataProvider instance or the message cannot be displayed, then the completion handler block will be executed immediately with success parameter set to NO. If the message was successfully displayed to the user, then the completion handler block is executed with the success parameter set to YES when the user dismisses the message.
 ///
-/// Deprecated (SDK): macOS 10.14, iOS 12.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, visionOS 1.0. Use UILocalNotification instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/neprovider/displaymessage(_:completionhandler:)
 pub async fn[S : @Foundation.ToNSString] NEProvider::display_message_async(
@@ -13477,10 +13468,9 @@ pub fn NEAppProxyProvider::handle_new_udp_flow_initial_remote_flow_endpoint(
 ///
 /// Returns: YES if the proxy implementation has retained the flow and intends to handle the flow data. NO if the proxy implementation has not retained the flow and will not handle the flow data. In NETransparentProxyProvider sub-classes returning NO causes the flow to be handled by the networking stack without any proxy. In all other cases the flow is terminated when NO is returned.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use handleNewUDPFlow:initialRemoteFlowEndpoint: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/neappproxyprovider/handlenewudpflow(_:initialremoteendpoint:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn NEAppProxyProvider::handle_new_udp_flow_initial_remote_endpoint(
   self : NEAppProxyProvider,
   flow : NEAppProxyUDPFlow,
@@ -15868,10 +15858,9 @@ pub fn NEAppProxyTCPFlow::remote_flow_endpoint(
 ///|
 /// An NWEndpoint object containing information about the intended remote endpoint of the flow.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/neappproxytcpflow/remoteendpoint
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn NEAppProxyTCPFlow::remote_endpoint(
   self : NEAppProxyTCPFlow,
 ) -> NWEndpoint {
@@ -16319,10 +16308,9 @@ pub fn NEAppProxyUDPFlow::read_datagrams_and_flow_endpoints_raw(
 /// Parameters:
 /// - `completionHandler`: A block that will be executed when datagrams have been read from the flow. The block takes the datagrams that were read, the destination endpoints of the datagrams, and an NSError. If an error occurred while reading then the error parameter will be non-nil.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use readDatagramsAndFlowEndpointsWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/neappproxyudpflow/readdatagrams(completionhandler:)-9z8gw
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn NEAppProxyUDPFlow::read_datagrams(
   self : NEAppProxyUDPFlow,
   completion_handler : (
@@ -16417,10 +16405,9 @@ pub fn NEAppProxyUDPFlow::write_datagrams_sent_by_flow_endpoints_raw(
 /// - `remoteEndpoints`: The source endpoints of the datagrams.
 /// - `completionHandler`: A block that will be executed when the datagrams have been written to the corresponding socket's receive buffer.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use writeDatagrams:sentByFlowEndpoints:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/neappproxyudpflow/writedatagrams(_:sentby:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn NEAppProxyUDPFlow::write_datagrams_sent_by_endpoints(
   self : NEAppProxyUDPFlow,
   datagrams : @Foundation.NSArrayOf[@Foundation.NSData],
@@ -16485,10 +16472,9 @@ pub fn NEAppProxyUDPFlow::local_flow_endpoint(
 ///|
 /// An NWEndpoint object containing the local endpoint of the flow's corresponding socket.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/neappproxyudpflow/localendpoint
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn NEAppProxyUDPFlow::local_endpoint(
   self : NEAppProxyUDPFlow,
 ) -> NWEndpoint? {
@@ -16883,10 +16869,9 @@ pub async fn NEAppProxyUDPFlow::read_datagrams_and_flow_endpoints_async(
 /// Parameters:
 /// - `completionHandler`: A block that will be executed when datagrams have been read from the flow. The block takes the datagrams that were read, the destination endpoints of the datagrams, and an NSError. If an error occurred while reading then the error parameter will be non-nil.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use readDatagramsAndFlowEndpointsWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/neappproxyudpflow/readdatagrams(completionhandler:)-9z8gw
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub async fn NEAppProxyUDPFlow::read_datagrams_async(
   self : NEAppProxyUDPFlow,
 ) -> (@Foundation.NSArray?, @Foundation.NSArray?) raise @Objc2Runtime.CocoaError {
@@ -16944,10 +16929,9 @@ pub async fn NEAppProxyUDPFlow::write_datagrams_sent_by_flow_endpoints_async(
 /// - `remoteEndpoints`: The source endpoints of the datagrams.
 /// - `completionHandler`: A block that will be executed when the datagrams have been written to the corresponding socket's receive buffer.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use writeDatagrams:sentByFlowEndpoints:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/neappproxyudpflow/writedatagrams(_:sentby:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub async fn NEAppProxyUDPFlow::write_datagrams_sent_by_endpoints_async(
   self : NEAppProxyUDPFlow,
   datagrams : @Foundation.NSArrayOf[@Foundation.NSData],
@@ -18306,10 +18290,9 @@ pub fn NEDNSProxyProvider::handle_new_udp_flow_initial_remote_flow_endpoint(
 ///
 /// Returns: YES if the proxy implementation has retained the flow and intends to handle the flow data. NO if the proxy implementation has not retained the flow and will not handle the flow data. In this case the flow is terminated.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use handleNewUDPFlow:initialRemoteFlowEndpoint: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nednsproxyprovider/handlenewudpflow(_:initialremoteendpoint:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn NEDNSProxyProvider::handle_new_udp_flow_initial_remote_endpoint(
   self : NEDNSProxyProvider,
   flow : NEAppProxyUDPFlow,
@@ -23384,10 +23367,9 @@ pub fn NENetworkRule::init_with_destination_network_endpoint(
 ///
 /// Returns: The initialized NENetworkRule instance.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use initWithDestinationNetworkEndpoint:prefix:protocol: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nenetworkrule/init(destinationnetwork:prefix:protocol:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.")
 pub fn NENetworkRule::init_with_destination_network(
   self : NENetworkRule,
   network_endpoint : NWHostEndpoint,
@@ -23472,10 +23454,9 @@ pub fn NENetworkRule::init_with_destination_host_endpoint(
 ///
 /// Returns: The initialized NENetworkRule instance.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use initWithDestinationHostEndpoint:protocol: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nenetworkrule/init(destinationhost:protocol:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.")
 pub fn NENetworkRule::init_with_destination_host(
   self : NENetworkRule,
   host_endpoint : NWHostEndpoint,
@@ -23606,10 +23587,9 @@ extern "C" fn nenetworkrule_initWithRemoteNetwork_remotePrefix_localNetwork_loca
 ///
 /// Returns: The initialized NENetworkRule instance.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use initWithRemoteNetworkEndpoint:remotePrefix:localNetworkEndpoint:localPrefix:protocol:direction: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nenetworkrule/init(remotenetwork:remoteprefix:localnetwork:localprefix:protocol:direction:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.")
 pub fn NENetworkRule::init_with_remote_network(
   self : NENetworkRule,
   remote_network : NWHostEndpoint?,
@@ -23671,10 +23651,9 @@ pub fn NENetworkRule::match_remote_host_or_network_endpoint(
 ///|
 /// The remote endpoint that the rule matches.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nenetworkrule/matchremoteendpoint
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.")
 pub fn NENetworkRule::match_remote_endpoint(
   self : NENetworkRule,
 ) -> NWHostEndpoint? {
@@ -23726,10 +23705,9 @@ pub fn NENetworkRule::match_local_network_endpoint(
 ///|
 /// The local network that the rule matches.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nenetworkrule/matchlocalnetwork
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.")
 pub fn NENetworkRule::match_local_network(
   self : NENetworkRule,
 ) -> NWHostEndpoint? {
@@ -25151,10 +25129,9 @@ pub fn NEFilterSocketFlow::remote_flow_endpoint(
 /// The flow's remote endpoint. This endpoint object may be nil when [NEFilterDataProvider handleNewFlow:] is invoked and if so will be populated upon receiving network data.
 ///    In such a case, filtering on the flow may still be performed based on its socket type, socket family or socket protocol.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nefiltersocketflow/remoteendpoint
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn NEFilterSocketFlow::remote_endpoint(
   self : NEFilterSocketFlow,
 ) -> NWEndpoint? {
@@ -25211,10 +25188,9 @@ pub fn NEFilterSocketFlow::local_flow_endpoint(
 /// The flow's local endpoint. This endpoint object may be nil when [NEFilterDataProvider handleNewFlow:] is invoked and if so will be populated upon receiving network data.
 ///    In such a case, filtering on the flow may still be performed based on its socket type, socket family or socket protocol.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nefiltersocketflow/localendpoint
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn NEFilterSocketFlow::local_endpoint(
   self : NEFilterSocketFlow,
 ) -> NWEndpoint? {
@@ -34381,10 +34357,9 @@ pub fn NEHotspotHelperCommand::interface(
 /// Returns:
 ///   non-nil NWTCPConnection object if successful, nil otherwise
 ///
-/// Deprecated (SDK): iOS 18.0, visionOS 2.0. Use the `interface` property with `nw_parameters_require_interface`.
+/// Deprecated in iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use the `interface` property with `nw_parameters_require_interface`.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nehotspothelpercommand/createtcpconnection(_:)
-#deprecated("Apple SDK: iOS 18.0, visionOS 2.0. Use the `interface` property with `nw_parameters_require_interface`.")
 pub fn NEHotspotHelperCommand::create_tcp_connection(
   self : NEHotspotHelperCommand,
   endpoint : NWEndpoint,
@@ -34411,10 +34386,9 @@ pub fn NEHotspotHelperCommand::create_tcp_connection(
 /// Returns:
 ///   non-nil NWUDPSession object if successful, nil otherwise
 ///
-/// Deprecated (SDK): iOS 18.0, visionOS 2.0. Use the `interface` property with `nw_parameters_require_interface`.
+/// Deprecated in iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use the `interface` property with `nw_parameters_require_interface`.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nehotspothelpercommand/createudpsession(_:)
-#deprecated("Apple SDK: iOS 18.0, visionOS 2.0. Use the `interface` property with `nw_parameters_require_interface`.")
 pub fn NEHotspotHelperCommand::create_udp_session(
   self : NEHotspotHelperCommand,
   endpoint : NWEndpoint,
@@ -34821,10 +34795,9 @@ pub fn NEHotspotHelperResponse::set_network_list(
 ///
 ///   Deliver the NEHotspotHelperResponse to the HotspotHelper infrastructure.
 ///
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use handleCommand in NEHotspotEvaluationProvider or NEHotspotAuthenticationProvider API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use handleCommand in NEHotspotEvaluationProvider or NEHotspotAuthenticationProvider API.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nehotspothelperresponse/deliver()
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use handleCommand in NEHotspotEvaluationProvider or NEHotspotAuthenticationProvider API.")
 pub fn NEHotspotHelperResponse::deliver(self : NEHotspotHelperResponse) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -35206,10 +35179,9 @@ pub fn NEHotspotHelperResponse::class_for_keyed_unarchiver() -> Class {
 ///   as one of its entitlements. The value of the entitlement is a boolean
 ///   value true.
 ///
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nehotspothelper/register(options:queue:handler:)
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::register_with_options(
   options : @Foundation.NSDictionaryOf[
     @Foundation.NSString,
@@ -35283,10 +35255,9 @@ pub fn NEHotspotHelper::register_with_options_raw(
 ///   After the application invokes -[NEHotspotHelperResponse deliver] indicating
 ///   kNEHotspotHelperResultSuccess, the Wi-Fi network is disassociated.
 ///
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nehotspothelper/logoff(_:)
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::logoff(network : NEHotspotNetwork) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -35313,10 +35284,9 @@ pub fn NEHotspotHelper::logoff(network : NEHotspotNetwork) -> Bool {
 ///   nil if no network interfaces are being managed,
 ///   non-nil NSArray of NEHotspotNetwork objects otherwise.
 ///
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nehotspothelper/supportednetworkinterfaces()
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::supported_network_interfaces() -> @Foundation.NSArray? {
   match
     @Objc2Runtime.msg_send_id(
@@ -35330,10 +35300,9 @@ pub fn NEHotspotHelper::supported_network_interfaces() -> @Foundation.NSArray? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -35342,10 +35311,9 @@ pub fn NEHotspotHelper::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -35354,10 +35322,9 @@ pub fn NEHotspotHelper::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::init(self : NEHotspotHelper) -> NEHotspotHelper {
   NEHotspotHelper::from_object(
     @Objc2Runtime.nonnull_result(
@@ -35372,10 +35339,9 @@ pub fn NEHotspotHelper::init(self : NEHotspotHelper) -> NEHotspotHelper {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::new() -> NEHotspotHelper {
   NEHotspotHelper::from_object(
     @Objc2Runtime.nonnull_result(
@@ -35390,10 +35356,9 @@ pub fn NEHotspotHelper::new() -> NEHotspotHelper {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::alloc() -> NEHotspotHelper {
   NEHotspotHelper::from_object(
     @Objc2Runtime.nonnull_result(
@@ -35408,10 +35373,9 @@ pub fn NEHotspotHelper::alloc() -> NEHotspotHelper {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -35421,10 +35385,9 @@ pub fn NEHotspotHelper::instances_respond_to_selector(a_selector : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -35436,10 +35399,9 @@ pub fn NEHotspotHelper::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -35456,10 +35418,9 @@ pub fn NEHotspotHelper::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -35469,10 +35430,9 @@ pub fn NEHotspotHelper::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -35482,10 +35442,9 @@ pub fn NEHotspotHelper::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -35495,10 +35454,9 @@ pub fn NEHotspotHelper::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -35507,10 +35465,9 @@ pub fn NEHotspotHelper::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -35519,10 +35476,9 @@ pub fn NEHotspotHelper::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -35531,10 +35487,9 @@ pub fn NEHotspotHelper::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -35548,10 +35503,9 @@ pub fn NEHotspotHelper::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -35565,10 +35519,9 @@ pub fn NEHotspotHelper::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -35577,10 +35530,9 @@ pub fn NEHotspotHelper::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -35590,10 +35542,9 @@ pub fn NEHotspotHelper::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -35617,10 +35568,9 @@ pub fn NEHotspotHelper::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -35632,10 +35582,9 @@ pub fn NEHotspotHelper::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -35644,10 +35593,9 @@ pub fn NEHotspotHelper::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -35656,10 +35604,9 @@ pub fn NEHotspotHelper::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn[S : @Foundation.ToNSString] NEHotspotHelper::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -35679,10 +35626,9 @@ pub fn[S : @Foundation.ToNSString] NEHotspotHelper::key_paths_for_values_affecti
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn[S : @Foundation.ToNSString] NEHotspotHelper::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -35695,10 +35641,9 @@ pub fn[S : @Foundation.ToNSString] NEHotspotHelper::automatically_notifies_obser
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn[S : @Foundation.ToNSString] NEHotspotHelper::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -35716,10 +35661,9 @@ pub fn[S : @Foundation.ToNSString] NEHotspotHelper::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -35737,10 +35681,9 @@ pub fn NEHotspotHelper::class_fallbacks_for_keyed_archiver() -> @Foundation.NSAr
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use NEHotspotManager API.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use NEHotspotManager API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use NEHotspotManager API.")
 pub fn NEHotspotHelper::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NEHotspotHelper"),
@@ -42352,10 +42295,9 @@ extern "C" fn nepackettunnelprovider_createTCPConnectionThroughTunnelToEndpoint_
 ///
 /// Returns: An NWTCPConnection object.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use the `virtualInterface` property with `nw_parameters_require_interface`.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use the `virtualInterface` property with `nw_parameters_require_interface`.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nepackettunnelprovider/createtcpconnectionthroughtunnel(to:enabletls:tlsparameters:delegate:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use the `virtualInterface` property with `nw_parameters_require_interface`.")
 pub fn NEPacketTunnelProvider::create_tcp_connection_through_tunnel_to_endpoint(
   self : NEPacketTunnelProvider,
   remote_endpoint : NWEndpoint,
@@ -42396,10 +42338,9 @@ pub fn NEPacketTunnelProvider::create_tcp_connection_through_tunnel_to_endpoint(
 ///
 /// Returns: An NWUDPSession object.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use the `virtualInterface` property with `nw_parameters_require_interface`.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use the `virtualInterface` property with `nw_parameters_require_interface`.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nepackettunnelprovider/createudpsessionthroughtunnel(to:from:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use the `virtualInterface` property with `nw_parameters_require_interface`.")
 pub fn NEPacketTunnelProvider::create_udp_session_through_tunnel_to_endpoint(
   self : NEPacketTunnelProvider,
   remote_endpoint : NWEndpoint,
@@ -55375,8 +55316,7 @@ pub async fn NEAppPushProvider::stop_with_reason_async(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 pub fn NWEndpoint::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55385,10 +55325,9 @@ pub fn NWEndpoint::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55397,10 +55336,9 @@ pub fn NWEndpoint::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55409,10 +55347,9 @@ pub fn NWEndpoint::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::init(self : NWEndpoint) -> NWEndpoint {
   NWEndpoint::from_object(
     @Objc2Runtime.nonnull_result(
@@ -55427,10 +55364,9 @@ pub fn NWEndpoint::init(self : NWEndpoint) -> NWEndpoint {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::new() -> NWEndpoint {
   NWEndpoint::from_object(
     @Objc2Runtime.nonnull_result(
@@ -55445,10 +55381,9 @@ pub fn NWEndpoint::new() -> NWEndpoint {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::alloc() -> NWEndpoint {
   NWEndpoint::from_object(
     @Objc2Runtime.nonnull_result(
@@ -55463,10 +55398,9 @@ pub fn NWEndpoint::alloc() -> NWEndpoint {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55476,10 +55410,9 @@ pub fn NWEndpoint::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -55491,10 +55424,9 @@ pub fn NWEndpoint::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -55511,10 +55443,9 @@ pub fn NWEndpoint::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55524,10 +55455,9 @@ pub fn NWEndpoint::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55537,10 +55467,9 @@ pub fn NWEndpoint::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55550,10 +55479,9 @@ pub fn NWEndpoint::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55562,10 +55490,9 @@ pub fn NWEndpoint::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55574,10 +55501,9 @@ pub fn NWEndpoint::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55586,10 +55512,9 @@ pub fn NWEndpoint::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -55603,10 +55528,9 @@ pub fn NWEndpoint::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -55620,10 +55544,9 @@ pub fn NWEndpoint::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55632,10 +55555,9 @@ pub fn NWEndpoint::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55645,10 +55567,9 @@ pub fn NWEndpoint::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -55672,10 +55593,9 @@ pub fn NWEndpoint::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -55687,10 +55607,9 @@ pub fn NWEndpoint::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55699,10 +55618,9 @@ pub fn NWEndpoint::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55711,10 +55629,9 @@ pub fn NWEndpoint::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn[S : @Foundation.ToNSString] NWEndpoint::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -55734,10 +55651,9 @@ pub fn[S : @Foundation.ToNSString] NWEndpoint::key_paths_for_values_affecting_va
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn[S : @Foundation.ToNSString] NWEndpoint::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -55750,10 +55666,9 @@ pub fn[S : @Foundation.ToNSString] NWEndpoint::automatically_notifies_observers_
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn[S : @Foundation.ToNSString] NWEndpoint::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -55771,10 +55686,9 @@ pub fn[S : @Foundation.ToNSString] NWEndpoint::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -55792,10 +55706,9 @@ pub fn NWEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use nw_endpoint_t in Network framework instead, see deprecation notice in <NetworkExtension/NWEndpoint.h>.")
 pub fn NWEndpoint::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWEndpoint"),
@@ -55810,10 +55723,9 @@ pub fn NWEndpoint::class_for_keyed_unarchiver() -> Class {
 ///
 /// Returns: An initialized NWHostEndpoint object.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_create_host` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_create_host` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwhostendpoint/init(hostname:port:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_create_host` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NWHostEndpoint::endpoint_with_hostname(
   hostname : S,
   port~ : S2,
@@ -55837,10 +55749,9 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NWHostEndpoint::
 ///|
 /// The endpoint's hostname.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_get_hostname` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_get_hostname` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwhostendpoint/hostname
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_get_hostname` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::hostname(self : NWHostEndpoint) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -55852,10 +55763,9 @@ pub fn NWHostEndpoint::hostname(self : NWHostEndpoint) -> String? {
 ///|
 /// The endpoint's port.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_get_port` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_get_port` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwhostendpoint/port
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_get_port` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::port(self : NWHostEndpoint) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -55866,8 +55776,7 @@ pub fn NWHostEndpoint::port(self : NWHostEndpoint) -> String {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 pub fn NWHostEndpoint::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -55876,10 +55785,9 @@ pub fn NWHostEndpoint::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -55888,10 +55796,9 @@ pub fn NWHostEndpoint::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -55900,10 +55807,9 @@ pub fn NWHostEndpoint::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::init(self : NWHostEndpoint) -> NWHostEndpoint {
   NWHostEndpoint::from_object(
     @Objc2Runtime.nonnull_result(
@@ -55918,10 +55824,9 @@ pub fn NWHostEndpoint::init(self : NWHostEndpoint) -> NWHostEndpoint {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::new() -> NWHostEndpoint {
   NWHostEndpoint::from_object(
     @Objc2Runtime.nonnull_result(
@@ -55936,10 +55841,9 @@ pub fn NWHostEndpoint::new() -> NWHostEndpoint {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::alloc() -> NWHostEndpoint {
   NWHostEndpoint::from_object(
     @Objc2Runtime.nonnull_result(
@@ -55954,10 +55858,9 @@ pub fn NWHostEndpoint::alloc() -> NWHostEndpoint {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -55967,10 +55870,9 @@ pub fn NWHostEndpoint::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -55982,10 +55884,9 @@ pub fn NWHostEndpoint::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -56002,10 +55903,9 @@ pub fn NWHostEndpoint::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -56015,10 +55915,9 @@ pub fn NWHostEndpoint::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -56028,10 +55927,9 @@ pub fn NWHostEndpoint::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -56041,10 +55939,9 @@ pub fn NWHostEndpoint::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -56053,10 +55950,9 @@ pub fn NWHostEndpoint::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -56065,10 +55961,9 @@ pub fn NWHostEndpoint::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -56077,10 +55972,9 @@ pub fn NWHostEndpoint::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -56094,10 +55988,9 @@ pub fn NWHostEndpoint::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -56111,10 +56004,9 @@ pub fn NWHostEndpoint::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -56123,10 +56015,9 @@ pub fn NWHostEndpoint::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -56136,10 +56027,9 @@ pub fn NWHostEndpoint::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -56163,10 +56053,9 @@ pub fn NWHostEndpoint::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -56178,10 +56067,9 @@ pub fn NWHostEndpoint::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -56190,10 +56078,9 @@ pub fn NWHostEndpoint::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -56202,10 +56089,9 @@ pub fn NWHostEndpoint::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn[S : @Foundation.ToNSString] NWHostEndpoint::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -56225,10 +56111,9 @@ pub fn[S : @Foundation.ToNSString] NWHostEndpoint::key_paths_for_values_affectin
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn[S : @Foundation.ToNSString] NWHostEndpoint::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -56241,10 +56126,9 @@ pub fn[S : @Foundation.ToNSString] NWHostEndpoint::automatically_notifies_observ
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn[S : @Foundation.ToNSString] NWHostEndpoint::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -56262,10 +56146,9 @@ pub fn[S : @Foundation.ToNSString] NWHostEndpoint::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -56283,10 +56166,9 @@ pub fn NWHostEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArr
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWHostEndpoint.h>.")
 pub fn NWHostEndpoint::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWHostEndpoint"),
@@ -56302,10 +56184,9 @@ pub fn NWHostEndpoint::class_for_keyed_unarchiver() -> Class {
 ///
 /// Returns: An initialized NWBonjourServiceEndpoint object.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_create_bonjour_service` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_create_bonjour_service` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwbonjourserviceendpoint/init(name:type:domain:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_create_bonjour_service` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn[
   S : @Foundation.ToNSString,
   S2 : @Foundation.ToNSString,
@@ -56336,10 +56217,9 @@ pub fn[
 ///|
 /// The endpoint's Bonjour service name.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_get_bonjour_service_name` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_get_bonjour_service_name` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwbonjourserviceendpoint/name
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_get_bonjour_service_name` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::name(
   self : NWBonjourServiceEndpoint,
 ) -> String {
@@ -56354,10 +56234,9 @@ pub fn NWBonjourServiceEndpoint::name(
 ///|
 /// The endpoint's Bonjour service type.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_get_bonjour_service_type` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_get_bonjour_service_type` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwbonjourserviceendpoint/type
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_get_bonjour_service_type` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::type_(
   self : NWBonjourServiceEndpoint,
 ) -> String {
@@ -56372,10 +56251,9 @@ pub fn NWBonjourServiceEndpoint::type_(
 ///|
 /// The endpoint's Bonjour service domain.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_get_bonjour_service_domain` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_get_bonjour_service_domain` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwbonjourserviceendpoint/domain
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_get_bonjour_service_domain` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::domain(
   self : NWBonjourServiceEndpoint,
 ) -> String {
@@ -56388,8 +56266,7 @@ pub fn NWBonjourServiceEndpoint::domain(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 pub fn NWBonjourServiceEndpoint::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWBonjourServiceEndpoint"),
@@ -56398,10 +56275,9 @@ pub fn NWBonjourServiceEndpoint::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NWBonjourServiceEndpoint"),
@@ -56410,10 +56286,9 @@ pub fn NWBonjourServiceEndpoint::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NWBonjourServiceEndpoint"),
@@ -56422,10 +56297,9 @@ pub fn NWBonjourServiceEndpoint::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::init(
   self : NWBonjourServiceEndpoint,
 ) -> NWBonjourServiceEndpoint {
@@ -56442,10 +56316,9 @@ pub fn NWBonjourServiceEndpoint::init(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::new() -> NWBonjourServiceEndpoint {
   NWBonjourServiceEndpoint::from_object(
     @Objc2Runtime.nonnull_result(
@@ -56460,10 +56333,9 @@ pub fn NWBonjourServiceEndpoint::new() -> NWBonjourServiceEndpoint {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::alloc() -> NWBonjourServiceEndpoint {
   NWBonjourServiceEndpoint::from_object(
     @Objc2Runtime.nonnull_result(
@@ -56478,10 +56350,9 @@ pub fn NWBonjourServiceEndpoint::alloc() -> NWBonjourServiceEndpoint {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -56493,10 +56364,9 @@ pub fn NWBonjourServiceEndpoint::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -56508,10 +56378,9 @@ pub fn NWBonjourServiceEndpoint::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -56528,10 +56397,9 @@ pub fn NWBonjourServiceEndpoint::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NWBonjourServiceEndpoint"),
@@ -56541,10 +56409,9 @@ pub fn NWBonjourServiceEndpoint::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWBonjourServiceEndpoint"),
@@ -56554,10 +56421,9 @@ pub fn NWBonjourServiceEndpoint::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWBonjourServiceEndpoint"),
@@ -56567,10 +56433,9 @@ pub fn NWBonjourServiceEndpoint::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NWBonjourServiceEndpoint"),
@@ -56579,10 +56444,9 @@ pub fn NWBonjourServiceEndpoint::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWBonjourServiceEndpoint"),
@@ -56591,10 +56455,9 @@ pub fn NWBonjourServiceEndpoint::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWBonjourServiceEndpoint"),
@@ -56603,10 +56466,9 @@ pub fn NWBonjourServiceEndpoint::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -56620,10 +56482,9 @@ pub fn NWBonjourServiceEndpoint::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -56637,10 +56498,9 @@ pub fn NWBonjourServiceEndpoint::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NWBonjourServiceEndpoint"),
@@ -56649,10 +56509,9 @@ pub fn NWBonjourServiceEndpoint::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NWBonjourServiceEndpoint"),
@@ -56662,10 +56521,9 @@ pub fn NWBonjourServiceEndpoint::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -56689,10 +56547,9 @@ pub fn NWBonjourServiceEndpoint::cancel_previous_perform_requests_with_target_se
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -56704,10 +56561,9 @@ pub fn NWBonjourServiceEndpoint::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWBonjourServiceEndpoint"),
@@ -56716,10 +56572,9 @@ pub fn NWBonjourServiceEndpoint::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWBonjourServiceEndpoint"),
@@ -56728,10 +56583,9 @@ pub fn NWBonjourServiceEndpoint::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn[S : @Foundation.ToNSString] NWBonjourServiceEndpoint::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -56751,10 +56605,9 @@ pub fn[S : @Foundation.ToNSString] NWBonjourServiceEndpoint::key_paths_for_value
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn[S : @Foundation.ToNSString] NWBonjourServiceEndpoint::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -56767,10 +56620,9 @@ pub fn[S : @Foundation.ToNSString] NWBonjourServiceEndpoint::automatically_notif
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn[S : @Foundation.ToNSString] NWBonjourServiceEndpoint::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -56788,10 +56640,9 @@ pub fn[S : @Foundation.ToNSString] NWBonjourServiceEndpoint::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -56809,10 +56660,9 @@ pub fn NWBonjourServiceEndpoint::class_fallbacks_for_keyed_archiver() -> @Founda
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWBonjourServiceEndpoint.h>.")
 pub fn NWBonjourServiceEndpoint::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWBonjourServiceEndpoint"),
@@ -56823,10 +56673,9 @@ pub fn NWBonjourServiceEndpoint::class_for_keyed_unarchiver() -> Class {
 ///|
 /// The evaluated NWPathStatus of the NWPath.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_get_status` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_get_status` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwpath/status
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_get_status` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::status(self : NWPath) -> NWPathStatus {
   (
     @Objc2Runtime.enum_from_i64(
@@ -56840,10 +56689,9 @@ pub fn NWPath::status(self : NWPath) -> NWPathStatus {
 ///|
 /// Returns YES if the path is considered expensive, as when using a cellular data plan.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_is_expensive` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_is_expensive` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwpath/isexpensive
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_is_expensive` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::is_expensive(self : NWPath) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -56854,10 +56702,9 @@ pub fn NWPath::is_expensive(self : NWPath) -> Bool {
 ///|
 /// Returns YES if the path is considered constrained, as when it is in save data mode.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_is_constrained` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_is_constrained` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwpath/isconstrained
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_is_constrained` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::is_constrained(self : NWPath) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -56871,10 +56718,9 @@ pub fn NWPath::is_constrained(self : NWPath) -> Bool {
 ///
 /// Returns: YES if the two path objects have the same content, NO otherwise.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_is_equal` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_is_equal` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwpath/isequal(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_is_equal` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::is_equal_to_path(self : NWPath, path : NWPath) -> Bool {
   @Objc2Runtime.msg_send_bool_id(
     self.as_object(),
@@ -56884,10 +56730,9 @@ pub fn NWPath::is_equal_to_path(self : NWPath, path : NWPath) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -56896,10 +56741,9 @@ pub fn NWPath::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -56908,10 +56752,9 @@ pub fn NWPath::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::init(self : NWPath) -> NWPath {
   NWPath::from_object(
     @Objc2Runtime.nonnull_result(
@@ -56926,10 +56769,9 @@ pub fn NWPath::init(self : NWPath) -> NWPath {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::new() -> NWPath {
   NWPath::from_object(
     @Objc2Runtime.nonnull_result(
@@ -56944,10 +56786,9 @@ pub fn NWPath::new() -> NWPath {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::alloc() -> NWPath {
   NWPath::from_object(
     @Objc2Runtime.nonnull_result(
@@ -56962,10 +56803,9 @@ pub fn NWPath::alloc() -> NWPath {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -56975,10 +56815,9 @@ pub fn NWPath::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -56988,10 +56827,9 @@ pub fn NWPath::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -57008,10 +56846,9 @@ pub fn NWPath::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -57021,10 +56858,9 @@ pub fn NWPath::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -57034,10 +56870,9 @@ pub fn NWPath::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -57047,10 +56882,9 @@ pub fn NWPath::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -57059,10 +56893,9 @@ pub fn NWPath::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -57071,10 +56904,9 @@ pub fn NWPath::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -57083,10 +56915,9 @@ pub fn NWPath::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -57100,10 +56931,9 @@ pub fn NWPath::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -57117,10 +56947,9 @@ pub fn NWPath::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -57129,10 +56958,9 @@ pub fn NWPath::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -57142,10 +56970,9 @@ pub fn NWPath::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -57169,10 +56996,9 @@ pub fn NWPath::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -57184,10 +57010,9 @@ pub fn NWPath::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -57196,10 +57021,9 @@ pub fn NWPath::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -57208,10 +57032,9 @@ pub fn NWPath::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn[S : @Foundation.ToNSString] NWPath::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -57231,10 +57054,9 @@ pub fn[S : @Foundation.ToNSString] NWPath::key_paths_for_values_affecting_value_
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn[S : @Foundation.ToNSString] NWPath::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -57247,10 +57069,9 @@ pub fn[S : @Foundation.ToNSString] NWPath::automatically_notifies_observers_for_
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn[S : @Foundation.ToNSString] NWPath::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -57268,10 +57089,9 @@ pub fn[S : @Foundation.ToNSString] NWPath::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -57289,10 +57109,9 @@ pub fn NWPath::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWPath.h>.")
 pub fn NWPath::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWPath"),
@@ -57322,10 +57141,9 @@ pub fn NWPath::class_for_keyed_unarchiver() -> Class {
 ///
 /// Returns: An initialized NWTCPConnection
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_create` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_create` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/init(upgradefor:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_create` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::init_with_upgrade_for_connection(
   self : NWTCPConnection,
   connection : NWTCPConnection,
@@ -57346,10 +57164,9 @@ pub fn NWTCPConnection::init_with_upgrade_for_connection(
 ///|
 /// The status of the connection. Use KVO to watch this property to get updates.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_set_state_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_set_state_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/state
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_set_state_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::state(self : NWTCPConnection) -> NWTCPConnectionState {
   (
     @Objc2Runtime.enum_from_i64(
@@ -57363,10 +57180,9 @@ pub fn NWTCPConnection::state(self : NWTCPConnection) -> NWTCPConnectionState {
 ///|
 /// YES if the connection can read and write data, NO otherwise. Use KVO to watch this property.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_set_viability_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_set_viability_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/isviable
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_set_viability_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::is_viable(self : NWTCPConnection) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -57380,10 +57196,9 @@ pub fn NWTCPConnection::is_viable(self : NWTCPConnection) -> Bool {
 ///    be done using the convenience upgrade initializer method.
 ///    Use KVO to watch this property to get updates.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_set_better_path_available_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_set_better_path_available_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/hasbetterpath
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_set_better_path_available_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::has_better_path(self : NWTCPConnection) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -57394,10 +57209,9 @@ pub fn NWTCPConnection::has_better_path(self : NWTCPConnection) -> Bool {
 ///|
 /// The destination endpoint with which this connection was created.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_copy_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_copy_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/endpoint
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_copy_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::endpoint(self : NWTCPConnection) -> NWEndpoint {
   NWEndpoint::from_object(
     @Objc2Runtime.nonnull_result(
@@ -57419,10 +57233,9 @@ pub fn NWTCPConnection::endpoint(self : NWTCPConnection) -> NWEndpoint {
 ///     for this connection only. As a result, some underlying properties might change in time and
 ///     might not reflect the path for other connections that might be established at different times.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_copy_current_path` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_copy_current_path` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/connectedpath
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_copy_current_path` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::connected_path(self : NWTCPConnection) -> NWPath? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -57438,10 +57251,9 @@ pub fn NWTCPConnection::connected_path(self : NWTCPConnection) -> NWPath? {
 ///|
 /// The IP address endpoint from which the connection was connected.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_copy_effective_local_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_copy_effective_local_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/localaddress
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_copy_effective_local_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::local_address(self : NWTCPConnection) -> NWEndpoint? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -57457,10 +57269,9 @@ pub fn NWTCPConnection::local_address(self : NWTCPConnection) -> NWEndpoint? {
 ///|
 /// The IP address endpoint to which the connection was connected.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_copy_effective_remote_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_path_copy_effective_remote_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/remoteaddress
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_path_copy_effective_remote_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::remote_address(self : NWTCPConnection) -> NWEndpoint? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -57478,10 +57289,9 @@ pub fn NWTCPConnection::remote_address(self : NWTCPConnection) -> NWEndpoint? {
 ///     with the Bonjour service is available via this property. Beware that the value comes from
 ///     the network. Care must be taken when parsing this potentially malicious value.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_copy_txt_record` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_endpoint_copy_txt_record` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/txtrecord
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_endpoint_copy_txt_record` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::txt_record(
   self : NWTCPConnection,
 ) -> @Foundation.NSData? {
@@ -57500,10 +57310,9 @@ pub fn NWTCPConnection::txt_record(
 /// The connection-wide error property indicates any fatal error that occurred while
 ///     processing the connection or performing data reading or writing.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_set_state_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_set_state_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/error
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_set_state_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::error(self : NWTCPConnection) -> @Foundation.NSError? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -57520,10 +57329,9 @@ pub fn NWTCPConnection::error(self : NWTCPConnection) -> @Foundation.NSError? {
 /// Cancel the connection. This will clean up the resources associated with this object
 ///     and transition this object to NWTCPConnectionStateCancelled state.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_cancel` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_cancel` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/cancel()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_cancel` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::cancel(self : NWTCPConnection) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -57539,10 +57347,9 @@ pub fn NWTCPConnection::cancel(self : NWTCPConnection) -> Unit {
 /// - `length`: The exact number of bytes the application wants to read
 /// - `completion`: The completion handler to be invoked when there is data to read or an error occurred
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/readlength(_:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::read_length(
   self : NWTCPConnection,
   length : UInt64,
@@ -57600,10 +57407,9 @@ pub fn NWTCPConnection::read_length_raw(
 /// - `maximum`: The maximum number of bytes the caller wants to read
 /// - `completion`: The completion handler to be invoked when there is data to read or an error occurred
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/readminimumlength(_:maximumlength:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::read_minimum_length(
   self : NWTCPConnection,
   minimum : UInt64,
@@ -57662,10 +57468,9 @@ pub fn NWTCPConnection::read_minimum_length_raw(
 /// - `completion`: The completion handler to be invoked when the data content has been written or an error has occurred.
 ///   If the error is nil, the write succeeded and the caller can write more data.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/write(_:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::write(
   self : NWTCPConnection,
   data : @Foundation.NSData,
@@ -57702,10 +57507,9 @@ pub fn NWTCPConnection::write_raw(
 ///     When the connection's read side and write side are closed, the connection is considered
 ///     disconnected and will transition to the appropriate state.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/writeclose()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::write_close(self : NWTCPConnection) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -57714,10 +57518,9 @@ pub fn NWTCPConnection::write_close(self : NWTCPConnection) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NWTCPConnection"),
@@ -57726,10 +57529,9 @@ pub fn NWTCPConnection::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NWTCPConnection"),
@@ -57738,10 +57540,9 @@ pub fn NWTCPConnection::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::init(self : NWTCPConnection) -> NWTCPConnection {
   NWTCPConnection::from_object(
     @Objc2Runtime.nonnull_result(
@@ -57756,10 +57557,9 @@ pub fn NWTCPConnection::init(self : NWTCPConnection) -> NWTCPConnection {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::new() -> NWTCPConnection {
   NWTCPConnection::from_object(
     @Objc2Runtime.nonnull_result(
@@ -57774,10 +57574,9 @@ pub fn NWTCPConnection::new() -> NWTCPConnection {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::alloc() -> NWTCPConnection {
   NWTCPConnection::from_object(
     @Objc2Runtime.nonnull_result(
@@ -57792,10 +57591,9 @@ pub fn NWTCPConnection::alloc() -> NWTCPConnection {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWTCPConnection"),
@@ -57805,10 +57603,9 @@ pub fn NWTCPConnection::instances_respond_to_selector(a_selector : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -57820,10 +57617,9 @@ pub fn NWTCPConnection::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -57840,10 +57636,9 @@ pub fn NWTCPConnection::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NWTCPConnection"),
@@ -57853,10 +57648,9 @@ pub fn NWTCPConnection::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWTCPConnection"),
@@ -57866,10 +57660,9 @@ pub fn NWTCPConnection::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWTCPConnection"),
@@ -57879,10 +57672,9 @@ pub fn NWTCPConnection::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NWTCPConnection"),
@@ -57891,10 +57683,9 @@ pub fn NWTCPConnection::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWTCPConnection"),
@@ -57903,10 +57694,9 @@ pub fn NWTCPConnection::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWTCPConnection"),
@@ -57915,10 +57705,9 @@ pub fn NWTCPConnection::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -57932,10 +57721,9 @@ pub fn NWTCPConnection::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -57949,10 +57737,9 @@ pub fn NWTCPConnection::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NWTCPConnection"),
@@ -57961,10 +57748,9 @@ pub fn NWTCPConnection::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NWTCPConnection"),
@@ -57974,10 +57760,9 @@ pub fn NWTCPConnection::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -58001,10 +57786,9 @@ pub fn NWTCPConnection::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -58016,10 +57800,9 @@ pub fn NWTCPConnection::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWTCPConnection"),
@@ -58028,10 +57811,9 @@ pub fn NWTCPConnection::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWTCPConnection"),
@@ -58040,10 +57822,9 @@ pub fn NWTCPConnection::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn[S : @Foundation.ToNSString] NWTCPConnection::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -58063,10 +57844,9 @@ pub fn[S : @Foundation.ToNSString] NWTCPConnection::key_paths_for_values_affecti
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn[S : @Foundation.ToNSString] NWTCPConnection::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -58079,10 +57859,9 @@ pub fn[S : @Foundation.ToNSString] NWTCPConnection::automatically_notifies_obser
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn[S : @Foundation.ToNSString] NWTCPConnection::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -58100,10 +57879,9 @@ pub fn[S : @Foundation.ToNSString] NWTCPConnection::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -58121,10 +57899,9 @@ pub fn NWTCPConnection::class_fallbacks_for_keyed_archiver() -> @Foundation.NSAr
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWTCPConnection"),
@@ -58140,10 +57917,9 @@ pub fn NWTCPConnection::class_for_keyed_unarchiver() -> Class {
 /// - `length`: The exact number of bytes the application wants to read
 /// - `completion`: The completion handler to be invoked when there is data to read or an error occurred
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/readlength(_:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub async fn NWTCPConnection::read_length_async(
   self : NWTCPConnection,
   length : UInt64,
@@ -58181,10 +57957,9 @@ pub async fn NWTCPConnection::read_length_async(
 /// - `maximum`: The maximum number of bytes the caller wants to read
 /// - `completion`: The completion handler to be invoked when there is data to read or an error occurred
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/readminimumlength(_:maximumlength:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub async fn NWTCPConnection::read_minimum_length_async(
   self : NWTCPConnection,
   minimum : UInt64,
@@ -58214,10 +57989,9 @@ pub async fn NWTCPConnection::read_minimum_length_async(
 /// - `completion`: The completion handler to be invoked when the data content has been written or an error has occurred.
 ///   If the error is nil, the write succeeded and the caller can write more data.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtcpconnection/write(_:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub async fn NWTCPConnection::write_async(
   self : NWTCPConnection,
   data : @Foundation.NSData,
@@ -58232,7 +58006,6 @@ pub async fn NWTCPConnection::write_async(
 
 ///|
 /// `NWTCPConnection::alloc()` then `NWTCPConnection::init_with_upgrade_for_connection`.
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_create` in Network framework instead, see deprecation notice in <NetworkExtension/NWTCPConnection.h>.")
 pub fn NWTCPConnection::new_with_upgrade_for_connection(
   connection : NWTCPConnection,
 ) -> NWTCPConnection {
@@ -58259,10 +58032,9 @@ pub fn NWTCPConnection::new_with_upgrade_for_connection(
 ///
 /// Returns: An initialized NWUDPSession object.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_create` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_create` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/init(upgradefor:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_create` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::init_with_upgrade_for_session(
   self : NWUDPSession,
   session : NWUDPSession,
@@ -58286,10 +58058,9 @@ pub fn NWUDPSession::init_with_upgrade_for_session(
 ///    NWUDPSessionStateFailed if the endpoint could not be resolved, or all endpoints have been
 ///    rejected. Use KVO to watch for changes.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_set_state_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_set_state_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/state
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_set_state_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::state(self : NWUDPSession) -> NWUDPSessionState {
   (
     @Objc2Runtime.enum_from_i64(
@@ -58303,10 +58074,9 @@ pub fn NWUDPSession::state(self : NWUDPSession) -> NWUDPSessionState {
 ///|
 /// The provided endpoint.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_copy_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_copy_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/endpoint
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_copy_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::endpoint(self : NWUDPSession) -> NWEndpoint {
   NWEndpoint::from_object(
     @Objc2Runtime.nonnull_result(
@@ -58323,10 +58093,9 @@ pub fn NWUDPSession::endpoint(self : NWUDPSession) -> NWEndpoint {
 ///|
 /// The currently targeted remote endpoint. Use KVO to watch for changes.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_copy_current_path` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_copy_current_path` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/resolvedendpoint
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_copy_current_path` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::resolved_endpoint(self : NWUDPSession) -> NWEndpoint? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -58343,10 +58112,9 @@ pub fn NWUDPSession::resolved_endpoint(self : NWUDPSession) -> NWEndpoint? {
 /// YES if the connection can read and write data, NO otherwise.
 ///    Use KVO to watch this property.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_set_viability_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_set_viability_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/isviable
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_set_viability_changed_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::is_viable(self : NWUDPSession) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -58358,10 +58126,9 @@ pub fn NWUDPSession::is_viable(self : NWUDPSession) -> Bool {
 /// YES if there is another path available that is preferred over the currentPath.
 ///    To take advantage of this path, create a new UDPSession. Use KVO to watch for changes.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_set_better_path_available_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_set_better_path_available_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/hasbetterpath
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_set_better_path_available_handler` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::has_better_path(self : NWUDPSession) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -58372,10 +58139,9 @@ pub fn NWUDPSession::has_better_path(self : NWUDPSession) -> Bool {
 ///|
 /// The current evaluated path for the resolvedEndpoint. Use KVO to watch for changes.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_copy_current_path` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_copy_current_path` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/currentpath
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_copy_current_path` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::current_path(self : NWUDPSession) -> NWPath? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -58394,10 +58160,9 @@ pub fn NWUDPSession::current_path(self : NWUDPSession) -> NWPath? {
 ///    with the current resolvedEndpoint, and the caller has determined that it is unusable. If
 ///    there are no other resolved endpoints, the session will move to the failed state.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_cancel_current_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_cancel_current_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/trynextresolvedendpoint()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_cancel_current_endpoint` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::try_next_resolved_endpoint(self : NWUDPSession) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -58411,10 +58176,9 @@ pub fn NWUDPSession::try_next_resolved_endpoint(self : NWUDPSession) -> Unit {
 ///    value is not guaranteed to be the maximum datagram length for end-to-end communication
 ///    across the network. Use KVO to watch for changes.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_get_maximum_datagram_size` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_get_maximum_datagram_size` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/maximumdatagramlength
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_get_maximum_datagram_size` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::maximum_datagram_length(self : NWUDPSession) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -58430,10 +58194,9 @@ pub fn NWUDPSession::maximum_datagram_length(self : NWUDPSession) -> UInt64 {
 /// - `handler`: A handler called when datagrams have been read, or when an error has occurred.
 /// - `maxDatagrams`: The maximum number of datagrams to send to the handler.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/setreadhandler(_:maxdatagrams:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_receive` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::set_read_handler(
   self : NWUDPSession,
   handler : (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit,
@@ -58475,10 +58238,9 @@ pub fn NWUDPSession::set_read_handler_raw(
 /// - `datagramArray`: An NSArray of NSData objects, containing the ordered list datagrams to write.
 /// - `completionHandler`: A handler called when the write request has either succeeded or failed.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/writemultipledatagrams(_:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::write_multiple_datagrams(
   self : NWUDPSession,
   datagram_array : @Foundation.NSArrayOf[@Foundation.NSData],
@@ -58518,10 +58280,9 @@ pub fn NWUDPSession::write_multiple_datagrams_raw(
 /// - `datagram`: An NSData containing the datagram to write.
 /// - `completionHandler`: A handler called when the write request has either succeeded or failed.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/writedatagram(_:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::write_datagram(
   self : NWUDPSession,
   datagram : @Foundation.NSData,
@@ -58556,10 +58317,9 @@ pub fn NWUDPSession::write_datagram_raw(
 /// Move into the NWUDPSessionStateCancelled state. The connection will be terminated,
 ///    and all handlers will be cancelled.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_cancel` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_cancel` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/cancel()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_cancel` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::cancel(self : NWUDPSession) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -58568,10 +58328,9 @@ pub fn NWUDPSession::cancel(self : NWUDPSession) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NWUDPSession"),
@@ -58580,10 +58339,9 @@ pub fn NWUDPSession::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NWUDPSession"),
@@ -58592,10 +58350,9 @@ pub fn NWUDPSession::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::init(self : NWUDPSession) -> NWUDPSession {
   NWUDPSession::from_object(
     @Objc2Runtime.nonnull_result(
@@ -58610,10 +58367,9 @@ pub fn NWUDPSession::init(self : NWUDPSession) -> NWUDPSession {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::new() -> NWUDPSession {
   NWUDPSession::from_object(
     @Objc2Runtime.nonnull_result(
@@ -58628,10 +58384,9 @@ pub fn NWUDPSession::new() -> NWUDPSession {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::alloc() -> NWUDPSession {
   NWUDPSession::from_object(
     @Objc2Runtime.nonnull_result(
@@ -58646,10 +58401,9 @@ pub fn NWUDPSession::alloc() -> NWUDPSession {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWUDPSession"),
@@ -58659,10 +58413,9 @@ pub fn NWUDPSession::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -58674,10 +58427,9 @@ pub fn NWUDPSession::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -58694,10 +58446,9 @@ pub fn NWUDPSession::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NWUDPSession"),
@@ -58707,10 +58458,9 @@ pub fn NWUDPSession::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWUDPSession"),
@@ -58720,10 +58470,9 @@ pub fn NWUDPSession::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWUDPSession"),
@@ -58733,10 +58482,9 @@ pub fn NWUDPSession::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NWUDPSession"),
@@ -58745,10 +58493,9 @@ pub fn NWUDPSession::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWUDPSession"),
@@ -58757,10 +58504,9 @@ pub fn NWUDPSession::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWUDPSession"),
@@ -58769,10 +58515,9 @@ pub fn NWUDPSession::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -58786,10 +58531,9 @@ pub fn NWUDPSession::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -58803,10 +58547,9 @@ pub fn NWUDPSession::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NWUDPSession"),
@@ -58815,10 +58558,9 @@ pub fn NWUDPSession::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NWUDPSession"),
@@ -58828,10 +58570,9 @@ pub fn NWUDPSession::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -58855,10 +58596,9 @@ pub fn NWUDPSession::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -58870,10 +58610,9 @@ pub fn NWUDPSession::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWUDPSession"),
@@ -58882,10 +58621,9 @@ pub fn NWUDPSession::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWUDPSession"),
@@ -58894,10 +58632,9 @@ pub fn NWUDPSession::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn[S : @Foundation.ToNSString] NWUDPSession::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -58917,10 +58654,9 @@ pub fn[S : @Foundation.ToNSString] NWUDPSession::key_paths_for_values_affecting_
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn[S : @Foundation.ToNSString] NWUDPSession::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -58933,10 +58669,9 @@ pub fn[S : @Foundation.ToNSString] NWUDPSession::automatically_notifies_observer
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn[S : @Foundation.ToNSString] NWUDPSession::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -58954,10 +58689,9 @@ pub fn[S : @Foundation.ToNSString] NWUDPSession::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -58975,10 +58709,9 @@ pub fn NWUDPSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArray
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_t` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWUDPSession"),
@@ -58994,10 +58727,9 @@ pub fn NWUDPSession::class_for_keyed_unarchiver() -> Class {
 /// - `datagramArray`: An NSArray of NSData objects, containing the ordered list datagrams to write.
 /// - `completionHandler`: A handler called when the write request has either succeeded or failed.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/writemultipledatagrams(_:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub async fn NWUDPSession::write_multiple_datagrams_async(
   self : NWUDPSession,
   datagram_array : @Foundation.NSArrayOf[@Foundation.NSData],
@@ -59020,10 +58752,9 @@ pub async fn NWUDPSession::write_multiple_datagrams_async(
 /// - `datagram`: An NSData containing the datagram to write.
 /// - `completionHandler`: A handler called when the write request has either succeeded or failed.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwudpsession/writedatagram(_:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_send` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub async fn NWUDPSession::write_datagram_async(
   self : NWUDPSession,
   datagram : @Foundation.NSData,
@@ -59038,7 +58769,6 @@ pub async fn NWUDPSession::write_datagram_async(
 
 ///|
 /// `NWUDPSession::alloc()` then `NWUDPSession::init_with_upgrade_for_session`.
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `nw_connection_create` in Network framework instead, see deprecation notice in <NetworkExtension/NWUDPSession.h>.")
 pub fn NWUDPSession::new_with_upgrade_for_session(
   session : NWUDPSession,
 ) -> NWUDPSession {
@@ -59049,10 +58779,9 @@ pub fn NWUDPSession::new_with_upgrade_for_session(
 /// The session ID for the associated connection, used for TLS session resumption.
 ///    This property is optional when using TLS.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_tls_resumption_enabled` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_set_tls_resumption_enabled` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtlsparameters/tlssessionid
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_tls_resumption_enabled` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::tls_session_id(
   self : NWTLSParameters,
 ) -> @Foundation.NSData? {
@@ -59071,8 +58800,7 @@ pub fn NWTLSParameters::tls_session_id(
 /// The session ID for the associated connection, used for TLS session resumption.
 ///    This property is optional when using TLS.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_tls_resumption_enabled` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_tls_resumption_enabled` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_set_tls_resumption_enabled` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 pub fn NWTLSParameters::set_tls_session_id(
   self : NWTLSParameters,
   value : @Foundation.NSData?,
@@ -59093,10 +58821,9 @@ pub fn NWTLSParameters::set_tls_session_id(
 /// The set of allowed cipher suites, as defined in <Security/CipherSuite.h>.
 ///    If set to nil, the default cipher suites will be used.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_append_tls_ciphersuite` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_append_tls_ciphersuite` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtlsparameters/sslciphersuites
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_append_tls_ciphersuite` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::ssl_cipher_suites(
   self : NWTLSParameters,
 ) -> @Foundation.NSSetOf[@Foundation.NSNumber]? {
@@ -59116,8 +58843,7 @@ pub fn NWTLSParameters::ssl_cipher_suites(
 /// The set of allowed cipher suites, as defined in <Security/CipherSuite.h>.
 ///    If set to nil, the default cipher suites will be used.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_append_tls_ciphersuite` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_append_tls_ciphersuite` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_append_tls_ciphersuite` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 pub fn NWTLSParameters::set_ssl_cipher_suites(
   self : NWTLSParameters,
   value : @Foundation.NSSetOf[@Foundation.NSNumber]?,
@@ -59139,10 +58865,9 @@ pub fn NWTLSParameters::set_ssl_cipher_suites(
 /// The minimum allowed SSLProtocol value. as defined in <Security/SecureTransport.h>.
 ///    If set, the SSL handshake will not accept any protocol version older than the minimum.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_min_tls_protocol_version` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_set_min_tls_protocol_version` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtlsparameters/minimumsslprotocolversion
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_min_tls_protocol_version` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::minimum_ssl_protocol_version(
   self : NWTLSParameters,
 ) -> UInt64 {
@@ -59156,10 +58881,9 @@ pub fn NWTLSParameters::minimum_ssl_protocol_version(
 /// The minimum allowed SSLProtocol value. as defined in <Security/SecureTransport.h>.
 ///    If set, the SSL handshake will not accept any protocol version older than the minimum.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_min_tls_protocol_version` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_set_min_tls_protocol_version` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtlsparameters/minimumsslprotocolversion
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_min_tls_protocol_version` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::set_minimum_ssl_protocol_version(
   self : NWTLSParameters,
   value : UInt64,
@@ -59177,10 +58901,9 @@ pub fn NWTLSParameters::set_minimum_ssl_protocol_version(
 ///    This property should be used with caution, since it may limit the use of preferred
 ///    SSL protocols.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_max_tls_protocol_version` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_set_max_tls_protocol_version` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtlsparameters/maximumsslprotocolversion
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_max_tls_protocol_version` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::maximum_ssl_protocol_version(
   self : NWTLSParameters,
 ) -> UInt64 {
@@ -59196,10 +58919,9 @@ pub fn NWTLSParameters::maximum_ssl_protocol_version(
 ///    This property should be used with caution, since it may limit the use of preferred
 ///    SSL protocols.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_max_tls_protocol_version` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_set_max_tls_protocol_version` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/networkextension/nwtlsparameters/maximumsslprotocolversion
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_set_max_tls_protocol_version` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::set_maximum_ssl_protocol_version(
   self : NWTLSParameters,
   value : UInt64,
@@ -59212,10 +58934,9 @@ pub fn NWTLSParameters::set_maximum_ssl_protocol_version(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NWTLSParameters"),
@@ -59224,10 +58945,9 @@ pub fn NWTLSParameters::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NWTLSParameters"),
@@ -59236,10 +58956,9 @@ pub fn NWTLSParameters::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::init(self : NWTLSParameters) -> NWTLSParameters {
   NWTLSParameters::from_object(
     @Objc2Runtime.nonnull_result(
@@ -59254,10 +58973,9 @@ pub fn NWTLSParameters::init(self : NWTLSParameters) -> NWTLSParameters {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::new() -> NWTLSParameters {
   NWTLSParameters::from_object(
     @Objc2Runtime.nonnull_result(
@@ -59272,10 +58990,9 @@ pub fn NWTLSParameters::new() -> NWTLSParameters {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::alloc() -> NWTLSParameters {
   NWTLSParameters::from_object(
     @Objc2Runtime.nonnull_result(
@@ -59290,10 +59007,9 @@ pub fn NWTLSParameters::alloc() -> NWTLSParameters {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWTLSParameters"),
@@ -59303,10 +59019,9 @@ pub fn NWTLSParameters::instances_respond_to_selector(a_selector : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -59318,10 +59033,9 @@ pub fn NWTLSParameters::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -59338,10 +59052,9 @@ pub fn NWTLSParameters::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NWTLSParameters"),
@@ -59351,10 +59064,9 @@ pub fn NWTLSParameters::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWTLSParameters"),
@@ -59364,10 +59076,9 @@ pub fn NWTLSParameters::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NWTLSParameters"),
@@ -59377,10 +59088,9 @@ pub fn NWTLSParameters::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NWTLSParameters"),
@@ -59389,10 +59099,9 @@ pub fn NWTLSParameters::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWTLSParameters"),
@@ -59401,10 +59110,9 @@ pub fn NWTLSParameters::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWTLSParameters"),
@@ -59413,10 +59121,9 @@ pub fn NWTLSParameters::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -59430,10 +59137,9 @@ pub fn NWTLSParameters::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -59447,10 +59153,9 @@ pub fn NWTLSParameters::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NWTLSParameters"),
@@ -59459,10 +59164,9 @@ pub fn NWTLSParameters::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NWTLSParameters"),
@@ -59472,10 +59176,9 @@ pub fn NWTLSParameters::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -59499,10 +59202,9 @@ pub fn NWTLSParameters::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -59514,10 +59216,9 @@ pub fn NWTLSParameters::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWTLSParameters"),
@@ -59526,10 +59227,9 @@ pub fn NWTLSParameters::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NWTLSParameters"),
@@ -59538,10 +59238,9 @@ pub fn NWTLSParameters::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn[S : @Foundation.ToNSString] NWTLSParameters::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -59561,10 +59260,9 @@ pub fn[S : @Foundation.ToNSString] NWTLSParameters::key_paths_for_values_affecti
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn[S : @Foundation.ToNSString] NWTLSParameters::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -59577,10 +59275,9 @@ pub fn[S : @Foundation.ToNSString] NWTLSParameters::automatically_notifies_obser
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn[S : @Foundation.ToNSString] NWTLSParameters::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -59598,10 +59295,9 @@ pub fn[S : @Foundation.ToNSString] NWTLSParameters::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -59619,10 +59315,9 @@ pub fn NWTLSParameters::class_fallbacks_for_keyed_archiver() -> @Foundation.NSAr
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use `sec_protocol_options_t` in Security framework instead, see deprecation notice in <NetworkExtension/NWTLSParameters.h>.")
 pub fn NWTLSParameters::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NWTLSParameters"),

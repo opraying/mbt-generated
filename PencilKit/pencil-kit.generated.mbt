@@ -3007,10 +3007,9 @@ pub impl @Foundation.IsNSObject for PKResponderState with fn as_nsobject(self) {
 /// Parameters:
 /// - `toolPicker`: The tool picker that changed.
 ///
-/// Deprecated (SDK): iOS 18.0, visionOS 2.0. Use toolPickerSelectedToolItemDidChange instead.
+/// Deprecated in iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use toolPickerSelectedToolItemDidChange instead.
 ///
 /// Docs: https://developer.apple.com/documentation/pencilkit/pktoolpickerobserver/toolpickerselectedtooldidchange(_:)
-#deprecated("Apple SDK: iOS 18.0, visionOS 2.0. Use toolPickerSelectedToolItemDidChange instead.")
 pub fn PKToolPickerObserver::tool_picker_selected_tool_did_change(
   self : PKToolPickerObserver,
   tool_picker : PKToolPicker,
@@ -12596,10 +12595,9 @@ pub fn PKToolPicker::set_delegate(
 ///|
 /// The currently selected tool.
 ///
-/// Deprecated (SDK): iOS 18.0, visionOS 2.0. Use selectedToolItem instead.
+/// Deprecated in iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use selectedToolItem instead.
 ///
 /// Docs: https://developer.apple.com/documentation/pencilkit/pktoolpicker/selectedtool-93ikc
-#deprecated("Apple SDK: iOS 18.0, visionOS 2.0. Use selectedToolItem instead.")
 pub fn PKToolPicker::selected_tool(self : PKToolPicker) -> PKTool {
   PKTool::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12616,10 +12614,9 @@ pub fn PKToolPicker::selected_tool(self : PKToolPicker) -> PKTool {
 ///|
 /// The currently selected tool.
 ///
-/// Deprecated (SDK): iOS 18.0, visionOS 2.0. Use selectedToolItem instead.
+/// Deprecated in iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use selectedToolItem instead.
 ///
 /// Docs: https://developer.apple.com/documentation/pencilkit/pktoolpicker/selectedtool-93ikc
-#deprecated("Apple SDK: iOS 18.0, visionOS 2.0. Use selectedToolItem instead.")
 pub fn PKToolPicker::set_selected_tool(
   self : PKToolPicker,
   value : PKTool,

@@ -7146,10 +7146,9 @@ pub fn MPSGraphCompilationDescriptor::disable_type_inference(
 ///
 /// Since: macOS 26.4, iOS 26.4, tvOS 26.4, watchOS 26.4, visionOS 26.4 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshadersgraph/mpsgraphcompilationdescriptor/convertlayouttonhwc()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0.")
 pub fn MPSGraphCompilationDescriptor::convert_layout_to_nhwc(
   self : MPSGraphCompilationDescriptor,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -9751,10 +9750,9 @@ pub fn MPSGraph::reciprocal_square_root_with_tensor(
 ///   - name: An optional string which serves as an identifier for the operation.
 /// - Returns: A valid `MPSGraphTensor` object containing the elementwise result of the applied operation.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshadersgraph/mpsgraph/reversesquareroot(with:name:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn MPSGraph::reverse_square_root_with_tensor(
   self : MPSGraph,
   tensor : MPSGraphTensor,

@@ -3923,7 +3923,7 @@ pub extend INUnsendMessagesIntentHandling with IsINUnsendMessagesIntentHandling:
 ///
 /// The minimum requirement for an implementing class is that it should be able to handle the intent. The resolution and confirmation methods are optional. The handling method is always called last, after resolving and confirming the intent.
 ///
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INAddTasksIntentHandling(Object)
 
 ///|
@@ -4144,7 +4144,7 @@ pub extend INAppendToNoteIntentHandling with IsINAppendToNoteIntentHandling::{
 ///
 /// The minimum requirement for an implementing class is that it should be able to handle the intent. The resolution and confirmation methods are optional. The handling method is always called last, after resolving and confirming the intent.
 ///
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INCreateNoteIntentHandling(Object)
 
 ///|
@@ -4474,7 +4474,7 @@ pub extend INDeleteTasksIntentHandling with IsINDeleteTasksIntentHandling::{
 ///
 /// The minimum requirement for an implementing class is that it should be able to handle the intent. The resolution and confirmation methods are optional. The handling method is always called last, after resolving and confirming the intent.
 ///
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INSearchForNotebookItemsIntentHandling(Object)
 
 ///|
@@ -4597,7 +4597,7 @@ pub extend INSearchForNotebookItemsIntentHandling with IsINSearchForNotebookItem
 ///
 /// The minimum requirement for an implementing class is that it should be able to handle the intent. The resolution and confirmation methods are optional. The handling method is always called last, after resolving and confirming the intent.
 ///
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INSetTaskAttributeIntentHandling(Object)
 
 ///|
@@ -4709,7 +4709,7 @@ pub extend INSetTaskAttributeIntentHandling with IsINSetTaskAttributeIntentHandl
 ///
 /// The minimum requirement for an implementing class is that it should be able to handle the intent. The resolution and confirmation methods are optional. The handling method is always called last, after resolving and confirming the intent.
 ///
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INSnoozeTasksIntentHandling(Object)
 
 ///|
@@ -11890,7 +11890,7 @@ pub impl @Foundation.IsNSObject for INUnsendMessagesIntent with fn as_nsobject(
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INAddTasksIntent(Object)
 
 ///|
@@ -12140,7 +12140,7 @@ pub impl @Foundation.IsNSObject for INAppendToNoteIntent with fn as_nsobject(
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INCreateNoteIntent(Object)
 
 ///|
@@ -12526,7 +12526,7 @@ pub impl @Foundation.IsNSObject for INDeleteTasksIntent with fn as_nsobject(
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INSearchForNotebookItemsIntent(Object)
 
 ///|
@@ -12667,7 +12667,7 @@ pub impl @Foundation.IsNSObject for INSearchForNotebookItemsIntent with fn as_ns
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INSetTaskAttributeIntent(Object)
 
 ///|
@@ -12805,7 +12805,7 @@ pub impl @Foundation.IsNSObject for INSetTaskAttributeIntent with fn as_nsobject
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INSnoozeTasksIntent(Object)
 
 ///|
@@ -20072,7 +20072,7 @@ pub impl @Foundation.IsNSObject for INUnsendMessagesIntentResponse with fn as_ns
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INAddTasksIntentResponse(Object)
 
 ///|
@@ -20355,7 +20355,7 @@ pub impl @Foundation.IsNSObject for INAppendToNoteIntentResponse with fn as_nsob
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INCreateNoteIntentResponse(Object)
 
 ///|
@@ -20778,7 +20778,7 @@ pub impl @Foundation.IsNSObject for INDeleteTasksIntentResponse with fn as_nsobj
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INSearchForNotebookItemsIntentResponse(Object)
 
 ///|
@@ -20929,7 +20929,7 @@ pub impl @Foundation.IsNSObject for INSearchForNotebookItemsIntentResponse with 
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INSetTaskAttributeIntentResponse(Object)
 
 ///|
@@ -21072,7 +21072,7 @@ pub impl @Foundation.IsNSObject for INSetTaskAttributeIntentResponse with fn as_
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INSnoozeTasksIntentResponse(Object)
 
 ///|
@@ -24070,7 +24070,7 @@ pub impl @Foundation.IsNSObject for INAddMediaMediaItemResolutionResult with fn 
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INTaskListResolutionResult(Object)
 
 ///|
@@ -24203,7 +24203,7 @@ pub impl @Foundation.IsNSObject for INTaskListResolutionResult with fn as_nsobje
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub struct INAddTasksTargetTaskListResolutionResult(Object)
 
 ///|
@@ -24507,7 +24507,7 @@ pub impl @Foundation.IsNSObject for INTemporalEventTriggerResolutionResult with 
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub struct INAddTasksTemporalEventTriggerResolutionResult(Object)
 
 ///|
@@ -27843,7 +27843,7 @@ pub impl @Foundation.IsNSObject for INCurrencyAmountResolutionResult with fn as_
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INDateSearchTypeResolutionResult(Object)
 
 ///|
@@ -28134,7 +28134,7 @@ pub impl @Foundation.IsNSObject for INDeleteTasksTaskListResolutionResult with f
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INTaskResolutionResult(Object)
 
 ///|
@@ -28755,7 +28755,7 @@ pub impl @Foundation.IsNSObject for INFocusStatus with fn as_nsobject(self) {
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INLocationSearchTypeResolutionResult(Object)
 
 ///|
@@ -29769,7 +29769,7 @@ pub impl @Foundation.IsNSObject for INMessageReaction with fn as_nsobject(self) 
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INNote(Object)
 
 ///|
@@ -29871,7 +29871,7 @@ pub impl @Foundation.IsNSObject for INNote with fn as_nsobject(self) {
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INNoteContentResolutionResult(Object)
 
 ///|
@@ -30145,7 +30145,7 @@ pub impl @Foundation.IsNSObject for INNoteContentTypeResolutionResult with fn as
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INNoteResolutionResult(Object)
 
 ///|
@@ -30276,7 +30276,7 @@ pub impl @Foundation.IsNSObject for INNoteResolutionResult with fn as_nsobject(
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INNotebookItemTypeResolutionResult(Object)
 
 ///|
@@ -33961,7 +33961,7 @@ pub impl @Foundation.IsNSObject for INSendPaymentPayeeResolutionResult with fn a
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub struct INSetTaskAttributeTemporalEventTriggerResolutionResult(Object)
 
 ///|
@@ -34132,7 +34132,7 @@ pub impl @Foundation.IsNSObject for INSetTaskAttributeTemporalEventTriggerResolu
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub struct INSnoozeTasksTaskResolutionResult(Object)
 
 ///|
@@ -35129,7 +35129,7 @@ pub impl @Foundation.IsNSObject for INSticker with fn as_nsobject(self) {
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INTask(Object)
 
 ///|
@@ -35231,7 +35231,7 @@ pub impl @Foundation.IsNSObject for INTask with fn as_nsobject(self) {
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INTaskList(Object)
 
 ///|
@@ -35335,7 +35335,7 @@ pub impl @Foundation.IsNSObject for INTaskList with fn as_nsobject(self) {
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INTaskPriorityResolutionResult(Object)
 
 ///|
@@ -35471,7 +35471,7 @@ pub impl @Foundation.IsNSObject for INTaskPriorityResolutionResult with fn as_ns
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INTaskStatusResolutionResult(Object)
 
 ///|
@@ -35730,7 +35730,7 @@ pub impl @Foundation.IsNSObject for INTemporalEventTrigger with fn as_nsobject(
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub struct INTemporalEventTriggerTypeOptionsResolutionResult(Object)
 
 ///|
@@ -46109,7 +46109,7 @@ pub impl @Foundation.IsNSObject for INMediaUserContext with fn as_nsobject(self)
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INNoteContent(Object)
 
 ///|
@@ -46215,7 +46215,7 @@ pub impl @Foundation.IsNSObject for INNoteContent with fn as_nsobject(self) {
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INTextNoteContent(Object)
 
 ///|
@@ -46337,7 +46337,7 @@ pub impl @Foundation.IsNSObject for INTextNoteContent with fn as_nsobject(self) 
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub struct INImageNoteContent(Object)
 
 ///|
@@ -63280,8 +63280,7 @@ pub fn INUnsendMessagesIntentHandling::on_confirm_unsend_messages(
 ///
 /// INAddTasksIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentHandling::handle_add_tasks(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63323,8 +63322,7 @@ pub fn INAddTasksIntentHandling::handle_add_tasks_raw(
 ///
 /// INAddTasksIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentHandling::confirm_add_tasks(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63366,8 +63364,7 @@ pub fn INAddTasksIntentHandling::confirm_add_tasks_raw(
 ///
 /// INIntentResolutionResult
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentHandling::resolve_target_task_list_for_add_tasks(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63401,7 +63398,7 @@ pub fn INAddTasksIntentHandling::resolve_target_task_list_for_add_tasks_raw(
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentHandling::resolve_target_task_list_for_add_tasks_completion(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63435,8 +63432,7 @@ pub fn INAddTasksIntentHandling::resolve_target_task_list_for_add_tasks_completi
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentHandling::resolve_task_titles_for_add_tasks(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63468,8 +63464,7 @@ pub fn INAddTasksIntentHandling::resolve_task_titles_for_add_tasks_raw(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentHandling::resolve_spatial_event_trigger_for_add_tasks(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63505,8 +63500,7 @@ pub fn INAddTasksIntentHandling::resolve_spatial_event_trigger_for_add_tasks_raw
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentHandling::resolve_temporal_event_trigger_for_add_tasks(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63542,7 +63536,7 @@ pub fn INAddTasksIntentHandling::resolve_temporal_event_trigger_for_add_tasks_ra
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentHandling::resolve_temporal_event_trigger_for_add_tasks_completion(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63580,7 +63574,7 @@ pub fn INAddTasksIntentHandling::resolve_temporal_event_trigger_for_add_tasks_co
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentHandling::resolve_priority_for_add_tasks(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63622,8 +63616,7 @@ pub fn INAddTasksIntentHandling::resolve_priority_for_add_tasks_raw(
 ///
 /// INAddTasksIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INAddTasksIntentHandling::handle_add_tasks_async(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63652,8 +63645,7 @@ pub async fn INAddTasksIntentHandling::handle_add_tasks_async(
 ///
 /// INAddTasksIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INAddTasksIntentHandling::confirm_add_tasks_async(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63682,8 +63674,7 @@ pub async fn INAddTasksIntentHandling::confirm_add_tasks_async(
 ///
 /// INIntentResolutionResult
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INAddTasksIntentHandling::resolve_target_task_list_for_add_tasks_async(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63702,7 +63693,7 @@ pub async fn INAddTasksIntentHandling::resolve_target_task_list_for_add_tasks_as
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INAddTasksIntentHandling::resolve_target_task_list_for_add_tasks_completion_async(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63721,8 +63712,7 @@ pub async fn INAddTasksIntentHandling::resolve_target_task_list_for_add_tasks_co
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INAddTasksIntentHandling::resolve_task_titles_for_add_tasks_async(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63741,8 +63731,7 @@ pub async fn INAddTasksIntentHandling::resolve_task_titles_for_add_tasks_async(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INAddTasksIntentHandling::resolve_spatial_event_trigger_for_add_tasks_async(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63761,8 +63750,7 @@ pub async fn INAddTasksIntentHandling::resolve_spatial_event_trigger_for_add_tas
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INAddTasksIntentHandling::resolve_temporal_event_trigger_for_add_tasks_async(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63781,7 +63769,7 @@ pub async fn INAddTasksIntentHandling::resolve_temporal_event_trigger_for_add_ta
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INAddTasksIntentHandling::resolve_temporal_event_trigger_for_add_tasks_completion_async(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -63801,7 +63789,7 @@ pub async fn INAddTasksIntentHandling::resolve_temporal_event_trigger_for_add_ta
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INAddTasksIntentHandling::resolve_priority_for_add_tasks_async(
   self : INAddTasksIntentHandling,
   intent : INAddTasksIntent,
@@ -64543,8 +64531,7 @@ pub fn INAppendToNoteIntentHandling::on_resolve_content_for_append_to_note(
 ///
 /// INCreateNoteIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntentHandling::handle_create_note(
   self : INCreateNoteIntentHandling,
   intent : INCreateNoteIntent,
@@ -64586,8 +64573,7 @@ pub fn INCreateNoteIntentHandling::handle_create_note_raw(
 ///
 /// INCreateNoteIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntentHandling::confirm_create_note(
   self : INCreateNoteIntentHandling,
   intent : INCreateNoteIntent,
@@ -64629,8 +64615,7 @@ pub fn INCreateNoteIntentHandling::confirm_create_note_raw(
 ///
 /// INIntentResolutionResult
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntentHandling::resolve_title_for_create_note(
   self : INCreateNoteIntentHandling,
   intent : INCreateNoteIntent,
@@ -64664,8 +64649,7 @@ pub fn INCreateNoteIntentHandling::resolve_title_for_create_note_raw(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntentHandling::resolve_content_for_create_note(
   self : INCreateNoteIntentHandling,
   intent : INCreateNoteIntent,
@@ -64697,8 +64681,7 @@ pub fn INCreateNoteIntentHandling::resolve_content_for_create_note_raw(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntentHandling::resolve_group_name_for_create_note(
   self : INCreateNoteIntentHandling,
   intent : INCreateNoteIntent,
@@ -64742,8 +64725,7 @@ pub fn INCreateNoteIntentHandling::resolve_group_name_for_create_note_raw(
 ///
 /// INCreateNoteIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INCreateNoteIntentHandling::handle_create_note_async(
   self : INCreateNoteIntentHandling,
   intent : INCreateNoteIntent,
@@ -64772,8 +64754,7 @@ pub async fn INCreateNoteIntentHandling::handle_create_note_async(
 ///
 /// INCreateNoteIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INCreateNoteIntentHandling::confirm_create_note_async(
   self : INCreateNoteIntentHandling,
   intent : INCreateNoteIntent,
@@ -64802,8 +64783,7 @@ pub async fn INCreateNoteIntentHandling::confirm_create_note_async(
 ///
 /// INIntentResolutionResult
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INCreateNoteIntentHandling::resolve_title_for_create_note_async(
   self : INCreateNoteIntentHandling,
   intent : INCreateNoteIntent,
@@ -64822,8 +64802,7 @@ pub async fn INCreateNoteIntentHandling::resolve_title_for_create_note_async(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INCreateNoteIntentHandling::resolve_content_for_create_note_async(
   self : INCreateNoteIntentHandling,
   intent : INCreateNoteIntent,
@@ -64842,8 +64821,7 @@ pub async fn INCreateNoteIntentHandling::resolve_content_for_create_note_async(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INCreateNoteIntentHandling::resolve_group_name_for_create_note_async(
   self : INCreateNoteIntentHandling,
   intent : INCreateNoteIntent,
@@ -65968,8 +65946,7 @@ pub fn INDeleteTasksIntentHandling::on_resolve_tasks_for_delete_tasks(
 ///
 /// INSearchForNotebookItemsIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentHandling::handle_search_for_notebook_items(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66013,8 +65990,7 @@ pub fn INSearchForNotebookItemsIntentHandling::handle_search_for_notebook_items_
 ///
 /// INSearchForNotebookItemsIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentHandling::confirm_search_for_notebook_items(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66058,8 +66034,7 @@ pub fn INSearchForNotebookItemsIntentHandling::confirm_search_for_notebook_items
 ///
 /// INIntentResolutionResult
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentHandling::resolve_title_for_search_for_notebook_items(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66095,8 +66070,7 @@ pub fn INSearchForNotebookItemsIntentHandling::resolve_title_for_search_for_note
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentHandling::resolve_content_for_search_for_notebook_items(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66130,8 +66104,7 @@ pub fn INSearchForNotebookItemsIntentHandling::resolve_content_for_search_for_no
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentHandling::resolve_item_type_for_search_for_notebook_items(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66167,8 +66140,7 @@ pub fn INSearchForNotebookItemsIntentHandling::resolve_item_type_for_search_for_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentHandling::resolve_status_for_search_for_notebook_items(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66202,8 +66174,7 @@ pub fn INSearchForNotebookItemsIntentHandling::resolve_status_for_search_for_not
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentHandling::resolve_location_for_search_for_notebook_items(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66237,8 +66208,7 @@ pub fn INSearchForNotebookItemsIntentHandling::resolve_location_for_search_for_n
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentHandling::resolve_location_search_type_for_search_for_notebook_items(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66274,8 +66244,7 @@ pub fn INSearchForNotebookItemsIntentHandling::resolve_location_search_type_for_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentHandling::resolve_date_time_for_search_for_notebook_items(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66311,8 +66280,7 @@ pub fn INSearchForNotebookItemsIntentHandling::resolve_date_time_for_search_for_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentHandling::resolve_date_search_type_for_search_for_notebook_items(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66348,7 +66316,7 @@ pub fn INSearchForNotebookItemsIntentHandling::resolve_date_search_type_for_sear
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentHandling::resolve_temporal_event_trigger_types_for_search_for_notebook_items(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66386,7 +66354,7 @@ pub fn INSearchForNotebookItemsIntentHandling::resolve_temporal_event_trigger_ty
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentHandling::resolve_task_priority_for_search_for_notebook_items(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66430,8 +66398,7 @@ pub fn INSearchForNotebookItemsIntentHandling::resolve_task_priority_for_search_
 ///
 /// INSearchForNotebookItemsIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSearchForNotebookItemsIntentHandling::handle_search_for_notebook_items_async(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66460,8 +66427,7 @@ pub async fn INSearchForNotebookItemsIntentHandling::handle_search_for_notebook_
 ///
 /// INSearchForNotebookItemsIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSearchForNotebookItemsIntentHandling::confirm_search_for_notebook_items_async(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66490,8 +66456,7 @@ pub async fn INSearchForNotebookItemsIntentHandling::confirm_search_for_notebook
 ///
 /// INIntentResolutionResult
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_title_for_search_for_notebook_items_async(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66510,8 +66475,7 @@ pub async fn INSearchForNotebookItemsIntentHandling::resolve_title_for_search_fo
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_content_for_search_for_notebook_items_async(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66530,8 +66494,7 @@ pub async fn INSearchForNotebookItemsIntentHandling::resolve_content_for_search_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_item_type_for_search_for_notebook_items_async(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66550,8 +66513,7 @@ pub async fn INSearchForNotebookItemsIntentHandling::resolve_item_type_for_searc
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_status_for_search_for_notebook_items_async(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66570,8 +66532,7 @@ pub async fn INSearchForNotebookItemsIntentHandling::resolve_status_for_search_f
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_location_for_search_for_notebook_items_async(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66590,8 +66551,7 @@ pub async fn INSearchForNotebookItemsIntentHandling::resolve_location_for_search
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_location_search_type_for_search_for_notebook_items_async(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66610,8 +66570,7 @@ pub async fn INSearchForNotebookItemsIntentHandling::resolve_location_search_typ
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_date_time_for_search_for_notebook_items_async(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66630,8 +66589,7 @@ pub async fn INSearchForNotebookItemsIntentHandling::resolve_date_time_for_searc
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_date_search_type_for_search_for_notebook_items_async(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66650,7 +66608,7 @@ pub async fn INSearchForNotebookItemsIntentHandling::resolve_date_search_type_fo
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_temporal_event_trigger_types_for_search_for_notebook_items_async(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -66670,7 +66628,7 @@ pub async fn INSearchForNotebookItemsIntentHandling::resolve_temporal_event_trig
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_task_priority_for_search_for_notebook_items_async(
   self : INSearchForNotebookItemsIntentHandling,
   intent : INSearchForNotebookItemsIntent,
@@ -67103,8 +67061,7 @@ pub fn INSearchForNotebookItemsIntentHandling::on_resolve_task_priority_for_sear
 ///
 /// INSetTaskAttributeIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntentHandling::handle_set_task_attribute(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67148,8 +67105,7 @@ pub fn INSetTaskAttributeIntentHandling::handle_set_task_attribute_raw(
 ///
 /// INSetTaskAttributeIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntentHandling::confirm_set_task_attribute(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67193,8 +67149,7 @@ pub fn INSetTaskAttributeIntentHandling::confirm_set_task_attribute_raw(
 ///
 /// INIntentResolutionResult
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntentHandling::resolve_target_task_for_set_task_attribute(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67228,7 +67183,7 @@ pub fn INSetTaskAttributeIntentHandling::resolve_target_task_for_set_task_attrib
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntentHandling::resolve_task_title_for_set_task_attribute(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67264,8 +67219,7 @@ pub fn INSetTaskAttributeIntentHandling::resolve_task_title_for_set_task_attribu
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntentHandling::resolve_status_for_set_task_attribute(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67299,7 +67253,7 @@ pub fn INSetTaskAttributeIntentHandling::resolve_status_for_set_task_attribute_r
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntentHandling::resolve_priority_for_set_task_attribute(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67333,8 +67287,7 @@ pub fn INSetTaskAttributeIntentHandling::resolve_priority_for_set_task_attribute
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntentHandling::resolve_spatial_event_trigger_for_set_task_attribute(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67370,8 +67323,7 @@ pub fn INSetTaskAttributeIntentHandling::resolve_spatial_event_trigger_for_set_t
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntentHandling::resolve_temporal_event_trigger_for_set_task_attribute(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67407,7 +67359,7 @@ pub fn INSetTaskAttributeIntentHandling::resolve_temporal_event_trigger_for_set_
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntentHandling::resolve_temporal_event_trigger_for_set_task_attribute_completion(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67455,8 +67407,7 @@ pub fn INSetTaskAttributeIntentHandling::resolve_temporal_event_trigger_for_set_
 ///
 /// INSetTaskAttributeIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSetTaskAttributeIntentHandling::handle_set_task_attribute_async(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67485,8 +67436,7 @@ pub async fn INSetTaskAttributeIntentHandling::handle_set_task_attribute_async(
 ///
 /// INSetTaskAttributeIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSetTaskAttributeIntentHandling::confirm_set_task_attribute_async(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67515,8 +67465,7 @@ pub async fn INSetTaskAttributeIntentHandling::confirm_set_task_attribute_async(
 ///
 /// INIntentResolutionResult
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSetTaskAttributeIntentHandling::resolve_target_task_for_set_task_attribute_async(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67535,7 +67484,7 @@ pub async fn INSetTaskAttributeIntentHandling::resolve_target_task_for_set_task_
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSetTaskAttributeIntentHandling::resolve_task_title_for_set_task_attribute_async(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67554,8 +67503,7 @@ pub async fn INSetTaskAttributeIntentHandling::resolve_task_title_for_set_task_a
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSetTaskAttributeIntentHandling::resolve_status_for_set_task_attribute_async(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67574,7 +67522,7 @@ pub async fn INSetTaskAttributeIntentHandling::resolve_status_for_set_task_attri
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSetTaskAttributeIntentHandling::resolve_priority_for_set_task_attribute_async(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67593,8 +67541,7 @@ pub async fn INSetTaskAttributeIntentHandling::resolve_priority_for_set_task_att
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSetTaskAttributeIntentHandling::resolve_spatial_event_trigger_for_set_task_attribute_async(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67613,8 +67560,7 @@ pub async fn INSetTaskAttributeIntentHandling::resolve_spatial_event_trigger_for
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSetTaskAttributeIntentHandling::resolve_temporal_event_trigger_for_set_task_attribute_async(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67633,7 +67579,7 @@ pub async fn INSetTaskAttributeIntentHandling::resolve_temporal_event_trigger_fo
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSetTaskAttributeIntentHandling::resolve_temporal_event_trigger_for_set_task_attribute_completion_async(
   self : INSetTaskAttributeIntentHandling,
   intent : INSetTaskAttributeIntent,
@@ -67973,8 +67919,7 @@ pub fn INSetTaskAttributeIntentHandling::on_resolve_temporal_event_trigger_for_s
 ///
 /// INSnoozeTasksIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSnoozeTasksIntentHandling::handle_snooze_tasks(
   self : INSnoozeTasksIntentHandling,
   intent : INSnoozeTasksIntent,
@@ -68016,8 +67961,7 @@ pub fn INSnoozeTasksIntentHandling::handle_snooze_tasks_raw(
 ///
 /// INSnoozeTasksIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSnoozeTasksIntentHandling::confirm_snooze_tasks(
   self : INSnoozeTasksIntentHandling,
   intent : INSnoozeTasksIntent,
@@ -68059,8 +68003,7 @@ pub fn INSnoozeTasksIntentHandling::confirm_snooze_tasks_raw(
 ///
 /// INIntentResolutionResult
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSnoozeTasksIntentHandling::resolve_tasks_for_snooze_tasks(
   self : INSnoozeTasksIntentHandling,
   intent : INSnoozeTasksIntent,
@@ -68092,8 +68035,7 @@ pub fn INSnoozeTasksIntentHandling::resolve_tasks_for_snooze_tasks_raw(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSnoozeTasksIntentHandling::resolve_next_trigger_time_for_snooze_tasks(
   self : INSnoozeTasksIntentHandling,
   intent : INSnoozeTasksIntent,
@@ -68139,8 +68081,7 @@ pub fn INSnoozeTasksIntentHandling::resolve_next_trigger_time_for_snooze_tasks_r
 ///
 /// INSnoozeTasksIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSnoozeTasksIntentHandling::handle_snooze_tasks_async(
   self : INSnoozeTasksIntentHandling,
   intent : INSnoozeTasksIntent,
@@ -68169,8 +68110,7 @@ pub async fn INSnoozeTasksIntentHandling::handle_snooze_tasks_async(
 ///
 /// INSnoozeTasksIntentResponse
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSnoozeTasksIntentHandling::confirm_snooze_tasks_async(
   self : INSnoozeTasksIntentHandling,
   intent : INSnoozeTasksIntent,
@@ -68199,8 +68139,7 @@ pub async fn INSnoozeTasksIntentHandling::confirm_snooze_tasks_async(
 ///
 /// INIntentResolutionResult
 ///
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSnoozeTasksIntentHandling::resolve_tasks_for_snooze_tasks_async(
   self : INSnoozeTasksIntentHandling,
   intent : INSnoozeTasksIntent,
@@ -68219,8 +68158,7 @@ pub async fn INSnoozeTasksIntentHandling::resolve_tasks_for_snooze_tasks_async(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentHandling is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub async fn INSnoozeTasksIntentHandling::resolve_next_trigger_time_for_snooze_tasks_async(
   self : INSnoozeTasksIntentHandling,
   intent : INSnoozeTasksIntent,
@@ -81767,8 +81705,8 @@ extern "C" fn instartcallintent_initWithAudioRoute_destinationType_contacts_reco
 ) -> NullableObject = "objc2_INStartCallIntent_initWithAudioRoute_destinationType_contacts_recordTypeForRedialing_callCapability_"
 
 ///|
-/// Deprecated (SDK): iOS 14.0, watchOS 7.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 14.0, watchOS 7.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 14.0, watchOS 7.0, visionOS 1.0. Use -initWithCallRecordFilter:callRecordToCallBack:audioRoute:destinationType:contacts:callCapability: instead.
+#deprecated("Apple SDK: iOS 14.0, watchOS 7.0, visionOS 1.0. Use -initWithCallRecordFilter:callRecordToCallBack:audioRoute:destinationType:contacts:callCapability: instead.")
 pub fn INStartCallIntent::init_with_audio_route(
   self : INStartCallIntent,
   audio_route : INCallAudioRoute,
@@ -96825,7 +96763,7 @@ extern "C" fn inaddtasksintent_initWithTargetTaskList_taskTitles_spatialEventTri
 ) -> NullableObject = "objc2_INAddTasksIntent_initWithTargetTaskList_taskTitles_spatialEventTrigger_temporalEventTrigger_priority_"
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntent::init_with_target_task_list_task_titles(
   self : INAddTasksIntent,
   target_task_list : INTaskList?,
@@ -96873,8 +96811,7 @@ pub fn INAddTasksIntent::init_with_target_task_list_task_titles(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntent::target_task_list(
   self : INAddTasksIntent,
 ) -> INTaskList? {
@@ -96890,8 +96827,7 @@ pub fn INAddTasksIntent::target_task_list(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntent::task_titles(
   self : INAddTasksIntent,
 ) -> @Foundation.NSArrayOf[INSpeakableString]? {
@@ -96908,8 +96844,7 @@ pub fn INAddTasksIntent::task_titles(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntent::spatial_event_trigger(
   self : INAddTasksIntent,
 ) -> INSpatialEventTrigger? {
@@ -96925,8 +96860,7 @@ pub fn INAddTasksIntent::spatial_event_trigger(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntent::temporal_event_trigger(
   self : INAddTasksIntent,
 ) -> INTemporalEventTrigger? {
@@ -96942,7 +96876,7 @@ pub fn INAddTasksIntent::temporal_event_trigger(
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntent::priority(self : INAddTasksIntent) -> INTaskPriority {
   (
     @Objc2Runtime.enum_from_i64(
@@ -97005,8 +96939,7 @@ pub fn INAddTasksIntent::init_with_target_task_list(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntent::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INAddTasksIntent"),
@@ -97015,10 +96948,9 @@ pub fn INAddTasksIntent::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INAddTasksIntent"),
@@ -97027,10 +96959,9 @@ pub fn INAddTasksIntent::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INAddTasksIntent"),
@@ -97039,10 +96970,9 @@ pub fn INAddTasksIntent::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::init(self : INAddTasksIntent) -> INAddTasksIntent {
   INAddTasksIntent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -97057,10 +96987,9 @@ pub fn INAddTasksIntent::init(self : INAddTasksIntent) -> INAddTasksIntent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::new() -> INAddTasksIntent {
   INAddTasksIntent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -97075,10 +97004,9 @@ pub fn INAddTasksIntent::new() -> INAddTasksIntent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::alloc() -> INAddTasksIntent {
   INAddTasksIntent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -97093,10 +97021,9 @@ pub fn INAddTasksIntent::alloc() -> INAddTasksIntent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -97108,10 +97035,9 @@ pub fn INAddTasksIntent::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -97123,10 +97049,9 @@ pub fn INAddTasksIntent::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -97143,10 +97068,9 @@ pub fn INAddTasksIntent::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"INAddTasksIntent"),
@@ -97156,10 +97080,9 @@ pub fn INAddTasksIntent::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INAddTasksIntent"),
@@ -97169,10 +97092,9 @@ pub fn INAddTasksIntent::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INAddTasksIntent"),
@@ -97182,10 +97104,9 @@ pub fn INAddTasksIntent::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INAddTasksIntent"),
@@ -97194,10 +97115,9 @@ pub fn INAddTasksIntent::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INAddTasksIntent"),
@@ -97206,10 +97126,9 @@ pub fn INAddTasksIntent::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INAddTasksIntent"),
@@ -97218,10 +97137,9 @@ pub fn INAddTasksIntent::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -97235,10 +97153,9 @@ pub fn INAddTasksIntent::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -97252,10 +97169,9 @@ pub fn INAddTasksIntent::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INAddTasksIntent"),
@@ -97264,10 +97180,9 @@ pub fn INAddTasksIntent::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INAddTasksIntent"),
@@ -97277,10 +97192,9 @@ pub fn INAddTasksIntent::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -97304,10 +97218,9 @@ pub fn INAddTasksIntent::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -97319,10 +97232,9 @@ pub fn INAddTasksIntent::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INAddTasksIntent"),
@@ -97331,10 +97243,9 @@ pub fn INAddTasksIntent::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INAddTasksIntent"),
@@ -97343,10 +97254,9 @@ pub fn INAddTasksIntent::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INAddTasksIntent::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -97366,10 +97276,9 @@ pub fn[S : @Foundation.ToNSString] INAddTasksIntent::key_paths_for_values_affect
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INAddTasksIntent::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -97382,10 +97291,9 @@ pub fn[S : @Foundation.ToNSString] INAddTasksIntent::automatically_notifies_obse
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INAddTasksIntent::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -97403,10 +97311,9 @@ pub fn[S : @Foundation.ToNSString] INAddTasksIntent::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -97424,10 +97331,9 @@ pub fn INAddTasksIntent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSA
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntent::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INAddTasksIntent"),
@@ -97990,8 +97896,7 @@ pub fn INAppendToNoteIntent::new_with_target_note(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntent::init_with_title(
   self : INCreateNoteIntent,
   title? : INSpeakableString,
@@ -98029,8 +97934,7 @@ pub fn INCreateNoteIntent::init_with_title(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntent::title(
   self : INCreateNoteIntent,
 ) -> INSpeakableString? {
@@ -98046,8 +97950,7 @@ pub fn INCreateNoteIntent::title(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntent::content(self : INCreateNoteIntent) -> INNoteContent? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -98061,8 +97964,7 @@ pub fn INCreateNoteIntent::content(self : INCreateNoteIntent) -> INNoteContent? 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntent::group_name(
   self : INCreateNoteIntent,
 ) -> INSpeakableString? {
@@ -98078,8 +97980,7 @@ pub fn INCreateNoteIntent::group_name(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntent::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntent"),
@@ -98088,10 +97989,9 @@ pub fn INCreateNoteIntent::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntent"),
@@ -98100,10 +98000,9 @@ pub fn INCreateNoteIntent::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntent"),
@@ -98112,10 +98011,9 @@ pub fn INCreateNoteIntent::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::init(
   self : INCreateNoteIntent,
 ) -> INCreateNoteIntent {
@@ -98132,10 +98030,9 @@ pub fn INCreateNoteIntent::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::new() -> INCreateNoteIntent {
   INCreateNoteIntent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -98150,10 +98047,9 @@ pub fn INCreateNoteIntent::new() -> INCreateNoteIntent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::alloc() -> INCreateNoteIntent {
   INCreateNoteIntent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -98168,10 +98064,9 @@ pub fn INCreateNoteIntent::alloc() -> INCreateNoteIntent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -98183,10 +98078,9 @@ pub fn INCreateNoteIntent::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -98198,10 +98092,9 @@ pub fn INCreateNoteIntent::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -98218,10 +98111,9 @@ pub fn INCreateNoteIntent::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntent"),
@@ -98231,10 +98123,9 @@ pub fn INCreateNoteIntent::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntent"),
@@ -98244,10 +98135,9 @@ pub fn INCreateNoteIntent::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntent"),
@@ -98257,10 +98147,9 @@ pub fn INCreateNoteIntent::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntent"),
@@ -98269,10 +98158,9 @@ pub fn INCreateNoteIntent::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntent"),
@@ -98281,10 +98169,9 @@ pub fn INCreateNoteIntent::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntent"),
@@ -98293,10 +98180,9 @@ pub fn INCreateNoteIntent::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -98310,10 +98196,9 @@ pub fn INCreateNoteIntent::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -98327,10 +98212,9 @@ pub fn INCreateNoteIntent::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntent"),
@@ -98339,10 +98223,9 @@ pub fn INCreateNoteIntent::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntent"),
@@ -98352,10 +98235,9 @@ pub fn INCreateNoteIntent::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -98379,10 +98261,9 @@ pub fn INCreateNoteIntent::cancel_previous_perform_requests_with_target_selector
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -98394,10 +98275,9 @@ pub fn INCreateNoteIntent::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntent"),
@@ -98406,10 +98286,9 @@ pub fn INCreateNoteIntent::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntent"),
@@ -98418,10 +98297,9 @@ pub fn INCreateNoteIntent::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INCreateNoteIntent::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -98441,10 +98319,9 @@ pub fn[S : @Foundation.ToNSString] INCreateNoteIntent::key_paths_for_values_affe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INCreateNoteIntent::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -98457,10 +98334,9 @@ pub fn[S : @Foundation.ToNSString] INCreateNoteIntent::automatically_notifies_ob
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INCreateNoteIntent::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -98478,10 +98354,9 @@ pub fn[S : @Foundation.ToNSString] INCreateNoteIntent::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -98499,10 +98374,9 @@ pub fn INCreateNoteIntent::class_fallbacks_for_keyed_archiver() -> @Foundation.N
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntent::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntent"),
@@ -99631,7 +99505,7 @@ extern "C" fn insearchfornotebookitemsintent_initWithTitle_content_itemType_stat
 ) -> NullableObject = "objc2_INSearchForNotebookItemsIntent_initWithTitle_content_itemType_status_location_locationSearchType_dateTime_dateSearchType_temporalEventTriggerTypes_taskPriority_notebookItemIdentifier_"
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntent::init_with_title_content_item_type(
   self : INSearchForNotebookItemsIntent,
   title : INSpeakableString?,
@@ -99695,8 +99569,7 @@ pub fn INSearchForNotebookItemsIntent::init_with_title_content_item_type(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntent::title(
   self : INSearchForNotebookItemsIntent,
 ) -> INSpeakableString? {
@@ -99712,8 +99585,7 @@ pub fn INSearchForNotebookItemsIntent::title(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntent::content(
   self : INSearchForNotebookItemsIntent,
 ) -> String? {
@@ -99725,8 +99597,7 @@ pub fn INSearchForNotebookItemsIntent::content(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntent::item_type(
   self : INSearchForNotebookItemsIntent,
 ) -> INNotebookItemType {
@@ -99740,8 +99611,7 @@ pub fn INSearchForNotebookItemsIntent::item_type(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntent::status(
   self : INSearchForNotebookItemsIntent,
 ) -> INTaskStatus {
@@ -99755,8 +99625,7 @@ pub fn INSearchForNotebookItemsIntent::status(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntent::location(
   self : INSearchForNotebookItemsIntent,
 ) -> @CoreLocation.CLPlacemark? {
@@ -99772,8 +99641,7 @@ pub fn INSearchForNotebookItemsIntent::location(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntent::location_search_type(
   self : INSearchForNotebookItemsIntent,
 ) -> INLocationSearchType {
@@ -99787,8 +99655,7 @@ pub fn INSearchForNotebookItemsIntent::location_search_type(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntent::date_time(
   self : INSearchForNotebookItemsIntent,
 ) -> INDateComponentsRange? {
@@ -99804,8 +99671,7 @@ pub fn INSearchForNotebookItemsIntent::date_time(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntent::date_search_type(
   self : INSearchForNotebookItemsIntent,
 ) -> INDateSearchType {
@@ -99819,7 +99685,7 @@ pub fn INSearchForNotebookItemsIntent::date_search_type(
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntent::temporal_event_trigger_types(
   self : INSearchForNotebookItemsIntent,
 ) -> @Objc2Runtime.Bitflags[INTemporalEventTriggerTypeOptions] {
@@ -99832,7 +99698,7 @@ pub fn INSearchForNotebookItemsIntent::temporal_event_trigger_types(
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntent::task_priority(
   self : INSearchForNotebookItemsIntent,
 ) -> INTaskPriority {
@@ -99846,7 +99712,7 @@ pub fn INSearchForNotebookItemsIntent::task_priority(
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntent::notebook_item_identifier(
   self : INSearchForNotebookItemsIntent,
 ) -> String? {
@@ -99998,8 +99864,7 @@ pub fn INSearchForNotebookItemsIntent::init_with_title_content(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntent::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntent"),
@@ -100008,10 +99873,9 @@ pub fn INSearchForNotebookItemsIntent::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntent"),
@@ -100020,10 +99884,9 @@ pub fn INSearchForNotebookItemsIntent::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntent"),
@@ -100032,10 +99895,9 @@ pub fn INSearchForNotebookItemsIntent::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::init(
   self : INSearchForNotebookItemsIntent,
 ) -> INSearchForNotebookItemsIntent {
@@ -100052,10 +99914,9 @@ pub fn INSearchForNotebookItemsIntent::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::new() -> INSearchForNotebookItemsIntent {
   INSearchForNotebookItemsIntent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -100070,10 +99931,9 @@ pub fn INSearchForNotebookItemsIntent::new() -> INSearchForNotebookItemsIntent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::alloc() -> INSearchForNotebookItemsIntent {
   INSearchForNotebookItemsIntent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -100088,10 +99948,9 @@ pub fn INSearchForNotebookItemsIntent::alloc() -> INSearchForNotebookItemsIntent
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -100103,10 +99962,9 @@ pub fn INSearchForNotebookItemsIntent::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -100118,10 +99976,9 @@ pub fn INSearchForNotebookItemsIntent::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -100138,10 +99995,9 @@ pub fn INSearchForNotebookItemsIntent::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -100153,10 +100009,9 @@ pub fn INSearchForNotebookItemsIntent::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntent"),
@@ -100166,10 +100021,9 @@ pub fn INSearchForNotebookItemsIntent::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -100181,10 +100035,9 @@ pub fn INSearchForNotebookItemsIntent::resolve_instance_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntent"),
@@ -100193,10 +100046,9 @@ pub fn INSearchForNotebookItemsIntent::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntent"),
@@ -100205,10 +100057,9 @@ pub fn INSearchForNotebookItemsIntent::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntent"),
@@ -100217,10 +100068,9 @@ pub fn INSearchForNotebookItemsIntent::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -100234,10 +100084,9 @@ pub fn INSearchForNotebookItemsIntent::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -100251,10 +100100,9 @@ pub fn INSearchForNotebookItemsIntent::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntent"),
@@ -100263,10 +100111,9 @@ pub fn INSearchForNotebookItemsIntent::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntent"),
@@ -100276,10 +100123,9 @@ pub fn INSearchForNotebookItemsIntent::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -100303,10 +100149,9 @@ pub fn INSearchForNotebookItemsIntent::cancel_previous_perform_requests_with_tar
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -100318,10 +100163,9 @@ pub fn INSearchForNotebookItemsIntent::cancel_previous_perform_requests_with_tar
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntent"),
@@ -100330,10 +100174,9 @@ pub fn INSearchForNotebookItemsIntent::access_instance_variables_directly() -> B
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntent"),
@@ -100342,10 +100185,9 @@ pub fn INSearchForNotebookItemsIntent::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntent::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -100365,10 +100207,9 @@ pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntent::key_paths_for
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntent::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -100381,10 +100222,9 @@ pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntent::automatically
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntent::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -100402,10 +100242,9 @@ pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntent::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -100423,10 +100262,9 @@ pub fn INSearchForNotebookItemsIntent::class_fallbacks_for_keyed_archiver() -> @
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntent::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntent"),
@@ -100538,7 +100376,7 @@ extern "C" fn insettaskattributeintent_initWithTargetTask_taskTitle_status_prior
 ) -> NullableObject = "objc2_INSetTaskAttributeIntent_initWithTargetTask_taskTitle_status_priority_spatialEventTrigger_temporalEventTrigger_"
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntent::init_with_target_task_task_title(
   self : INSetTaskAttributeIntent,
   target_task : INTask?,
@@ -100585,8 +100423,7 @@ pub fn INSetTaskAttributeIntent::init_with_target_task_task_title(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntent::target_task(
   self : INSetTaskAttributeIntent,
 ) -> INTask? {
@@ -100602,7 +100439,7 @@ pub fn INSetTaskAttributeIntent::target_task(
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntent::task_title(
   self : INSetTaskAttributeIntent,
 ) -> INSpeakableString? {
@@ -100618,8 +100455,7 @@ pub fn INSetTaskAttributeIntent::task_title(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntent::status(
   self : INSetTaskAttributeIntent,
 ) -> INTaskStatus {
@@ -100633,7 +100469,7 @@ pub fn INSetTaskAttributeIntent::status(
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntent::priority(
   self : INSetTaskAttributeIntent,
 ) -> INTaskPriority {
@@ -100647,8 +100483,7 @@ pub fn INSetTaskAttributeIntent::priority(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntent::spatial_event_trigger(
   self : INSetTaskAttributeIntent,
 ) -> INSpatialEventTrigger? {
@@ -100664,8 +100499,7 @@ pub fn INSetTaskAttributeIntent::spatial_event_trigger(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntent::temporal_event_trigger(
   self : INSetTaskAttributeIntent,
 ) -> INTemporalEventTrigger? {
@@ -100730,8 +100564,7 @@ pub fn INSetTaskAttributeIntent::init_with_target_task(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntent::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntent"),
@@ -100740,10 +100573,9 @@ pub fn INSetTaskAttributeIntent::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntent"),
@@ -100752,10 +100584,9 @@ pub fn INSetTaskAttributeIntent::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntent"),
@@ -100764,10 +100595,9 @@ pub fn INSetTaskAttributeIntent::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::init(
   self : INSetTaskAttributeIntent,
 ) -> INSetTaskAttributeIntent {
@@ -100784,10 +100614,9 @@ pub fn INSetTaskAttributeIntent::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::new() -> INSetTaskAttributeIntent {
   INSetTaskAttributeIntent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -100802,10 +100631,9 @@ pub fn INSetTaskAttributeIntent::new() -> INSetTaskAttributeIntent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::alloc() -> INSetTaskAttributeIntent {
   INSetTaskAttributeIntent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -100820,10 +100648,9 @@ pub fn INSetTaskAttributeIntent::alloc() -> INSetTaskAttributeIntent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -100835,10 +100662,9 @@ pub fn INSetTaskAttributeIntent::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -100850,10 +100676,9 @@ pub fn INSetTaskAttributeIntent::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -100870,10 +100695,9 @@ pub fn INSetTaskAttributeIntent::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntent"),
@@ -100883,10 +100707,9 @@ pub fn INSetTaskAttributeIntent::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntent"),
@@ -100896,10 +100719,9 @@ pub fn INSetTaskAttributeIntent::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntent"),
@@ -100909,10 +100731,9 @@ pub fn INSetTaskAttributeIntent::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntent"),
@@ -100921,10 +100742,9 @@ pub fn INSetTaskAttributeIntent::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntent"),
@@ -100933,10 +100753,9 @@ pub fn INSetTaskAttributeIntent::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntent"),
@@ -100945,10 +100764,9 @@ pub fn INSetTaskAttributeIntent::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -100962,10 +100780,9 @@ pub fn INSetTaskAttributeIntent::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -100979,10 +100796,9 @@ pub fn INSetTaskAttributeIntent::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntent"),
@@ -100991,10 +100807,9 @@ pub fn INSetTaskAttributeIntent::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntent"),
@@ -101004,10 +100819,9 @@ pub fn INSetTaskAttributeIntent::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -101031,10 +100845,9 @@ pub fn INSetTaskAttributeIntent::cancel_previous_perform_requests_with_target_se
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -101046,10 +100859,9 @@ pub fn INSetTaskAttributeIntent::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntent"),
@@ -101058,10 +100870,9 @@ pub fn INSetTaskAttributeIntent::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntent"),
@@ -101070,10 +100881,9 @@ pub fn INSetTaskAttributeIntent::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntent::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -101093,10 +100903,9 @@ pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntent::key_paths_for_value
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntent::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -101109,10 +100918,9 @@ pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntent::automatically_notif
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntent::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -101130,10 +100938,9 @@ pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntent::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -101151,10 +100958,9 @@ pub fn INSetTaskAttributeIntent::class_fallbacks_for_keyed_archiver() -> @Founda
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntent::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntent"),
@@ -101205,8 +101011,7 @@ pub fn INSetTaskAttributeIntent::new_with_target_task(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSnoozeTasksIntent::init_with_tasks(
   self : INSnoozeTasksIntent,
   tasks? : @Foundation.NSArrayOf[INTask],
@@ -101245,8 +101050,7 @@ pub fn INSnoozeTasksIntent::init_with_tasks(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSnoozeTasksIntent::tasks(
   self : INSnoozeTasksIntent,
 ) -> @Foundation.NSArrayOf[INTask]? {
@@ -101263,8 +101067,7 @@ pub fn INSnoozeTasksIntent::tasks(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSnoozeTasksIntent::next_trigger_time(
   self : INSnoozeTasksIntent,
 ) -> INDateComponentsRange? {
@@ -101280,8 +101083,7 @@ pub fn INSnoozeTasksIntent::next_trigger_time(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSnoozeTasksIntent::all(
   self : INSnoozeTasksIntent,
 ) -> @Foundation.NSNumber? {
@@ -101297,8 +101099,7 @@ pub fn INSnoozeTasksIntent::all(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSnoozeTasksIntent::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntent"),
@@ -101307,10 +101108,9 @@ pub fn INSnoozeTasksIntent::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntent"),
@@ -101319,10 +101119,9 @@ pub fn INSnoozeTasksIntent::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntent"),
@@ -101331,10 +101130,9 @@ pub fn INSnoozeTasksIntent::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::init(
   self : INSnoozeTasksIntent,
 ) -> INSnoozeTasksIntent {
@@ -101351,10 +101149,9 @@ pub fn INSnoozeTasksIntent::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::new() -> INSnoozeTasksIntent {
   INSnoozeTasksIntent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -101369,10 +101166,9 @@ pub fn INSnoozeTasksIntent::new() -> INSnoozeTasksIntent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::alloc() -> INSnoozeTasksIntent {
   INSnoozeTasksIntent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -101387,10 +101183,9 @@ pub fn INSnoozeTasksIntent::alloc() -> INSnoozeTasksIntent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -101402,10 +101197,9 @@ pub fn INSnoozeTasksIntent::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -101417,10 +101211,9 @@ pub fn INSnoozeTasksIntent::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -101437,10 +101230,9 @@ pub fn INSnoozeTasksIntent::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntent"),
@@ -101450,10 +101242,9 @@ pub fn INSnoozeTasksIntent::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntent"),
@@ -101463,10 +101254,9 @@ pub fn INSnoozeTasksIntent::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntent"),
@@ -101476,10 +101266,9 @@ pub fn INSnoozeTasksIntent::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntent"),
@@ -101488,10 +101277,9 @@ pub fn INSnoozeTasksIntent::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntent"),
@@ -101500,10 +101288,9 @@ pub fn INSnoozeTasksIntent::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntent"),
@@ -101512,10 +101299,9 @@ pub fn INSnoozeTasksIntent::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -101529,10 +101315,9 @@ pub fn INSnoozeTasksIntent::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -101546,10 +101331,9 @@ pub fn INSnoozeTasksIntent::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntent"),
@@ -101558,10 +101342,9 @@ pub fn INSnoozeTasksIntent::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntent"),
@@ -101571,10 +101354,9 @@ pub fn INSnoozeTasksIntent::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -101598,10 +101380,9 @@ pub fn INSnoozeTasksIntent::cancel_previous_perform_requests_with_target_selecto
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -101613,10 +101394,9 @@ pub fn INSnoozeTasksIntent::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntent"),
@@ -101625,10 +101405,9 @@ pub fn INSnoozeTasksIntent::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntent"),
@@ -101637,10 +101416,9 @@ pub fn INSnoozeTasksIntent::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntent::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -101660,10 +101438,9 @@ pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntent::key_paths_for_values_aff
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntent::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -101676,10 +101453,9 @@ pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntent::automatically_notifies_o
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntent::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -101697,10 +101473,9 @@ pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntent::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -101718,10 +101493,9 @@ pub fn INSnoozeTasksIntent::class_fallbacks_for_keyed_archiver() -> @Foundation.
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntent::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntent"),
@@ -125942,8 +125716,7 @@ pub fn INUnsendMessagesIntentResponse::new_with_code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentResponse::init_with_code(
   self : INAddTasksIntentResponse,
   code : INAddTasksIntentResponseCode,
@@ -125969,8 +125742,7 @@ pub fn INAddTasksIntentResponse::init_with_code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentResponse::code(
   self : INAddTasksIntentResponse,
 ) -> INAddTasksIntentResponseCode {
@@ -125984,8 +125756,7 @@ pub fn INAddTasksIntentResponse::code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentResponse::modified_task_list(
   self : INAddTasksIntentResponse,
 ) -> INTaskList? {
@@ -126001,8 +125772,7 @@ pub fn INAddTasksIntentResponse::modified_task_list(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentResponse::set_modified_task_list(
   self : INAddTasksIntentResponse,
   value : INTaskList?,
@@ -126020,8 +125790,7 @@ pub fn INAddTasksIntentResponse::set_modified_task_list(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentResponse::added_tasks(
   self : INAddTasksIntentResponse,
 ) -> @Foundation.NSArrayOf[INTask]? {
@@ -126038,8 +125807,7 @@ pub fn INAddTasksIntentResponse::added_tasks(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentResponse::set_added_tasks(
   self : INAddTasksIntentResponse,
   value : @Foundation.NSArrayOf[INTask]?,
@@ -126058,8 +125826,7 @@ pub fn INAddTasksIntentResponse::set_added_tasks(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INAddTasksIntentResponse::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INAddTasksIntentResponse"),
@@ -126068,10 +125835,9 @@ pub fn INAddTasksIntentResponse::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INAddTasksIntentResponse"),
@@ -126080,10 +125846,9 @@ pub fn INAddTasksIntentResponse::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INAddTasksIntentResponse"),
@@ -126092,10 +125857,9 @@ pub fn INAddTasksIntentResponse::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::new() -> INAddTasksIntentResponse {
   INAddTasksIntentResponse::from_object(
     @Objc2Runtime.nonnull_result(
@@ -126110,10 +125874,9 @@ pub fn INAddTasksIntentResponse::new() -> INAddTasksIntentResponse {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::alloc() -> INAddTasksIntentResponse {
   INAddTasksIntentResponse::from_object(
     @Objc2Runtime.nonnull_result(
@@ -126128,10 +125891,9 @@ pub fn INAddTasksIntentResponse::alloc() -> INAddTasksIntentResponse {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -126143,10 +125905,9 @@ pub fn INAddTasksIntentResponse::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -126158,10 +125919,9 @@ pub fn INAddTasksIntentResponse::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -126178,10 +125938,9 @@ pub fn INAddTasksIntentResponse::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"INAddTasksIntentResponse"),
@@ -126191,10 +125950,9 @@ pub fn INAddTasksIntentResponse::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INAddTasksIntentResponse"),
@@ -126204,10 +125962,9 @@ pub fn INAddTasksIntentResponse::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INAddTasksIntentResponse"),
@@ -126217,10 +125974,9 @@ pub fn INAddTasksIntentResponse::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INAddTasksIntentResponse"),
@@ -126229,10 +125985,9 @@ pub fn INAddTasksIntentResponse::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INAddTasksIntentResponse"),
@@ -126241,10 +125996,9 @@ pub fn INAddTasksIntentResponse::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INAddTasksIntentResponse"),
@@ -126253,10 +126007,9 @@ pub fn INAddTasksIntentResponse::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -126270,10 +126023,9 @@ pub fn INAddTasksIntentResponse::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -126287,10 +126039,9 @@ pub fn INAddTasksIntentResponse::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INAddTasksIntentResponse"),
@@ -126299,10 +126050,9 @@ pub fn INAddTasksIntentResponse::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INAddTasksIntentResponse"),
@@ -126312,10 +126062,9 @@ pub fn INAddTasksIntentResponse::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -126339,10 +126088,9 @@ pub fn INAddTasksIntentResponse::cancel_previous_perform_requests_with_target_se
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -126354,10 +126102,9 @@ pub fn INAddTasksIntentResponse::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INAddTasksIntentResponse"),
@@ -126366,10 +126113,9 @@ pub fn INAddTasksIntentResponse::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INAddTasksIntentResponse"),
@@ -126378,10 +126124,9 @@ pub fn INAddTasksIntentResponse::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INAddTasksIntentResponse::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -126401,10 +126146,9 @@ pub fn[S : @Foundation.ToNSString] INAddTasksIntentResponse::key_paths_for_value
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INAddTasksIntentResponse::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -126417,10 +126161,9 @@ pub fn[S : @Foundation.ToNSString] INAddTasksIntentResponse::automatically_notif
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INAddTasksIntentResponse::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -126438,10 +126181,9 @@ pub fn[S : @Foundation.ToNSString] INAddTasksIntentResponse::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -126459,10 +126201,9 @@ pub fn INAddTasksIntentResponse::class_fallbacks_for_keyed_archiver() -> @Founda
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INAddTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INAddTasksIntentResponse::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INAddTasksIntentResponse"),
@@ -126994,8 +126735,7 @@ pub fn INAppendToNoteIntentResponse::new_with_code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntentResponse::init_with_code(
   self : INCreateNoteIntentResponse,
   code : INCreateNoteIntentResponseCode,
@@ -127021,8 +126761,7 @@ pub fn INCreateNoteIntentResponse::init_with_code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntentResponse::code(
   self : INCreateNoteIntentResponse,
 ) -> INCreateNoteIntentResponseCode {
@@ -127036,8 +126775,7 @@ pub fn INCreateNoteIntentResponse::code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntentResponse::created_note(
   self : INCreateNoteIntentResponse,
 ) -> INNote? {
@@ -127053,8 +126791,7 @@ pub fn INCreateNoteIntentResponse::created_note(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntentResponse::set_created_note(
   self : INCreateNoteIntentResponse,
   value : INNote?,
@@ -127072,8 +126809,7 @@ pub fn INCreateNoteIntentResponse::set_created_note(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INCreateNoteIntentResponse::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntentResponse"),
@@ -127082,10 +126818,9 @@ pub fn INCreateNoteIntentResponse::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntentResponse"),
@@ -127094,10 +126829,9 @@ pub fn INCreateNoteIntentResponse::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntentResponse"),
@@ -127106,10 +126840,9 @@ pub fn INCreateNoteIntentResponse::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::new() -> INCreateNoteIntentResponse {
   INCreateNoteIntentResponse::from_object(
     @Objc2Runtime.nonnull_result(
@@ -127124,10 +126857,9 @@ pub fn INCreateNoteIntentResponse::new() -> INCreateNoteIntentResponse {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::alloc() -> INCreateNoteIntentResponse {
   INCreateNoteIntentResponse::from_object(
     @Objc2Runtime.nonnull_result(
@@ -127142,10 +126874,9 @@ pub fn INCreateNoteIntentResponse::alloc() -> INCreateNoteIntentResponse {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -127157,10 +126888,9 @@ pub fn INCreateNoteIntentResponse::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -127172,10 +126902,9 @@ pub fn INCreateNoteIntentResponse::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -127192,10 +126921,9 @@ pub fn INCreateNoteIntentResponse::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -127207,10 +126935,9 @@ pub fn INCreateNoteIntentResponse::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntentResponse"),
@@ -127220,10 +126947,9 @@ pub fn INCreateNoteIntentResponse::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntentResponse"),
@@ -127233,10 +126959,9 @@ pub fn INCreateNoteIntentResponse::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntentResponse"),
@@ -127245,10 +126970,9 @@ pub fn INCreateNoteIntentResponse::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntentResponse"),
@@ -127257,10 +126981,9 @@ pub fn INCreateNoteIntentResponse::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntentResponse"),
@@ -127269,10 +126992,9 @@ pub fn INCreateNoteIntentResponse::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -127286,10 +127008,9 @@ pub fn INCreateNoteIntentResponse::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -127303,10 +127024,9 @@ pub fn INCreateNoteIntentResponse::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntentResponse"),
@@ -127315,10 +127035,9 @@ pub fn INCreateNoteIntentResponse::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntentResponse"),
@@ -127328,10 +127047,9 @@ pub fn INCreateNoteIntentResponse::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -127355,10 +127073,9 @@ pub fn INCreateNoteIntentResponse::cancel_previous_perform_requests_with_target_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -127370,10 +127087,9 @@ pub fn INCreateNoteIntentResponse::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntentResponse"),
@@ -127382,10 +127098,9 @@ pub fn INCreateNoteIntentResponse::access_instance_variables_directly() -> Bool 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntentResponse"),
@@ -127394,10 +127109,9 @@ pub fn INCreateNoteIntentResponse::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INCreateNoteIntentResponse::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -127417,10 +127131,9 @@ pub fn[S : @Foundation.ToNSString] INCreateNoteIntentResponse::key_paths_for_val
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INCreateNoteIntentResponse::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -127433,10 +127146,9 @@ pub fn[S : @Foundation.ToNSString] INCreateNoteIntentResponse::automatically_not
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INCreateNoteIntentResponse::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -127454,10 +127166,9 @@ pub fn[S : @Foundation.ToNSString] INCreateNoteIntentResponse::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -127475,10 +127186,9 @@ pub fn INCreateNoteIntentResponse::class_fallbacks_for_keyed_archiver() -> @Foun
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INCreateNoteIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INCreateNoteIntentResponse::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INCreateNoteIntentResponse"),
@@ -128522,8 +128232,7 @@ pub fn INDeleteTasksIntentResponse::new_with_code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentResponse::init_with_code(
   self : INSearchForNotebookItemsIntentResponse,
   code : INSearchForNotebookItemsIntentResponseCode,
@@ -128549,8 +128258,7 @@ pub fn INSearchForNotebookItemsIntentResponse::init_with_code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentResponse::code(
   self : INSearchForNotebookItemsIntentResponse,
 ) -> INSearchForNotebookItemsIntentResponseCode {
@@ -128564,8 +128272,7 @@ pub fn INSearchForNotebookItemsIntentResponse::code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentResponse::notes(
   self : INSearchForNotebookItemsIntentResponse,
 ) -> @Foundation.NSArrayOf[INNote]? {
@@ -128582,8 +128289,7 @@ pub fn INSearchForNotebookItemsIntentResponse::notes(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentResponse::set_notes(
   self : INSearchForNotebookItemsIntentResponse,
   value : @Foundation.NSArrayOf[INNote]?,
@@ -128602,8 +128308,7 @@ pub fn INSearchForNotebookItemsIntentResponse::set_notes(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentResponse::task_lists(
   self : INSearchForNotebookItemsIntentResponse,
 ) -> @Foundation.NSArrayOf[INTaskList]? {
@@ -128620,8 +128325,7 @@ pub fn INSearchForNotebookItemsIntentResponse::task_lists(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentResponse::set_task_lists(
   self : INSearchForNotebookItemsIntentResponse,
   value : @Foundation.NSArrayOf[INTaskList]?,
@@ -128640,8 +128344,7 @@ pub fn INSearchForNotebookItemsIntentResponse::set_task_lists(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentResponse::tasks(
   self : INSearchForNotebookItemsIntentResponse,
 ) -> @Foundation.NSArrayOf[INTask]? {
@@ -128658,8 +128361,7 @@ pub fn INSearchForNotebookItemsIntentResponse::tasks(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentResponse::set_tasks(
   self : INSearchForNotebookItemsIntentResponse,
   value : @Foundation.NSArrayOf[INTask]?,
@@ -128678,8 +128380,7 @@ pub fn INSearchForNotebookItemsIntentResponse::set_tasks(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentResponse::sort_type(
   self : INSearchForNotebookItemsIntentResponse,
 ) -> INSortType {
@@ -128693,8 +128394,7 @@ pub fn INSearchForNotebookItemsIntentResponse::sort_type(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentResponse::set_sort_type(
   self : INSearchForNotebookItemsIntentResponse,
   value : INSortType,
@@ -128707,8 +128407,7 @@ pub fn INSearchForNotebookItemsIntentResponse::set_sort_type(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSearchForNotebookItemsIntentResponse::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntentResponse"),
@@ -128717,10 +128416,9 @@ pub fn INSearchForNotebookItemsIntentResponse::supports_secure_coding() -> Bool 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntentResponse"),
@@ -128729,10 +128427,9 @@ pub fn INSearchForNotebookItemsIntentResponse::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntentResponse"),
@@ -128741,10 +128438,9 @@ pub fn INSearchForNotebookItemsIntentResponse::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::new() -> INSearchForNotebookItemsIntentResponse {
   INSearchForNotebookItemsIntentResponse::from_object(
     @Objc2Runtime.nonnull_result(
@@ -128759,10 +128455,9 @@ pub fn INSearchForNotebookItemsIntentResponse::new() -> INSearchForNotebookItems
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::alloc() -> INSearchForNotebookItemsIntentResponse {
   INSearchForNotebookItemsIntentResponse::from_object(
     @Objc2Runtime.nonnull_result(
@@ -128777,10 +128472,9 @@ pub fn INSearchForNotebookItemsIntentResponse::alloc() -> INSearchForNotebookIte
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -128792,10 +128486,9 @@ pub fn INSearchForNotebookItemsIntentResponse::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -128807,10 +128500,9 @@ pub fn INSearchForNotebookItemsIntentResponse::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -128827,10 +128519,9 @@ pub fn INSearchForNotebookItemsIntentResponse::instance_method_signature_for_sel
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -128842,10 +128533,9 @@ pub fn INSearchForNotebookItemsIntentResponse::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -128857,10 +128547,9 @@ pub fn INSearchForNotebookItemsIntentResponse::resolve_class_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -128872,10 +128561,9 @@ pub fn INSearchForNotebookItemsIntentResponse::resolve_instance_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntentResponse"),
@@ -128884,10 +128572,9 @@ pub fn INSearchForNotebookItemsIntentResponse::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntentResponse"),
@@ -128896,10 +128583,9 @@ pub fn INSearchForNotebookItemsIntentResponse::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntentResponse"),
@@ -128908,10 +128594,9 @@ pub fn INSearchForNotebookItemsIntentResponse::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -128925,10 +128610,9 @@ pub fn INSearchForNotebookItemsIntentResponse::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -128942,10 +128626,9 @@ pub fn INSearchForNotebookItemsIntentResponse::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntentResponse"),
@@ -128954,10 +128637,9 @@ pub fn INSearchForNotebookItemsIntentResponse::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -128969,10 +128651,9 @@ pub fn INSearchForNotebookItemsIntentResponse::set_version(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -128996,10 +128677,9 @@ pub fn INSearchForNotebookItemsIntentResponse::cancel_previous_perform_requests_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -129011,10 +128691,9 @@ pub fn INSearchForNotebookItemsIntentResponse::cancel_previous_perform_requests_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntentResponse"),
@@ -129023,10 +128702,9 @@ pub fn INSearchForNotebookItemsIntentResponse::access_instance_variables_directl
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntentResponse"),
@@ -129035,10 +128713,9 @@ pub fn INSearchForNotebookItemsIntentResponse::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntentResponse::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -129058,10 +128735,9 @@ pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntentResponse::key_p
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntentResponse::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -129074,10 +128750,9 @@ pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntentResponse::autom
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntentResponse::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -129095,10 +128770,9 @@ pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntentResponse::set_k
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -129116,10 +128790,9 @@ pub fn INSearchForNotebookItemsIntentResponse::class_fallbacks_for_keyed_archive
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSearchForNotebookItemsIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSearchForNotebookItemsIntentResponse::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSearchForNotebookItemsIntentResponse"),
@@ -129143,8 +128816,7 @@ pub fn INSearchForNotebookItemsIntentResponse::new_with_code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntentResponse::init_with_code(
   self : INSetTaskAttributeIntentResponse,
   code : INSetTaskAttributeIntentResponseCode,
@@ -129170,8 +128842,7 @@ pub fn INSetTaskAttributeIntentResponse::init_with_code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntentResponse::code(
   self : INSetTaskAttributeIntentResponse,
 ) -> INSetTaskAttributeIntentResponseCode {
@@ -129185,8 +128856,7 @@ pub fn INSetTaskAttributeIntentResponse::code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntentResponse::modified_task(
   self : INSetTaskAttributeIntentResponse,
 ) -> INTask? {
@@ -129202,8 +128872,7 @@ pub fn INSetTaskAttributeIntentResponse::modified_task(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntentResponse::set_modified_task(
   self : INSetTaskAttributeIntentResponse,
   value : INTask?,
@@ -129221,8 +128890,7 @@ pub fn INSetTaskAttributeIntentResponse::set_modified_task(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSetTaskAttributeIntentResponse::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntentResponse"),
@@ -129231,10 +128899,9 @@ pub fn INSetTaskAttributeIntentResponse::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntentResponse"),
@@ -129243,10 +128910,9 @@ pub fn INSetTaskAttributeIntentResponse::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntentResponse"),
@@ -129255,10 +128921,9 @@ pub fn INSetTaskAttributeIntentResponse::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::new() -> INSetTaskAttributeIntentResponse {
   INSetTaskAttributeIntentResponse::from_object(
     @Objc2Runtime.nonnull_result(
@@ -129273,10 +128938,9 @@ pub fn INSetTaskAttributeIntentResponse::new() -> INSetTaskAttributeIntentRespon
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::alloc() -> INSetTaskAttributeIntentResponse {
   INSetTaskAttributeIntentResponse::from_object(
     @Objc2Runtime.nonnull_result(
@@ -129291,10 +128955,9 @@ pub fn INSetTaskAttributeIntentResponse::alloc() -> INSetTaskAttributeIntentResp
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -129306,10 +128969,9 @@ pub fn INSetTaskAttributeIntentResponse::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -129321,10 +128983,9 @@ pub fn INSetTaskAttributeIntentResponse::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -129341,10 +129002,9 @@ pub fn INSetTaskAttributeIntentResponse::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -129356,10 +129016,9 @@ pub fn INSetTaskAttributeIntentResponse::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -129371,10 +129030,9 @@ pub fn INSetTaskAttributeIntentResponse::resolve_class_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -129386,10 +129044,9 @@ pub fn INSetTaskAttributeIntentResponse::resolve_instance_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntentResponse"),
@@ -129398,10 +129055,9 @@ pub fn INSetTaskAttributeIntentResponse::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntentResponse"),
@@ -129410,10 +129066,9 @@ pub fn INSetTaskAttributeIntentResponse::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntentResponse"),
@@ -129422,10 +129077,9 @@ pub fn INSetTaskAttributeIntentResponse::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -129439,10 +129093,9 @@ pub fn INSetTaskAttributeIntentResponse::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -129456,10 +129109,9 @@ pub fn INSetTaskAttributeIntentResponse::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntentResponse"),
@@ -129468,10 +129120,9 @@ pub fn INSetTaskAttributeIntentResponse::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntentResponse"),
@@ -129481,10 +129132,9 @@ pub fn INSetTaskAttributeIntentResponse::set_version(a_version : Int64) -> Unit 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -129508,10 +129158,9 @@ pub fn INSetTaskAttributeIntentResponse::cancel_previous_perform_requests_with_t
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -129523,10 +129172,9 @@ pub fn INSetTaskAttributeIntentResponse::cancel_previous_perform_requests_with_t
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntentResponse"),
@@ -129535,10 +129183,9 @@ pub fn INSetTaskAttributeIntentResponse::access_instance_variables_directly() ->
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntentResponse"),
@@ -129547,10 +129194,9 @@ pub fn INSetTaskAttributeIntentResponse::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntentResponse::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -129570,10 +129216,9 @@ pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntentResponse::key_paths_f
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntentResponse::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -129586,10 +129231,9 @@ pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntentResponse::automatical
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntentResponse::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -129607,10 +129251,9 @@ pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntentResponse::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -129628,10 +129271,9 @@ pub fn INSetTaskAttributeIntentResponse::class_fallbacks_for_keyed_archiver() ->
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSetTaskAttributeIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSetTaskAttributeIntentResponse::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSetTaskAttributeIntentResponse"),
@@ -129655,8 +129297,7 @@ pub fn INSetTaskAttributeIntentResponse::new_with_code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSnoozeTasksIntentResponse::init_with_code(
   self : INSnoozeTasksIntentResponse,
   code : INSnoozeTasksIntentResponseCode,
@@ -129682,8 +129323,7 @@ pub fn INSnoozeTasksIntentResponse::init_with_code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSnoozeTasksIntentResponse::code(
   self : INSnoozeTasksIntentResponse,
 ) -> INSnoozeTasksIntentResponseCode {
@@ -129697,8 +129337,7 @@ pub fn INSnoozeTasksIntentResponse::code(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSnoozeTasksIntentResponse::snoozed_tasks(
   self : INSnoozeTasksIntentResponse,
 ) -> @Foundation.NSArrayOf[INTask]? {
@@ -129715,8 +129354,7 @@ pub fn INSnoozeTasksIntentResponse::snoozed_tasks(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSnoozeTasksIntentResponse::set_snoozed_tasks(
   self : INSnoozeTasksIntentResponse,
   value : @Foundation.NSArrayOf[INTask]?,
@@ -129735,8 +129373,7 @@ pub fn INSnoozeTasksIntentResponse::set_snoozed_tasks(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INSnoozeTasksIntentResponse::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntentResponse"),
@@ -129745,10 +129382,9 @@ pub fn INSnoozeTasksIntentResponse::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntentResponse"),
@@ -129757,10 +129393,9 @@ pub fn INSnoozeTasksIntentResponse::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntentResponse"),
@@ -129769,10 +129404,9 @@ pub fn INSnoozeTasksIntentResponse::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::new() -> INSnoozeTasksIntentResponse {
   INSnoozeTasksIntentResponse::from_object(
     @Objc2Runtime.nonnull_result(
@@ -129787,10 +129421,9 @@ pub fn INSnoozeTasksIntentResponse::new() -> INSnoozeTasksIntentResponse {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::alloc() -> INSnoozeTasksIntentResponse {
   INSnoozeTasksIntentResponse::from_object(
     @Objc2Runtime.nonnull_result(
@@ -129805,10 +129438,9 @@ pub fn INSnoozeTasksIntentResponse::alloc() -> INSnoozeTasksIntentResponse {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -129820,10 +129452,9 @@ pub fn INSnoozeTasksIntentResponse::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -129835,10 +129466,9 @@ pub fn INSnoozeTasksIntentResponse::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -129855,10 +129485,9 @@ pub fn INSnoozeTasksIntentResponse::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -129870,10 +129499,9 @@ pub fn INSnoozeTasksIntentResponse::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntentResponse"),
@@ -129883,10 +129511,9 @@ pub fn INSnoozeTasksIntentResponse::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntentResponse"),
@@ -129896,10 +129523,9 @@ pub fn INSnoozeTasksIntentResponse::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntentResponse"),
@@ -129908,10 +129534,9 @@ pub fn INSnoozeTasksIntentResponse::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntentResponse"),
@@ -129920,10 +129545,9 @@ pub fn INSnoozeTasksIntentResponse::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntentResponse"),
@@ -129932,10 +129556,9 @@ pub fn INSnoozeTasksIntentResponse::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -129949,10 +129572,9 @@ pub fn INSnoozeTasksIntentResponse::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -129966,10 +129588,9 @@ pub fn INSnoozeTasksIntentResponse::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntentResponse"),
@@ -129978,10 +129599,9 @@ pub fn INSnoozeTasksIntentResponse::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntentResponse"),
@@ -129991,10 +129611,9 @@ pub fn INSnoozeTasksIntentResponse::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -130018,10 +129637,9 @@ pub fn INSnoozeTasksIntentResponse::cancel_previous_perform_requests_with_target
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -130033,10 +129651,9 @@ pub fn INSnoozeTasksIntentResponse::cancel_previous_perform_requests_with_target
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntentResponse"),
@@ -130045,10 +129662,9 @@ pub fn INSnoozeTasksIntentResponse::access_instance_variables_directly() -> Bool
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntentResponse"),
@@ -130057,10 +129673,9 @@ pub fn INSnoozeTasksIntentResponse::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntentResponse::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -130080,10 +129695,9 @@ pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntentResponse::key_paths_for_va
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntentResponse::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -130096,10 +129710,9 @@ pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntentResponse::automatically_no
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntentResponse::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -130117,10 +129730,9 @@ pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntentResponse::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -130138,10 +129750,9 @@ pub fn INSnoozeTasksIntentResponse::class_fallbacks_for_keyed_archiver() -> @Fou
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INSnoozeTasksIntentResponse is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INSnoozeTasksIntentResponse::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksIntentResponse"),
@@ -137453,8 +137064,8 @@ pub fn INAccountTypeResolutionResult::confirmation_required_with_account_type_to
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedAccountType: instead.
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedAccountType: instead.")
 pub fn INAccountTypeResolutionResult::success_with_resolved_value(
   resolved_value : INAccountType,
 ) -> INAccountTypeResolutionResult {
@@ -137472,8 +137083,8 @@ pub fn INAccountTypeResolutionResult::success_with_resolved_value(
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithAccountTypeToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithAccountTypeToConfirm: instead.")
 pub fn INAccountTypeResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : INAccountType,
 ) -> INAccountTypeResolutionResult {
@@ -140018,8 +139629,7 @@ pub fn INAddMediaMediaItemResolutionResult::new_with_media_item_resolution_resul
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskListResolutionResult::success_with_resolved_task_list(
   resolved_task_list : INTaskList,
 ) -> INTaskListResolutionResult {
@@ -140037,8 +139647,7 @@ pub fn INTaskListResolutionResult::success_with_resolved_task_list(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskListResolutionResult::disambiguation_with_task_lists_to_disambiguate(
   task_lists_to_disambiguate : @Foundation.NSArrayOf[INTaskList],
 ) -> INTaskListResolutionResult {
@@ -140059,8 +139668,7 @@ pub fn INTaskListResolutionResult::disambiguation_with_task_lists_to_disambiguat
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskListResolutionResult::confirmation_required_with_task_list_to_confirm(
   task_list_to_confirm : INTaskList?,
 ) -> INTaskListResolutionResult {
@@ -140085,8 +139693,7 @@ pub fn INTaskListResolutionResult::confirmation_required_with_task_list_to_confi
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskListResolutionResult::needs_value() -> INTaskListResolutionResult {
   INTaskListResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -140101,8 +139708,7 @@ pub fn INTaskListResolutionResult::needs_value() -> INTaskListResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskListResolutionResult::not_required() -> INTaskListResolutionResult {
   INTaskListResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -140117,8 +139723,7 @@ pub fn INTaskListResolutionResult::not_required() -> INTaskListResolutionResult 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskListResolutionResult::unsupported() -> INTaskListResolutionResult {
   INTaskListResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -140133,8 +139738,7 @@ pub fn INTaskListResolutionResult::unsupported() -> INTaskListResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskListResolutionResult::unsupported_with_reason(
   reason : Int64,
 ) -> INTaskListResolutionResult {
@@ -140152,8 +139756,7 @@ pub fn INTaskListResolutionResult::unsupported_with_reason(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskListResolutionResult::confirmation_required_with_item_to_confirm(
   item_to_confirm : @Foundation.NSObject,
   for_reason~ : Int64,
@@ -140176,10 +139779,9 @@ pub fn INTaskListResolutionResult::confirmation_required_with_item_to_confirm(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INTaskListResolutionResult"),
@@ -140188,10 +139790,9 @@ pub fn INTaskListResolutionResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INTaskListResolutionResult"),
@@ -140200,10 +139801,9 @@ pub fn INTaskListResolutionResult::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::init(
   self : INTaskListResolutionResult,
 ) -> INTaskListResolutionResult {
@@ -140220,10 +139820,9 @@ pub fn INTaskListResolutionResult::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::new() -> INTaskListResolutionResult {
   INTaskListResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -140238,10 +139837,9 @@ pub fn INTaskListResolutionResult::new() -> INTaskListResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::alloc() -> INTaskListResolutionResult {
   INTaskListResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -140256,10 +139854,9 @@ pub fn INTaskListResolutionResult::alloc() -> INTaskListResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -140271,10 +139868,9 @@ pub fn INTaskListResolutionResult::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -140286,10 +139882,9 @@ pub fn INTaskListResolutionResult::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -140306,10 +139901,9 @@ pub fn INTaskListResolutionResult::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -140321,10 +139915,9 @@ pub fn INTaskListResolutionResult::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTaskListResolutionResult"),
@@ -140334,10 +139927,9 @@ pub fn INTaskListResolutionResult::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTaskListResolutionResult"),
@@ -140347,10 +139939,9 @@ pub fn INTaskListResolutionResult::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INTaskListResolutionResult"),
@@ -140359,10 +139950,9 @@ pub fn INTaskListResolutionResult::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskListResolutionResult"),
@@ -140371,10 +139961,9 @@ pub fn INTaskListResolutionResult::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskListResolutionResult"),
@@ -140383,10 +139972,9 @@ pub fn INTaskListResolutionResult::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -140400,10 +139988,9 @@ pub fn INTaskListResolutionResult::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -140417,10 +140004,9 @@ pub fn INTaskListResolutionResult::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INTaskListResolutionResult"),
@@ -140429,10 +140015,9 @@ pub fn INTaskListResolutionResult::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INTaskListResolutionResult"),
@@ -140442,10 +140027,9 @@ pub fn INTaskListResolutionResult::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -140469,10 +140053,9 @@ pub fn INTaskListResolutionResult::cancel_previous_perform_requests_with_target_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -140484,10 +140067,9 @@ pub fn INTaskListResolutionResult::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTaskListResolutionResult"),
@@ -140496,10 +140078,9 @@ pub fn INTaskListResolutionResult::access_instance_variables_directly() -> Bool 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTaskListResolutionResult"),
@@ -140508,10 +140089,9 @@ pub fn INTaskListResolutionResult::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskListResolutionResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -140531,10 +140111,9 @@ pub fn[S : @Foundation.ToNSString] INTaskListResolutionResult::key_paths_for_val
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskListResolutionResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -140547,10 +140126,9 @@ pub fn[S : @Foundation.ToNSString] INTaskListResolutionResult::automatically_not
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskListResolutionResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -140568,10 +140146,9 @@ pub fn[S : @Foundation.ToNSString] INTaskListResolutionResult::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -140589,10 +140166,9 @@ pub fn INTaskListResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foun
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskListResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskListResolutionResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskListResolutionResult"),
@@ -140601,8 +140177,7 @@ pub fn INTaskListResolutionResult::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTargetTaskListResolutionResult::confirmation_required_with_task_list_to_confirm_for_reason(
   task_list_to_confirm : INTaskList?,
   reason : INAddTasksTargetTaskListConfirmationReason,
@@ -140629,8 +140204,7 @@ pub fn INAddTasksTargetTaskListResolutionResult::confirmation_required_with_task
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTargetTaskListResolutionResult::init_with_task_list_resolution_result(
   self : INAddTasksTargetTaskListResolutionResult,
   task_list_resolution_result : INTaskListResolutionResult,
@@ -140649,8 +140223,7 @@ pub fn INAddTasksTargetTaskListResolutionResult::init_with_task_list_resolution_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTargetTaskListResolutionResult::success_with_resolved_task_list(
   resolved_task_list : INTaskList,
 ) -> INAddTasksTargetTaskListResolutionResult {
@@ -140668,8 +140241,7 @@ pub fn INAddTasksTargetTaskListResolutionResult::success_with_resolved_task_list
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTargetTaskListResolutionResult::disambiguation_with_task_lists_to_disambiguate(
   task_lists_to_disambiguate : @Foundation.NSArrayOf[INTaskList],
 ) -> INAddTasksTargetTaskListResolutionResult {
@@ -140690,8 +140262,7 @@ pub fn INAddTasksTargetTaskListResolutionResult::disambiguation_with_task_lists_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTargetTaskListResolutionResult::confirmation_required_with_task_list_to_confirm(
   task_list_to_confirm : INTaskList?,
 ) -> INAddTasksTargetTaskListResolutionResult {
@@ -140716,8 +140287,7 @@ pub fn INAddTasksTargetTaskListResolutionResult::confirmation_required_with_task
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTargetTaskListResolutionResult::needs_value() -> INAddTasksTargetTaskListResolutionResult {
   INAddTasksTargetTaskListResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -140732,8 +140302,7 @@ pub fn INAddTasksTargetTaskListResolutionResult::needs_value() -> INAddTasksTarg
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTargetTaskListResolutionResult::not_required() -> INAddTasksTargetTaskListResolutionResult {
   INAddTasksTargetTaskListResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -140748,8 +140317,7 @@ pub fn INAddTasksTargetTaskListResolutionResult::not_required() -> INAddTasksTar
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTargetTaskListResolutionResult::unsupported() -> INAddTasksTargetTaskListResolutionResult {
   INAddTasksTargetTaskListResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -140764,8 +140332,7 @@ pub fn INAddTasksTargetTaskListResolutionResult::unsupported() -> INAddTasksTarg
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTargetTaskListResolutionResult::unsupported_with_reason(
   reason : Int64,
 ) -> INAddTasksTargetTaskListResolutionResult {
@@ -140783,8 +140350,7 @@ pub fn INAddTasksTargetTaskListResolutionResult::unsupported_with_reason(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTargetTaskListResolutionResult::confirmation_required_with_item_to_confirm(
   item_to_confirm : @Foundation.NSObject,
   for_reason~ : Int64,
@@ -140807,10 +140373,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::confirmation_required_with_item
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INAddTasksTargetTaskListResolutionResult"),
@@ -140819,10 +140384,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INAddTasksTargetTaskListResolutionResult"),
@@ -140831,10 +140395,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::init(
   self : INAddTasksTargetTaskListResolutionResult,
 ) -> INAddTasksTargetTaskListResolutionResult {
@@ -140851,10 +140414,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::new() -> INAddTasksTargetTaskListResolutionResult {
   INAddTasksTargetTaskListResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -140869,10 +140431,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::new() -> INAddTasksTargetTaskLi
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::alloc() -> INAddTasksTargetTaskListResolutionResult {
   INAddTasksTargetTaskListResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -140887,10 +140448,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::alloc() -> INAddTasksTargetTask
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -140902,10 +140462,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -140917,10 +140476,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -140937,10 +140495,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::instance_method_signature_for_s
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -140952,10 +140509,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -140967,10 +140523,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::resolve_class_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -140982,10 +140537,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::resolve_instance_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INAddTasksTargetTaskListResolutionResult"),
@@ -140994,10 +140548,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INAddTasksTargetTaskListResolutionResult"),
@@ -141006,10 +140559,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INAddTasksTargetTaskListResolutionResult"),
@@ -141018,10 +140570,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -141035,10 +140586,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -141052,10 +140602,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::debug_description() -> String? 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INAddTasksTargetTaskListResolutionResult"),
@@ -141064,10 +140613,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -141079,10 +140627,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::set_version(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -141106,10 +140653,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::cancel_previous_perform_request
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -141121,10 +140667,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::cancel_previous_perform_request
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INAddTasksTargetTaskListResolutionResult"),
@@ -141133,10 +140678,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::access_instance_variables_direc
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INAddTasksTargetTaskListResolutionResult"),
@@ -141145,10 +140689,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INAddTasksTargetTaskListResolutionResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -141168,10 +140711,9 @@ pub fn[S : @Foundation.ToNSString] INAddTasksTargetTaskListResolutionResult::key
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INAddTasksTargetTaskListResolutionResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -141184,10 +140726,9 @@ pub fn[S : @Foundation.ToNSString] INAddTasksTargetTaskListResolutionResult::aut
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INAddTasksTargetTaskListResolutionResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -141205,10 +140746,9 @@ pub fn[S : @Foundation.ToNSString] INAddTasksTargetTaskListResolutionResult::set
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -141226,10 +140766,9 @@ pub fn INAddTasksTargetTaskListResolutionResult::class_fallbacks_for_keyed_archi
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INAddTasksTargetTaskListResolutionResult"),
@@ -141241,7 +140780,6 @@ pub fn INAddTasksTargetTaskListResolutionResult::class_for_keyed_unarchiver() ->
 
 ///|
 /// `INAddTasksTargetTaskListResolutionResult::alloc()` then `INAddTasksTargetTaskListResolutionResult::init_with_task_list_resolution_result`.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTargetTaskListResolutionResult::new_with_task_list_resolution_result(
   task_list_resolution_result : INTaskListResolutionResult,
 ) -> INAddTasksTargetTaskListResolutionResult {
@@ -141746,8 +141284,7 @@ pub fn INTemporalEventTriggerResolutionResult::class_for_keyed_unarchiver() -> C
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTemporalEventTriggerResolutionResult::unsupported_for_reason(
   reason : INAddTasksTemporalEventTriggerUnsupportedReason,
 ) -> INAddTasksTemporalEventTriggerResolutionResult {
@@ -141767,8 +141304,7 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::unsupported_for_reason(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTemporalEventTriggerResolutionResult::init_with_temporal_event_trigger_resolution_result(
   self : INAddTasksTemporalEventTriggerResolutionResult,
   temporal_event_trigger_resolution_result : INTemporalEventTriggerResolutionResult,
@@ -141789,8 +141325,7 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::init_with_temporal_event_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTemporalEventTriggerResolutionResult::success_with_resolved_temporal_event_trigger(
   resolved_temporal_event_trigger : INTemporalEventTrigger,
 ) -> INAddTasksTemporalEventTriggerResolutionResult {
@@ -141810,8 +141345,7 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::success_with_resolved_tem
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTemporalEventTriggerResolutionResult::disambiguation_with_temporal_event_triggers_to_disambiguate(
   temporal_event_triggers_to_disambiguate : @Foundation.NSArrayOf[
     INTemporalEventTrigger,
@@ -141836,8 +141370,7 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::disambiguation_with_tempo
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTemporalEventTriggerResolutionResult::confirmation_required_with_temporal_event_trigger_to_confirm(
   temporal_event_trigger_to_confirm : INTemporalEventTrigger?,
 ) -> INAddTasksTemporalEventTriggerResolutionResult {
@@ -141864,8 +141397,7 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::confirmation_required_wit
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTemporalEventTriggerResolutionResult::needs_value() -> INAddTasksTemporalEventTriggerResolutionResult {
   INAddTasksTemporalEventTriggerResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -141882,8 +141414,7 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::needs_value() -> INAddTas
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTemporalEventTriggerResolutionResult::not_required() -> INAddTasksTemporalEventTriggerResolutionResult {
   INAddTasksTemporalEventTriggerResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -141900,8 +141431,7 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::not_required() -> INAddTa
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTemporalEventTriggerResolutionResult::unsupported() -> INAddTasksTemporalEventTriggerResolutionResult {
   INAddTasksTemporalEventTriggerResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -141918,8 +141448,7 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::unsupported() -> INAddTas
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTemporalEventTriggerResolutionResult::unsupported_with_reason(
   reason : Int64,
 ) -> INAddTasksTemporalEventTriggerResolutionResult {
@@ -141939,8 +141468,7 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::unsupported_with_reason(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INAddTasksTemporalEventTriggerResolutionResult::confirmation_required_with_item_to_confirm(
   item_to_confirm : @Foundation.NSObject,
   for_reason~ : Int64,
@@ -141965,10 +141493,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::confirmation_required_wit
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INAddTasksTemporalEventTriggerResolutionResult"),
@@ -141977,10 +141504,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INAddTasksTemporalEventTriggerResolutionResult"),
@@ -141989,10 +141515,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::init(
   self : INAddTasksTemporalEventTriggerResolutionResult,
 ) -> INAddTasksTemporalEventTriggerResolutionResult {
@@ -142009,10 +141534,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::new() -> INAddTasksTemporalEventTriggerResolutionResult {
   INAddTasksTemporalEventTriggerResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -142029,10 +141553,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::new() -> INAddTasksTempor
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::alloc() -> INAddTasksTemporalEventTriggerResolutionResult {
   INAddTasksTemporalEventTriggerResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -142049,10 +141572,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::alloc() -> INAddTasksTemp
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -142064,10 +141586,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::instances_respond_to_sele
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -142079,10 +141600,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -142099,10 +141619,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::instance_method_signature
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -142114,10 +141633,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -142129,10 +141647,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::resolve_class_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -142144,10 +141661,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::resolve_instance_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INAddTasksTemporalEventTriggerResolutionResult"),
@@ -142156,10 +141672,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INAddTasksTemporalEventTriggerResolutionResult"),
@@ -142168,10 +141683,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INAddTasksTemporalEventTriggerResolutionResult"),
@@ -142180,10 +141694,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -142197,10 +141710,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::description() -> String? 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -142214,10 +141726,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::debug_description() -> St
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INAddTasksTemporalEventTriggerResolutionResult"),
@@ -142226,10 +141737,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -142241,10 +141751,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::set_version(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -142268,10 +141777,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::cancel_previous_perform_r
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -142283,10 +141791,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::cancel_previous_perform_r
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INAddTasksTemporalEventTriggerResolutionResult"),
@@ -142295,10 +141802,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::access_instance_variables
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INAddTasksTemporalEventTriggerResolutionResult"),
@@ -142307,10 +141813,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::use_stored_accessor() -> 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INAddTasksTemporalEventTriggerResolutionResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -142332,10 +141837,9 @@ pub fn[S : @Foundation.ToNSString] INAddTasksTemporalEventTriggerResolutionResul
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INAddTasksTemporalEventTriggerResolutionResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -142348,10 +141852,9 @@ pub fn[S : @Foundation.ToNSString] INAddTasksTemporalEventTriggerResolutionResul
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INAddTasksTemporalEventTriggerResolutionResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -142369,10 +141872,9 @@ pub fn[S : @Foundation.ToNSString] INAddTasksTemporalEventTriggerResolutionResul
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -142392,10 +141894,9 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::class_fallbacks_for_keyed
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INAddTasksTemporalEventTriggerResolutionResult"),
@@ -142407,7 +141908,6 @@ pub fn INAddTasksTemporalEventTriggerResolutionResult::class_for_keyed_unarchive
 
 ///|
 /// `INAddTasksTemporalEventTriggerResolutionResult::alloc()` then `INAddTasksTemporalEventTriggerResolutionResult::init_with_temporal_event_trigger_resolution_result`.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INAddTasksTemporalEventTriggerResolutionResult::new_with_temporal_event_trigger_resolution_result(
   temporal_event_trigger_resolution_result : INTemporalEventTriggerResolutionResult,
 ) -> INAddTasksTemporalEventTriggerResolutionResult {
@@ -146001,8 +145501,8 @@ pub fn INBillTypeResolutionResult::confirmation_required_with_bill_type_to_confi
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0. INBillTypeResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0. INBillTypeResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedBillType: instead.
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedBillType: instead.")
 pub fn INBillTypeResolutionResult::success_with_resolved_value(
   resolved_value : INBillType,
 ) -> INBillTypeResolutionResult {
@@ -146020,8 +145520,8 @@ pub fn INBillTypeResolutionResult::success_with_resolved_value(
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0. INBillTypeResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0. INBillTypeResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithBillTypeToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithBillTypeToConfirm: instead.")
 pub fn INBillTypeResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : INBillType,
 ) -> INBillTypeResolutionResult {
@@ -152238,8 +151738,8 @@ pub fn INCarAirCirculationModeResolutionResult::confirmation_required_with_car_a
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0. INCarAirCirculationModeResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. INCarAirCirculationModeResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use +successWithResolvedCarAirCirculationMode: instead.
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use +successWithResolvedCarAirCirculationMode: instead.")
 pub fn INCarAirCirculationModeResolutionResult::success_with_resolved_value(
   resolved_value : INCarAirCirculationMode,
 ) -> INCarAirCirculationModeResolutionResult {
@@ -152257,8 +151757,8 @@ pub fn INCarAirCirculationModeResolutionResult::success_with_resolved_value(
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0. INCarAirCirculationModeResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. INCarAirCirculationModeResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use +confirmationRequiredWithCarAirCirculationModeToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use +confirmationRequiredWithCarAirCirculationModeToConfirm: instead.")
 pub fn INCarAirCirculationModeResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : INCarAirCirculationMode,
 ) -> INCarAirCirculationModeResolutionResult {
@@ -152838,8 +152338,8 @@ pub fn INCarAudioSourceResolutionResult::confirmation_required_with_car_audio_so
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0. INCarAudioSourceResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. INCarAudioSourceResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use +successWithResolvedCarAudioSource: instead.
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use +successWithResolvedCarAudioSource: instead.")
 pub fn INCarAudioSourceResolutionResult::success_with_resolved_value(
   resolved_value : INCarAudioSource,
 ) -> INCarAudioSourceResolutionResult {
@@ -152857,8 +152357,8 @@ pub fn INCarAudioSourceResolutionResult::success_with_resolved_value(
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0. INCarAudioSourceResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. INCarAudioSourceResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use +confirmationRequiredWithCarAudioSourceToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use +confirmationRequiredWithCarAudioSourceToConfirm: instead.")
 pub fn INCarAudioSourceResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : INCarAudioSource,
 ) -> INCarAudioSourceResolutionResult {
@@ -153436,8 +152936,8 @@ pub fn INCarDefrosterResolutionResult::confirmation_required_with_car_defroster_
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0. INCarDefrosterResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. INCarDefrosterResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use +successWithResolvedCarDefroster: instead.
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use +successWithResolvedCarDefroster: instead.")
 pub fn INCarDefrosterResolutionResult::success_with_resolved_value(
   resolved_value : INCarDefroster,
 ) -> INCarDefrosterResolutionResult {
@@ -153455,8 +152955,8 @@ pub fn INCarDefrosterResolutionResult::success_with_resolved_value(
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0. INCarDefrosterResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. INCarDefrosterResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use +confirmationRequiredWithCarDefrosterToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use +confirmationRequiredWithCarDefrosterToConfirm: instead.")
 pub fn INCarDefrosterResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : INCarDefroster,
 ) -> INCarDefrosterResolutionResult {
@@ -154426,8 +153926,8 @@ pub fn INCarSeatResolutionResult::confirmation_required_with_car_seat_to_confirm
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0. INCarSeatResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. INCarSeatResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use +successWithResolvedCarSeat: instead.
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use +successWithResolvedCarSeat: instead.")
 pub fn INCarSeatResolutionResult::success_with_resolved_value(
   resolved_value : INCarSeat,
 ) -> INCarSeatResolutionResult {
@@ -154445,8 +153945,8 @@ pub fn INCarSeatResolutionResult::success_with_resolved_value(
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0. INCarSeatResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. INCarSeatResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use +confirmationRequiredWithCarSeatToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use +confirmationRequiredWithCarSeatToConfirm: instead.")
 pub fn INCarSeatResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : INCarSeat,
 ) -> INCarSeatResolutionResult {
@@ -154995,8 +154495,8 @@ pub fn INCarSignalOptionsResolutionResult::success_with_resolved_car_signal_opti
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedCarSignalOptions: instead.
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedCarSignalOptions: instead.")
 pub fn INCarSignalOptionsResolutionResult::success_with_resolved_value(
   resolved_value : @Objc2Runtime.Bitflags[INCarSignalOptions],
 ) -> INCarSignalOptionsResolutionResult {
@@ -155033,8 +154533,8 @@ pub fn INCarSignalOptionsResolutionResult::confirmation_required_with_car_signal
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithCarSignalOptionsToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithCarSignalOptionsToConfirm: instead.")
 pub fn INCarSignalOptionsResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : @Objc2Runtime.Bitflags[INCarSignalOptions],
 ) -> INCarSignalOptionsResolutionResult {
@@ -155973,8 +155473,7 @@ pub fn INCurrencyAmountResolutionResult::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INDateSearchTypeResolutionResult::success_with_resolved_date_search_type(
   resolved_date_search_type : INDateSearchType,
 ) -> INDateSearchTypeResolutionResult {
@@ -155992,8 +155491,7 @@ pub fn INDateSearchTypeResolutionResult::success_with_resolved_date_search_type(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INDateSearchTypeResolutionResult::confirmation_required_with_date_search_type_to_confirm(
   date_search_type_to_confirm : INDateSearchType,
 ) -> INDateSearchTypeResolutionResult {
@@ -156013,8 +155511,7 @@ pub fn INDateSearchTypeResolutionResult::confirmation_required_with_date_search_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INDateSearchTypeResolutionResult::needs_value() -> INDateSearchTypeResolutionResult {
   INDateSearchTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -156029,8 +155526,7 @@ pub fn INDateSearchTypeResolutionResult::needs_value() -> INDateSearchTypeResolu
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INDateSearchTypeResolutionResult::not_required() -> INDateSearchTypeResolutionResult {
   INDateSearchTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -156045,8 +155541,7 @@ pub fn INDateSearchTypeResolutionResult::not_required() -> INDateSearchTypeResol
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INDateSearchTypeResolutionResult::unsupported() -> INDateSearchTypeResolutionResult {
   INDateSearchTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -156061,8 +155556,7 @@ pub fn INDateSearchTypeResolutionResult::unsupported() -> INDateSearchTypeResolu
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INDateSearchTypeResolutionResult::unsupported_with_reason(
   reason : Int64,
 ) -> INDateSearchTypeResolutionResult {
@@ -156080,8 +155574,7 @@ pub fn INDateSearchTypeResolutionResult::unsupported_with_reason(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INDateSearchTypeResolutionResult::confirmation_required_with_item_to_confirm(
   item_to_confirm : @Foundation.NSObject,
   for_reason~ : Int64,
@@ -156104,10 +155597,9 @@ pub fn INDateSearchTypeResolutionResult::confirmation_required_with_item_to_conf
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INDateSearchTypeResolutionResult"),
@@ -156116,10 +155608,9 @@ pub fn INDateSearchTypeResolutionResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INDateSearchTypeResolutionResult"),
@@ -156128,10 +155619,9 @@ pub fn INDateSearchTypeResolutionResult::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::init(
   self : INDateSearchTypeResolutionResult,
 ) -> INDateSearchTypeResolutionResult {
@@ -156148,10 +155638,9 @@ pub fn INDateSearchTypeResolutionResult::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::new() -> INDateSearchTypeResolutionResult {
   INDateSearchTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -156166,10 +155655,9 @@ pub fn INDateSearchTypeResolutionResult::new() -> INDateSearchTypeResolutionResu
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::alloc() -> INDateSearchTypeResolutionResult {
   INDateSearchTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -156184,10 +155672,9 @@ pub fn INDateSearchTypeResolutionResult::alloc() -> INDateSearchTypeResolutionRe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -156199,10 +155686,9 @@ pub fn INDateSearchTypeResolutionResult::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -156214,10 +155700,9 @@ pub fn INDateSearchTypeResolutionResult::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -156234,10 +155719,9 @@ pub fn INDateSearchTypeResolutionResult::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -156249,10 +155733,9 @@ pub fn INDateSearchTypeResolutionResult::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -156264,10 +155747,9 @@ pub fn INDateSearchTypeResolutionResult::resolve_class_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -156279,10 +155761,9 @@ pub fn INDateSearchTypeResolutionResult::resolve_instance_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INDateSearchTypeResolutionResult"),
@@ -156291,10 +155772,9 @@ pub fn INDateSearchTypeResolutionResult::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INDateSearchTypeResolutionResult"),
@@ -156303,10 +155783,9 @@ pub fn INDateSearchTypeResolutionResult::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INDateSearchTypeResolutionResult"),
@@ -156315,10 +155794,9 @@ pub fn INDateSearchTypeResolutionResult::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -156332,10 +155810,9 @@ pub fn INDateSearchTypeResolutionResult::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -156349,10 +155826,9 @@ pub fn INDateSearchTypeResolutionResult::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INDateSearchTypeResolutionResult"),
@@ -156361,10 +155837,9 @@ pub fn INDateSearchTypeResolutionResult::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INDateSearchTypeResolutionResult"),
@@ -156374,10 +155849,9 @@ pub fn INDateSearchTypeResolutionResult::set_version(a_version : Int64) -> Unit 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -156401,10 +155875,9 @@ pub fn INDateSearchTypeResolutionResult::cancel_previous_perform_requests_with_t
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -156416,10 +155889,9 @@ pub fn INDateSearchTypeResolutionResult::cancel_previous_perform_requests_with_t
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INDateSearchTypeResolutionResult"),
@@ -156428,10 +155900,9 @@ pub fn INDateSearchTypeResolutionResult::access_instance_variables_directly() ->
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INDateSearchTypeResolutionResult"),
@@ -156440,10 +155911,9 @@ pub fn INDateSearchTypeResolutionResult::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INDateSearchTypeResolutionResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -156463,10 +155933,9 @@ pub fn[S : @Foundation.ToNSString] INDateSearchTypeResolutionResult::key_paths_f
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INDateSearchTypeResolutionResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -156479,10 +155948,9 @@ pub fn[S : @Foundation.ToNSString] INDateSearchTypeResolutionResult::automatical
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INDateSearchTypeResolutionResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -156500,10 +155968,9 @@ pub fn[S : @Foundation.ToNSString] INDateSearchTypeResolutionResult::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -156521,10 +155988,9 @@ pub fn INDateSearchTypeResolutionResult::class_fallbacks_for_keyed_archiver() ->
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INDateSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INDateSearchTypeResolutionResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INDateSearchTypeResolutionResult"),
@@ -157175,8 +156641,7 @@ pub fn INDeleteTasksTaskListResolutionResult::new_with_task_list_resolution_resu
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskResolutionResult::success_with_resolved_task(
   resolved_task : INTask,
 ) -> INTaskResolutionResult {
@@ -157194,8 +156659,7 @@ pub fn INTaskResolutionResult::success_with_resolved_task(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskResolutionResult::disambiguation_with_tasks_to_disambiguate(
   tasks_to_disambiguate : @Foundation.NSArrayOf[INTask],
 ) -> INTaskResolutionResult {
@@ -157214,8 +156678,7 @@ pub fn INTaskResolutionResult::disambiguation_with_tasks_to_disambiguate(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskResolutionResult::confirmation_required_with_task_to_confirm(
   task_to_confirm : INTask?,
 ) -> INTaskResolutionResult {
@@ -157238,8 +156701,7 @@ pub fn INTaskResolutionResult::confirmation_required_with_task_to_confirm(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskResolutionResult::needs_value() -> INTaskResolutionResult {
   INTaskResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -157254,8 +156716,7 @@ pub fn INTaskResolutionResult::needs_value() -> INTaskResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskResolutionResult::not_required() -> INTaskResolutionResult {
   INTaskResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -157270,8 +156731,7 @@ pub fn INTaskResolutionResult::not_required() -> INTaskResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskResolutionResult::unsupported() -> INTaskResolutionResult {
   INTaskResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -157286,8 +156746,7 @@ pub fn INTaskResolutionResult::unsupported() -> INTaskResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskResolutionResult::unsupported_with_reason(
   reason : Int64,
 ) -> INTaskResolutionResult {
@@ -157305,8 +156764,7 @@ pub fn INTaskResolutionResult::unsupported_with_reason(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskResolutionResult::confirmation_required_with_item_to_confirm(
   item_to_confirm : @Foundation.NSObject,
   for_reason~ : Int64,
@@ -157329,10 +156787,9 @@ pub fn INTaskResolutionResult::confirmation_required_with_item_to_confirm(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INTaskResolutionResult"),
@@ -157341,10 +156798,9 @@ pub fn INTaskResolutionResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INTaskResolutionResult"),
@@ -157353,10 +156809,9 @@ pub fn INTaskResolutionResult::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::init(
   self : INTaskResolutionResult,
 ) -> INTaskResolutionResult {
@@ -157373,10 +156828,9 @@ pub fn INTaskResolutionResult::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::new() -> INTaskResolutionResult {
   INTaskResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -157391,10 +156845,9 @@ pub fn INTaskResolutionResult::new() -> INTaskResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::alloc() -> INTaskResolutionResult {
   INTaskResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -157409,10 +156862,9 @@ pub fn INTaskResolutionResult::alloc() -> INTaskResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -157424,10 +156876,9 @@ pub fn INTaskResolutionResult::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -157439,10 +156890,9 @@ pub fn INTaskResolutionResult::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -157459,10 +156909,9 @@ pub fn INTaskResolutionResult::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"INTaskResolutionResult"),
@@ -157472,10 +156921,9 @@ pub fn INTaskResolutionResult::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTaskResolutionResult"),
@@ -157485,10 +156933,9 @@ pub fn INTaskResolutionResult::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTaskResolutionResult"),
@@ -157498,10 +156945,9 @@ pub fn INTaskResolutionResult::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INTaskResolutionResult"),
@@ -157510,10 +156956,9 @@ pub fn INTaskResolutionResult::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskResolutionResult"),
@@ -157522,10 +156967,9 @@ pub fn INTaskResolutionResult::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskResolutionResult"),
@@ -157534,10 +156978,9 @@ pub fn INTaskResolutionResult::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -157551,10 +156994,9 @@ pub fn INTaskResolutionResult::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -157568,10 +157010,9 @@ pub fn INTaskResolutionResult::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INTaskResolutionResult"),
@@ -157580,10 +157021,9 @@ pub fn INTaskResolutionResult::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INTaskResolutionResult"),
@@ -157593,10 +157033,9 @@ pub fn INTaskResolutionResult::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -157620,10 +157059,9 @@ pub fn INTaskResolutionResult::cancel_previous_perform_requests_with_target_sele
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -157635,10 +157073,9 @@ pub fn INTaskResolutionResult::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTaskResolutionResult"),
@@ -157647,10 +157084,9 @@ pub fn INTaskResolutionResult::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTaskResolutionResult"),
@@ -157659,10 +157095,9 @@ pub fn INTaskResolutionResult::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskResolutionResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -157682,10 +157117,9 @@ pub fn[S : @Foundation.ToNSString] INTaskResolutionResult::key_paths_for_values_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskResolutionResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -157698,10 +157132,9 @@ pub fn[S : @Foundation.ToNSString] INTaskResolutionResult::automatically_notifie
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskResolutionResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -157719,10 +157152,9 @@ pub fn[S : @Foundation.ToNSString] INTaskResolutionResult::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -157740,10 +157172,9 @@ pub fn INTaskResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundati
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskResolutionResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskResolutionResult"),
@@ -159715,8 +159146,7 @@ pub fn INFocusStatus::new_with_is_focused(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INLocationSearchTypeResolutionResult::success_with_resolved_location_search_type(
   resolved_location_search_type : INLocationSearchType,
 ) -> INLocationSearchTypeResolutionResult {
@@ -159734,8 +159164,7 @@ pub fn INLocationSearchTypeResolutionResult::success_with_resolved_location_sear
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INLocationSearchTypeResolutionResult::confirmation_required_with_location_search_type_to_confirm(
   location_search_type_to_confirm : INLocationSearchType,
 ) -> INLocationSearchTypeResolutionResult {
@@ -159755,8 +159184,7 @@ pub fn INLocationSearchTypeResolutionResult::confirmation_required_with_location
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INLocationSearchTypeResolutionResult::needs_value() -> INLocationSearchTypeResolutionResult {
   INLocationSearchTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -159771,8 +159199,7 @@ pub fn INLocationSearchTypeResolutionResult::needs_value() -> INLocationSearchTy
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INLocationSearchTypeResolutionResult::not_required() -> INLocationSearchTypeResolutionResult {
   INLocationSearchTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -159787,8 +159214,7 @@ pub fn INLocationSearchTypeResolutionResult::not_required() -> INLocationSearchT
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INLocationSearchTypeResolutionResult::unsupported() -> INLocationSearchTypeResolutionResult {
   INLocationSearchTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -159803,8 +159229,7 @@ pub fn INLocationSearchTypeResolutionResult::unsupported() -> INLocationSearchTy
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INLocationSearchTypeResolutionResult::unsupported_with_reason(
   reason : Int64,
 ) -> INLocationSearchTypeResolutionResult {
@@ -159822,8 +159247,7 @@ pub fn INLocationSearchTypeResolutionResult::unsupported_with_reason(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INLocationSearchTypeResolutionResult::confirmation_required_with_item_to_confirm(
   item_to_confirm : @Foundation.NSObject,
   for_reason~ : Int64,
@@ -159846,10 +159270,9 @@ pub fn INLocationSearchTypeResolutionResult::confirmation_required_with_item_to_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INLocationSearchTypeResolutionResult"),
@@ -159858,10 +159281,9 @@ pub fn INLocationSearchTypeResolutionResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INLocationSearchTypeResolutionResult"),
@@ -159870,10 +159292,9 @@ pub fn INLocationSearchTypeResolutionResult::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::init(
   self : INLocationSearchTypeResolutionResult,
 ) -> INLocationSearchTypeResolutionResult {
@@ -159890,10 +159311,9 @@ pub fn INLocationSearchTypeResolutionResult::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::new() -> INLocationSearchTypeResolutionResult {
   INLocationSearchTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -159908,10 +159328,9 @@ pub fn INLocationSearchTypeResolutionResult::new() -> INLocationSearchTypeResolu
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::alloc() -> INLocationSearchTypeResolutionResult {
   INLocationSearchTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -159926,10 +159345,9 @@ pub fn INLocationSearchTypeResolutionResult::alloc() -> INLocationSearchTypeReso
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -159941,10 +159359,9 @@ pub fn INLocationSearchTypeResolutionResult::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -159956,10 +159373,9 @@ pub fn INLocationSearchTypeResolutionResult::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -159976,10 +159392,9 @@ pub fn INLocationSearchTypeResolutionResult::instance_method_signature_for_selec
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -159991,10 +159406,9 @@ pub fn INLocationSearchTypeResolutionResult::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -160006,10 +159420,9 @@ pub fn INLocationSearchTypeResolutionResult::resolve_class_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -160021,10 +159434,9 @@ pub fn INLocationSearchTypeResolutionResult::resolve_instance_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INLocationSearchTypeResolutionResult"),
@@ -160033,10 +159445,9 @@ pub fn INLocationSearchTypeResolutionResult::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INLocationSearchTypeResolutionResult"),
@@ -160045,10 +159456,9 @@ pub fn INLocationSearchTypeResolutionResult::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INLocationSearchTypeResolutionResult"),
@@ -160057,10 +159467,9 @@ pub fn INLocationSearchTypeResolutionResult::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -160074,10 +159483,9 @@ pub fn INLocationSearchTypeResolutionResult::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -160091,10 +159499,9 @@ pub fn INLocationSearchTypeResolutionResult::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INLocationSearchTypeResolutionResult"),
@@ -160103,10 +159510,9 @@ pub fn INLocationSearchTypeResolutionResult::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -160118,10 +159524,9 @@ pub fn INLocationSearchTypeResolutionResult::set_version(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -160145,10 +159550,9 @@ pub fn INLocationSearchTypeResolutionResult::cancel_previous_perform_requests_wi
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -160160,10 +159564,9 @@ pub fn INLocationSearchTypeResolutionResult::cancel_previous_perform_requests_wi
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INLocationSearchTypeResolutionResult"),
@@ -160172,10 +159575,9 @@ pub fn INLocationSearchTypeResolutionResult::access_instance_variables_directly(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INLocationSearchTypeResolutionResult"),
@@ -160184,10 +159586,9 @@ pub fn INLocationSearchTypeResolutionResult::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INLocationSearchTypeResolutionResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -160207,10 +159608,9 @@ pub fn[S : @Foundation.ToNSString] INLocationSearchTypeResolutionResult::key_pat
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INLocationSearchTypeResolutionResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -160223,10 +159623,9 @@ pub fn[S : @Foundation.ToNSString] INLocationSearchTypeResolutionResult::automat
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INLocationSearchTypeResolutionResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -160244,10 +159643,9 @@ pub fn[S : @Foundation.ToNSString] INLocationSearchTypeResolutionResult::set_key
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -160265,10 +159663,9 @@ pub fn INLocationSearchTypeResolutionResult::class_fallbacks_for_keyed_archiver(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INLocationSearchTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INLocationSearchTypeResolutionResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INLocationSearchTypeResolutionResult"),
@@ -161739,8 +161136,8 @@ pub fn INMessageAttributeOptionsResolutionResult::success_with_resolved_message_
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedMessageAttributeOptions: instead.
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedMessageAttributeOptions: instead.")
 pub fn INMessageAttributeOptionsResolutionResult::success_with_resolved_value(
   resolved_value : @Objc2Runtime.Bitflags[INMessageAttributeOptions],
 ) -> INMessageAttributeOptionsResolutionResult {
@@ -161779,8 +161176,8 @@ pub fn INMessageAttributeOptionsResolutionResult::confirmation_required_with_mes
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithMessageAttributeOptionsToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithMessageAttributeOptionsToConfirm: instead.")
 pub fn INMessageAttributeOptionsResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : @Objc2Runtime.Bitflags[INMessageAttributeOptions],
 ) -> INMessageAttributeOptionsResolutionResult {
@@ -162265,8 +161662,8 @@ pub fn INMessageAttributeResolutionResult::confirmation_required_with_message_at
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedMessageAttribute: instead.
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedMessageAttribute: instead.")
 pub fn INMessageAttributeResolutionResult::success_with_resolved_value(
   resolved_value : INMessageAttribute,
 ) -> INMessageAttributeResolutionResult {
@@ -162284,8 +161681,8 @@ pub fn INMessageAttributeResolutionResult::success_with_resolved_value(
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithMessageAttributeToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithMessageAttributeToConfirm: instead.")
 pub fn INMessageAttributeResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : INMessageAttribute,
 ) -> INMessageAttributeResolutionResult {
@@ -163905,8 +163302,7 @@ pub fn INMessageReaction::class_for_keyed_unarchiver() -> Class raise @Objc2Runt
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNote::init_with_title(
   self : INNote,
   title : INSpeakableString,
@@ -163958,8 +163354,7 @@ pub fn INNote::init_with_title(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNote::title(self : INNote) -> INSpeakableString {
   INSpeakableString::from_object(
     @Objc2Runtime.nonnull_result(
@@ -163974,8 +163369,7 @@ pub fn INNote::title(self : INNote) -> INSpeakableString {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNote::contents(self : INNote) -> @Foundation.NSArrayOf[INNoteContent] {
   let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -163991,8 +163385,7 @@ pub fn INNote::contents(self : INNote) -> @Foundation.NSArrayOf[INNoteContent] {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNote::group_name(self : INNote) -> INSpeakableString? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -164006,8 +163399,7 @@ pub fn INNote::group_name(self : INNote) -> INSpeakableString? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNote::created_date_components(
   self : INNote,
 ) -> @Foundation.NSDateComponents? {
@@ -164023,8 +163415,7 @@ pub fn INNote::created_date_components(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNote::modified_date_components(
   self : INNote,
 ) -> @Foundation.NSDateComponents? {
@@ -164040,8 +163431,7 @@ pub fn INNote::modified_date_components(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNote::identifier(self : INNote) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -164051,8 +163441,7 @@ pub fn INNote::identifier(self : INNote) -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNote::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164061,10 +163450,9 @@ pub fn INNote::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164073,10 +163461,9 @@ pub fn INNote::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164085,10 +163472,9 @@ pub fn INNote::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::init(self : INNote) -> INNote {
   INNote::from_object(
     @Objc2Runtime.nonnull_result(
@@ -164103,10 +163489,9 @@ pub fn INNote::init(self : INNote) -> INNote {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::new() -> INNote {
   INNote::from_object(
     @Objc2Runtime.nonnull_result(
@@ -164121,10 +163506,9 @@ pub fn INNote::new() -> INNote {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::alloc() -> INNote {
   INNote::from_object(
     @Objc2Runtime.nonnull_result(
@@ -164139,10 +163523,9 @@ pub fn INNote::alloc() -> INNote {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164152,10 +163535,9 @@ pub fn INNote::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164165,10 +163547,9 @@ pub fn INNote::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -164185,10 +163566,9 @@ pub fn INNote::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164198,10 +163578,9 @@ pub fn INNote::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164211,10 +163590,9 @@ pub fn INNote::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164224,10 +163602,9 @@ pub fn INNote::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164236,10 +163613,9 @@ pub fn INNote::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164248,10 +163624,9 @@ pub fn INNote::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164260,10 +163635,9 @@ pub fn INNote::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -164277,10 +163651,9 @@ pub fn INNote::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -164294,10 +163667,9 @@ pub fn INNote::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164306,10 +163678,9 @@ pub fn INNote::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164319,10 +163690,9 @@ pub fn INNote::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -164346,10 +163716,9 @@ pub fn INNote::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -164361,10 +163730,9 @@ pub fn INNote::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164373,10 +163741,9 @@ pub fn INNote::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164385,10 +163752,9 @@ pub fn INNote::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNote::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -164408,10 +163774,9 @@ pub fn[S : @Foundation.ToNSString] INNote::key_paths_for_values_affecting_value_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNote::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -164424,10 +163789,9 @@ pub fn[S : @Foundation.ToNSString] INNote::automatically_notifies_observers_for_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNote::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -164445,10 +163809,9 @@ pub fn[S : @Foundation.ToNSString] INNote::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -164466,10 +163829,9 @@ pub fn INNote::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNote is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNote::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNote"),
@@ -164501,8 +163863,7 @@ pub fn INNote::new_with_title(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteContentResolutionResult::success_with_resolved_note_content(
   resolved_note_content : INNoteContent,
 ) -> INNoteContentResolutionResult {
@@ -164520,8 +163881,7 @@ pub fn INNoteContentResolutionResult::success_with_resolved_note_content(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteContentResolutionResult::disambiguation_with_note_contents_to_disambiguate(
   note_contents_to_disambiguate : @Foundation.NSArrayOf[INNoteContent],
 ) -> INNoteContentResolutionResult {
@@ -164542,8 +163902,7 @@ pub fn INNoteContentResolutionResult::disambiguation_with_note_contents_to_disam
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteContentResolutionResult::confirmation_required_with_note_content_to_confirm(
   note_content_to_confirm : INNoteContent?,
 ) -> INNoteContentResolutionResult {
@@ -164568,8 +163927,7 @@ pub fn INNoteContentResolutionResult::confirmation_required_with_note_content_to
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteContentResolutionResult::needs_value() -> INNoteContentResolutionResult {
   INNoteContentResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -164584,8 +163942,7 @@ pub fn INNoteContentResolutionResult::needs_value() -> INNoteContentResolutionRe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteContentResolutionResult::not_required() -> INNoteContentResolutionResult {
   INNoteContentResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -164600,8 +163957,7 @@ pub fn INNoteContentResolutionResult::not_required() -> INNoteContentResolutionR
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteContentResolutionResult::unsupported() -> INNoteContentResolutionResult {
   INNoteContentResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -164616,8 +163972,7 @@ pub fn INNoteContentResolutionResult::unsupported() -> INNoteContentResolutionRe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteContentResolutionResult::unsupported_with_reason(
   reason : Int64,
 ) -> INNoteContentResolutionResult {
@@ -164635,8 +163990,7 @@ pub fn INNoteContentResolutionResult::unsupported_with_reason(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteContentResolutionResult::confirmation_required_with_item_to_confirm(
   item_to_confirm : @Foundation.NSObject,
   for_reason~ : Int64,
@@ -164659,10 +164013,9 @@ pub fn INNoteContentResolutionResult::confirmation_required_with_item_to_confirm
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INNoteContentResolutionResult"),
@@ -164671,10 +164024,9 @@ pub fn INNoteContentResolutionResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INNoteContentResolutionResult"),
@@ -164683,10 +164035,9 @@ pub fn INNoteContentResolutionResult::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::init(
   self : INNoteContentResolutionResult,
 ) -> INNoteContentResolutionResult {
@@ -164703,10 +164054,9 @@ pub fn INNoteContentResolutionResult::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::new() -> INNoteContentResolutionResult {
   INNoteContentResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -164721,10 +164071,9 @@ pub fn INNoteContentResolutionResult::new() -> INNoteContentResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::alloc() -> INNoteContentResolutionResult {
   INNoteContentResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -164739,10 +164088,9 @@ pub fn INNoteContentResolutionResult::alloc() -> INNoteContentResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -164754,10 +164102,9 @@ pub fn INNoteContentResolutionResult::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -164769,10 +164116,9 @@ pub fn INNoteContentResolutionResult::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -164789,10 +164135,9 @@ pub fn INNoteContentResolutionResult::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -164804,10 +164149,9 @@ pub fn INNoteContentResolutionResult::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INNoteContentResolutionResult"),
@@ -164817,10 +164161,9 @@ pub fn INNoteContentResolutionResult::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -164832,10 +164175,9 @@ pub fn INNoteContentResolutionResult::resolve_instance_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INNoteContentResolutionResult"),
@@ -164844,10 +164186,9 @@ pub fn INNoteContentResolutionResult::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNoteContentResolutionResult"),
@@ -164856,10 +164197,9 @@ pub fn INNoteContentResolutionResult::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNoteContentResolutionResult"),
@@ -164868,10 +164208,9 @@ pub fn INNoteContentResolutionResult::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -164885,10 +164224,9 @@ pub fn INNoteContentResolutionResult::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -164902,10 +164240,9 @@ pub fn INNoteContentResolutionResult::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INNoteContentResolutionResult"),
@@ -164914,10 +164251,9 @@ pub fn INNoteContentResolutionResult::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INNoteContentResolutionResult"),
@@ -164927,10 +164263,9 @@ pub fn INNoteContentResolutionResult::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -164954,10 +164289,9 @@ pub fn INNoteContentResolutionResult::cancel_previous_perform_requests_with_targ
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -164969,10 +164303,9 @@ pub fn INNoteContentResolutionResult::cancel_previous_perform_requests_with_targ
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INNoteContentResolutionResult"),
@@ -164981,10 +164314,9 @@ pub fn INNoteContentResolutionResult::access_instance_variables_directly() -> Bo
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INNoteContentResolutionResult"),
@@ -164993,10 +164325,9 @@ pub fn INNoteContentResolutionResult::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNoteContentResolutionResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -165016,10 +164347,9 @@ pub fn[S : @Foundation.ToNSString] INNoteContentResolutionResult::key_paths_for_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNoteContentResolutionResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -165032,10 +164362,9 @@ pub fn[S : @Foundation.ToNSString] INNoteContentResolutionResult::automatically_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNoteContentResolutionResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -165053,10 +164382,9 @@ pub fn[S : @Foundation.ToNSString] INNoteContentResolutionResult::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -165074,10 +164402,9 @@ pub fn INNoteContentResolutionResult::class_fallbacks_for_keyed_archiver() -> @F
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContentResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContentResolutionResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNoteContentResolutionResult"),
@@ -165648,8 +164975,7 @@ pub fn INNoteContentTypeResolutionResult::class_for_keyed_unarchiver() -> Class 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteResolutionResult::success_with_resolved_note(
   resolved_note : INNote,
 ) -> INNoteResolutionResult {
@@ -165667,8 +164993,7 @@ pub fn INNoteResolutionResult::success_with_resolved_note(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteResolutionResult::disambiguation_with_notes_to_disambiguate(
   notes_to_disambiguate : @Foundation.NSArrayOf[INNote],
 ) -> INNoteResolutionResult {
@@ -165687,8 +165012,7 @@ pub fn INNoteResolutionResult::disambiguation_with_notes_to_disambiguate(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteResolutionResult::confirmation_required_with_note_to_confirm(
   note_to_confirm : INNote?,
 ) -> INNoteResolutionResult {
@@ -165711,8 +165035,7 @@ pub fn INNoteResolutionResult::confirmation_required_with_note_to_confirm(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteResolutionResult::needs_value() -> INNoteResolutionResult {
   INNoteResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -165727,8 +165050,7 @@ pub fn INNoteResolutionResult::needs_value() -> INNoteResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteResolutionResult::not_required() -> INNoteResolutionResult {
   INNoteResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -165743,8 +165065,7 @@ pub fn INNoteResolutionResult::not_required() -> INNoteResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteResolutionResult::unsupported() -> INNoteResolutionResult {
   INNoteResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -165759,8 +165080,7 @@ pub fn INNoteResolutionResult::unsupported() -> INNoteResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteResolutionResult::unsupported_with_reason(
   reason : Int64,
 ) -> INNoteResolutionResult {
@@ -165778,8 +165098,7 @@ pub fn INNoteResolutionResult::unsupported_with_reason(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteResolutionResult::confirmation_required_with_item_to_confirm(
   item_to_confirm : @Foundation.NSObject,
   for_reason~ : Int64,
@@ -165802,10 +165121,9 @@ pub fn INNoteResolutionResult::confirmation_required_with_item_to_confirm(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INNoteResolutionResult"),
@@ -165814,10 +165132,9 @@ pub fn INNoteResolutionResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INNoteResolutionResult"),
@@ -165826,10 +165143,9 @@ pub fn INNoteResolutionResult::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::init(
   self : INNoteResolutionResult,
 ) -> INNoteResolutionResult {
@@ -165846,10 +165162,9 @@ pub fn INNoteResolutionResult::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::new() -> INNoteResolutionResult {
   INNoteResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -165864,10 +165179,9 @@ pub fn INNoteResolutionResult::new() -> INNoteResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::alloc() -> INNoteResolutionResult {
   INNoteResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -165882,10 +165196,9 @@ pub fn INNoteResolutionResult::alloc() -> INNoteResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -165897,10 +165210,9 @@ pub fn INNoteResolutionResult::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -165912,10 +165224,9 @@ pub fn INNoteResolutionResult::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -165932,10 +165243,9 @@ pub fn INNoteResolutionResult::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"INNoteResolutionResult"),
@@ -165945,10 +165255,9 @@ pub fn INNoteResolutionResult::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INNoteResolutionResult"),
@@ -165958,10 +165267,9 @@ pub fn INNoteResolutionResult::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INNoteResolutionResult"),
@@ -165971,10 +165279,9 @@ pub fn INNoteResolutionResult::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INNoteResolutionResult"),
@@ -165983,10 +165290,9 @@ pub fn INNoteResolutionResult::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNoteResolutionResult"),
@@ -165995,10 +165301,9 @@ pub fn INNoteResolutionResult::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNoteResolutionResult"),
@@ -166007,10 +165312,9 @@ pub fn INNoteResolutionResult::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -166024,10 +165328,9 @@ pub fn INNoteResolutionResult::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -166041,10 +165344,9 @@ pub fn INNoteResolutionResult::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INNoteResolutionResult"),
@@ -166053,10 +165355,9 @@ pub fn INNoteResolutionResult::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INNoteResolutionResult"),
@@ -166066,10 +165367,9 @@ pub fn INNoteResolutionResult::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -166093,10 +165393,9 @@ pub fn INNoteResolutionResult::cancel_previous_perform_requests_with_target_sele
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -166108,10 +165407,9 @@ pub fn INNoteResolutionResult::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INNoteResolutionResult"),
@@ -166120,10 +165418,9 @@ pub fn INNoteResolutionResult::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INNoteResolutionResult"),
@@ -166132,10 +165429,9 @@ pub fn INNoteResolutionResult::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNoteResolutionResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -166155,10 +165451,9 @@ pub fn[S : @Foundation.ToNSString] INNoteResolutionResult::key_paths_for_values_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNoteResolutionResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -166171,10 +165466,9 @@ pub fn[S : @Foundation.ToNSString] INNoteResolutionResult::automatically_notifie
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNoteResolutionResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -166192,10 +165486,9 @@ pub fn[S : @Foundation.ToNSString] INNoteResolutionResult::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -166213,10 +165506,9 @@ pub fn INNoteResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundati
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteResolutionResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNoteResolutionResult"),
@@ -166225,8 +165517,7 @@ pub fn INNoteResolutionResult::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNotebookItemTypeResolutionResult::success_with_resolved_notebook_item_type(
   resolved_notebook_item_type : INNotebookItemType,
 ) -> INNotebookItemTypeResolutionResult {
@@ -166244,8 +165535,7 @@ pub fn INNotebookItemTypeResolutionResult::success_with_resolved_notebook_item_t
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNotebookItemTypeResolutionResult::disambiguation_with_notebook_item_types_to_disambiguate(
   notebook_item_types_to_disambiguate : @Foundation.NSArrayOf[
     @Foundation.NSNumber,
@@ -166268,8 +165558,7 @@ pub fn INNotebookItemTypeResolutionResult::disambiguation_with_notebook_item_typ
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNotebookItemTypeResolutionResult::confirmation_required_with_notebook_item_type_to_confirm(
   notebook_item_type_to_confirm : INNotebookItemType,
 ) -> INNotebookItemTypeResolutionResult {
@@ -166289,8 +165578,7 @@ pub fn INNotebookItemTypeResolutionResult::confirmation_required_with_notebook_i
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNotebookItemTypeResolutionResult::needs_value() -> INNotebookItemTypeResolutionResult {
   INNotebookItemTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -166305,8 +165593,7 @@ pub fn INNotebookItemTypeResolutionResult::needs_value() -> INNotebookItemTypeRe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNotebookItemTypeResolutionResult::not_required() -> INNotebookItemTypeResolutionResult {
   INNotebookItemTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -166321,8 +165608,7 @@ pub fn INNotebookItemTypeResolutionResult::not_required() -> INNotebookItemTypeR
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNotebookItemTypeResolutionResult::unsupported() -> INNotebookItemTypeResolutionResult {
   INNotebookItemTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -166337,8 +165623,7 @@ pub fn INNotebookItemTypeResolutionResult::unsupported() -> INNotebookItemTypeRe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNotebookItemTypeResolutionResult::unsupported_with_reason(
   reason : Int64,
 ) -> INNotebookItemTypeResolutionResult {
@@ -166356,8 +165641,7 @@ pub fn INNotebookItemTypeResolutionResult::unsupported_with_reason(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNotebookItemTypeResolutionResult::confirmation_required_with_item_to_confirm(
   item_to_confirm : @Foundation.NSObject,
   for_reason~ : Int64,
@@ -166380,10 +165664,9 @@ pub fn INNotebookItemTypeResolutionResult::confirmation_required_with_item_to_co
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INNotebookItemTypeResolutionResult"),
@@ -166392,10 +165675,9 @@ pub fn INNotebookItemTypeResolutionResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INNotebookItemTypeResolutionResult"),
@@ -166404,10 +165686,9 @@ pub fn INNotebookItemTypeResolutionResult::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::init(
   self : INNotebookItemTypeResolutionResult,
 ) -> INNotebookItemTypeResolutionResult {
@@ -166424,10 +165705,9 @@ pub fn INNotebookItemTypeResolutionResult::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::new() -> INNotebookItemTypeResolutionResult {
   INNotebookItemTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -166442,10 +165722,9 @@ pub fn INNotebookItemTypeResolutionResult::new() -> INNotebookItemTypeResolution
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::alloc() -> INNotebookItemTypeResolutionResult {
   INNotebookItemTypeResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -166460,10 +165739,9 @@ pub fn INNotebookItemTypeResolutionResult::alloc() -> INNotebookItemTypeResoluti
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -166475,10 +165753,9 @@ pub fn INNotebookItemTypeResolutionResult::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -166490,10 +165767,9 @@ pub fn INNotebookItemTypeResolutionResult::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -166510,10 +165786,9 @@ pub fn INNotebookItemTypeResolutionResult::instance_method_signature_for_selecto
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -166525,10 +165800,9 @@ pub fn INNotebookItemTypeResolutionResult::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -166540,10 +165814,9 @@ pub fn INNotebookItemTypeResolutionResult::resolve_class_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -166555,10 +165828,9 @@ pub fn INNotebookItemTypeResolutionResult::resolve_instance_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INNotebookItemTypeResolutionResult"),
@@ -166567,10 +165839,9 @@ pub fn INNotebookItemTypeResolutionResult::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNotebookItemTypeResolutionResult"),
@@ -166579,10 +165850,9 @@ pub fn INNotebookItemTypeResolutionResult::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNotebookItemTypeResolutionResult"),
@@ -166591,10 +165861,9 @@ pub fn INNotebookItemTypeResolutionResult::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -166608,10 +165877,9 @@ pub fn INNotebookItemTypeResolutionResult::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -166625,10 +165893,9 @@ pub fn INNotebookItemTypeResolutionResult::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INNotebookItemTypeResolutionResult"),
@@ -166637,10 +165904,9 @@ pub fn INNotebookItemTypeResolutionResult::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -166652,10 +165918,9 @@ pub fn INNotebookItemTypeResolutionResult::set_version(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -166679,10 +165944,9 @@ pub fn INNotebookItemTypeResolutionResult::cancel_previous_perform_requests_with
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -166694,10 +165958,9 @@ pub fn INNotebookItemTypeResolutionResult::cancel_previous_perform_requests_with
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INNotebookItemTypeResolutionResult"),
@@ -166706,10 +165969,9 @@ pub fn INNotebookItemTypeResolutionResult::access_instance_variables_directly() 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INNotebookItemTypeResolutionResult"),
@@ -166718,10 +165980,9 @@ pub fn INNotebookItemTypeResolutionResult::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNotebookItemTypeResolutionResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -166741,10 +166002,9 @@ pub fn[S : @Foundation.ToNSString] INNotebookItemTypeResolutionResult::key_paths
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNotebookItemTypeResolutionResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -166757,10 +166017,9 @@ pub fn[S : @Foundation.ToNSString] INNotebookItemTypeResolutionResult::automatic
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNotebookItemTypeResolutionResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -166778,10 +166037,9 @@ pub fn[S : @Foundation.ToNSString] INNotebookItemTypeResolutionResult::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -166799,10 +166057,9 @@ pub fn INNotebookItemTypeResolutionResult::class_fallbacks_for_keyed_archiver() 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNotebookItemTypeResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNotebookItemTypeResolutionResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNotebookItemTypeResolutionResult"),
@@ -170768,8 +170025,8 @@ pub fn INPaymentStatusResolutionResult::confirmation_required_with_payment_statu
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedPaymentStatus: instead.
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedPaymentStatus: instead.")
 pub fn INPaymentStatusResolutionResult::success_with_resolved_value(
   resolved_value : INPaymentStatus,
 ) -> INPaymentStatusResolutionResult {
@@ -170787,8 +170044,8 @@ pub fn INPaymentStatusResolutionResult::success_with_resolved_value(
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithPaymentStatusToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithPaymentStatusToConfirm: instead.")
 pub fn INPaymentStatusResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : INPaymentStatus,
 ) -> INPaymentStatusResolutionResult {
@@ -173748,8 +173005,8 @@ pub fn INRadioTypeResolutionResult::confirmation_required_with_radio_type_to_con
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0. INRadioTypeResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. INRadioTypeResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use +successWithResolvedRadioType: instead.
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use +successWithResolvedRadioType: instead.")
 pub fn INRadioTypeResolutionResult::success_with_resolved_value(
   resolved_value : INRadioType,
 ) -> INRadioTypeResolutionResult {
@@ -173767,8 +173024,8 @@ pub fn INRadioTypeResolutionResult::success_with_resolved_value(
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0. INRadioTypeResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. INRadioTypeResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use +confirmationRequiredWithRadioTypeToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use +confirmationRequiredWithRadioTypeToConfirm: instead.")
 pub fn INRadioTypeResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : INRadioType,
 ) -> INRadioTypeResolutionResult {
@@ -174342,8 +173599,8 @@ pub fn INRelativeReferenceResolutionResult::confirmation_required_with_relative_
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0. INRelativeReferenceResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. INRelativeReferenceResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use +successWithResolvedRelativeReference: instead.
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use +successWithResolvedRelativeReference: instead.")
 pub fn INRelativeReferenceResolutionResult::success_with_resolved_value(
   resolved_value : INRelativeReference,
 ) -> INRelativeReferenceResolutionResult {
@@ -174361,8 +173618,8 @@ pub fn INRelativeReferenceResolutionResult::success_with_resolved_value(
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0. INRelativeReferenceResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. INRelativeReferenceResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use +confirmationRequiredWithRelativeReferenceToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use +confirmationRequiredWithRelativeReferenceToConfirm: instead.")
 pub fn INRelativeReferenceResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : INRelativeReference,
 ) -> INRelativeReferenceResolutionResult {
@@ -174942,8 +174199,8 @@ pub fn INRelativeSettingResolutionResult::confirmation_required_with_relative_se
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0. INRelativeSettingResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. INRelativeSettingResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use +successWithResolvedRelativeSetting: instead.
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use +successWithResolvedRelativeSetting: instead.")
 pub fn INRelativeSettingResolutionResult::success_with_resolved_value(
   resolved_value : INRelativeSetting,
 ) -> INRelativeSettingResolutionResult {
@@ -174961,8 +174218,8 @@ pub fn INRelativeSettingResolutionResult::success_with_resolved_value(
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0. INRelativeSettingResolutionResult is deprecated. There is no replacement.
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. INRelativeSettingResolutionResult is deprecated. There is no replacement.")
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use +confirmationRequiredWithRelativeSettingToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use +confirmationRequiredWithRelativeSettingToConfirm: instead.")
 pub fn INRelativeSettingResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : INRelativeSetting,
 ) -> INRelativeSettingResolutionResult {
@@ -180135,8 +179392,7 @@ pub fn INSendPaymentPayeeResolutionResult::new_with_person_resolution_result(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::unsupported_for_reason(
   reason : INSetTaskAttributeTemporalEventTriggerUnsupportedReason,
 ) -> INSetTaskAttributeTemporalEventTriggerResolutionResult {
@@ -180156,8 +179412,7 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::unsupported_for_r
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::init_with_temporal_event_trigger_resolution_result(
   self : INSetTaskAttributeTemporalEventTriggerResolutionResult,
   temporal_event_trigger_resolution_result : INTemporalEventTriggerResolutionResult,
@@ -180178,8 +179433,7 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::init_with_tempora
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::success_with_resolved_temporal_event_trigger(
   resolved_temporal_event_trigger : INTemporalEventTrigger,
 ) -> INSetTaskAttributeTemporalEventTriggerResolutionResult {
@@ -180199,8 +179453,7 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::success_with_reso
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::disambiguation_with_temporal_event_triggers_to_disambiguate(
   temporal_event_triggers_to_disambiguate : @Foundation.NSArrayOf[
     INTemporalEventTrigger,
@@ -180225,8 +179478,7 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::disambiguation_wi
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::confirmation_required_with_temporal_event_trigger_to_confirm(
   temporal_event_trigger_to_confirm : INTemporalEventTrigger?,
 ) -> INSetTaskAttributeTemporalEventTriggerResolutionResult {
@@ -180253,8 +179505,7 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::confirmation_requ
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::needs_value() -> INSetTaskAttributeTemporalEventTriggerResolutionResult {
   INSetTaskAttributeTemporalEventTriggerResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -180271,8 +179522,7 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::needs_value() -> 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::not_required() -> INSetTaskAttributeTemporalEventTriggerResolutionResult {
   INSetTaskAttributeTemporalEventTriggerResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -180289,8 +179539,7 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::not_required() ->
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::unsupported() -> INSetTaskAttributeTemporalEventTriggerResolutionResult {
   INSetTaskAttributeTemporalEventTriggerResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -180307,8 +179556,7 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::unsupported() -> 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::unsupported_with_reason(
   reason : Int64,
 ) -> INSetTaskAttributeTemporalEventTriggerResolutionResult {
@@ -180328,8 +179576,7 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::unsupported_with_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::confirmation_required_with_item_to_confirm(
   item_to_confirm : @Foundation.NSObject,
   for_reason~ : Int64,
@@ -180354,10 +179601,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::confirmation_requ
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(
@@ -180368,10 +179614,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(
@@ -180382,10 +179627,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::initialize() -> U
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::init(
   self : INSetTaskAttributeTemporalEventTriggerResolutionResult,
 ) -> INSetTaskAttributeTemporalEventTriggerResolutionResult {
@@ -180402,10 +179646,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::new() -> INSetTaskAttributeTemporalEventTriggerResolutionResult {
   INSetTaskAttributeTemporalEventTriggerResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -180422,10 +179665,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::new() -> INSetTas
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::alloc() -> INSetTaskAttributeTemporalEventTriggerResolutionResult {
   INSetTaskAttributeTemporalEventTriggerResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -180442,10 +179684,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::alloc() -> INSetT
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -180459,10 +179700,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::instances_respond
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -180476,10 +179716,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::conforms_to_proto
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -180498,10 +179737,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::instance_method_s
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -180515,10 +179753,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::is_subclass_of_cl
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -180532,10 +179769,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::resolve_class_met
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -180549,10 +179785,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::resolve_instance_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(
@@ -180563,10 +179798,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::hash() -> UInt64 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(
@@ -180577,10 +179811,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::superclass() -> C
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(
@@ -180591,10 +179824,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::class() -> Class 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -180610,10 +179842,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::description() -> 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -180629,10 +179860,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::debug_description
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(
@@ -180643,10 +179873,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::version() -> Int6
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -180660,10 +179889,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::set_version(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -180689,10 +179917,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::cancel_previous_p
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -180706,10 +179933,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::cancel_previous_p
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(
@@ -180720,10 +179946,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::access_instance_v
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(
@@ -180734,10 +179959,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::use_stored_access
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeTemporalEventTriggerResolutionResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -180759,10 +179983,9 @@ pub fn[S : @Foundation.ToNSString] INSetTaskAttributeTemporalEventTriggerResolut
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeTemporalEventTriggerResolutionResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -180777,10 +180000,9 @@ pub fn[S : @Foundation.ToNSString] INSetTaskAttributeTemporalEventTriggerResolut
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeTemporalEventTriggerResolutionResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -180800,10 +180022,9 @@ pub fn[S : @Foundation.ToNSString] INSetTaskAttributeTemporalEventTriggerResolut
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -180823,10 +180044,9 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::class_fallbacks_f
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(
@@ -180840,7 +180060,6 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::class_for_keyed_u
 
 ///|
 /// `INSetTaskAttributeTemporalEventTriggerResolutionResult::alloc()` then `INSetTaskAttributeTemporalEventTriggerResolutionResult::init_with_temporal_event_trigger_resolution_result`.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::new_with_temporal_event_trigger_resolution_result(
   temporal_event_trigger_resolution_result : INTemporalEventTriggerResolutionResult,
 ) -> INSetTaskAttributeTemporalEventTriggerResolutionResult {
@@ -180851,8 +180070,7 @@ pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::new_with_temporal
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSnoozeTasksTaskResolutionResult::unsupported_for_reason(
   reason : INSnoozeTasksTaskUnsupportedReason,
 ) -> INSnoozeTasksTaskResolutionResult {
@@ -180870,8 +180088,7 @@ pub fn INSnoozeTasksTaskResolutionResult::unsupported_for_reason(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSnoozeTasksTaskResolutionResult::init_with_task_resolution_result(
   self : INSnoozeTasksTaskResolutionResult,
   task_resolution_result : INTaskResolutionResult,
@@ -180890,8 +180107,7 @@ pub fn INSnoozeTasksTaskResolutionResult::init_with_task_resolution_result(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSnoozeTasksTaskResolutionResult::success_with_resolved_task(
   resolved_task : INTask,
 ) -> INSnoozeTasksTaskResolutionResult {
@@ -180909,8 +180125,7 @@ pub fn INSnoozeTasksTaskResolutionResult::success_with_resolved_task(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSnoozeTasksTaskResolutionResult::disambiguation_with_tasks_to_disambiguate(
   tasks_to_disambiguate : @Foundation.NSArrayOf[INTask],
 ) -> INSnoozeTasksTaskResolutionResult {
@@ -180929,8 +180144,7 @@ pub fn INSnoozeTasksTaskResolutionResult::disambiguation_with_tasks_to_disambigu
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSnoozeTasksTaskResolutionResult::confirmation_required_with_task_to_confirm(
   task_to_confirm : INTask?,
 ) -> INSnoozeTasksTaskResolutionResult {
@@ -180953,8 +180167,7 @@ pub fn INSnoozeTasksTaskResolutionResult::confirmation_required_with_task_to_con
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSnoozeTasksTaskResolutionResult::needs_value() -> INSnoozeTasksTaskResolutionResult {
   INSnoozeTasksTaskResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -180969,8 +180182,7 @@ pub fn INSnoozeTasksTaskResolutionResult::needs_value() -> INSnoozeTasksTaskReso
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSnoozeTasksTaskResolutionResult::not_required() -> INSnoozeTasksTaskResolutionResult {
   INSnoozeTasksTaskResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -180985,8 +180197,7 @@ pub fn INSnoozeTasksTaskResolutionResult::not_required() -> INSnoozeTasksTaskRes
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSnoozeTasksTaskResolutionResult::unsupported() -> INSnoozeTasksTaskResolutionResult {
   INSnoozeTasksTaskResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -181001,8 +180212,7 @@ pub fn INSnoozeTasksTaskResolutionResult::unsupported() -> INSnoozeTasksTaskReso
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSnoozeTasksTaskResolutionResult::unsupported_with_reason(
   reason : Int64,
 ) -> INSnoozeTasksTaskResolutionResult {
@@ -181020,8 +180230,7 @@ pub fn INSnoozeTasksTaskResolutionResult::unsupported_with_reason(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INSnoozeTasksTaskResolutionResult::confirmation_required_with_item_to_confirm(
   item_to_confirm : @Foundation.NSObject,
   for_reason~ : Int64,
@@ -181044,10 +180253,9 @@ pub fn INSnoozeTasksTaskResolutionResult::confirmation_required_with_item_to_con
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksTaskResolutionResult"),
@@ -181056,10 +180264,9 @@ pub fn INSnoozeTasksTaskResolutionResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksTaskResolutionResult"),
@@ -181068,10 +180275,9 @@ pub fn INSnoozeTasksTaskResolutionResult::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::init(
   self : INSnoozeTasksTaskResolutionResult,
 ) -> INSnoozeTasksTaskResolutionResult {
@@ -181088,10 +180294,9 @@ pub fn INSnoozeTasksTaskResolutionResult::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::new() -> INSnoozeTasksTaskResolutionResult {
   INSnoozeTasksTaskResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -181106,10 +180311,9 @@ pub fn INSnoozeTasksTaskResolutionResult::new() -> INSnoozeTasksTaskResolutionRe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::alloc() -> INSnoozeTasksTaskResolutionResult {
   INSnoozeTasksTaskResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -181124,10 +180328,9 @@ pub fn INSnoozeTasksTaskResolutionResult::alloc() -> INSnoozeTasksTaskResolution
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -181139,10 +180342,9 @@ pub fn INSnoozeTasksTaskResolutionResult::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -181154,10 +180356,9 @@ pub fn INSnoozeTasksTaskResolutionResult::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -181174,10 +180375,9 @@ pub fn INSnoozeTasksTaskResolutionResult::instance_method_signature_for_selector
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -181189,10 +180389,9 @@ pub fn INSnoozeTasksTaskResolutionResult::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -181204,10 +180403,9 @@ pub fn INSnoozeTasksTaskResolutionResult::resolve_class_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -181219,10 +180417,9 @@ pub fn INSnoozeTasksTaskResolutionResult::resolve_instance_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksTaskResolutionResult"),
@@ -181231,10 +180428,9 @@ pub fn INSnoozeTasksTaskResolutionResult::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksTaskResolutionResult"),
@@ -181243,10 +180439,9 @@ pub fn INSnoozeTasksTaskResolutionResult::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksTaskResolutionResult"),
@@ -181255,10 +180450,9 @@ pub fn INSnoozeTasksTaskResolutionResult::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -181272,10 +180466,9 @@ pub fn INSnoozeTasksTaskResolutionResult::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -181289,10 +180482,9 @@ pub fn INSnoozeTasksTaskResolutionResult::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksTaskResolutionResult"),
@@ -181301,10 +180493,9 @@ pub fn INSnoozeTasksTaskResolutionResult::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -181316,10 +180507,9 @@ pub fn INSnoozeTasksTaskResolutionResult::set_version(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -181343,10 +180533,9 @@ pub fn INSnoozeTasksTaskResolutionResult::cancel_previous_perform_requests_with_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -181358,10 +180547,9 @@ pub fn INSnoozeTasksTaskResolutionResult::cancel_previous_perform_requests_with_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksTaskResolutionResult"),
@@ -181370,10 +180558,9 @@ pub fn INSnoozeTasksTaskResolutionResult::access_instance_variables_directly() -
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksTaskResolutionResult"),
@@ -181382,10 +180569,9 @@ pub fn INSnoozeTasksTaskResolutionResult::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksTaskResolutionResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -181405,10 +180591,9 @@ pub fn[S : @Foundation.ToNSString] INSnoozeTasksTaskResolutionResult::key_paths_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksTaskResolutionResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -181421,10 +180606,9 @@ pub fn[S : @Foundation.ToNSString] INSnoozeTasksTaskResolutionResult::automatica
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksTaskResolutionResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -181442,10 +180626,9 @@ pub fn[S : @Foundation.ToNSString] INSnoozeTasksTaskResolutionResult::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -181463,10 +180646,9 @@ pub fn INSnoozeTasksTaskResolutionResult::class_fallbacks_for_keyed_archiver() -
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INSnoozeTasksTaskResolutionResult"),
@@ -181478,7 +180660,6 @@ pub fn INSnoozeTasksTaskResolutionResult::class_for_keyed_unarchiver() -> Class 
 
 ///|
 /// `INSnoozeTasksTaskResolutionResult::alloc()` then `INSnoozeTasksTaskResolutionResult::init_with_task_resolution_result`.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INSnoozeTasksTaskResolutionResult::new_with_task_resolution_result(
   task_resolution_result : INTaskResolutionResult,
 ) -> INSnoozeTasksTaskResolutionResult {
@@ -184610,7 +183791,7 @@ extern "C" fn intask_initWithTitle_status_taskType_spatialEventTrigger_temporalE
 ) -> NullableObject = "objc2_INTask_initWithTitle_status_taskType_spatialEventTrigger_temporalEventTrigger_createdDateComponents_modifiedDateComponents_identifier_priority_"
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTask::init_with_title_status(
   self : INTask,
   title : INSpeakableString,
@@ -184682,8 +183863,7 @@ extern "C" fn intask_initWithTitle_status_taskType_spatialEventTrigger_temporalE
 ) -> NullableObject = "objc2_INTask_initWithTitle_status_taskType_spatialEventTrigger_temporalEventTrigger_createdDateComponents_modifiedDateComponents_identifier_"
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTask::init_with_title(
   self : INTask,
   title : INSpeakableString,
@@ -184739,8 +183919,7 @@ pub fn INTask::init_with_title(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTask::title(self : INTask) -> INSpeakableString {
   INSpeakableString::from_object(
     @Objc2Runtime.nonnull_result(
@@ -184755,8 +183934,7 @@ pub fn INTask::title(self : INTask) -> INSpeakableString {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTask::status(self : INTask) -> INTaskStatus {
   (
     @Objc2Runtime.enum_from_i64(
@@ -184768,8 +183946,7 @@ pub fn INTask::status(self : INTask) -> INTaskStatus {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTask::spatial_event_trigger(self : INTask) -> INSpatialEventTrigger? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -184783,8 +183960,7 @@ pub fn INTask::spatial_event_trigger(self : INTask) -> INSpatialEventTrigger? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTask::temporal_event_trigger(self : INTask) -> INTemporalEventTrigger? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -184798,8 +183974,7 @@ pub fn INTask::temporal_event_trigger(self : INTask) -> INTemporalEventTrigger? 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTask::created_date_components(
   self : INTask,
 ) -> @Foundation.NSDateComponents? {
@@ -184815,8 +183990,7 @@ pub fn INTask::created_date_components(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTask::modified_date_components(
   self : INTask,
 ) -> @Foundation.NSDateComponents? {
@@ -184832,8 +184006,7 @@ pub fn INTask::modified_date_components(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTask::identifier(self : INTask) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -184843,8 +184016,7 @@ pub fn INTask::identifier(self : INTask) -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTask::task_type(self : INTask) -> INTaskType {
   (
     @Objc2Runtime.enum_from_i64(
@@ -184856,7 +184028,7 @@ pub fn INTask::task_type(self : INTask) -> INTaskType {
 }
 
 ///|
-/// Deprecated on iOS 27.0, watchOS 27.0, visionOS 27.0; still current on the other platforms. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTask::priority(self : INTask) -> INTaskPriority {
   (
     @Objc2Runtime.enum_from_i64(
@@ -184868,8 +184040,7 @@ pub fn INTask::priority(self : INTask) -> INTaskPriority {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTask::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -184878,10 +184049,9 @@ pub fn INTask::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -184890,10 +184060,9 @@ pub fn INTask::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -184902,10 +184071,9 @@ pub fn INTask::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::init(self : INTask) -> INTask {
   INTask::from_object(
     @Objc2Runtime.nonnull_result(
@@ -184920,10 +184088,9 @@ pub fn INTask::init(self : INTask) -> INTask {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::new() -> INTask {
   INTask::from_object(
     @Objc2Runtime.nonnull_result(
@@ -184938,10 +184105,9 @@ pub fn INTask::new() -> INTask {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::alloc() -> INTask {
   INTask::from_object(
     @Objc2Runtime.nonnull_result(
@@ -184956,10 +184122,9 @@ pub fn INTask::alloc() -> INTask {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -184969,10 +184134,9 @@ pub fn INTask::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -184982,10 +184146,9 @@ pub fn INTask::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -185002,10 +184165,9 @@ pub fn INTask::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -185015,10 +184177,9 @@ pub fn INTask::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -185028,10 +184189,9 @@ pub fn INTask::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -185041,10 +184201,9 @@ pub fn INTask::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -185053,10 +184212,9 @@ pub fn INTask::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -185065,10 +184223,9 @@ pub fn INTask::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -185077,10 +184234,9 @@ pub fn INTask::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -185094,10 +184250,9 @@ pub fn INTask::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -185111,10 +184266,9 @@ pub fn INTask::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -185123,10 +184277,9 @@ pub fn INTask::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -185136,10 +184289,9 @@ pub fn INTask::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -185163,10 +184315,9 @@ pub fn INTask::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -185178,10 +184329,9 @@ pub fn INTask::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -185190,10 +184340,9 @@ pub fn INTask::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -185202,10 +184351,9 @@ pub fn INTask::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTask::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -185225,10 +184373,9 @@ pub fn[S : @Foundation.ToNSString] INTask::key_paths_for_values_affecting_value_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTask::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -185241,10 +184388,9 @@ pub fn[S : @Foundation.ToNSString] INTask::automatically_notifies_observers_for_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTask::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -185262,10 +184408,9 @@ pub fn[S : @Foundation.ToNSString] INTask::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -185283,10 +184428,9 @@ pub fn INTask::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTask is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTask::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTask"),
@@ -185351,8 +184495,7 @@ pub fn INTask::new_with_title(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskList::init_with_title(
   self : INTaskList,
   title : INSpeakableString,
@@ -185404,8 +184547,7 @@ pub fn INTaskList::init_with_title(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskList::title(self : INTaskList) -> INSpeakableString {
   INSpeakableString::from_object(
     @Objc2Runtime.nonnull_result(
@@ -185420,8 +184562,7 @@ pub fn INTaskList::title(self : INTaskList) -> INSpeakableString {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskList::tasks(self : INTaskList) -> @Foundation.NSArrayOf[INTask] {
   let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -185437,8 +184578,7 @@ pub fn INTaskList::tasks(self : INTaskList) -> @Foundation.NSArrayOf[INTask] {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskList::group_name(self : INTaskList) -> INSpeakableString? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -185452,8 +184592,7 @@ pub fn INTaskList::group_name(self : INTaskList) -> INSpeakableString? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskList::created_date_components(
   self : INTaskList,
 ) -> @Foundation.NSDateComponents? {
@@ -185469,8 +184608,7 @@ pub fn INTaskList::created_date_components(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskList::modified_date_components(
   self : INTaskList,
 ) -> @Foundation.NSDateComponents? {
@@ -185486,8 +184624,7 @@ pub fn INTaskList::modified_date_components(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskList::identifier(self : INTaskList) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -185497,8 +184634,7 @@ pub fn INTaskList::identifier(self : INTaskList) -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskList::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185507,10 +184643,9 @@ pub fn INTaskList::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185519,10 +184654,9 @@ pub fn INTaskList::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185531,10 +184665,9 @@ pub fn INTaskList::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::init(self : INTaskList) -> INTaskList {
   INTaskList::from_object(
     @Objc2Runtime.nonnull_result(
@@ -185549,10 +184682,9 @@ pub fn INTaskList::init(self : INTaskList) -> INTaskList {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::new() -> INTaskList {
   INTaskList::from_object(
     @Objc2Runtime.nonnull_result(
@@ -185567,10 +184699,9 @@ pub fn INTaskList::new() -> INTaskList {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::alloc() -> INTaskList {
   INTaskList::from_object(
     @Objc2Runtime.nonnull_result(
@@ -185585,10 +184716,9 @@ pub fn INTaskList::alloc() -> INTaskList {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185598,10 +184728,9 @@ pub fn INTaskList::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -185613,10 +184742,9 @@ pub fn INTaskList::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -185633,10 +184761,9 @@ pub fn INTaskList::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185646,10 +184773,9 @@ pub fn INTaskList::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185659,10 +184785,9 @@ pub fn INTaskList::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185672,10 +184797,9 @@ pub fn INTaskList::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185684,10 +184808,9 @@ pub fn INTaskList::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185696,10 +184819,9 @@ pub fn INTaskList::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185708,10 +184830,9 @@ pub fn INTaskList::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -185725,10 +184846,9 @@ pub fn INTaskList::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -185742,10 +184862,9 @@ pub fn INTaskList::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185754,10 +184873,9 @@ pub fn INTaskList::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185767,10 +184885,9 @@ pub fn INTaskList::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -185794,10 +184911,9 @@ pub fn INTaskList::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -185809,10 +184925,9 @@ pub fn INTaskList::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185821,10 +184936,9 @@ pub fn INTaskList::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185833,10 +184947,9 @@ pub fn INTaskList::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskList::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -185856,10 +184969,9 @@ pub fn[S : @Foundation.ToNSString] INTaskList::key_paths_for_values_affecting_va
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskList::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -185872,10 +184984,9 @@ pub fn[S : @Foundation.ToNSString] INTaskList::automatically_notifies_observers_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskList::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -185893,10 +185004,9 @@ pub fn[S : @Foundation.ToNSString] INTaskList::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -185914,10 +185024,9 @@ pub fn INTaskList::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskList is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskList::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskList"),
@@ -185949,8 +185058,7 @@ pub fn INTaskList::new_with_title(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskPriorityResolutionResult::success_with_resolved_task_priority(
   resolved_task_priority : INTaskPriority,
 ) -> INTaskPriorityResolutionResult {
@@ -185968,8 +185076,7 @@ pub fn INTaskPriorityResolutionResult::success_with_resolved_task_priority(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskPriorityResolutionResult::confirmation_required_with_task_priority_to_confirm(
   task_priority_to_confirm : INTaskPriority,
 ) -> INTaskPriorityResolutionResult {
@@ -185989,8 +185096,7 @@ pub fn INTaskPriorityResolutionResult::confirmation_required_with_task_priority_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskPriorityResolutionResult::needs_value() -> INTaskPriorityResolutionResult {
   INTaskPriorityResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -186005,8 +185111,7 @@ pub fn INTaskPriorityResolutionResult::needs_value() -> INTaskPriorityResolution
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskPriorityResolutionResult::not_required() -> INTaskPriorityResolutionResult {
   INTaskPriorityResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -186021,8 +185126,7 @@ pub fn INTaskPriorityResolutionResult::not_required() -> INTaskPriorityResolutio
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskPriorityResolutionResult::unsupported() -> INTaskPriorityResolutionResult {
   INTaskPriorityResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -186037,8 +185141,7 @@ pub fn INTaskPriorityResolutionResult::unsupported() -> INTaskPriorityResolution
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskPriorityResolutionResult::unsupported_with_reason(
   reason : Int64,
 ) -> INTaskPriorityResolutionResult {
@@ -186056,8 +185159,7 @@ pub fn INTaskPriorityResolutionResult::unsupported_with_reason(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskPriorityResolutionResult::confirmation_required_with_item_to_confirm(
   item_to_confirm : @Foundation.NSObject,
   for_reason~ : Int64,
@@ -186080,10 +185182,9 @@ pub fn INTaskPriorityResolutionResult::confirmation_required_with_item_to_confir
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INTaskPriorityResolutionResult"),
@@ -186092,10 +185193,9 @@ pub fn INTaskPriorityResolutionResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INTaskPriorityResolutionResult"),
@@ -186104,10 +185204,9 @@ pub fn INTaskPriorityResolutionResult::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::init(
   self : INTaskPriorityResolutionResult,
 ) -> INTaskPriorityResolutionResult {
@@ -186124,10 +185223,9 @@ pub fn INTaskPriorityResolutionResult::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::new() -> INTaskPriorityResolutionResult {
   INTaskPriorityResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -186142,10 +185240,9 @@ pub fn INTaskPriorityResolutionResult::new() -> INTaskPriorityResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::alloc() -> INTaskPriorityResolutionResult {
   INTaskPriorityResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -186160,10 +185257,9 @@ pub fn INTaskPriorityResolutionResult::alloc() -> INTaskPriorityResolutionResult
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -186175,10 +185271,9 @@ pub fn INTaskPriorityResolutionResult::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -186190,10 +185285,9 @@ pub fn INTaskPriorityResolutionResult::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -186210,10 +185304,9 @@ pub fn INTaskPriorityResolutionResult::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -186225,10 +185318,9 @@ pub fn INTaskPriorityResolutionResult::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTaskPriorityResolutionResult"),
@@ -186238,10 +185330,9 @@ pub fn INTaskPriorityResolutionResult::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -186253,10 +185344,9 @@ pub fn INTaskPriorityResolutionResult::resolve_instance_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INTaskPriorityResolutionResult"),
@@ -186265,10 +185355,9 @@ pub fn INTaskPriorityResolutionResult::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskPriorityResolutionResult"),
@@ -186277,10 +185366,9 @@ pub fn INTaskPriorityResolutionResult::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskPriorityResolutionResult"),
@@ -186289,10 +185377,9 @@ pub fn INTaskPriorityResolutionResult::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -186306,10 +185393,9 @@ pub fn INTaskPriorityResolutionResult::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -186323,10 +185409,9 @@ pub fn INTaskPriorityResolutionResult::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INTaskPriorityResolutionResult"),
@@ -186335,10 +185420,9 @@ pub fn INTaskPriorityResolutionResult::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INTaskPriorityResolutionResult"),
@@ -186348,10 +185432,9 @@ pub fn INTaskPriorityResolutionResult::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -186375,10 +185458,9 @@ pub fn INTaskPriorityResolutionResult::cancel_previous_perform_requests_with_tar
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -186390,10 +185472,9 @@ pub fn INTaskPriorityResolutionResult::cancel_previous_perform_requests_with_tar
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTaskPriorityResolutionResult"),
@@ -186402,10 +185483,9 @@ pub fn INTaskPriorityResolutionResult::access_instance_variables_directly() -> B
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTaskPriorityResolutionResult"),
@@ -186414,10 +185494,9 @@ pub fn INTaskPriorityResolutionResult::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskPriorityResolutionResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -186437,10 +185516,9 @@ pub fn[S : @Foundation.ToNSString] INTaskPriorityResolutionResult::key_paths_for
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskPriorityResolutionResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -186453,10 +185531,9 @@ pub fn[S : @Foundation.ToNSString] INTaskPriorityResolutionResult::automatically
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskPriorityResolutionResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -186474,10 +185551,9 @@ pub fn[S : @Foundation.ToNSString] INTaskPriorityResolutionResult::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -186495,10 +185571,9 @@ pub fn INTaskPriorityResolutionResult::class_fallbacks_for_keyed_archiver() -> @
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskPriorityResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskPriorityResolutionResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskPriorityResolutionResult"),
@@ -186507,8 +185582,7 @@ pub fn INTaskPriorityResolutionResult::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskStatusResolutionResult::success_with_resolved_task_status(
   resolved_task_status : INTaskStatus,
 ) -> INTaskStatusResolutionResult {
@@ -186526,8 +185600,7 @@ pub fn INTaskStatusResolutionResult::success_with_resolved_task_status(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskStatusResolutionResult::confirmation_required_with_task_status_to_confirm(
   task_status_to_confirm : INTaskStatus,
 ) -> INTaskStatusResolutionResult {
@@ -186547,8 +185620,7 @@ pub fn INTaskStatusResolutionResult::confirmation_required_with_task_status_to_c
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskStatusResolutionResult::needs_value() -> INTaskStatusResolutionResult {
   INTaskStatusResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -186563,8 +185635,7 @@ pub fn INTaskStatusResolutionResult::needs_value() -> INTaskStatusResolutionResu
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskStatusResolutionResult::not_required() -> INTaskStatusResolutionResult {
   INTaskStatusResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -186579,8 +185650,7 @@ pub fn INTaskStatusResolutionResult::not_required() -> INTaskStatusResolutionRes
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskStatusResolutionResult::unsupported() -> INTaskStatusResolutionResult {
   INTaskStatusResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -186595,8 +185665,7 @@ pub fn INTaskStatusResolutionResult::unsupported() -> INTaskStatusResolutionResu
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskStatusResolutionResult::unsupported_with_reason(
   reason : Int64,
 ) -> INTaskStatusResolutionResult {
@@ -186614,8 +185683,7 @@ pub fn INTaskStatusResolutionResult::unsupported_with_reason(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTaskStatusResolutionResult::confirmation_required_with_item_to_confirm(
   item_to_confirm : @Foundation.NSObject,
   for_reason~ : Int64,
@@ -186638,10 +185706,9 @@ pub fn INTaskStatusResolutionResult::confirmation_required_with_item_to_confirm(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INTaskStatusResolutionResult"),
@@ -186650,10 +185717,9 @@ pub fn INTaskStatusResolutionResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INTaskStatusResolutionResult"),
@@ -186662,10 +185728,9 @@ pub fn INTaskStatusResolutionResult::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::init(
   self : INTaskStatusResolutionResult,
 ) -> INTaskStatusResolutionResult {
@@ -186682,10 +185747,9 @@ pub fn INTaskStatusResolutionResult::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::new() -> INTaskStatusResolutionResult {
   INTaskStatusResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -186700,10 +185764,9 @@ pub fn INTaskStatusResolutionResult::new() -> INTaskStatusResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::alloc() -> INTaskStatusResolutionResult {
   INTaskStatusResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -186718,10 +185781,9 @@ pub fn INTaskStatusResolutionResult::alloc() -> INTaskStatusResolutionResult {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -186733,10 +185795,9 @@ pub fn INTaskStatusResolutionResult::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -186748,10 +185809,9 @@ pub fn INTaskStatusResolutionResult::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -186768,10 +185828,9 @@ pub fn INTaskStatusResolutionResult::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -186783,10 +185842,9 @@ pub fn INTaskStatusResolutionResult::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTaskStatusResolutionResult"),
@@ -186796,10 +185854,9 @@ pub fn INTaskStatusResolutionResult::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTaskStatusResolutionResult"),
@@ -186809,10 +185866,9 @@ pub fn INTaskStatusResolutionResult::resolve_instance_method(sel : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INTaskStatusResolutionResult"),
@@ -186821,10 +185877,9 @@ pub fn INTaskStatusResolutionResult::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskStatusResolutionResult"),
@@ -186833,10 +185888,9 @@ pub fn INTaskStatusResolutionResult::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskStatusResolutionResult"),
@@ -186845,10 +185899,9 @@ pub fn INTaskStatusResolutionResult::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -186862,10 +185915,9 @@ pub fn INTaskStatusResolutionResult::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -186879,10 +185931,9 @@ pub fn INTaskStatusResolutionResult::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INTaskStatusResolutionResult"),
@@ -186891,10 +185942,9 @@ pub fn INTaskStatusResolutionResult::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INTaskStatusResolutionResult"),
@@ -186904,10 +185954,9 @@ pub fn INTaskStatusResolutionResult::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -186931,10 +185980,9 @@ pub fn INTaskStatusResolutionResult::cancel_previous_perform_requests_with_targe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -186946,10 +185994,9 @@ pub fn INTaskStatusResolutionResult::cancel_previous_perform_requests_with_targe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTaskStatusResolutionResult"),
@@ -186958,10 +186005,9 @@ pub fn INTaskStatusResolutionResult::access_instance_variables_directly() -> Boo
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTaskStatusResolutionResult"),
@@ -186970,10 +186016,9 @@ pub fn INTaskStatusResolutionResult::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskStatusResolutionResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -186993,10 +186038,9 @@ pub fn[S : @Foundation.ToNSString] INTaskStatusResolutionResult::key_paths_for_v
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskStatusResolutionResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -187009,10 +186053,9 @@ pub fn[S : @Foundation.ToNSString] INTaskStatusResolutionResult::automatically_n
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTaskStatusResolutionResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -187030,10 +186073,9 @@ pub fn[S : @Foundation.ToNSString] INTaskStatusResolutionResult::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -187051,10 +186093,9 @@ pub fn INTaskStatusResolutionResult::class_fallbacks_for_keyed_archiver() -> @Fo
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTaskStatusResolutionResult is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTaskStatusResolutionResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTaskStatusResolutionResult"),
@@ -187460,8 +186501,7 @@ pub fn INTemporalEventTrigger::new_with_date_components_range(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::success_with_resolved_temporal_event_trigger_type_options(
   resolved_temporal_event_trigger_type_options : @Objc2Runtime.Bitflags[
     INTemporalEventTriggerTypeOptions,
@@ -187485,8 +186525,7 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::success_with_resolved_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::confirmation_required_with_temporal_event_trigger_type_options_to_confirm(
   temporal_event_trigger_type_options_to_confirm : @Objc2Runtime.Bitflags[
     INTemporalEventTriggerTypeOptions,
@@ -187510,8 +186549,7 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::confirmation_required_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::needs_value() -> INTemporalEventTriggerTypeOptionsResolutionResult {
   INTemporalEventTriggerTypeOptionsResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -187528,8 +186566,7 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::needs_value() -> INTem
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::not_required() -> INTemporalEventTriggerTypeOptionsResolutionResult {
   INTemporalEventTriggerTypeOptionsResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -187546,8 +186583,7 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::not_required() -> INTe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::unsupported() -> INTemporalEventTriggerTypeOptionsResolutionResult {
   INTemporalEventTriggerTypeOptionsResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -187564,8 +186600,7 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::unsupported() -> INTem
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::unsupported_with_reason(
   reason : Int64,
 ) -> INTemporalEventTriggerTypeOptionsResolutionResult {
@@ -187585,8 +186620,7 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::unsupported_with_reaso
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::confirmation_required_with_item_to_confirm(
   item_to_confirm : @Foundation.NSObject,
   for_reason~ : Int64,
@@ -187611,10 +186645,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::confirmation_required_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(
@@ -187625,10 +186658,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(
@@ -187639,10 +186671,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::init(
   self : INTemporalEventTriggerTypeOptionsResolutionResult,
 ) -> INTemporalEventTriggerTypeOptionsResolutionResult {
@@ -187659,10 +186690,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::new() -> INTemporalEventTriggerTypeOptionsResolutionResult {
   INTemporalEventTriggerTypeOptionsResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -187679,10 +186709,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::new() -> INTemporalEve
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::alloc() -> INTemporalEventTriggerTypeOptionsResolutionResult {
   INTemporalEventTriggerTypeOptionsResolutionResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -187699,10 +186728,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::alloc() -> INTemporalE
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -187716,10 +186744,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::instances_respond_to_s
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -187733,10 +186760,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -187755,10 +186781,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::instance_method_signat
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -187772,10 +186797,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -187789,10 +186813,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::resolve_class_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -187806,10 +186829,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::resolve_instance_metho
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(
@@ -187820,10 +186842,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(
@@ -187834,10 +186855,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::superclass() -> Class 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(
@@ -187848,10 +186868,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -187867,10 +186886,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::description() -> Strin
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -187886,10 +186904,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::debug_description() ->
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(
@@ -187900,10 +186917,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -187917,10 +186933,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::set_version(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -187946,10 +186961,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::cancel_previous_perfor
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -187963,10 +186977,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::cancel_previous_perfor
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(
@@ -187977,10 +186990,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::access_instance_variab
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(
@@ -187991,10 +187003,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::use_stored_accessor() 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INTemporalEventTriggerTypeOptionsResolutionResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -188016,10 +187027,9 @@ pub fn[S : @Foundation.ToNSString] INTemporalEventTriggerTypeOptionsResolutionRe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INTemporalEventTriggerTypeOptionsResolutionResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -188034,10 +187044,9 @@ pub fn[S : @Foundation.ToNSString] INTemporalEventTriggerTypeOptionsResolutionRe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn[S : @Foundation.ToNSString] INTemporalEventTriggerTypeOptionsResolutionResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -188057,10 +187066,9 @@ pub fn[S : @Foundation.ToNSString] INTemporalEventTriggerTypeOptionsResolutionRe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -188080,10 +187088,9 @@ pub fn INTemporalEventTriggerTypeOptionsResolutionResult::class_fallbacks_for_ke
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(
@@ -190240,8 +189247,8 @@ pub fn INWorkoutGoalUnitTypeResolutionResult::confirmation_required_with_workout
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedWorkoutGoalUnitType: instead.
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedWorkoutGoalUnitType: instead.")
 pub fn INWorkoutGoalUnitTypeResolutionResult::success_with_resolved_value(
   resolved_value : INWorkoutGoalUnitType,
 ) -> INWorkoutGoalUnitTypeResolutionResult {
@@ -190259,8 +189266,8 @@ pub fn INWorkoutGoalUnitTypeResolutionResult::success_with_resolved_value(
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithWorkoutGoalUnitTypeToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithWorkoutGoalUnitTypeToConfirm: instead.")
 pub fn INWorkoutGoalUnitTypeResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : INWorkoutGoalUnitType,
 ) -> INWorkoutGoalUnitTypeResolutionResult {
@@ -190745,8 +189752,8 @@ pub fn INWorkoutLocationTypeResolutionResult::confirmation_required_with_workout
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedWorkoutLocationType: instead.
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0. Use +successWithResolvedWorkoutLocationType: instead.")
 pub fn INWorkoutLocationTypeResolutionResult::success_with_resolved_value(
   resolved_value : INWorkoutLocationType,
 ) -> INWorkoutLocationTypeResolutionResult {
@@ -190764,8 +189771,8 @@ pub fn INWorkoutLocationTypeResolutionResult::success_with_resolved_value(
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0.
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0.")
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithWorkoutLocationTypeToConfirm: instead.
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0, visionOS 1.0. Use +confirmationRequiredWithWorkoutLocationTypeToConfirm: instead.")
 pub fn INWorkoutLocationTypeResolutionResult::confirmation_required_with_value_to_confirm(
   value_to_confirm : INWorkoutLocationType,
 ) -> INWorkoutLocationTypeResolutionResult {
@@ -231949,8 +230956,7 @@ pub fn INMediaUserContext::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INNoteContent::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -231959,10 +230965,9 @@ pub fn INNoteContent::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -231971,10 +230976,9 @@ pub fn INNoteContent::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -231983,10 +230987,9 @@ pub fn INNoteContent::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::init(self : INNoteContent) -> INNoteContent {
   INNoteContent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232001,10 +231004,9 @@ pub fn INNoteContent::init(self : INNoteContent) -> INNoteContent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::new() -> INNoteContent {
   INNoteContent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232019,10 +231021,9 @@ pub fn INNoteContent::new() -> INNoteContent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::alloc() -> INNoteContent {
   INNoteContent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232037,10 +231038,9 @@ pub fn INNoteContent::alloc() -> INNoteContent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -232050,10 +231050,9 @@ pub fn INNoteContent::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -232065,10 +231064,9 @@ pub fn INNoteContent::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -232085,10 +231083,9 @@ pub fn INNoteContent::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -232098,10 +231095,9 @@ pub fn INNoteContent::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -232111,10 +231107,9 @@ pub fn INNoteContent::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -232124,10 +231119,9 @@ pub fn INNoteContent::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -232136,10 +231130,9 @@ pub fn INNoteContent::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -232148,10 +231141,9 @@ pub fn INNoteContent::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -232160,10 +231152,9 @@ pub fn INNoteContent::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -232177,10 +231168,9 @@ pub fn INNoteContent::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -232194,10 +231184,9 @@ pub fn INNoteContent::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -232206,10 +231195,9 @@ pub fn INNoteContent::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -232219,10 +231207,9 @@ pub fn INNoteContent::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -232246,10 +231233,9 @@ pub fn INNoteContent::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -232261,10 +231247,9 @@ pub fn INNoteContent::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -232273,10 +231258,9 @@ pub fn INNoteContent::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -232285,10 +231269,9 @@ pub fn INNoteContent::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNoteContent::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -232308,10 +231291,9 @@ pub fn[S : @Foundation.ToNSString] INNoteContent::key_paths_for_values_affecting
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNoteContent::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -232324,10 +231306,9 @@ pub fn[S : @Foundation.ToNSString] INNoteContent::automatically_notifies_observe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INNoteContent::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -232345,10 +231326,9 @@ pub fn[S : @Foundation.ToNSString] INNoteContent::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -232366,10 +231346,9 @@ pub fn INNoteContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArra
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INNoteContent::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INNoteContent"),
@@ -232378,8 +231357,7 @@ pub fn INNoteContent::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn[S : @Foundation.ToNSString] INTextNoteContent::init_with_text(
   self : INTextNoteContent,
   text : S,
@@ -232399,8 +231377,7 @@ pub fn[S : @Foundation.ToNSString] INTextNoteContent::init_with_text(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTextNoteContent::text(self : INTextNoteContent) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -232410,8 +231387,7 @@ pub fn INTextNoteContent::text(self : INTextNoteContent) -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INTextNoteContent::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTextNoteContent"),
@@ -232420,10 +231396,9 @@ pub fn INTextNoteContent::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INTextNoteContent"),
@@ -232432,10 +231407,9 @@ pub fn INTextNoteContent::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INTextNoteContent"),
@@ -232444,10 +231418,9 @@ pub fn INTextNoteContent::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::init(self : INTextNoteContent) -> INTextNoteContent {
   INTextNoteContent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232462,10 +231435,9 @@ pub fn INTextNoteContent::init(self : INTextNoteContent) -> INTextNoteContent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::new() -> INTextNoteContent {
   INTextNoteContent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232480,10 +231452,9 @@ pub fn INTextNoteContent::new() -> INTextNoteContent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::alloc() -> INTextNoteContent {
   INTextNoteContent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232498,10 +231469,9 @@ pub fn INTextNoteContent::alloc() -> INTextNoteContent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -232513,10 +231483,9 @@ pub fn INTextNoteContent::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -232528,10 +231497,9 @@ pub fn INTextNoteContent::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -232548,10 +231516,9 @@ pub fn INTextNoteContent::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"INTextNoteContent"),
@@ -232561,10 +231528,9 @@ pub fn INTextNoteContent::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTextNoteContent"),
@@ -232574,10 +231540,9 @@ pub fn INTextNoteContent::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INTextNoteContent"),
@@ -232587,10 +231552,9 @@ pub fn INTextNoteContent::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INTextNoteContent"),
@@ -232599,10 +231563,9 @@ pub fn INTextNoteContent::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTextNoteContent"),
@@ -232611,10 +231574,9 @@ pub fn INTextNoteContent::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTextNoteContent"),
@@ -232623,10 +231585,9 @@ pub fn INTextNoteContent::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -232640,10 +231601,9 @@ pub fn INTextNoteContent::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -232657,10 +231617,9 @@ pub fn INTextNoteContent::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INTextNoteContent"),
@@ -232669,10 +231628,9 @@ pub fn INTextNoteContent::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INTextNoteContent"),
@@ -232682,10 +231640,9 @@ pub fn INTextNoteContent::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -232709,10 +231666,9 @@ pub fn INTextNoteContent::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -232724,10 +231680,9 @@ pub fn INTextNoteContent::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTextNoteContent"),
@@ -232736,10 +231691,9 @@ pub fn INTextNoteContent::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INTextNoteContent"),
@@ -232748,10 +231702,9 @@ pub fn INTextNoteContent::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTextNoteContent::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -232771,10 +231724,9 @@ pub fn[S : @Foundation.ToNSString] INTextNoteContent::key_paths_for_values_affec
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTextNoteContent::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -232787,10 +231739,9 @@ pub fn[S : @Foundation.ToNSString] INTextNoteContent::automatically_notifies_obs
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTextNoteContent::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -232808,10 +231759,9 @@ pub fn[S : @Foundation.ToNSString] INTextNoteContent::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -232829,10 +231779,9 @@ pub fn INTextNoteContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INTextNoteContent::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INTextNoteContent"),
@@ -232844,7 +231793,6 @@ pub fn INTextNoteContent::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `INTextNoteContent::alloc()` then `INTextNoteContent::init_with_text`.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INTextNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INTextNoteContent::new_with_text(
   text : S,
 ) -> INTextNoteContent {
@@ -232853,8 +231801,7 @@ pub fn[S : @Foundation.ToNSString] INTextNoteContent::new_with_text(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INImageNoteContent::init_with_image(
   self : INImageNoteContent,
   image : INImage,
@@ -232873,8 +231820,7 @@ pub fn INImageNoteContent::init_with_image(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INImageNoteContent::image(self : INImageNoteContent) -> INImage? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -232888,8 +231834,7 @@ pub fn INImageNoteContent::image(self : INImageNoteContent) -> INImage? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 pub fn INImageNoteContent::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INImageNoteContent"),
@@ -232898,10 +231843,9 @@ pub fn INImageNoteContent::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INImageNoteContent"),
@@ -232910,10 +231854,9 @@ pub fn INImageNoteContent::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"INImageNoteContent"),
@@ -232922,10 +231865,9 @@ pub fn INImageNoteContent::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::init(
   self : INImageNoteContent,
 ) -> INImageNoteContent {
@@ -232942,10 +231884,9 @@ pub fn INImageNoteContent::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::new() -> INImageNoteContent {
   INImageNoteContent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232960,10 +231901,9 @@ pub fn INImageNoteContent::new() -> INImageNoteContent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::alloc() -> INImageNoteContent {
   INImageNoteContent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232978,10 +231918,9 @@ pub fn INImageNoteContent::alloc() -> INImageNoteContent {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -232993,10 +231932,9 @@ pub fn INImageNoteContent::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -233008,10 +231946,9 @@ pub fn INImageNoteContent::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -233028,10 +231965,9 @@ pub fn INImageNoteContent::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"INImageNoteContent"),
@@ -233041,10 +231977,9 @@ pub fn INImageNoteContent::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INImageNoteContent"),
@@ -233054,10 +231989,9 @@ pub fn INImageNoteContent::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"INImageNoteContent"),
@@ -233067,10 +232001,9 @@ pub fn INImageNoteContent::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INImageNoteContent"),
@@ -233079,10 +232012,9 @@ pub fn INImageNoteContent::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INImageNoteContent"),
@@ -233091,10 +232023,9 @@ pub fn INImageNoteContent::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INImageNoteContent"),
@@ -233103,10 +232034,9 @@ pub fn INImageNoteContent::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -233120,10 +232050,9 @@ pub fn INImageNoteContent::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -233137,10 +232066,9 @@ pub fn INImageNoteContent::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"INImageNoteContent"),
@@ -233149,10 +232077,9 @@ pub fn INImageNoteContent::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"INImageNoteContent"),
@@ -233162,10 +232089,9 @@ pub fn INImageNoteContent::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -233189,10 +232115,9 @@ pub fn INImageNoteContent::cancel_previous_perform_requests_with_target_selector
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -233204,10 +232129,9 @@ pub fn INImageNoteContent::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INImageNoteContent"),
@@ -233216,10 +232140,9 @@ pub fn INImageNoteContent::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"INImageNoteContent"),
@@ -233228,10 +232151,9 @@ pub fn INImageNoteContent::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INImageNoteContent::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -233251,10 +232173,9 @@ pub fn[S : @Foundation.ToNSString] INImageNoteContent::key_paths_for_values_affe
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INImageNoteContent::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -233267,10 +232188,9 @@ pub fn[S : @Foundation.ToNSString] INImageNoteContent::automatically_notifies_ob
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn[S : @Foundation.ToNSString] INImageNoteContent::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -233288,10 +232208,9 @@ pub fn[S : @Foundation.ToNSString] INImageNoteContent::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -233309,10 +232228,9 @@ pub fn INImageNoteContent::class_fallbacks_for_keyed_archiver() -> @Foundation.N
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
+/// Deprecated in iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"INImageNoteContent"),
@@ -233324,7 +232242,6 @@ pub fn INImageNoteContent::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `INImageNoteContent::alloc()` then `INImageNoteContent::init_with_image`.
-#deprecated("Apple SDK: iOS 27.0, watchOS 27.0, visionOS 27.0. INImageNoteContent is deprecated. Please adopt the Notes or Reminders AppSchema domain instead.")
 pub fn INImageNoteContent::new_with_image(
   image : INImage,
 ) -> INImageNoteContent {

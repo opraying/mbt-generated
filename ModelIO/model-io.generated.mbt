@@ -12050,10 +12050,10 @@ pub fn MDLTransform::init(self : MDLTransform) -> MDLTransform {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0. Use init instead.
 ///
 /// Docs: https://developer.apple.com/documentation/modelio/mdltransform/init(identity:)
-#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0. Use init instead.")
 pub fn MDLTransform::init_with_identity(self : MDLTransform) -> MDLTransform {
   MDLTransform::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13071,7 +13071,7 @@ pub fn MDLTransform::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MDLTransform::alloc()` then `MDLTransform::init_with_identity`.
-#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0. Use init instead.")
 pub fn MDLTransform::new_with_identity() -> MDLTransform {
   MDLTransform::init_with_identity(MDLTransform::alloc())
 }

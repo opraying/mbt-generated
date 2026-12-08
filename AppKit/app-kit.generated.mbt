@@ -63572,10 +63572,10 @@ pub fn NSAccessibilityTable::accessibility_selected_columns(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.14.
+/// Deprecated (SDK): macOS 10.14. Use accessibilityHeader instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsaccessibilitytable/accessibilityheadergroup()
-#deprecated("Apple SDK: macOS 10.14.")
+#deprecated("Apple SDK: macOS 10.14. Use accessibilityHeader instead.")
 pub fn NSAccessibilityTable::accessibility_header_group(
   self : NSAccessibilityTable,
 ) -> String? {
@@ -121630,10 +121630,9 @@ pub fn NSWritingToolsCoordinatorDelegate::writing_tools_coordinator(
 ///
 /// Since: macOS 15.2 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 15.4. In macOS 15.4 and later, NSWritingToolsCoordinator automatically determines the location of the character at the specified point in your view's coordinate system and no longer calls this method.
+/// Deprecated in macOS 15.4, newer than the minimum OS (no warning while older systems are supported). In macOS 15.4 and later, NSWritingToolsCoordinator automatically determines the location of the character at the specified point in your view's coordinate system and no longer calls this method.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswritingtoolscoordinator/delegate-swift.protocol/writingtoolscoordinator(_:requestsrangeincontextwithidentifierfor:completion:)
-#deprecated("Apple SDK: macOS 15.4. In macOS 15.4 and later, NSWritingToolsCoordinator automatically determines the location of the character at the specified point in your view's coordinate system and no longer calls this method.")
 pub fn NSWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_range_in_context_with_identifier_for_point(
   self : NSWritingToolsCoordinatorDelegate,
   writing_tools_coordinator : NSWritingToolsCoordinator,
@@ -123678,10 +123677,10 @@ extern "C" fn nsgraphicscontext_graphicsContextWithGraphicsPort_flipped_(
 ) -> NullableObject = "objc2_NSGraphicsContext_graphicsContextWithGraphicsPort_flipped_"
 
 ///|
-/// Deprecated (SDK): macOS 10.14.
+/// Deprecated (SDK): macOS 10.14. Use graphicsContextWithCGContext:flipped: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsgraphicscontext/init(graphicsport:flipped:)
-#deprecated("Apple SDK: macOS 10.14.")
+#deprecated("Apple SDK: macOS 10.14. Use graphicsContextWithCGContext:flipped: instead.")
 pub fn NSGraphicsContext::graphics_context_with_graphics_port(
   graphics_port : Bytes,
   flipped~ : Bool,
@@ -160088,10 +160087,10 @@ pub fn NSMenuItem::mnemonic(self : NSMenuItem) -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.13.
+/// Deprecated (SDK): macOS 10.13. Use setTitle: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenuitem/settitlewithmnemonic(_:)
-#deprecated("Apple SDK: macOS 10.13.")
+#deprecated("Apple SDK: macOS 10.13. Use setTitle: instead.")
 pub fn[S : @Foundation.ToNSString] NSMenuItem::set_title_with_mnemonic(
   self : NSMenuItem,
   string_with_ampersand : S,
@@ -220547,10 +220546,9 @@ pub fn NSWindow::backing_location(self : NSWindow) -> NSWindowBackingLocation {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0. This property does not do anything and should not be used.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). This property does not do anything and should not be used.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/showsresizeindicator
-#deprecated("Apple SDK: macOS 15.0. This property does not do anything and should not be used.")
 pub fn NSWindow::shows_resize_indicator(self : NSWindow) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -220559,10 +220557,9 @@ pub fn NSWindow::shows_resize_indicator(self : NSWindow) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0. This property does not do anything and should not be used.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). This property does not do anything and should not be used.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/showsresizeindicator
-#deprecated("Apple SDK: macOS 15.0. This property does not do anything and should not be used.")
 pub fn NSWindow::set_shows_resize_indicator(
   self : NSWindow,
   value : Bool,
@@ -220582,10 +220579,9 @@ extern "C" fn nswindow_initWithWindowRef_(
 ) -> NullableObject = "objc2_NSWindow_initWithWindowRef_"
 
 ///|
-/// Deprecated (SDK): macOS 15.0. This method should not be used.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). This method should not be used.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/init(windowref:)
-#deprecated("Apple SDK: macOS 15.0. This method should not be used.")
 pub fn NSWindow::init_with_window_ref(
   self : NSWindow,
   window_ref : Bytes,
@@ -220594,10 +220590,9 @@ pub fn NSWindow::init_with_window_ref(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0. This method should not be used.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). This method should not be used.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/windowref
-#deprecated("Apple SDK: macOS 15.0. This method should not be used.")
 pub fn NSWindow::window_ref(self : NSWindow) -> @Objc2Runtime.Ptr {
   @Objc2Runtime.msg_send_ptr(
     self.as_object(),
@@ -220606,10 +220601,9 @@ pub fn NSWindow::window_ref(self : NSWindow) -> @Objc2Runtime.Ptr {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0. This method does not do anything and should not be called.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). This method does not do anything and should not be called.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/disablescreenupdatesuntilflush()
-#deprecated("Apple SDK: macOS 15.0. This method does not do anything and should not be called.")
 pub fn NSWindow::disable_screen_updates_until_flush(self : NSWindow) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -221479,7 +221473,6 @@ pub fn NSWindow::new_with_content_rect(
 
 ///|
 /// `NSWindow::alloc()` then `NSWindow::init_with_window_ref`.
-#deprecated("Apple SDK: macOS 15.0. This method should not be used.")
 pub fn NSWindow::new_with_window_ref(window_ref : Bytes) -> NSWindow? {
   NSWindow::init_with_window_ref(NSWindow::alloc(), window_ref)
 }
@@ -257153,10 +257146,9 @@ pub fn NSPanGestureRecognizer::velocity_in_view(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nspangesturerecognizer/numberoftouchesrequired
-#deprecated("Apple SDK: macOS 27.0.")
 pub fn NSPanGestureRecognizer::number_of_touches_required(
   self : NSPanGestureRecognizer,
 ) -> Int64 {
@@ -257167,10 +257159,9 @@ pub fn NSPanGestureRecognizer::number_of_touches_required(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nspangesturerecognizer/numberoftouchesrequired
-#deprecated("Apple SDK: macOS 27.0.")
 pub fn NSPanGestureRecognizer::set_number_of_touches_required(
   self : NSPanGestureRecognizer,
   value : Int64,
@@ -279365,10 +279356,10 @@ pub fn[S : @Foundation.ToNSString] NSSpellChecker::guesses_for_word(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.5.
+/// Deprecated (SDK): macOS 10.5. Use unlearnWord: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspellchecker/forgetword:
-#deprecated("Apple SDK: macOS 10.5.")
+#deprecated("Apple SDK: macOS 10.5. Use unlearnWord: instead.")
 pub fn[S : @Foundation.ToNSString] NSSpellChecker::forget_word(
   self : NSSpellChecker,
   word : S,
@@ -322004,10 +321995,10 @@ extern "C" fn nslayoutmanager_showCGGlyphs_positions_count_font_matrix_attribute
 ) -> Unit = "objc2_NSLayoutManager_showCGGlyphs_positions_count_font_matrix_attributes_inContext_"
 
 ///|
-/// Deprecated (SDK): macOS 10.15.
+/// Deprecated (SDK): macOS 10.15. Use showCGGlyphs:positions:count:font:textMatrix:attributes:inContext: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/showcgglyphs(_:positions:count:font:matrix:attributes:in:)
-#deprecated("Apple SDK: macOS 10.15.")
+#deprecated("Apple SDK: macOS 10.15. Use showCGGlyphs:positions:count:font:textMatrix:attributes:inContext: instead.")
 pub fn NSLayoutManager::show_cg_glyphs_positions_count_font_matrix_attributes_in_context(
   self : NSLayoutManager,
   glyphs : ArrayView[Int32],
@@ -326079,10 +326070,9 @@ pub fn NSToolbar::set_full_screen_accessory_view_max_height(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0. No longer supported.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbar/showsbaselineseparator
-#deprecated("Apple SDK: macOS 15.0. No longer supported.")
 pub fn NSToolbar::shows_baseline_separator(self : NSToolbar) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -326091,10 +326081,9 @@ pub fn NSToolbar::shows_baseline_separator(self : NSToolbar) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0. No longer supported.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbar/showsbaselineseparator
-#deprecated("Apple SDK: macOS 15.0. No longer supported.")
 pub fn NSToolbar::set_shows_baseline_separator(
   self : NSToolbar,
   value : Bool,
@@ -326107,10 +326096,9 @@ pub fn NSToolbar::set_shows_baseline_separator(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0. Use -itemIdentifiers and -displayMode instead.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use -itemIdentifiers and -displayMode instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbar/configuration
-#deprecated("Apple SDK: macOS 15.0. Use -itemIdentifiers and -displayMode instead.")
 pub fn NSToolbar::configuration_dictionary(
   self : NSToolbar,
 ) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject] {
@@ -326128,10 +326116,9 @@ pub fn NSToolbar::configuration_dictionary(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0. Use -setItemIdentifiers: and -setDisplayMode: instead.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use -setItemIdentifiers: and -setDisplayMode: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbar/setconfiguration(_:)
-#deprecated("Apple SDK: macOS 15.0. Use -setItemIdentifiers: and -setDisplayMode: instead.")
 pub fn NSToolbar::set_configuration_from_dictionary(
   self : NSToolbar,
   config_dict : @Foundation.NSDictionary,
@@ -327310,10 +327297,9 @@ pub fn NSToolbarItem::set_autovalidates(
 ///|
 /// Duplicate items outside of spaces are not allowed.
 ///
-/// Deprecated (SDK): macOS 15.0. Duplicates are no longer supported.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Duplicates are no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbaritem/allowsduplicatesintoolbar
-#deprecated("Apple SDK: macOS 15.0. Duplicates are no longer supported.")
 pub fn NSToolbarItem::allows_duplicates_in_toolbar(
   self : NSToolbarItem,
 ) -> Bool {
@@ -385024,10 +385010,10 @@ extern "C" fn nssearchfield_rectForSearchTextWhenCentered__pack(
 ) -> Double = "objc2_NSSearchField_rectForSearchTextWhenCentered__pack"
 
 ///|
-/// Deprecated (SDK): macOS 12.0.
+/// Deprecated (SDK): macOS 12.0. Use searchTextBounds instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssearchfield/rectforsearchtext(whencentered:)
-#deprecated("Apple SDK: macOS 12.0.")
+#deprecated("Apple SDK: macOS 12.0. Use searchTextBounds instead.")
 pub fn NSSearchField::rect_for_search_text_when_centered(
   self : NSSearchField,
   is_centered : Bool,
@@ -385054,10 +385040,10 @@ extern "C" fn nssearchfield_rectForSearchButtonWhenCentered__pack(
 ) -> Double = "objc2_NSSearchField_rectForSearchButtonWhenCentered__pack"
 
 ///|
-/// Deprecated (SDK): macOS 12.0.
+/// Deprecated (SDK): macOS 12.0. Use searchButtonBounds instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssearchfield/rectforsearchbutton(whencentered:)
-#deprecated("Apple SDK: macOS 12.0.")
+#deprecated("Apple SDK: macOS 12.0. Use searchButtonBounds instead.")
 pub fn NSSearchField::rect_for_search_button_when_centered(
   self : NSSearchField,
   is_centered : Bool,
@@ -385084,10 +385070,10 @@ extern "C" fn nssearchfield_rectForCancelButtonWhenCentered__pack(
 ) -> Double = "objc2_NSSearchField_rectForCancelButtonWhenCentered__pack"
 
 ///|
-/// Deprecated (SDK): macOS 12.0.
+/// Deprecated (SDK): macOS 12.0. Use cancelButtonBounds instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssearchfield/rectforcancelbutton(whencentered:)
-#deprecated("Apple SDK: macOS 12.0.")
+#deprecated("Apple SDK: macOS 12.0. Use cancelButtonBounds instead.")
 pub fn NSSearchField::rect_for_cancel_button_when_centered(
   self : NSSearchField,
   is_centered : Bool,
@@ -424384,10 +424370,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_option_descriptions_for_binding(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0.
+/// Deprecated (SDK): macOS 11.0. Use +[NSBindingSelectionMarker setDefaultPlaceholder:forMarker:onClass:withBinding:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setdefaultplaceholder(_:for:with:)
-#deprecated("Apple SDK: macOS 11.0.")
+#deprecated("Apple SDK: macOS 11.0. Use +[NSBindingSelectionMarker setDefaultPlaceholder:forMarker:onClass:withBinding:] instead.")
 pub fn[S : @Foundation.ToNSString] ns_object_set_default_placeholder_for_marker_with_binding(
   placeholder : @Foundation.NSObject?,
   marker : @Foundation.NSObject?,
@@ -424414,10 +424400,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_set_default_placeholder_for_marker_
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0.
+/// Deprecated (SDK): macOS 11.0. Use +[NSBindingSelectionMarker defaultPlaceholderForMarker:onClass:withBinding:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/defaultplaceholder(for:with:)
-#deprecated("Apple SDK: macOS 11.0.")
+#deprecated("Apple SDK: macOS 11.0. Use +[NSBindingSelectionMarker defaultPlaceholderForMarker:onClass:withBinding:] instead.")
 pub fn[S : @Foundation.ToNSString] ns_object_default_placeholder_for_marker_with_binding(
   marker : @Foundation.NSObject?,
   binding : S,

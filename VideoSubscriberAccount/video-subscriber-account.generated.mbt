@@ -1161,7 +1161,7 @@ pub impl @Foundation.IsNSObject for VSAutoSignInTokenUpdateContext with fn as_ns
 /// A VSSubscription instance describes the extent to which a subscriber has
 /// access to content.
 ///
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/videosubscriberaccount/vssubscription
 pub struct VSSubscription(Object)
@@ -1266,7 +1266,7 @@ pub impl @Foundation.IsNSObject for VSSubscription with fn as_nsobject(self) {
 ///|
 /// VSSubscriptionRegistrationCenter stores subscription information.
 ///
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/videosubscriberaccount/vssubscriptionregistrationcenter
 pub struct VSSubscriptionRegistrationCenter(Object)
@@ -6209,7 +6209,7 @@ pub fn VSAutoSignInTokenUpdateContext::class_for_keyed_unarchiver() -> Class rai
 /// This might also be useful if the subscription only grants access to content
 /// that is time-limited, e.g. a single season of games for a sports league.
 ///
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/videosubscriberaccount/vssubscription/expirationdate
 pub fn VSSubscription::expiration_date(
@@ -6243,7 +6243,7 @@ pub fn VSSubscription::expiration_date(
 /// This might also be useful if the subscription only grants access to content
 /// that is time-limited, e.g. a single season of games for a sports league.
 ///
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/videosubscriberaccount/vssubscription/expirationdate
 pub fn VSSubscription::set_expiration_date(
@@ -6264,7 +6264,7 @@ pub fn VSSubscription::set_expiration_date(
 /// the current subscription.  Instead, choose the access level that describes
 /// the content that the subscriber can play.
 ///
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/videosubscriberaccount/vssubscription/accesslevel
 pub fn VSSubscription::access_level(
@@ -6286,7 +6286,7 @@ pub fn VSSubscription::access_level(
 /// the current subscription.  Instead, choose the access level that describes
 /// the content that the subscriber can play.
 ///
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/videosubscriberaccount/vssubscription/accesslevel
 pub fn VSSubscription::set_access_level(
@@ -6305,7 +6305,7 @@ pub fn VSSubscription::set_access_level(
 ///
 /// Only provide values that are used in your availability feed's tier restrictions.
 ///
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/videosubscriberaccount/vssubscription/tieridentifiers
 pub fn VSSubscription::tier_identifiers(
@@ -6328,7 +6328,7 @@ pub fn VSSubscription::tier_identifiers(
 ///
 /// Only provide values that are used in your availability feed's tier restrictions.
 ///
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/videosubscriberaccount/vssubscription/tieridentifiers
 pub fn VSSubscription::set_tier_identifiers(
@@ -6348,7 +6348,7 @@ pub fn VSSubscription::set_tier_identifiers(
 /// for example, to restrict content availability based on the proximity of the
 /// billing address to a specific venue.
 ///
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/videosubscriberaccount/vssubscription/billingidentifier
 pub fn VSSubscription::billing_identifier(self : VSSubscription) -> String? {
@@ -6364,7 +6364,7 @@ pub fn VSSubscription::billing_identifier(self : VSSubscription) -> String? {
 /// for example, to restrict content availability based on the proximity of the
 /// billing address to a specific venue.
 ///
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/videosubscriberaccount/vssubscription/billingidentifier
 pub fn VSSubscription::set_billing_identifier(
@@ -6384,7 +6384,7 @@ pub fn VSSubscription::set_billing_identifier(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn VSSubscription::load() -> Unit {
@@ -6395,7 +6395,7 @@ pub fn VSSubscription::load() -> Unit {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn VSSubscription::initialize() -> Unit {
@@ -6406,7 +6406,7 @@ pub fn VSSubscription::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn VSSubscription::init(self : VSSubscription) -> VSSubscription {
@@ -6423,7 +6423,7 @@ pub fn VSSubscription::init(self : VSSubscription) -> VSSubscription {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn VSSubscription::new() -> VSSubscription {
@@ -6440,7 +6440,7 @@ pub fn VSSubscription::new() -> VSSubscription {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn VSSubscription::alloc() -> VSSubscription {
@@ -6457,7 +6457,7 @@ pub fn VSSubscription::alloc() -> VSSubscription {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn VSSubscription::instances_respond_to_selector(a_selector : Sel) -> Bool {
@@ -6469,7 +6469,7 @@ pub fn VSSubscription::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn VSSubscription::conforms_to_protocol(
@@ -6483,7 +6483,7 @@ pub fn VSSubscription::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
 pub fn VSSubscription::instance_method_signature_for_selector(
@@ -6502,7 +6502,7 @@ pub fn VSSubscription::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn VSSubscription::is_subclass_of_class(a_class : Class) -> Bool {
@@ -6514,7 +6514,7 @@ pub fn VSSubscription::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn VSSubscription::resolve_class_method(sel : Sel) -> Bool {
@@ -6526,7 +6526,7 @@ pub fn VSSubscription::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn VSSubscription::resolve_instance_method(sel : Sel) -> Bool {
@@ -6538,7 +6538,7 @@ pub fn VSSubscription::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn VSSubscription::hash() -> UInt64 {
@@ -6549,7 +6549,7 @@ pub fn VSSubscription::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn VSSubscription::superclass() -> Class {
@@ -6560,7 +6560,7 @@ pub fn VSSubscription::superclass() -> Class {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn VSSubscription::class() -> Class {
@@ -6571,7 +6571,7 @@ pub fn VSSubscription::class() -> Class {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn VSSubscription::description() -> String? {
@@ -6587,7 +6587,7 @@ pub fn VSSubscription::description() -> String? {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn VSSubscription::debug_description() -> String? {
@@ -6603,7 +6603,7 @@ pub fn VSSubscription::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn VSSubscription::version() -> Int64 {
@@ -6614,7 +6614,7 @@ pub fn VSSubscription::version() -> Int64 {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn VSSubscription::set_version(a_version : Int64) -> Unit {
@@ -6626,7 +6626,7 @@ pub fn VSSubscription::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
 pub fn VSSubscription::cancel_previous_perform_requests_with_target_selector(
@@ -6652,7 +6652,7 @@ pub fn VSSubscription::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
 pub fn VSSubscription::cancel_previous_perform_requests_with_target(
@@ -6666,7 +6666,7 @@ pub fn VSSubscription::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn VSSubscription::access_instance_variables_directly() -> Bool {
@@ -6677,7 +6677,7 @@ pub fn VSSubscription::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn VSSubscription::use_stored_accessor() -> Bool {
@@ -6688,7 +6688,7 @@ pub fn VSSubscription::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
 pub fn[S : @Foundation.ToNSString] VSSubscription::key_paths_for_values_affecting_value_for_key(
@@ -6710,7 +6710,7 @@ pub fn[S : @Foundation.ToNSString] VSSubscription::key_paths_for_values_affectin
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
 pub fn[S : @Foundation.ToNSString] VSSubscription::automatically_notifies_observers_for_key(
@@ -6725,7 +6725,7 @@ pub fn[S : @Foundation.ToNSString] VSSubscription::automatically_notifies_observ
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
 pub fn[S : @Foundation.ToNSString] VSSubscription::set_keys(
@@ -6745,7 +6745,7 @@ pub fn[S : @Foundation.ToNSString] VSSubscription::set_keys(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
 pub fn VSSubscription::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
@@ -6765,7 +6765,7 @@ pub fn VSSubscription::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArr
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms. Use VSUserAccount instead.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use VSUserAccount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn VSSubscription::class_for_keyed_unarchiver() -> Class {
@@ -6779,7 +6779,7 @@ pub fn VSSubscription::class_for_keyed_unarchiver() -> Class {
 /// Use the default subscription registration center to tell the system about
 /// the customer's ability to access content within your app.
 ///
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/videosubscriberaccount/vssubscriptionregistrationcenter/default()
 pub fn VSSubscriptionRegistrationCenter::default_subscription_registration_center() -> VSSubscriptionRegistrationCenter {
@@ -6811,7 +6811,7 @@ pub fn VSSubscriptionRegistrationCenter::default_subscription_registration_cente
 /// level; you should not provide a subscription if the user only has access to
 /// content that is offered for free without any account requirements.
 ///
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/videosubscriberaccount/vssubscriptionregistrationcenter/setcurrentsubscription(_:)
 pub fn VSSubscriptionRegistrationCenter::set_current_subscription(
@@ -6831,7 +6831,7 @@ pub fn VSSubscriptionRegistrationCenter::set_current_subscription(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn VSSubscriptionRegistrationCenter::load() -> Unit {
@@ -6842,7 +6842,7 @@ pub fn VSSubscriptionRegistrationCenter::load() -> Unit {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn VSSubscriptionRegistrationCenter::initialize() -> Unit {
@@ -6853,7 +6853,7 @@ pub fn VSSubscriptionRegistrationCenter::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn VSSubscriptionRegistrationCenter::init(
@@ -6872,7 +6872,7 @@ pub fn VSSubscriptionRegistrationCenter::init(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn VSSubscriptionRegistrationCenter::new() -> VSSubscriptionRegistrationCenter {
@@ -6889,7 +6889,7 @@ pub fn VSSubscriptionRegistrationCenter::new() -> VSSubscriptionRegistrationCent
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn VSSubscriptionRegistrationCenter::alloc() -> VSSubscriptionRegistrationCenter {
@@ -6906,7 +6906,7 @@ pub fn VSSubscriptionRegistrationCenter::alloc() -> VSSubscriptionRegistrationCe
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn VSSubscriptionRegistrationCenter::instances_respond_to_selector(
@@ -6920,7 +6920,7 @@ pub fn VSSubscriptionRegistrationCenter::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn VSSubscriptionRegistrationCenter::conforms_to_protocol(
@@ -6934,7 +6934,7 @@ pub fn VSSubscriptionRegistrationCenter::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
 pub fn VSSubscriptionRegistrationCenter::instance_method_signature_for_selector(
@@ -6953,7 +6953,7 @@ pub fn VSSubscriptionRegistrationCenter::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn VSSubscriptionRegistrationCenter::is_subclass_of_class(
@@ -6967,7 +6967,7 @@ pub fn VSSubscriptionRegistrationCenter::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn VSSubscriptionRegistrationCenter::resolve_class_method(
@@ -6981,7 +6981,7 @@ pub fn VSSubscriptionRegistrationCenter::resolve_class_method(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn VSSubscriptionRegistrationCenter::resolve_instance_method(
@@ -6995,7 +6995,7 @@ pub fn VSSubscriptionRegistrationCenter::resolve_instance_method(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn VSSubscriptionRegistrationCenter::hash() -> UInt64 {
@@ -7006,7 +7006,7 @@ pub fn VSSubscriptionRegistrationCenter::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn VSSubscriptionRegistrationCenter::superclass() -> Class {
@@ -7017,7 +7017,7 @@ pub fn VSSubscriptionRegistrationCenter::superclass() -> Class {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn VSSubscriptionRegistrationCenter::class() -> Class {
@@ -7028,7 +7028,7 @@ pub fn VSSubscriptionRegistrationCenter::class() -> Class {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn VSSubscriptionRegistrationCenter::description() -> String? {
@@ -7044,7 +7044,7 @@ pub fn VSSubscriptionRegistrationCenter::description() -> String? {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn VSSubscriptionRegistrationCenter::debug_description() -> String? {
@@ -7060,7 +7060,7 @@ pub fn VSSubscriptionRegistrationCenter::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn VSSubscriptionRegistrationCenter::version() -> Int64 {
@@ -7071,7 +7071,7 @@ pub fn VSSubscriptionRegistrationCenter::version() -> Int64 {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn VSSubscriptionRegistrationCenter::set_version(a_version : Int64) -> Unit {
@@ -7083,7 +7083,7 @@ pub fn VSSubscriptionRegistrationCenter::set_version(a_version : Int64) -> Unit 
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
 pub fn VSSubscriptionRegistrationCenter::cancel_previous_perform_requests_with_target_selector(
@@ -7109,7 +7109,7 @@ pub fn VSSubscriptionRegistrationCenter::cancel_previous_perform_requests_with_t
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
 pub fn VSSubscriptionRegistrationCenter::cancel_previous_perform_requests_with_target(
@@ -7123,7 +7123,7 @@ pub fn VSSubscriptionRegistrationCenter::cancel_previous_perform_requests_with_t
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn VSSubscriptionRegistrationCenter::access_instance_variables_directly() -> Bool {
@@ -7134,7 +7134,7 @@ pub fn VSSubscriptionRegistrationCenter::access_instance_variables_directly() ->
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn VSSubscriptionRegistrationCenter::use_stored_accessor() -> Bool {
@@ -7145,7 +7145,7 @@ pub fn VSSubscriptionRegistrationCenter::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
 pub fn[S : @Foundation.ToNSString] VSSubscriptionRegistrationCenter::key_paths_for_values_affecting_value_for_key(
@@ -7167,7 +7167,7 @@ pub fn[S : @Foundation.ToNSString] VSSubscriptionRegistrationCenter::key_paths_f
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
 pub fn[S : @Foundation.ToNSString] VSSubscriptionRegistrationCenter::automatically_notifies_observers_for_key(
@@ -7182,7 +7182,7 @@ pub fn[S : @Foundation.ToNSString] VSSubscriptionRegistrationCenter::automatical
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
 pub fn[S : @Foundation.ToNSString] VSSubscriptionRegistrationCenter::set_keys(
@@ -7202,7 +7202,7 @@ pub fn[S : @Foundation.ToNSString] VSSubscriptionRegistrationCenter::set_keys(
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
 pub fn VSSubscriptionRegistrationCenter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
@@ -7222,7 +7222,7 @@ pub fn VSSubscriptionRegistrationCenter::class_fallbacks_for_keyed_archiver() ->
 }
 
 ///|
-/// Deprecated on iOS 18.0, tvOS 18.0, visionOS 2.0; still current on the other platforms.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn VSSubscriptionRegistrationCenter::class_for_keyed_unarchiver() -> Class {

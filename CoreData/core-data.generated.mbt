@@ -31556,10 +31556,10 @@ pub fn[S : @Foundation.ToNSString] NSBatchInsertRequest::batch_insert_request_wi
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use initWithEntityName instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coredata/nsbatchinsertrequest/init()
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use initWithEntityName instead.")
 pub fn NSBatchInsertRequest::init(
   self : NSBatchInsertRequest,
 ) -> NSBatchInsertRequest {
@@ -42186,10 +42186,10 @@ pub fn NSCoreDataCoreSpotlightDelegate::init_for_store_with_description_coordina
 }
 
 ///|
-/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0. Use initForStoreWithDescription:coordinator: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coredata/nscoredatacorespotlightdelegate/init(forstorewith:model:)
-#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Use initForStoreWithDescription:coordinator: instead.")
 pub fn NSCoreDataCoreSpotlightDelegate::init_for_store_with_description_model(
   self : NSCoreDataCoreSpotlightDelegate,
   description : NSPersistentStoreDescription,
@@ -42712,7 +42712,7 @@ pub fn NSCoreDataCoreSpotlightDelegate::new_for_store_with_description_coordinat
 
 ///|
 /// `NSCoreDataCoreSpotlightDelegate::alloc()` then `NSCoreDataCoreSpotlightDelegate::init_for_store_with_description_model`.
-#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Use initForStoreWithDescription:coordinator: instead.")
 pub fn NSCoreDataCoreSpotlightDelegate::new_for_store_with_description_model(
   description : NSPersistentStoreDescription,
   model : NSManagedObjectModel,

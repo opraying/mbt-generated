@@ -23249,7 +23249,7 @@ extern "C" fn objc2_ffi_io_master_port(
 ///|
 /// Deprecated name for IOMainPort().
 ///
-/// Deprecated on macOS 12.0; still current on the other platforms.
+/// Deprecated on macOS 12.0; still current on the other platforms. Use kIOMainPortDefault instead.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1514652-iomasterport
 pub fn io_master_port_status(
@@ -23268,7 +23268,7 @@ pub fn io_master_port_status(
 ///|
 /// Deprecated name for IOMainPort().
 ///
-/// Deprecated on macOS 12.0; still current on the other platforms.
+/// Deprecated on macOS 12.0; still current on the other platforms. Use kIOMainPortDefault instead.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1514652-iomasterport
 ///

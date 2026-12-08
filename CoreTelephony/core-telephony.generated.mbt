@@ -8115,10 +8115,10 @@ pub fn CTSubscriberInfo::subscribers() -> @Foundation.NSArrayOf[CTSubscriber] {
 }
 
 ///|
-/// Deprecated (SDK): iOS 12.1.
+/// Deprecated (SDK): iOS 12.1. Use Use subscribers instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctsubscriberinfo/subscriber()
-#deprecated("Apple SDK: iOS 12.1.")
+#deprecated("Apple SDK: iOS 12.1. Use Use subscribers instead instead.")
 pub fn CTSubscriberInfo::subscriber() -> CTSubscriber {
   CTSubscriber::from_object(
     @Objc2Runtime.nonnull_result(

@@ -9825,10 +9825,10 @@ pub fn[S : @Foundation.ToNSString] SCNAnimatable::animation_player_for_key(
 /// - `key`: The identifier for the animation to remove.
 /// - `duration`: The fade out duration used to remove the animation.
 ///
-/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -removeAnimationForKey:blendOutDuration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnanimatable/removeanimation(forkey:fadeoutduration:)
-#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -removeAnimationForKey:blendOutDuration: instead.")
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::remove_animation_for_key_fade_out_duration(
   self : SCNAnimatable,
   key : S,
@@ -9852,10 +9852,10 @@ pub fn[S : @Foundation.ToNSString] SCNAnimatable::remove_animation_for_key_fade_
 /// This will return nil if no such animation exists.
 /// Attempting to modify any properties of the returned object will result in undefined behavior.
 ///
-/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0. Use -animationPlayerForKey: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnanimatable/animation(forkey:)
-#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0. Use -animationPlayerForKey: instead.")
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::animation_for_key(
   self : SCNAnimatable,
   key : S,
@@ -21209,10 +21209,10 @@ pub fn SCNRenderer::update_probes(
 ///
 /// This method only work if the receiver was allocated with an OpenGL context and it is deprecated (use renderAtTime: instead). Use renderAtTime:withEncoder:pass:commandQueue: to render with Metal.
 ///
-/// Deprecated (SDK): macOS 10.11, iOS 9.0.
+/// Deprecated (SDK): macOS 10.11, iOS 9.0. Use -renderAtTime:withEncoder:pass:commandQueue: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnrenderer/render()
-#deprecated("Apple SDK: macOS 10.11, iOS 9.0.")
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0. Use -renderAtTime:withEncoder:pass:commandQueue: instead.")
 pub fn SCNRenderer::render(self : SCNRenderer) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),

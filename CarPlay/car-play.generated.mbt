@@ -731,7 +731,7 @@ pub extend CPSelectableListItem with IsCPSelectableListItem::{
 }
 
 ///|
-/// Deprecated in the SDK: iOS 14.0.
+/// Deprecated in the SDK: iOS 14.0. Use -[CPListItem handler] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplisttemplatedelegate
 pub struct CPListTemplateDelegate(Object)
@@ -15036,10 +15036,10 @@ pub fn CPSelectableListItem::on_set(
 /// - `item`: The item selected by the user
 /// - `completionHandler`: A completion block you must call after you have updated your UI.
 ///
-/// Deprecated (SDK): iOS 14.0.
+/// Deprecated (SDK): iOS 14.0. Use -[CPListItem handler] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplisttemplatedelegate/listtemplate(_:didselect:completionhandler:)
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use -[CPListItem handler] instead.")
 pub fn CPListTemplateDelegate::list_template(
   self : CPListTemplateDelegate,
   list_template : CPListTemplate,
@@ -15089,10 +15089,10 @@ pub fn CPListTemplateDelegate::list_template_raw(
 /// - `item`: The item selected by the user
 /// - `completionHandler`: A completion block you must call after you have updated your UI.
 ///
-/// Deprecated (SDK): iOS 14.0.
+/// Deprecated (SDK): iOS 14.0. Use -[CPListItem handler] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplisttemplatedelegate/listtemplate(_:didselect:completionhandler:)
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use -[CPListItem handler] instead.")
 pub async fn CPListTemplateDelegate::list_template_async(
   self : CPListTemplateDelegate,
   list_template : CPListTemplate,
@@ -20980,10 +20980,10 @@ pub fn CPBarButton::set_title(
 }
 
 ///|
-/// Deprecated (SDK): iOS 14.0.
+/// Deprecated (SDK): iOS 14.0. Use -[CPBarButton initWithImage:handler:] or -[CPBarButton buttonWithTitle:handler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cpbarbutton/init(type:handler:)
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use -[CPBarButton initWithImage:handler:] or -[CPBarButton buttonWithTitle:handler:] instead.")
 pub fn CPBarButton::init_with_type(
   self : CPBarButton,
   type_ : CPBarButtonType,
@@ -31845,10 +31845,10 @@ pub fn CPInterfaceController::car_trait_collection(
 /// Set the root template. If no existing templates exist in the template navigation hierarchy, the animated flag will be ignored.
 /// If there is an existing template navigation hierarchy, the existing stack will be replaced by the new root template.
 ///
-/// Deprecated (SDK): iOS 14.0.
+/// Deprecated (SDK): iOS 14.0. Use -setRootTemplate:animated:completion: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cpinterfacecontroller/setroottemplate(_:animated:)
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use -setRootTemplate:animated:completion: instead.")
 pub fn CPInterfaceController::set_root_template(
   self : CPInterfaceController,
   root_template : CPTemplate,
@@ -31865,10 +31865,10 @@ pub fn CPInterfaceController::set_root_template(
 ///|
 /// Push a new template onto the template navigation hierarchy, showing it immediately.
 ///
-/// Deprecated (SDK): iOS 14.0.
+/// Deprecated (SDK): iOS 14.0. Use -pushTemplate:animated:completion: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cpinterfacecontroller/pushtemplate(_:animated:)
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use -pushTemplate:animated:completion: instead.")
 pub fn CPInterfaceController::push_template(
   self : CPInterfaceController,
   template_to_push : CPTemplate,
@@ -31885,10 +31885,10 @@ pub fn CPInterfaceController::push_template(
 ///|
 /// Pop back a single level in the template navigation hierarchy.
 ///
-/// Deprecated (SDK): iOS 14.0.
+/// Deprecated (SDK): iOS 14.0. Use -popTemplateAnimated:completion: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cpinterfacecontroller/poptemplate(animated:)
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use -popTemplateAnimated:completion: instead.")
 pub fn CPInterfaceController::pop_template_animated(
   self : CPInterfaceController,
   animated : Bool,
@@ -31903,10 +31903,10 @@ pub fn CPInterfaceController::pop_template_animated(
 ///|
 /// Pop back to the first template in the template navigation hierarchy.
 ///
-/// Deprecated (SDK): iOS 14.0.
+/// Deprecated (SDK): iOS 14.0. Use -popToRootTemplateAnimated:completion: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cpinterfacecontroller/poptoroottemplate(animated:)
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use -popToRootTemplateAnimated:completion: instead.")
 pub fn CPInterfaceController::pop_to_root_template_animated(
   self : CPInterfaceController,
   animated : Bool,
@@ -31923,10 +31923,10 @@ pub fn CPInterfaceController::pop_to_root_template_animated(
 ///
 /// targetTemplate must exist in the current template navigation hierarchy.
 ///
-/// Deprecated (SDK): iOS 14.0.
+/// Deprecated (SDK): iOS 14.0. Use -popToTemplate:animated:completion: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cpinterfacecontroller/pop(to:animated:)
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use -popToTemplate:animated:completion: instead.")
 pub fn CPInterfaceController::pop_to_template(
   self : CPInterfaceController,
   target_template : CPTemplate,
@@ -31945,10 +31945,10 @@ pub fn CPInterfaceController::pop_to_template(
 ///
 /// Supported template types: @c CPActionSheetTemplate, @c CPAlertTemplate, @c CPVoiceControlTemplate
 ///
-/// Deprecated (SDK): iOS 14.0.
+/// Deprecated (SDK): iOS 14.0. Use -presentTemplate:animated:completion: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cpinterfacecontroller/presenttemplate(_:animated:)
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use -presentTemplate:animated:completion: instead.")
 pub fn CPInterfaceController::present_template(
   self : CPInterfaceController,
   template_to_present : CPTemplate,
@@ -31967,10 +31967,10 @@ pub fn CPInterfaceController::present_template(
 ///
 /// If there is no current modally-presented template, this method will have no effect.
 ///
-/// Deprecated (SDK): iOS 14.0.
+/// Deprecated (SDK): iOS 14.0. Use -dismissTemplateAnimated:completion: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cpinterfacecontroller/dismisstemplate(animated:)
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use -dismissTemplateAnimated:completion: instead.")
 pub fn CPInterfaceController::dismiss_template_animated(
   self : CPInterfaceController,
   animated : Bool,
@@ -32976,10 +32976,9 @@ pub fn CPInstrumentClusterController::class_for_keyed_unarchiver() -> Class {
 ///|
 /// Since: iOS 17.4, tvOS 17.4, watchOS 10.4 (floor iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 18.0. -[CPLane initWithAngles:] or -[CPLane initWithHighlightedAngle:angles:isPreferred:].
+/// Deprecated in iOS 18.0, newer than the minimum OS (no warning while older systems are supported). -[CPLane initWithAngles:] or -[CPLane initWithHighlightedAngle:angles:isPreferred:].
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplane/init()
-#deprecated("Apple SDK: iOS 18.0. -[CPLane initWithAngles:] or -[CPLane initWithHighlightedAngle:angles:isPreferred:].")
 pub fn CPLane::init(self : CPLane) -> CPLane raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os("CPLane::init", 0, 170400, 170400, 100400, 0, 170400)
   CPLane::from_object(
@@ -33096,10 +33095,9 @@ pub fn CPLane::set_status(
 ///
 /// Since: iOS 17.4, tvOS 17.4, watchOS 10.4 (floor iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 18.0. Use highlightedAngle to get value, use -[CPLane initAngles:highlightedAngle:isPreferred:] to create a CPLane with highlightedAngle set.
+/// Deprecated in iOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use highlightedAngle to get value, use -[CPLane initAngles:highlightedAngle:isPreferred:] to create a CPLane with highlightedAngle set.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplane/primaryangle
-#deprecated("Apple SDK: iOS 18.0. Use highlightedAngle to get value, use -[CPLane initAngles:highlightedAngle:isPreferred:] to create a CPLane with highlightedAngle set.")
 pub fn CPLane::primary_angle(
   self : CPLane,
 ) -> @Foundation.NSMeasurement raise @Objc2Runtime.CocoaError {
@@ -33123,10 +33121,9 @@ pub fn CPLane::primary_angle(
 ///
 /// Since: iOS 17.4, tvOS 17.4, watchOS 10.4 (floor iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 18.0. Use highlightedAngle to get value, use -[CPLane initAngles:highlightedAngle:isPreferred:] to create a CPLane with highlightedAngle set.
+/// Deprecated in iOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use highlightedAngle to get value, use -[CPLane initAngles:highlightedAngle:isPreferred:] to create a CPLane with highlightedAngle set.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplane/primaryangle
-#deprecated("Apple SDK: iOS 18.0. Use highlightedAngle to get value, use -[CPLane initAngles:highlightedAngle:isPreferred:] to create a CPLane with highlightedAngle set.")
 pub fn CPLane::set_primary_angle(
   self : CPLane,
   value : @Foundation.NSMeasurement,
@@ -33169,10 +33166,9 @@ pub fn CPLane::highlighted_angle(
 ///
 /// Since: iOS 17.4, tvOS 17.4, watchOS 10.4 (floor iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 18.0. Use angles to get value, Use -[CPLane initWithAngles:] or -[CPLane initAngles:highlightedAngle:isPreferred:] to create a CPLane with angles.
+/// Deprecated in iOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use angles to get value, Use -[CPLane initWithAngles:] or -[CPLane initAngles:highlightedAngle:isPreferred:] to create a CPLane with angles.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplane/secondaryangles
-#deprecated("Apple SDK: iOS 18.0. Use angles to get value, Use -[CPLane initWithAngles:] or -[CPLane initAngles:highlightedAngle:isPreferred:] to create a CPLane with angles.")
 pub fn CPLane::secondary_angles(
   self : CPLane,
 ) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError {
@@ -33196,10 +33192,9 @@ pub fn CPLane::secondary_angles(
 ///
 /// Since: iOS 17.4, tvOS 17.4, watchOS 10.4 (floor iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 18.0. Use angles to get value, Use -[CPLane initWithAngles:] or -[CPLane initAngles:highlightedAngle:isPreferred:] to create a CPLane with angles.
+/// Deprecated in iOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use angles to get value, Use -[CPLane initWithAngles:] or -[CPLane initAngles:highlightedAngle:isPreferred:] to create a CPLane with angles.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplane/secondaryangles
-#deprecated("Apple SDK: iOS 18.0. Use angles to get value, Use -[CPLane initWithAngles:] or -[CPLane initAngles:highlightedAngle:isPreferred:] to create a CPLane with angles.")
 pub fn CPLane::set_secondary_angles(
   self : CPLane,
   value : @Foundation.NSArray,
@@ -40938,10 +40933,9 @@ pub fn CPListSection::new_with_items(
 /// To properly size your images, your app should size them to the display scale of the car screen.
 /// See -[CPInterfaceController carTraitCollection].
 ///
-/// Deprecated (SDK): iOS 26.0. Use initWithText:elements:allowsMultipleLines:.
+/// Deprecated in iOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use initWithText:elements:allowsMultipleLines:.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplistimagerowitem/init(text:images:)
-#deprecated("Apple SDK: iOS 26.0. Use initWithText:elements:allowsMultipleLines:.")
 pub fn[S : @Foundation.ToNSString] CPListImageRowItem::init_with_text(
   self : CPListImageRowItem,
   text : S,
@@ -40984,10 +40978,9 @@ pub fn[S : @Foundation.ToNSString] CPListImageRowItem::init_with_text(
 ///
 /// Since: iOS 17.4 (floor iOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 26.0. Use initWithText:elements:allowsMultipleLines:.
+/// Deprecated in iOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use initWithText:elements:allowsMultipleLines:.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplistimagerowitem/init(text:images:imagetitles:)
-#deprecated("Apple SDK: iOS 26.0. Use initWithText:elements:allowsMultipleLines:.")
 pub fn[S : @Foundation.ToNSString] CPListImageRowItem::init_with_text_images_image_titles(
   self : CPListImageRowItem,
   text : S,
@@ -41380,10 +41373,9 @@ pub fn CPListImageRowItem::set_enabled(
 /// The maximum number of images shown is @c CPMaximumNumberOfGridImages.
 /// If you supply more images, only the first @c CPMaximumNumberOfGridImages will be used.
 ///
-/// Deprecated (SDK): iOS 26.0. No longer supported.
+/// Deprecated in iOS 26.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplistimagerowitem/gridimages
-#deprecated("Apple SDK: iOS 26.0. No longer supported.")
 pub fn CPListImageRowItem::grid_images(
   self : CPListImageRowItem,
 ) -> @Foundation.NSArrayOf[@UIKit.UIImage] {
@@ -41417,10 +41409,9 @@ pub fn CPListImageRowItem::grid_images(
 /// To update/reload the title labels displayed below each image, assign to
 /// the @c imageTitles property of the image row item.
 ///
-/// Deprecated (SDK): iOS 26.0. No longer supported.
+/// Deprecated in iOS 26.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplistimagerowitem/update(_:)
-#deprecated("Apple SDK: iOS 26.0. No longer supported.")
 pub fn CPListImageRowItem::update_images(
   self : CPListImageRowItem,
   grid_images : @Foundation.NSArrayOf[@UIKit.UIImage],
@@ -41441,10 +41432,9 @@ pub fn CPListImageRowItem::update_images(
 ///
 /// Since: iOS 17.4 (floor iOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 26.0. No longer supported.
+/// Deprecated in iOS 26.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplistimagerowitem/imagetitles
-#deprecated("Apple SDK: iOS 26.0. No longer supported.")
 pub fn CPListImageRowItem::image_titles(
   self : CPListImageRowItem,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
@@ -41576,10 +41566,9 @@ extern "C" fn cplistimagerowitem_maximumImageSize_pack() -> Double = "objc2_CPLi
 /// To properly size your images, your app should size them to the display scale of the car screen.
 /// See -[CPInterfaceController carTraitCollection].
 ///
-/// Deprecated (SDK): iOS 26.0. Use +[CPListImageRowItemElement maximumImageSize] on an appropriate element.
+/// Deprecated in iOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use +[CPListImageRowItemElement maximumImageSize] on an appropriate element.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplistimagerowitem/maximumimagesize
-#deprecated("Apple SDK: iOS 26.0. Use +[CPListImageRowItemElement maximumImageSize] on an appropriate element.")
 pub fn CPListImageRowItem::maximum_image_size() -> @CoreFoundation.CGSize {
   let objc2_v0 = cplistimagerowitem_maximumImageSize_pack()
   (
@@ -41927,7 +41916,6 @@ pub fn[S : @Foundation.ToNSString] CPListImageRowItem::new_with_text(
 
 ///|
 /// `CPListImageRowItem::alloc()` then `CPListImageRowItem::init_with_text_images_image_titles`.
-#deprecated("Apple SDK: iOS 26.0. Use initWithText:elements:allowsMultipleLines:.")
 pub fn[S : @Foundation.ToNSString] CPListImageRowItem::new_with_text_images_image_titles(
   text : S,
   images : @Foundation.NSArrayOf[@UIKit.UIImage],
@@ -42689,10 +42677,10 @@ extern "C" fn cplistitem_initWithText_detailText_image_showsDisclosureIndicator_
 /// To properly size your list images, your app should size them to the display scale of the car screen.
 /// See -[CPInterfaceController carTraitCollection].
 ///
-/// Deprecated (SDK): iOS 14.0.
+/// Deprecated (SDK): iOS 14.0. Use initWithText:detailText:image:accessoryImage:accessoryType: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cplistitem/init(text:detailtext:image:showsdisclosureindicator:)
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use initWithText:detailText:image:accessoryImage:accessoryType: instead.")
 pub fn CPListItem::init_with_text_detail_text_image_shows_disclosure_indicator(
   self : CPListItem,
   text : @Foundation.NSString?,
@@ -43102,7 +43090,7 @@ pub fn CPListItem::new_with_text(
 
 ///|
 /// `CPListItem::alloc()` then `CPListItem::init_with_text_detail_text_image_shows_disclosure_indicator`.
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use initWithText:detailText:image:accessoryImage:accessoryType: instead.")
 pub fn CPListItem::new_with_text_detail_text_image_shows_disclosure_indicator(
   text : @Foundation.NSString?,
   detail_text : @Foundation.NSString?,
@@ -53774,10 +53762,10 @@ extern "C" fn cpnavigationalert_initWithTitleVariants_subtitleVariants_imageSet_
 ///
 /// Returns: an initialized @c CPNavigationAlert.
 ///
-/// Deprecated (SDK): iOS 13.0.
+/// Deprecated (SDK): iOS 13.0. Use initWithTitleVariants:subtitleVariants:image:primaryAction:secondaryAction:duration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cpnavigationalert/init(titlevariants:subtitlevariants:imageset:primaryaction:secondaryaction:duration:)
-#deprecated("Apple SDK: iOS 13.0.")
+#deprecated("Apple SDK: iOS 13.0. Use initWithTitleVariants:subtitleVariants:image:primaryAction:secondaryAction:duration instead.")
 pub fn CPNavigationAlert::init_with_title_variants_subtitle_variants_image_set(
   self : CPNavigationAlert,
   title_variants : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -56770,10 +56758,9 @@ pub fn CPTrip::init_with_origin_waypoint(
 ///|
 /// Initialize a @c CPTrip with an origin item, destination item, and route choices.
 ///
-/// Deprecated (SDK): iOS 26.4.
+/// Deprecated in iOS 26.4, newer than the minimum OS (no warning while older systems are supported). Use initWithOriginWaypoint:destinationWaypoint:routeChoices: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cptrip/init(origin:destination:routechoices:)
-#deprecated("Apple SDK: iOS 26.4.")
 pub fn CPTrip::init_with_origin(
   self : CPTrip,
   origin : @MapKit.MKMapItem,
@@ -56799,10 +56786,9 @@ pub fn CPTrip::init_with_origin(
 ///|
 /// MKMapItem representing the origin for the trip.
 ///
-/// Deprecated (SDK): iOS 26.4.
+/// Deprecated in iOS 26.4, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cptrip/origin
-#deprecated("Apple SDK: iOS 26.4.")
 pub fn CPTrip::origin(self : CPTrip) -> @MapKit.MKMapItem {
   @MapKit.MKMapItem::from_object(
     @Objc2Runtime.nonnull_result(
@@ -56819,10 +56805,9 @@ pub fn CPTrip::origin(self : CPTrip) -> @MapKit.MKMapItem {
 ///|
 /// MKMapItem representing the destination for the trip.
 ///
-/// Deprecated (SDK): iOS 26.4.
+/// Deprecated in iOS 26.4, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cptrip/destination
-#deprecated("Apple SDK: iOS 26.4.")
 pub fn CPTrip::destination(self : CPTrip) -> @MapKit.MKMapItem {
   @MapKit.MKMapItem::from_object(
     @Objc2Runtime.nonnull_result(
@@ -56947,10 +56932,9 @@ pub fn CPTrip::set_user_info(
 ///
 /// Since: iOS 17.4 (floor iOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 27.0.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cptrip/destinationnamevariants
-#deprecated("Apple SDK: iOS 27.0.")
 pub fn CPTrip::destination_name_variants(
   self : CPTrip,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString]? raise @Objc2Runtime.CocoaError {
@@ -56978,10 +56962,9 @@ pub fn CPTrip::destination_name_variants(
 ///
 /// Since: iOS 17.4 (floor iOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 27.0.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cptrip/destinationnamevariants
-#deprecated("Apple SDK: iOS 27.0.")
 pub fn CPTrip::set_destination_name_variants(
   self : CPTrip,
   value : @Foundation.NSArrayOf[@Foundation.NSString]?,
@@ -58796,10 +58779,9 @@ pub fn CPNavigationWaypoint::location_threshold(
 ///
 /// Since: iOS 26.4, visionOS 26.4 (floor iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 27.0.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cpnavigationwaypoint/name
-#deprecated("Apple SDK: iOS 27.0.")
 pub fn CPNavigationWaypoint::name(
   self : CPNavigationWaypoint,
 ) -> String? raise @Objc2Runtime.CocoaError {
@@ -58847,10 +58829,9 @@ pub fn CPNavigationWaypoint::name_variants(
 ///
 /// Since: iOS 26.4, visionOS 26.4 (floor iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 27.0.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cpnavigationwaypoint/address
-#deprecated("Apple SDK: iOS 27.0.")
 pub fn CPNavigationWaypoint::address(
   self : CPNavigationWaypoint,
 ) -> String? raise @Objc2Runtime.CocoaError {
@@ -59040,10 +59021,9 @@ extern "C" fn cpnavigationwaypoint_initWithCenterPoint_locationThreshold_name_ad
 ///
 /// Since: iOS 26.4, visionOS 26.4 (floor iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 27.0.
+/// Deprecated in iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use initWithCenterPoint:locationThreshold:nameVariants:addressVariants:entryPoints:entryPointsCount:timeZone: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/carplay/cpnavigationwaypoint/initwithcenterpoint:locationthreshold:name:address:entrypoints:entrypointscount:timezone:
-#deprecated("Apple SDK: iOS 27.0.")
 pub fn CPNavigationWaypoint::init_with_center_point_location_threshold_name(
   self : CPNavigationWaypoint,
   center_point : (Double, Double, Double),

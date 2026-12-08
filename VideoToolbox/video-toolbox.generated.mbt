@@ -4475,10 +4475,9 @@ pub fn VTMotionBlurConfiguration::is_supported() -> Bool raise @Objc2Runtime.Coc
 ///|
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 26.0.
+/// Deprecated in macOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtmotionblurconfiguration/processorsupported
-#deprecated("Apple SDK: macOS 26.0.")
 pub fn VTMotionBlurConfiguration::processor_supported() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "VTMotionBlurConfiguration::processor_supported", 150400, 0, 0, 0, 0, 0,
@@ -6013,10 +6012,9 @@ pub fn VTFrameRateConversionConfiguration::is_supported() -> Bool raise @Objc2Ru
 ///|
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 26.0.
+/// Deprecated in macOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtframerateconversionconfiguration/processorsupported
-#deprecated("Apple SDK: macOS 26.0.")
 pub fn VTFrameRateConversionConfiguration::processor_supported() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "VTFrameRateConversionConfiguration::processor_supported", 150400, 0, 0, 0, 0,
@@ -7490,10 +7488,9 @@ pub fn VTOpticalFlowConfiguration::is_supported() -> Bool raise @Objc2Runtime.Co
 ///|
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 26.0.
+/// Deprecated in macOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtopticalflowconfiguration/processorsupported
-#deprecated("Apple SDK: macOS 26.0.")
 pub fn VTOpticalFlowConfiguration::processor_supported() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "VTOpticalFlowConfiguration::processor_supported", 150400, 0, 0, 0, 0, 0,
@@ -21153,10 +21150,9 @@ pub fn vtraw_processing_session_set_parameter_changed_handler_raw(
 ///|
 /// Since: macOS 15.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 26.0.
+/// Deprecated in macOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtrawprocessingsessionsetparameterchangedhander
-#deprecated("Apple SDK: macOS 26.0.")
 pub fn vtraw_processing_session_set_parameter_changed_hander(
   session : VTRAWProcessingSession,
   parameter_change_handler : (@CoreFoundation.CFArray) -> Unit,
@@ -28384,10 +28380,9 @@ pub fn VTRAWProcessingSession::set_parameter_changed_handler_raw(
 /// Method form of `vtraw_processing_session_set_parameter_changed_hander`.
 /// Since: macOS 15.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 26.0.
+/// Deprecated in macOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtrawprocessingsessionsetparameterchangedhander
-#deprecated("Apple SDK: macOS 26.0.")
 pub fn VTRAWProcessingSession::set_parameter_changed_hander(
   self : VTRAWProcessingSession,
   parameter_change_handler : (@CoreFoundation.CFArray) -> Unit,

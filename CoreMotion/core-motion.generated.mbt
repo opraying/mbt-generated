@@ -17639,10 +17639,10 @@ pub fn CMSensorRecorder::is_accelerometer_recording_available() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0.
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0. Use authorizationStatus instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coremotion/cmsensorrecorder/isauthorizedforrecording()
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0.")
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0. Use authorizationStatus instead.")
 pub fn CMSensorRecorder::is_authorized_for_recording() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CMSensorRecorder"),

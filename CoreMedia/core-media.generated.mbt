@@ -17438,11 +17438,10 @@ pub extern "C" fn cm_buffer_queue_dequeue_if_data_ready_and_retain(
 ///
 /// Returns: The buffer.  Will be NULL if the queue is empty.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmbufferqueuegethead(_:)
 #borrow(queue)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.")
 pub extern "C" fn cm_buffer_queue_get_head(queue : CMBufferQueue) -> CMBuffer = "CMBufferQueueGetHead"
 
 ///|

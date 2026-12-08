@@ -9527,7 +9527,7 @@ pub fn ct_font_manager_unregister_fonts_for_url(
 ///
 /// Returns: Returns true if registration of the fonts was successful.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use CTFontManagerCreateFontDescriptorsFromData or CTFontManagerRegisterFontsForURL.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use CTFontManagerCreateFontDescriptorsFromData or CTFontManagerRegisterFontsForURL.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerregistergraphicsfont(_:_:)
 #borrow(font)
@@ -9557,7 +9557,7 @@ pub fn ct_font_manager_register_graphics_font(
 ///
 /// Returns: Returns true if unregistration of the font was successful.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use the API corresponding to the one used to register the font.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use the API corresponding to the one used to register the font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerunregistergraphicsfont(_:_:)
 #borrow(font)

@@ -19499,10 +19499,9 @@ pub fn TKTokenSmartCardPINAuthOperation::class_for_keyed_unarchiver() -> Class {
 ///
 /// You can store any kind of context state information representing state of the card into smartCard.context property.  This property will be automatically set to nil if the card is reset or accessed by different TKSmartCard instance (possibly in another process).  Checking TKSmartCard.context property for previously stored value can be used to avoid potentially costly restoring of SmartCard state before performing the operation.
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/cryptotokenkit/tksmartcardtokensession/smartcard
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0.")
 pub fn TKSmartCardTokenSession::smart_card(
   self : TKSmartCardTokenSession,
 ) -> TKSmartCard {
@@ -21079,10 +21078,10 @@ pub fn TKTokenWatcher::init(self : TKTokenWatcher) -> TKTokenWatcher {
 /// Parameters:
 /// - `insertionHandler`: called when a new token is inserted
 ///
-/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use setInsertionHandler instead.
 ///
 /// Docs: https://developer.apple.com/documentation/cryptotokenkit/tktokenwatcher/init(insertionhandler:)
-#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use setInsertionHandler instead.")
 pub fn TKTokenWatcher::init_with_insertion_handler(
   self : TKTokenWatcher,
   insertion_handler : (@Foundation.NSString) -> Unit,
@@ -21545,7 +21544,7 @@ pub fn TKTokenWatcher::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `TKTokenWatcher::alloc()` then `TKTokenWatcher::init_with_insertion_handler`.
-#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use setInsertionHandler instead.")
 pub fn TKTokenWatcher::new_with_insertion_handler(
   insertion_handler : (@Foundation.NSString) -> Unit,
 ) -> TKTokenWatcher {

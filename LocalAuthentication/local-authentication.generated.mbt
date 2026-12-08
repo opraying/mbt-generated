@@ -4405,10 +4405,9 @@ pub fn LAContext::biometry_type(
 /// Please note that the value returned by this property can change exceptionally between major OS versions even if
 ///          the state of biometry has not changed.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/localauthentication/lacontext/evaluatedpolicydomainstate
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn LAContext::evaluated_policy_domain_state(
   self : LAContext,
 ) -> @Foundation.NSData? {

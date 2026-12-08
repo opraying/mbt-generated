@@ -30229,10 +30229,10 @@ pub fn WKUIDelegate::web_view_request_device_orientation_and_motion_permission_f
 /// This method will only be invoked for elements that have default preview in WebKit, which is
 /// limited to links. In the future, it could be invoked for additional elements.
 ///
-/// Deprecated (SDK): iOS 13.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Use webView:contextMenuConfigurationForElement:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/webkit/wkuidelegate/webview(_:shouldpreviewelement:)
-#deprecated("Apple SDK: iOS 13.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Use webView:contextMenuConfigurationForElement:completionHandler: instead.")
 pub fn WKUIDelegate::web_view_should_preview_element(
   self : WKUIDelegate,
   web_view : WKWebView,
@@ -30263,10 +30263,10 @@ pub fn WKUIDelegate::web_view_should_preview_element(
 /// Returning nil will result in WebKit's default preview behavior. webView:commitPreviewingViewController: will only be invoked
 /// if a non-nil view controller was returned.
 ///
-/// Deprecated (SDK): iOS 13.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Use webView:contextMenuConfigurationForElement:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/webkit/wkuidelegate/webview(_:previewingviewcontrollerforelement:defaultactions:)
-#deprecated("Apple SDK: iOS 13.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Use webView:contextMenuConfigurationForElement:completionHandler: instead.")
 pub fn WKUIDelegate::web_view_previewing_view_controller_for_element(
   self : WKUIDelegate,
   web_view : WKWebView,
@@ -30298,10 +30298,10 @@ pub fn WKUIDelegate::web_view_previewing_view_controller_for_element(
 /// - `webView`: The web view invoking the delegate method.
 /// - `previewingViewController`: The view controller that is being popped.
 ///
-/// Deprecated (SDK): iOS 13.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Use webView:contextMenuForElement:willCommitWithAnimator: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/webkit/wkuidelegate/webview(_:commitpreviewingviewcontroller:)
-#deprecated("Apple SDK: iOS 13.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Use webView:contextMenuForElement:willCommitWithAnimator: instead.")
 pub fn WKUIDelegate::web_view_commit_previewing_view_controller(
   self : WKUIDelegate,
   web_view : WKWebView,
@@ -50661,10 +50661,10 @@ pub fn WKWebView::close_all_media_presentations_with_completion_handler_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0. Use closeAllMediaPresentationsWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/webkit/wkwebview/closeallmediapresentations()
-#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Use closeAllMediaPresentationsWithCompletionHandler: instead.")
 pub fn WKWebView::close_all_media_presentations(self : WKWebView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -50703,10 +50703,10 @@ pub fn WKWebView::pause_all_media_playback_with_completion_handler_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0. Use pauseAllMediaPlaybackWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/webkit/wkwebview/pauseallmediaplayback:
-#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Use pauseAllMediaPlaybackWithCompletionHandler: instead.")
 pub fn WKWebView::pause_all_media_playback(
   self : WKWebView,
   completion_handler : () -> Unit,
@@ -50771,10 +50771,10 @@ pub fn WKWebView::set_all_media_playback_suspended_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0. Use setAllMediaPlaybackSuspended:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/webkit/wkwebview/resumeallmediaplayback:
-#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Use setAllMediaPlaybackSuspended:completionHandler: instead.")
 pub fn WKWebView::resume_all_media_playback(
   self : WKWebView,
   completion_handler : () -> Unit,
@@ -50800,10 +50800,10 @@ pub fn WKWebView::resume_all_media_playback_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0. Use setAllMediaPlaybackSuspended:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/webkit/wkwebview/suspendallmediaplayback:
-#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Use setAllMediaPlaybackSuspended:completionHandler: instead.")
 pub fn WKWebView::suspend_all_media_playback(
   self : WKWebView,
   completion_handler : () -> Unit,
@@ -50871,10 +50871,10 @@ pub fn WKWebView::request_media_playback_state_with_completion_handler_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0. Use requestMediaPlaybackStateWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/webkit/wkwebview/requestmediaplaybackstate:
-#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Use requestMediaPlaybackStateWithCompletionHandler: instead.")
 pub fn WKWebView::request_media_playback_state(
   self : WKWebView,
   completion_handler : (WKMediaPlaybackState) -> Unit,
@@ -51561,10 +51561,10 @@ pub fn WKWebView::load_simulated_request_response(
 }
 
 ///|
-/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0. Use loadSimulatedRequest:response:responseData: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/webkit/wkwebview/loadsimulatedrequest(_:with:responsedata:)
-#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Use loadSimulatedRequest:response:responseData: instead.")
 pub fn WKWebView::load_simulated_request_with_response(
   self : WKWebView,
   request : @Foundation.NSURLRequest,
@@ -51658,10 +51658,10 @@ pub fn[S : @Foundation.ToNSString] WKWebView::load_simulated_request_response_ht
 }
 
 ///|
-/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0. Use loadSimulatedRequest:responseHTMLString: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/webkit/wkwebview/loadsimulatedrequest(_:withresponsehtml:)
-#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Use loadSimulatedRequest:responseHTMLString: instead.")
 pub fn[S : @Foundation.ToNSString] WKWebView::load_simulated_request_with_response_html_string(
   self : WKWebView,
   request : @Foundation.NSURLRequest,
@@ -52881,10 +52881,10 @@ pub async fn WKWebView::pause_all_media_playback_async(
 }
 
 ///|
-/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0. Use pauseAllMediaPlaybackWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/webkit/wkwebview/pauseallmediaplayback:
-#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Use pauseAllMediaPlaybackWithCompletionHandler: instead.")
 pub async fn WKWebView::pause_all_media_playback_async_2(
   self : WKWebView,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52918,10 +52918,10 @@ pub async fn WKWebView::set_all_media_playback_suspended_async(
 }
 
 ///|
-/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0. Use setAllMediaPlaybackSuspended:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/webkit/wkwebview/resumeallmediaplayback:
-#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Use setAllMediaPlaybackSuspended:completionHandler: instead.")
 pub async fn WKWebView::resume_all_media_playback_async(
   self : WKWebView,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52932,10 +52932,10 @@ pub async fn WKWebView::resume_all_media_playback_async(
 }
 
 ///|
-/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0. Use setAllMediaPlaybackSuspended:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/webkit/wkwebview/suspendallmediaplayback:
-#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Use setAllMediaPlaybackSuspended:completionHandler: instead.")
 pub async fn WKWebView::suspend_all_media_playback_async(
   self : WKWebView,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -52970,10 +52970,10 @@ pub async fn WKWebView::request_media_playback_state_async(
 }
 
 ///|
-/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0. Use requestMediaPlaybackStateWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/webkit/wkwebview/requestmediaplaybackstate:
-#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Use requestMediaPlaybackStateWithCompletionHandler: instead.")
 pub async fn WKWebView::request_media_playback_state_async_2(
   self : WKWebView,
 ) -> Int64 raise @Objc2Runtime.CocoaError {

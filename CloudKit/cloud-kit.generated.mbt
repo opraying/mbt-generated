@@ -15813,10 +15813,10 @@ pub fn CKSubscription::class_for_keyed_unarchiver() -> Class {
 ///
 /// The subscription that this method returns is a query-based subscription with a scope that includes all of the user's record zones. When CloudKit modifies a record that matches the specified type and predicate, it uses `querySubscriptionOptions` to determine whether to send a push notification.
 ///
-/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0. Use initWithRecordType:predicate:subscriptionID:options: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckquerysubscription/initwithrecordtype:predicate:options:
-#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0. Use initWithRecordType:predicate:subscriptionID:options: instead.")
 pub fn[S : @Foundation.ToNSString] CKQuerySubscription::init_with_record_type(
   self : CKQuerySubscription,
   record_type : S,
@@ -16418,10 +16418,10 @@ pub fn CKQuerySubscription::new_with_coder(
 ///
 /// The subscription that this method returns is a zone-based subscription that generates push notifications when CloudKit changes any of the specified record zone's records.
 ///
-/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0. Use initWithZoneID:subscriptionID: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckrecordzonesubscription/init(zoneid:)
-#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0. Use initWithZoneID:subscriptionID: instead.")
 pub fn CKRecordZoneSubscription::init_with_zone_id(
   self : CKRecordZoneSubscription,
   zone_id : CKRecordZoneID,
@@ -16904,7 +16904,7 @@ pub fn CKRecordZoneSubscription::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `CKRecordZoneSubscription::alloc()` then `CKRecordZoneSubscription::init_with_zone_id`.
-#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0. Use initWithZoneID:subscriptionID: instead.")
 pub fn CKRecordZoneSubscription::new_with_zone_id(
   zone_id : CKRecordZoneID,
 ) -> CKRecordZoneSubscription {
@@ -16946,10 +16946,10 @@ pub fn CKRecordZoneSubscription::new_with_coder(
 ///|
 /// Creates an empty database subscription.
 ///
-/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0. Use initWithSubscriptionID: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdatabasesubscription/init()
-#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0. Use initWithSubscriptionID: instead.")
 pub fn CKDatabaseSubscription::init(
   self : CKDatabaseSubscription,
 ) -> CKDatabaseSubscription {
@@ -31438,10 +31438,9 @@ pub fn CKUserIdentity::hasi_cloud_account(self : CKUserIdentity) -> Bool {
 ///
 /// To transform these identifiers into an array of unified contact identifiers, create a predicate by calling the <doc://com.apple.documentation/documentation/contacts/cncontact/predicateforcontacts(withidentifiers:)> method, and then pass that predicate to the <doc://com.apple.documentation/documentation/contacts/cncontactstore/unifiedcontacts(matching:keystofetch:)> method.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckuseridentity/contactidentifiers
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKUserIdentity::contact_identifiers(
   self : CKUserIdentity,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] {
@@ -37532,10 +37531,10 @@ pub fn CKFetchRecordZoneChangesOperation::set_fetch_record_zone_changes_raw(
 ///
 /// CloudKit configures the operation for retrieving all of the record zones that you specify. If you want to reduce the amount of data that CloudKit returns, provide zone options for each record zone.
 ///
-/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use initWithRecordZoneIDs:configurationsByRecordZoneID: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordzonechangesoperation/init(recordzoneids:optionsbyrecordzoneid:)
-#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use initWithRecordZoneIDs:configurationsByRecordZoneID: instead.")
 pub fn CKFetchRecordZoneChangesOperation::init_with_record_zone_ids_options_by_record_zone_id(
   self : CKFetchRecordZoneChangesOperation,
   record_zone_ids : @Foundation.NSArrayOf[CKRecordZoneID],
@@ -37990,7 +37989,7 @@ pub fn CKFetchRecordZoneChangesOperation::new_with_record_zone_ids_configuration
 
 ///|
 /// `CKFetchRecordZoneChangesOperation::alloc()` then `CKFetchRecordZoneChangesOperation::init_with_record_zone_ids_options_by_record_zone_id`.
-#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use initWithRecordZoneIDs:configurationsByRecordZoneID: instead.")
 pub fn CKFetchRecordZoneChangesOperation::new_with_record_zone_ids_options_by_record_zone_id(
   record_zone_ids : @Foundation.NSArrayOf[CKRecordZoneID],
   options_by_record_zone_id? : @Foundation.NSDictionaryOf[

@@ -2,7 +2,7 @@
 // Object / NullableObject come from opraying/objc2/Objc2Runtime.
 
 ///|
-/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rppreviewviewcontrollerdelegate
 pub struct RPPreviewViewControllerDelegate(Object)
@@ -112,7 +112,7 @@ pub extend RPPreviewViewControllerDelegate with IsRPPreviewViewControllerDelegat
 }
 
 ///|
-/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorderdelegate
 pub struct RPScreenRecorderDelegate(Object)
@@ -221,7 +221,7 @@ pub extend RPScreenRecorderDelegate with IsRPScreenRecorderDelegate::{
 ///|
 /// RPBroadcastActivityControllerDelegate is used to notify the caller when the user has finshed with the RPBroadcastActivityController's picker.
 ///
-/// Deprecated in the SDK: macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastactivitycontrollerdelegate
 pub struct RPBroadcastActivityControllerDelegate(Object)
@@ -336,7 +336,7 @@ pub extend RPBroadcastActivityControllerDelegate with IsRPBroadcastActivityContr
 }
 
 ///|
-/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontrollerdelegate
 pub struct RPBroadcastControllerDelegate(Object)
@@ -446,7 +446,7 @@ pub extend RPBroadcastControllerDelegate with IsRPBroadcastControllerDelegate::{
 }
 
 ///|
-/// Deprecated in the SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastactivityviewcontrollerdelegate
 pub struct RPBroadcastActivityViewControllerDelegate(Object)
@@ -570,7 +570,7 @@ pub extend RPBroadcastActivityViewControllerDelegate with IsRPBroadcastActivityV
 }
 
 ///|
-/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rppreviewviewcontroller
 pub struct RPPreviewViewController(Object)
@@ -760,7 +760,7 @@ pub impl @Foundation.IsNSObject for RPPreviewViewController with fn as_nsobject(
 ///|
 /// Base class for extensions that are responsible for handling video and audio data.
 ///
-/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcasthandler
 pub struct RPBroadcastHandler(Object)
@@ -876,7 +876,7 @@ pub impl @Foundation.IsNSObject for RPBroadcastHandler with fn as_nsobject(self)
 ///|
 /// Subclass this class to handle CMSampleBuffer objects as they are captured by ReplayKit. To enable this mode of handling, set the RPBroadcastProcessMode in the extension's info.plist to RPBroadcastProcessModeSampleBuffer.
 ///
-/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastsamplehandler
 pub struct RPBroadcastSampleHandler(Object)
@@ -1020,7 +1020,7 @@ pub impl @Foundation.IsNSObject for RPBroadcastSampleHandler with fn as_nsobject
 ///|
 /// Singleton class used to control app recording.
 ///
-/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder
 pub struct RPScreenRecorder(Object)
@@ -1127,7 +1127,7 @@ pub impl @Foundation.IsNSObject for RPScreenRecorder with fn as_nsobject(self) {
 ///|
 /// Controller object that allows clients to present the macOS broadcast picker and returns the RPBroadcastController object that controls broadcast functionality.
 ///
-/// Deprecated in the SDK: macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastactivitycontroller
 pub struct RPBroadcastActivityController(Object)
@@ -1253,7 +1253,7 @@ pub impl @Foundation.IsNSObject for RPBroadcastActivityController with fn as_nso
 ///|
 /// Available once a user has successfully initiated a broadcast using an RPBroadcastActivityViewController. Can be used to start, pause and stop a broadcast.
 ///
-/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontroller
 pub struct RPBroadcastController(Object)
@@ -1651,7 +1651,7 @@ pub impl @Foundation.IsNSObject for RPBroadcastMP4ClipHandler with fn as_nsobjec
 ///|
 /// View controller that presents the user with a list of broadcast services installed on the device.
 ///
-/// Deprecated in the SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastactivityviewcontroller
 pub struct RPBroadcastActivityViewController(Object)
@@ -1839,7 +1839,7 @@ pub impl @Foundation.IsNSObject for RPBroadcastActivityViewController with fn as
 ///|
 /// View that presents the user with a button for starting iOS system broadcast using preferred broadcast service.
 ///
-/// Deprecated in the SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpsystembroadcastpickerview
 pub struct RPSystemBroadcastPickerView(Object)
@@ -2023,10 +2023,9 @@ pub impl @Foundation.IsNSObject for RPSystemBroadcastPickerView with fn as_nsobj
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rppreviewviewcontrollerdelegate/previewcontrollerdidfinish(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewControllerDelegate::preview_controller_did_finish(
   self : RPPreviewViewControllerDelegate,
   preview_controller : RPPreviewViewController,
@@ -2039,10 +2038,9 @@ pub fn RPPreviewViewControllerDelegate::preview_controller_did_finish(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rppreviewviewcontrollerdelegate/previewcontroller(_:didfinishwithactivitytypes:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewControllerDelegate::preview_controller(
   self : RPPreviewViewControllerDelegate,
   preview_controller : RPPreviewViewController,
@@ -2137,10 +2135,9 @@ pub fn RPPreviewViewControllerDelegate::on_preview_controller(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCRecordingOutput instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream with SCRecordingOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorderdelegate/screenrecorder(_:didstoprecordingwith:error:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCRecordingOutput instead.")
 pub fn RPScreenRecorderDelegate::screen_recorder_did_stop_recording_with_preview_view_controller(
   self : RPScreenRecorderDelegate,
   screen_recorder : RPScreenRecorder,
@@ -2174,10 +2171,9 @@ pub fn RPScreenRecorderDelegate::screen_recorder_did_stop_recording_with_preview
 /// Parameters:
 /// - `screenRecorder`: The instance of the screen recorder.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorderdelegate/screenrecorderdidchangeavailability(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorderDelegate::screen_recorder_did_change_availability(
   self : RPScreenRecorderDelegate,
   screen_recorder : RPScreenRecorder,
@@ -2334,10 +2330,9 @@ pub fn RPScreenRecorderDelegate::on_did_stop_recording_with_error(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastactivitycontrollerdelegate/broadcastactivitycontroller(_:didfinishwith:error:)
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityControllerDelegate::broadcast_activity_controller(
   self : RPBroadcastActivityControllerDelegate,
   broadcast_activity_controller : RPBroadcastActivityController,
@@ -2422,10 +2417,9 @@ pub fn RPBroadcastActivityControllerDelegate::on_did_finish_with_broadcast_contr
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontrollerdelegate/broadcastcontroller(_:didfinishwitherror:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastControllerDelegate::broadcast_controller_did_finish_with_error(
   self : RPBroadcastControllerDelegate,
   broadcast_controller : RPBroadcastController,
@@ -2445,10 +2439,9 @@ pub fn RPBroadcastControllerDelegate::broadcast_controller_did_finish_with_error
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontrollerdelegate/broadcastcontroller(_:didupdateserviceinfo:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastControllerDelegate::broadcast_controller_did_update_service_info(
   self : RPBroadcastControllerDelegate,
   broadcast_controller : RPBroadcastController,
@@ -2463,10 +2456,9 @@ pub fn RPBroadcastControllerDelegate::broadcast_controller_did_update_service_in
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontrollerdelegate/broadcastcontroller(_:didupdatebroadcast:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastControllerDelegate::broadcast_controller_did_update_broadcast_url(
   self : RPBroadcastControllerDelegate,
   broadcast_controller : RPBroadcastController,
@@ -2593,10 +2585,9 @@ pub fn RPBroadcastControllerDelegate::on_did_update_broadcast_url(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastactivityviewcontrollerdelegate/broadcastactivityviewcontroller(_:didfinishwith:error:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewControllerDelegate::broadcast_activity_view_controller(
   self : RPBroadcastActivityViewControllerDelegate,
   broadcast_activity_view_controller : RPBroadcastActivityViewController,
@@ -2681,10 +2672,9 @@ pub fn RPBroadcastActivityViewControllerDelegate::on_did_finish_with_broadcast_c
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rppreviewviewcontroller/previewcontrollerdelegate
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::preview_controller_delegate(
   self : RPPreviewViewController,
 ) -> RPPreviewViewControllerDelegate? {
@@ -2700,10 +2690,9 @@ pub fn RPPreviewViewController::preview_controller_delegate(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rppreviewviewcontroller/previewcontrollerdelegate
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::set_preview_controller_delegate(
   self : RPPreviewViewController,
   value : RPPreviewViewControllerDelegate?,
@@ -2721,10 +2710,9 @@ pub fn RPPreviewViewController::set_preview_controller_delegate(
 }
 
 ///|
-/// Deprecated (SDK): tvOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in tvOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rppreviewviewcontroller/mode
-#deprecated("Apple SDK: tvOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::mode(
   self : RPPreviewViewController,
 ) -> RPPreviewViewControllerMode {
@@ -2738,10 +2726,9 @@ pub fn RPPreviewViewController::mode(
 }
 
 ///|
-/// Deprecated (SDK): tvOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in tvOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rppreviewviewcontroller/mode
-#deprecated("Apple SDK: tvOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::set_mode(
   self : RPPreviewViewController,
   value : RPPreviewViewControllerMode,
@@ -2754,10 +2741,9 @@ pub fn RPPreviewViewController::set_mode(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsviewcontroller/init(nibname:bundle:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::init_with_nib_name(
   self : RPPreviewViewController,
   nib_name_or_nil? : @Foundation.NSString,
@@ -2789,10 +2775,9 @@ pub fn RPPreviewViewController::init_with_nib_name(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsviewcontroller/init(coder:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::init_with_coder(
   self : RPPreviewViewController,
   coder : @Foundation.NSCoder,
@@ -2810,10 +2795,9 @@ pub fn RPPreviewViewController::init_with_coder(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::init(
   self : RPPreviewViewController,
 ) -> RPPreviewViewController {
@@ -2830,10 +2814,9 @@ pub fn RPPreviewViewController::init(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -2851,10 +2834,9 @@ pub fn RPPreviewViewController::restorable_state_key_paths() -> @Foundation.NSAr
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn[S : @Foundation.ToNSString] RPPreviewViewController::allowed_classes_for_restorable_state_key_path(
   key_path : S,
 ) -> @Foundation.NSArray {
@@ -2873,10 +2855,9 @@ pub fn[S : @Foundation.ToNSString] RPPreviewViewController::allowed_classes_for_
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPPreviewViewController"),
@@ -2885,10 +2866,9 @@ pub fn RPPreviewViewController::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPPreviewViewController"),
@@ -2897,10 +2877,9 @@ pub fn RPPreviewViewController::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::new() -> RPPreviewViewController {
   RPPreviewViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2915,10 +2894,9 @@ pub fn RPPreviewViewController::new() -> RPPreviewViewController {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::alloc() -> RPPreviewViewController {
   RPPreviewViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2933,10 +2911,9 @@ pub fn RPPreviewViewController::alloc() -> RPPreviewViewController {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -2948,10 +2925,9 @@ pub fn RPPreviewViewController::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -2963,10 +2939,9 @@ pub fn RPPreviewViewController::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -2983,10 +2958,9 @@ pub fn RPPreviewViewController::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"RPPreviewViewController"),
@@ -2996,10 +2970,9 @@ pub fn RPPreviewViewController::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"RPPreviewViewController"),
@@ -3009,10 +2982,9 @@ pub fn RPPreviewViewController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"RPPreviewViewController"),
@@ -3022,10 +2994,9 @@ pub fn RPPreviewViewController::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPPreviewViewController"),
@@ -3034,10 +3005,9 @@ pub fn RPPreviewViewController::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPPreviewViewController"),
@@ -3046,10 +3016,9 @@ pub fn RPPreviewViewController::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPPreviewViewController"),
@@ -3058,10 +3027,9 @@ pub fn RPPreviewViewController::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3075,10 +3043,9 @@ pub fn RPPreviewViewController::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3092,10 +3059,9 @@ pub fn RPPreviewViewController::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPPreviewViewController"),
@@ -3104,10 +3070,9 @@ pub fn RPPreviewViewController::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"RPPreviewViewController"),
@@ -3117,10 +3082,9 @@ pub fn RPPreviewViewController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -3144,10 +3108,9 @@ pub fn RPPreviewViewController::cancel_previous_perform_requests_with_target_sel
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -3159,10 +3122,9 @@ pub fn RPPreviewViewController::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPPreviewViewController"),
@@ -3171,10 +3133,9 @@ pub fn RPPreviewViewController::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPPreviewViewController"),
@@ -3183,10 +3144,9 @@ pub fn RPPreviewViewController::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn[S : @Foundation.ToNSString] RPPreviewViewController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -3206,10 +3166,9 @@ pub fn[S : @Foundation.ToNSString] RPPreviewViewController::key_paths_for_values
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn[S : @Foundation.ToNSString] RPPreviewViewController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -3222,10 +3181,9 @@ pub fn[S : @Foundation.ToNSString] RPPreviewViewController::automatically_notifi
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn[S : @Foundation.ToNSString] RPPreviewViewController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -3243,10 +3201,9 @@ pub fn[S : @Foundation.ToNSString] RPPreviewViewController::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -3264,10 +3221,9 @@ pub fn RPPreviewViewController::class_fallbacks_for_keyed_archiver() -> @Foundat
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCRecordingEditor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPPreviewViewController"),
@@ -3295,7 +3251,6 @@ pub fn RPPreviewViewController::new_with_nib_name(
 
 ///|
 /// `RPPreviewViewController::alloc()` then `RPPreviewViewController::init_with_coder`.
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCRecordingEditor instead.")
 pub fn RPPreviewViewController::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> RPPreviewViewController? {
@@ -3311,10 +3266,9 @@ pub fn RPPreviewViewController::new_with_coder(
 /// Parameters:
 /// - `serviceInfo`: Dictionary that can be passed back to the broadcasting app that may contain information about the ongoing broadcast.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcasthandler/updateserviceinfo(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::update_service_info(
   self : RPBroadcastHandler,
   service_info : @Foundation.NSDictionary,
@@ -3332,10 +3286,9 @@ pub fn RPBroadcastHandler::update_service_info(
 /// Parameters:
 /// - `broadcastURL`: URL of the resource where broadcast can be viewed which will be passed to the broadcasting app.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcasthandler/updatebroadcast(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::update_broadcast_url(
   self : RPBroadcastHandler,
   broadcast_url : @Foundation.NSURL,
@@ -3348,10 +3301,9 @@ pub fn RPBroadcastHandler::update_broadcast_url(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPBroadcastHandler"),
@@ -3360,10 +3312,9 @@ pub fn RPBroadcastHandler::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPBroadcastHandler"),
@@ -3372,10 +3323,9 @@ pub fn RPBroadcastHandler::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::init(
   self : RPBroadcastHandler,
 ) -> RPBroadcastHandler {
@@ -3392,10 +3342,9 @@ pub fn RPBroadcastHandler::init(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::new() -> RPBroadcastHandler {
   RPBroadcastHandler::from_object(
     @Objc2Runtime.nonnull_result(
@@ -3410,10 +3359,9 @@ pub fn RPBroadcastHandler::new() -> RPBroadcastHandler {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::alloc() -> RPBroadcastHandler {
   RPBroadcastHandler::from_object(
     @Objc2Runtime.nonnull_result(
@@ -3428,10 +3376,9 @@ pub fn RPBroadcastHandler::alloc() -> RPBroadcastHandler {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -3443,10 +3390,9 @@ pub fn RPBroadcastHandler::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -3458,10 +3404,9 @@ pub fn RPBroadcastHandler::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -3478,10 +3423,9 @@ pub fn RPBroadcastHandler::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastHandler"),
@@ -3491,10 +3435,9 @@ pub fn RPBroadcastHandler::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"RPBroadcastHandler"),
@@ -3504,10 +3447,9 @@ pub fn RPBroadcastHandler::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"RPBroadcastHandler"),
@@ -3517,10 +3459,9 @@ pub fn RPBroadcastHandler::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPBroadcastHandler"),
@@ -3529,10 +3470,9 @@ pub fn RPBroadcastHandler::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastHandler"),
@@ -3541,10 +3481,9 @@ pub fn RPBroadcastHandler::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastHandler"),
@@ -3553,10 +3492,9 @@ pub fn RPBroadcastHandler::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3570,10 +3508,9 @@ pub fn RPBroadcastHandler::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3587,10 +3524,9 @@ pub fn RPBroadcastHandler::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPBroadcastHandler"),
@@ -3599,10 +3535,9 @@ pub fn RPBroadcastHandler::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"RPBroadcastHandler"),
@@ -3612,10 +3547,9 @@ pub fn RPBroadcastHandler::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -3639,10 +3573,9 @@ pub fn RPBroadcastHandler::cancel_previous_perform_requests_with_target_selector
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -3654,10 +3587,9 @@ pub fn RPBroadcastHandler::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPBroadcastHandler"),
@@ -3666,10 +3598,9 @@ pub fn RPBroadcastHandler::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPBroadcastHandler"),
@@ -3678,10 +3609,9 @@ pub fn RPBroadcastHandler::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastHandler::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -3701,10 +3631,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastHandler::key_paths_for_values_affe
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastHandler::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -3717,10 +3646,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastHandler::automatically_notifies_ob
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastHandler::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -3738,10 +3666,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastHandler::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -3759,10 +3686,9 @@ pub fn RPBroadcastHandler::class_fallbacks_for_keyed_archiver() -> @Foundation.N
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastHandler::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastHandler"),
@@ -3776,10 +3702,9 @@ pub fn RPBroadcastHandler::class_for_keyed_unarchiver() -> Class {
 /// Parameters:
 /// - `setupInfo`: Dictionary that can be supplied by the UI extension to the sample handler.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastsamplehandler/broadcaststarted(withsetupinfo:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::broadcast_started_with_setup_info(
   self : RPBroadcastSampleHandler,
   setup_info : @Foundation.NSDictionaryOf[
@@ -3805,10 +3730,9 @@ pub fn RPBroadcastSampleHandler::broadcast_started_with_setup_info(
 ///|
 /// Method is called when the RPBroadcastController pauseBroadcast method is called from the broadcasting application.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastsamplehandler/broadcastpaused()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::broadcast_paused(
   self : RPBroadcastSampleHandler,
 ) -> Unit {
@@ -3821,10 +3745,9 @@ pub fn RPBroadcastSampleHandler::broadcast_paused(
 ///|
 /// Method is called when the RPBroadcastController resumeBroadcast method is called from the broadcasting application.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastsamplehandler/broadcastresumed()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::broadcast_resumed(
   self : RPBroadcastSampleHandler,
 ) -> Unit {
@@ -3837,10 +3760,9 @@ pub fn RPBroadcastSampleHandler::broadcast_resumed(
 ///|
 /// Method is called when the RPBroadcastController finishBroadcast method is called from the broadcasting application.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastsamplehandler/broadcastfinished()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::broadcast_finished(
   self : RPBroadcastSampleHandler,
 ) -> Unit {
@@ -3856,10 +3778,9 @@ pub fn RPBroadcastSampleHandler::broadcast_finished(
 /// Parameters:
 /// - `applicationInfo`: Dictionary that contains information about the first application opened or used buring the broadcast.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastsamplehandler/broadcastannotated(withapplicationinfo:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::broadcast_annotated_with_application_info(
   self : RPBroadcastSampleHandler,
   application_info : @Foundation.NSDictionary,
@@ -3886,10 +3807,9 @@ extern "C" fn rpbroadcastsamplehandler_processSampleBuffer_withType_(
 /// - `sampleBuffer`: CMSampleBuffer object which contains either video or audio data.
 /// - `sampleBufferType`: Determine's the type of the sample buffer defined by the RPSampleBufferType enum.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastsamplehandler/processsamplebuffer(_:with:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::process_sample_buffer(
   self : RPBroadcastSampleHandler,
   sample_buffer : @CoreMedia.CMSampleBuffer,
@@ -3909,10 +3829,9 @@ pub fn RPBroadcastSampleHandler::process_sample_buffer(
 /// Parameters:
 /// - `error`: NSError object that will be passed back to the broadcasting app through RPBroadcastControllerDelegate's broadcastController:didFinishWithError: method.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastsamplehandler/finishbroadcastwitherror(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::finish_broadcast_with_error(
   self : RPBroadcastSampleHandler,
   error : @Foundation.NSError,
@@ -3925,10 +3844,9 @@ pub fn RPBroadcastSampleHandler::finish_broadcast_with_error(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPBroadcastSampleHandler"),
@@ -3937,10 +3855,9 @@ pub fn RPBroadcastSampleHandler::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPBroadcastSampleHandler"),
@@ -3949,10 +3866,9 @@ pub fn RPBroadcastSampleHandler::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::init(
   self : RPBroadcastSampleHandler,
 ) -> RPBroadcastSampleHandler {
@@ -3969,10 +3885,9 @@ pub fn RPBroadcastSampleHandler::init(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::new() -> RPBroadcastSampleHandler {
   RPBroadcastSampleHandler::from_object(
     @Objc2Runtime.nonnull_result(
@@ -3987,10 +3902,9 @@ pub fn RPBroadcastSampleHandler::new() -> RPBroadcastSampleHandler {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::alloc() -> RPBroadcastSampleHandler {
   RPBroadcastSampleHandler::from_object(
     @Objc2Runtime.nonnull_result(
@@ -4005,10 +3919,9 @@ pub fn RPBroadcastSampleHandler::alloc() -> RPBroadcastSampleHandler {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -4020,10 +3933,9 @@ pub fn RPBroadcastSampleHandler::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -4035,10 +3947,9 @@ pub fn RPBroadcastSampleHandler::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -4055,10 +3966,9 @@ pub fn RPBroadcastSampleHandler::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastSampleHandler"),
@@ -4068,10 +3978,9 @@ pub fn RPBroadcastSampleHandler::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"RPBroadcastSampleHandler"),
@@ -4081,10 +3990,9 @@ pub fn RPBroadcastSampleHandler::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"RPBroadcastSampleHandler"),
@@ -4094,10 +4002,9 @@ pub fn RPBroadcastSampleHandler::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPBroadcastSampleHandler"),
@@ -4106,10 +4013,9 @@ pub fn RPBroadcastSampleHandler::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastSampleHandler"),
@@ -4118,10 +4024,9 @@ pub fn RPBroadcastSampleHandler::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastSampleHandler"),
@@ -4130,10 +4035,9 @@ pub fn RPBroadcastSampleHandler::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -4147,10 +4051,9 @@ pub fn RPBroadcastSampleHandler::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -4164,10 +4067,9 @@ pub fn RPBroadcastSampleHandler::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPBroadcastSampleHandler"),
@@ -4176,10 +4078,9 @@ pub fn RPBroadcastSampleHandler::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"RPBroadcastSampleHandler"),
@@ -4189,10 +4090,9 @@ pub fn RPBroadcastSampleHandler::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -4216,10 +4116,9 @@ pub fn RPBroadcastSampleHandler::cancel_previous_perform_requests_with_target_se
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -4231,10 +4130,9 @@ pub fn RPBroadcastSampleHandler::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPBroadcastSampleHandler"),
@@ -4243,10 +4141,9 @@ pub fn RPBroadcastSampleHandler::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPBroadcastSampleHandler"),
@@ -4255,10 +4152,9 @@ pub fn RPBroadcastSampleHandler::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastSampleHandler::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -4278,10 +4174,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastSampleHandler::key_paths_for_value
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastSampleHandler::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -4294,10 +4189,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastSampleHandler::automatically_notif
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastSampleHandler::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -4315,10 +4209,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastSampleHandler::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -4336,10 +4229,9 @@ pub fn RPBroadcastSampleHandler::class_fallbacks_for_keyed_archiver() -> @Founda
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastSampleHandler::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastSampleHandler"),
@@ -4348,10 +4240,9 @@ pub fn RPBroadcastSampleHandler::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/shared()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::shared_recorder() -> RPScreenRecorder {
   RPScreenRecorder::from_object(
     @Objc2Runtime.nonnull_result(
@@ -4370,10 +4261,9 @@ pub fn RPScreenRecorder::shared_recorder() -> RPScreenRecorder {
 ///
 /// handler Called after user interactions are complete. Will be passed an optional NSError in the RPRecordingErrorDomain domain if there was an issue starting the recording.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCRecordingOutput instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream with SCRecordingOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/startrecording(handler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCRecordingOutput instead.")
 pub fn RPScreenRecorder::start_recording_with_handler(
   self : RPScreenRecorder,
   handler : (@Objc2Runtime.CocoaError?) -> Unit,
@@ -4405,10 +4295,9 @@ pub fn RPScreenRecorder::start_recording_with_handler_raw(
 ///
 /// handler Called when the movie is ready. Will return an instance of RPPreviewViewController on success which should be presented using [UIViewController presentViewController:animated:completion:]. Will be passed an optional NSError in the RPRecordingErrorDomain domain if there was an issue stopping the recording.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCRecordingOutput instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream with SCRecordingOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/stoprecording(handler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCRecordingOutput instead.")
 pub fn RPScreenRecorder::stop_recording_with_handler(
   self : RPScreenRecorder,
   handler : (RPPreviewViewController?, @Objc2Runtime.CocoaError?) -> Unit,
@@ -4446,10 +4335,9 @@ pub fn RPScreenRecorder::stop_recording_with_handler_raw(
 ///
 /// handler Called when  movie is written to specified output URL. Will be passed an optional NSError in the RPRecordingErrorDomain domain if there was an issue stopping the recording and writing the output URL.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCRecordingOutput instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream with SCRecordingOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/stoprecording(withoutput:completionhandler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCRecordingOutput instead.")
 pub fn RPScreenRecorder::stop_recording_with_output_url(
   self : RPScreenRecorder,
   url : @Foundation.NSURL,
@@ -4483,10 +4371,9 @@ pub fn RPScreenRecorder::stop_recording_with_output_url_raw(
 ///|
 /// Discards the current recording. This can only be called after the handler block in stopRecordingWithHandler: is executed.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCRecordingOutput instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream with SCRecordingOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/discardrecording(handler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCRecordingOutput instead.")
 pub fn RPScreenRecorder::discard_recording_with_handler(
   self : RPScreenRecorder,
   handler : () -> Unit,
@@ -4516,10 +4403,9 @@ pub fn RPScreenRecorder::discard_recording_with_handler_raw(
 ///
 /// handler Called continually with sampleBuffers and the bufferType. Will be passed an optional NSError in the RPRecordingErrorDomain domain if there was an issue starting the capture.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCStreamOutput instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream with SCStreamOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/startcapture(handler:completionhandler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCStreamOutput instead.")
 pub fn RPScreenRecorder::start_capture_with_handler(
   self : RPScreenRecorder,
   capture_handler : (
@@ -4565,10 +4451,9 @@ pub fn RPScreenRecorder::start_capture_with_handler_raw(
 ///
 /// handler Called after the screen capture has stopped. Will be passed an optional NSError in the RPRecordingErrorDomain domain if there was an issue stopping the capture
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream stopCaptureWithCompletionHandler: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream stopCaptureWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/stopcapture(handler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream stopCaptureWithCompletionHandler: instead.")
 pub fn RPScreenRecorder::stop_capture_with_handler(
   self : RPScreenRecorder,
   handler : (@Objc2Runtime.CocoaError?) -> Unit,
@@ -4600,10 +4485,9 @@ pub fn RPScreenRecorder::stop_capture_with_handler_raw(
 ///
 /// handler Called after clip recording is started. Will be passed an optional NSError in the RPRecordingErrorDomain domain if there was an issue starting clip record buffering.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/startclipbuffering(completionhandler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.")
 pub fn RPScreenRecorder::start_clip_buffering(
   self : RPScreenRecorder,
   completion_handler : (@Objc2Runtime.CocoaError?) -> Unit,
@@ -4635,10 +4519,9 @@ pub fn RPScreenRecorder::start_clip_buffering_raw(
 ///
 /// handler Called after clip recording session is stopped. Will be passed an optional NSError in the RPRecordingErrorDomain domain if there was an issue stopping clip record buffering.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/stopclipbuffering(completionhandler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.")
 pub fn RPScreenRecorder::stop_clip_buffering(
   self : RPScreenRecorder,
   completion_handler : (@Objc2Runtime.CocoaError?) -> Unit,
@@ -4674,10 +4557,9 @@ pub fn RPScreenRecorder::stop_clip_buffering_raw(
 ///
 /// Must be called after startClipBufferingWithCompletionHandler:, otherwise this will return an error. Exports clip recording from newest samples in buffer for duration. handler Will be called after asset is finished writing to output path. Will be passed an optional NSError in the RPRecordingErrorDomain domain if there was an issue generating the clip recording.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/exportclip(to:duration:completionhandler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.")
 pub fn RPScreenRecorder::export_clip_to_url(
   self : RPScreenRecorder,
   url : @Foundation.NSURL,
@@ -4721,10 +4603,9 @@ pub fn RPScreenRecorder::export_clip_to_url_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/delegate
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::delegate(
   self : RPScreenRecorder,
 ) -> RPScreenRecorderDelegate? {
@@ -4740,10 +4621,9 @@ pub fn RPScreenRecorder::delegate(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/delegate
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::set_delegate(
   self : RPScreenRecorder,
   value : RPScreenRecorderDelegate?,
@@ -4761,10 +4641,9 @@ pub fn RPScreenRecorder::set_delegate(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCContentSharingPicker isAvailable instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCContentSharingPicker isAvailable instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/isavailable
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCContentSharingPicker isAvailable instead.")
 pub fn RPScreenRecorder::is_available(self : RPScreenRecorder) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -4773,10 +4652,9 @@ pub fn RPScreenRecorder::is_available(self : RPScreenRecorder) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCStream isCapturing instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCStream isCapturing instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/isrecording
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use SCStream isCapturing instead.")
 pub fn RPScreenRecorder::is_recording(self : RPScreenRecorder) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -4785,10 +4663,9 @@ pub fn RPScreenRecorder::is_recording(self : RPScreenRecorder) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use SCContentSharingPickerConfiguration showsMicrophoneControl instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCContentSharingPickerConfiguration showsMicrophoneControl instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/ismicrophoneenabled
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use SCContentSharingPickerConfiguration showsMicrophoneControl instead.")
 pub fn RPScreenRecorder::is_microphone_enabled(self : RPScreenRecorder) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -4797,10 +4674,9 @@ pub fn RPScreenRecorder::is_microphone_enabled(self : RPScreenRecorder) -> Bool 
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use SCContentSharingPickerConfiguration showsMicrophoneControl instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCContentSharingPickerConfiguration showsMicrophoneControl instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/ismicrophoneenabled
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use SCContentSharingPickerConfiguration showsMicrophoneControl instead.")
 pub fn RPScreenRecorder::set_microphone_enabled(
   self : RPScreenRecorder,
   value : Bool,
@@ -4813,10 +4689,9 @@ pub fn RPScreenRecorder::set_microphone_enabled(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use SCContentSharingPickerConfiguration showsCameraControl instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCContentSharingPickerConfiguration showsCameraControl instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/iscameraenabled
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use SCContentSharingPickerConfiguration showsCameraControl instead.")
 pub fn RPScreenRecorder::is_camera_enabled(self : RPScreenRecorder) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -4825,10 +4700,9 @@ pub fn RPScreenRecorder::is_camera_enabled(self : RPScreenRecorder) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use SCContentSharingPickerConfiguration showsCameraControl instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCContentSharingPickerConfiguration showsCameraControl instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/iscameraenabled
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use SCContentSharingPickerConfiguration showsCameraControl instead.")
 pub fn RPScreenRecorder::set_camera_enabled(
   self : RPScreenRecorder,
   value : Bool,
@@ -4841,10 +4715,9 @@ pub fn RPScreenRecorder::set_camera_enabled(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use SCVideoEffectOutput cameraDevice instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCVideoEffectOutput cameraDevice instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/cameraposition
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use SCVideoEffectOutput cameraDevice instead.")
 pub fn RPScreenRecorder::camera_position(
   self : RPScreenRecorder,
 ) -> RPCameraPosition {
@@ -4858,10 +4731,9 @@ pub fn RPScreenRecorder::camera_position(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use SCVideoEffectOutput cameraDevice instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use SCVideoEffectOutput cameraDevice instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/cameraposition
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use SCVideoEffectOutput cameraDevice instead.")
 pub fn RPScreenRecorder::set_camera_position(
   self : RPScreenRecorder,
   value : RPCameraPosition,
@@ -4874,10 +4746,9 @@ pub fn RPScreenRecorder::set_camera_position(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/camerapreviewview
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::camera_preview_view(
   self : RPScreenRecorder,
 ) -> @Foundation.NSObject? {
@@ -4952,10 +4823,9 @@ pub fn RPScreenRecorder::init(self : RPScreenRecorder) -> RPScreenRecorder {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPScreenRecorder"),
@@ -4964,10 +4834,9 @@ pub fn RPScreenRecorder::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPScreenRecorder"),
@@ -4976,10 +4845,9 @@ pub fn RPScreenRecorder::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::new() -> RPScreenRecorder {
   RPScreenRecorder::from_object(
     @Objc2Runtime.nonnull_result(
@@ -4994,10 +4862,9 @@ pub fn RPScreenRecorder::new() -> RPScreenRecorder {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::alloc() -> RPScreenRecorder {
   RPScreenRecorder::from_object(
     @Objc2Runtime.nonnull_result(
@@ -5012,10 +4879,9 @@ pub fn RPScreenRecorder::alloc() -> RPScreenRecorder {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -5027,10 +4893,9 @@ pub fn RPScreenRecorder::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -5042,10 +4907,9 @@ pub fn RPScreenRecorder::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -5062,10 +4926,9 @@ pub fn RPScreenRecorder::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"RPScreenRecorder"),
@@ -5075,10 +4938,9 @@ pub fn RPScreenRecorder::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"RPScreenRecorder"),
@@ -5088,10 +4950,9 @@ pub fn RPScreenRecorder::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"RPScreenRecorder"),
@@ -5101,10 +4962,9 @@ pub fn RPScreenRecorder::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPScreenRecorder"),
@@ -5113,10 +4973,9 @@ pub fn RPScreenRecorder::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPScreenRecorder"),
@@ -5125,10 +4984,9 @@ pub fn RPScreenRecorder::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPScreenRecorder"),
@@ -5137,10 +4995,9 @@ pub fn RPScreenRecorder::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -5154,10 +5011,9 @@ pub fn RPScreenRecorder::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -5171,10 +5027,9 @@ pub fn RPScreenRecorder::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPScreenRecorder"),
@@ -5183,10 +5038,9 @@ pub fn RPScreenRecorder::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"RPScreenRecorder"),
@@ -5196,10 +5050,9 @@ pub fn RPScreenRecorder::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -5223,10 +5076,9 @@ pub fn RPScreenRecorder::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -5238,10 +5090,9 @@ pub fn RPScreenRecorder::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPScreenRecorder"),
@@ -5250,10 +5101,9 @@ pub fn RPScreenRecorder::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPScreenRecorder"),
@@ -5262,10 +5112,9 @@ pub fn RPScreenRecorder::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn[S : @Foundation.ToNSString] RPScreenRecorder::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -5285,10 +5134,9 @@ pub fn[S : @Foundation.ToNSString] RPScreenRecorder::key_paths_for_values_affect
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn[S : @Foundation.ToNSString] RPScreenRecorder::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -5301,10 +5149,9 @@ pub fn[S : @Foundation.ToNSString] RPScreenRecorder::automatically_notifies_obse
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn[S : @Foundation.ToNSString] RPScreenRecorder::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -5322,10 +5169,9 @@ pub fn[S : @Foundation.ToNSString] RPScreenRecorder::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -5343,10 +5189,9 @@ pub fn RPScreenRecorder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSA
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit instead.")
 pub fn RPScreenRecorder::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPScreenRecorder"),
@@ -5362,10 +5207,9 @@ pub fn RPScreenRecorder::class_for_keyed_unarchiver() -> Class {
 ///
 /// handler Called when  movie is written to specified output URL. Will be passed an optional NSError in the RPRecordingErrorDomain domain if there was an issue stopping the recording and writing the output URL.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCRecordingOutput instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream with SCRecordingOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/stoprecording(withoutput:completionhandler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCRecordingOutput instead.")
 pub async fn RPScreenRecorder::stop_recording_with_output_url_async(
   self : RPScreenRecorder,
   url : @Foundation.NSURL,
@@ -5385,10 +5229,9 @@ pub async fn RPScreenRecorder::stop_recording_with_output_url_async(
 ///
 /// handler Called continually with sampleBuffers and the bufferType. Will be passed an optional NSError in the RPRecordingErrorDomain domain if there was an issue starting the capture.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCStreamOutput instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream with SCStreamOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/startcapture(handler:completionhandler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCStreamOutput instead.")
 pub async fn RPScreenRecorder::start_capture_with_handler_async(
   self : RPScreenRecorder,
   capture_handler : (
@@ -5418,10 +5261,9 @@ pub async fn RPScreenRecorder::start_capture_with_handler_async(
 ///
 /// handler Called after clip recording is started. Will be passed an optional NSError in the RPRecordingErrorDomain domain if there was an issue starting clip record buffering.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/startclipbuffering(completionhandler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.")
 pub async fn RPScreenRecorder::start_clip_buffering_async(
   self : RPScreenRecorder,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -5436,10 +5278,9 @@ pub async fn RPScreenRecorder::start_clip_buffering_async(
 ///
 /// handler Called after clip recording session is stopped. Will be passed an optional NSError in the RPRecordingErrorDomain domain if there was an issue stopping clip record buffering.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/stopclipbuffering(completionhandler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.")
 pub async fn RPScreenRecorder::stop_clip_buffering_async(
   self : RPScreenRecorder,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -5458,10 +5299,9 @@ pub async fn RPScreenRecorder::stop_clip_buffering_async(
 ///
 /// Must be called after startClipBufferingWithCompletionHandler:, otherwise this will return an error. Exports clip recording from newest samples in buffer for duration. handler Will be called after asset is finished writing to output path. Will be passed an optional NSError in the RPRecordingErrorDomain domain if there was an issue generating the clip recording.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpscreenrecorder/exportclip(to:duration:completionhandler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCStream with SCClipBufferingOutput instead.")
 pub async fn RPScreenRecorder::export_clip_to_url_async(
   self : RPScreenRecorder,
   url : @Foundation.NSURL,
@@ -5488,10 +5328,9 @@ pub async fn RPScreenRecorder::export_clip_to_url_async(
 ///
 /// The handler will be called after the user us finished with the picker and has finish setting up the broadcast extension, which will provide an instance of RPBroadcastAcvityController and an error if one occured.
 ///
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastactivitycontroller/showbroadcastpicker(at:from:preferredextensionidentifier:completionhandler:)
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::show_broadcast_picker_at_point(
   point : @CoreFoundation.CGPoint,
   from_window~ : @AppKit.NSWindow?,
@@ -5561,10 +5400,9 @@ pub fn RPBroadcastActivityController::show_broadcast_picker_at_point_raw(
 ///|
 /// Delegate that is notified when the activity view controller is complete.
 ///
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastactivitycontroller/delegate
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::delegate(
   self : RPBroadcastActivityController,
 ) -> RPBroadcastActivityControllerDelegate? {
@@ -5582,10 +5420,9 @@ pub fn RPBroadcastActivityController::delegate(
 ///|
 /// Delegate that is notified when the activity view controller is complete.
 ///
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastactivitycontroller/delegate
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::set_delegate(
   self : RPBroadcastActivityController,
   value : RPBroadcastActivityControllerDelegate?,
@@ -5603,10 +5440,9 @@ pub fn RPBroadcastActivityController::set_delegate(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityController"),
@@ -5615,10 +5451,9 @@ pub fn RPBroadcastActivityController::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityController"),
@@ -5627,10 +5462,9 @@ pub fn RPBroadcastActivityController::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::init(
   self : RPBroadcastActivityController,
 ) -> RPBroadcastActivityController {
@@ -5647,10 +5481,9 @@ pub fn RPBroadcastActivityController::init(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::new() -> RPBroadcastActivityController {
   RPBroadcastActivityController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -5665,10 +5498,9 @@ pub fn RPBroadcastActivityController::new() -> RPBroadcastActivityController {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::alloc() -> RPBroadcastActivityController {
   RPBroadcastActivityController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -5683,10 +5515,9 @@ pub fn RPBroadcastActivityController::alloc() -> RPBroadcastActivityController {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -5698,10 +5529,9 @@ pub fn RPBroadcastActivityController::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -5713,10 +5543,9 @@ pub fn RPBroadcastActivityController::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -5733,10 +5562,9 @@ pub fn RPBroadcastActivityController::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -5748,10 +5576,9 @@ pub fn RPBroadcastActivityController::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityController"),
@@ -5761,10 +5588,9 @@ pub fn RPBroadcastActivityController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -5776,10 +5602,9 @@ pub fn RPBroadcastActivityController::resolve_instance_method(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityController"),
@@ -5788,10 +5613,9 @@ pub fn RPBroadcastActivityController::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityController"),
@@ -5800,10 +5624,9 @@ pub fn RPBroadcastActivityController::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityController"),
@@ -5812,10 +5635,9 @@ pub fn RPBroadcastActivityController::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -5829,10 +5651,9 @@ pub fn RPBroadcastActivityController::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -5846,10 +5667,9 @@ pub fn RPBroadcastActivityController::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityController"),
@@ -5858,10 +5678,9 @@ pub fn RPBroadcastActivityController::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityController"),
@@ -5871,10 +5690,9 @@ pub fn RPBroadcastActivityController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -5898,10 +5716,9 @@ pub fn RPBroadcastActivityController::cancel_previous_perform_requests_with_targ
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -5913,10 +5730,9 @@ pub fn RPBroadcastActivityController::cancel_previous_perform_requests_with_targ
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityController"),
@@ -5925,10 +5741,9 @@ pub fn RPBroadcastActivityController::access_instance_variables_directly() -> Bo
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityController"),
@@ -5937,10 +5752,9 @@ pub fn RPBroadcastActivityController::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastActivityController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -5960,10 +5774,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastActivityController::key_paths_for_
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastActivityController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -5976,10 +5789,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastActivityController::automatically_
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastActivityController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -5997,10 +5809,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastActivityController::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -6018,10 +5829,9 @@ pub fn RPBroadcastActivityController::class_fallbacks_for_keyed_archiver() -> @F
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityController"),
@@ -6039,10 +5849,9 @@ pub fn RPBroadcastActivityController::class_for_keyed_unarchiver() -> Class {
 ///
 /// The handler will be called after the user us finished with the picker and has finish setting up the broadcast extension, which will provide an instance of RPBroadcastAcvityController and an error if one occured.
 ///
-/// Deprecated (SDK): macOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastactivitycontroller/showbroadcastpicker(at:from:preferredextensionidentifier:completionhandler:)
-#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub async fn RPBroadcastActivityController::show_broadcast_picker_at_point_async(
   point : @CoreFoundation.CGPoint,
   from_window? : @AppKit.NSWindow,
@@ -6065,10 +5874,9 @@ pub async fn RPBroadcastActivityController::show_broadcast_picker_at_point_async
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontroller/isbroadcasting
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::is_broadcasting(
   self : RPBroadcastController,
 ) -> Bool {
@@ -6079,10 +5887,9 @@ pub fn RPBroadcastController::is_broadcasting(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontroller/ispaused
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::is_paused(self : RPBroadcastController) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -6091,10 +5898,9 @@ pub fn RPBroadcastController::is_paused(self : RPBroadcastController) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontroller/broadcasturl
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::broadcast_url(
   self : RPBroadcastController,
 ) -> @Foundation.NSURL? {
@@ -6110,10 +5916,9 @@ pub fn RPBroadcastController::broadcast_url(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontroller/serviceinfo
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::service_info(
   self : RPBroadcastController,
 ) -> @Foundation.NSDictionary? {
@@ -6129,10 +5934,9 @@ pub fn RPBroadcastController::service_info(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontroller/delegate
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::delegate(
   self : RPBroadcastController,
 ) -> RPBroadcastControllerDelegate? {
@@ -6148,10 +5952,9 @@ pub fn RPBroadcastController::delegate(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontroller/delegate
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::set_delegate(
   self : RPBroadcastController,
   value : RPBroadcastControllerDelegate?,
@@ -6169,10 +5972,9 @@ pub fn RPBroadcastController::set_delegate(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontroller/startbroadcast(handler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::start_broadcast_with_handler(
   self : RPBroadcastController,
   handler : (@Objc2Runtime.CocoaError?) -> Unit,
@@ -6200,10 +6002,9 @@ pub fn RPBroadcastController::start_broadcast_with_handler_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontroller/pausebroadcast()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::pause_broadcast(
   self : RPBroadcastController,
 ) -> Unit {
@@ -6214,10 +6015,9 @@ pub fn RPBroadcastController::pause_broadcast(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontroller/resumebroadcast()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::resume_broadcast(
   self : RPBroadcastController,
 ) -> Unit {
@@ -6228,10 +6028,9 @@ pub fn RPBroadcastController::resume_broadcast(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastcontroller/finishbroadcast(handler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::finish_broadcast_with_handler(
   self : RPBroadcastController,
   handler : (@Objc2Runtime.CocoaError?) -> Unit,
@@ -6274,10 +6073,9 @@ pub fn RPBroadcastController::broadcast_extension_bundle_id(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPBroadcastController"),
@@ -6286,10 +6084,9 @@ pub fn RPBroadcastController::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPBroadcastController"),
@@ -6298,10 +6095,9 @@ pub fn RPBroadcastController::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::init(
   self : RPBroadcastController,
 ) -> RPBroadcastController {
@@ -6318,10 +6114,9 @@ pub fn RPBroadcastController::init(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::new() -> RPBroadcastController {
   RPBroadcastController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -6336,10 +6131,9 @@ pub fn RPBroadcastController::new() -> RPBroadcastController {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::alloc() -> RPBroadcastController {
   RPBroadcastController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -6354,10 +6148,9 @@ pub fn RPBroadcastController::alloc() -> RPBroadcastController {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -6369,10 +6162,9 @@ pub fn RPBroadcastController::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -6384,10 +6176,9 @@ pub fn RPBroadcastController::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -6404,10 +6195,9 @@ pub fn RPBroadcastController::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastController"),
@@ -6417,10 +6207,9 @@ pub fn RPBroadcastController::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"RPBroadcastController"),
@@ -6430,10 +6219,9 @@ pub fn RPBroadcastController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"RPBroadcastController"),
@@ -6443,10 +6231,9 @@ pub fn RPBroadcastController::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPBroadcastController"),
@@ -6455,10 +6242,9 @@ pub fn RPBroadcastController::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastController"),
@@ -6467,10 +6253,9 @@ pub fn RPBroadcastController::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastController"),
@@ -6479,10 +6264,9 @@ pub fn RPBroadcastController::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -6496,10 +6280,9 @@ pub fn RPBroadcastController::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -6513,10 +6296,9 @@ pub fn RPBroadcastController::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPBroadcastController"),
@@ -6525,10 +6307,9 @@ pub fn RPBroadcastController::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"RPBroadcastController"),
@@ -6538,10 +6319,9 @@ pub fn RPBroadcastController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -6565,10 +6345,9 @@ pub fn RPBroadcastController::cancel_previous_perform_requests_with_target_selec
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -6580,10 +6359,9 @@ pub fn RPBroadcastController::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPBroadcastController"),
@@ -6592,10 +6370,9 @@ pub fn RPBroadcastController::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPBroadcastController"),
@@ -6604,10 +6381,9 @@ pub fn RPBroadcastController::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -6627,10 +6403,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastController::key_paths_for_values_a
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -6643,10 +6418,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastController::automatically_notifies
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -6664,10 +6438,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastController::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -6685,10 +6458,9 @@ pub fn RPBroadcastController::class_fallbacks_for_keyed_archiver() -> @Foundatio
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastController"),
@@ -7702,10 +7474,9 @@ pub fn RPBroadcastMP4ClipHandler::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastactivityviewcontroller/load(handler:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::load_broadcast_activity_view_controller_with_handler(
   handler : (RPBroadcastActivityViewController?, @Objc2Runtime.CocoaError?) -> Unit,
 ) -> Unit {
@@ -7735,10 +7506,9 @@ pub fn RPBroadcastActivityViewController::load_broadcast_activity_view_controlle
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastactivityviewcontroller/load(withpreferredextension:handler:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::load_broadcast_activity_view_controller_with_preferred_extension(
   preferred_extension : @Foundation.NSString?,
   handler~ : (RPBroadcastActivityViewController?, @Objc2Runtime.CocoaError?) -> Unit,
@@ -7777,10 +7547,9 @@ pub fn RPBroadcastActivityViewController::load_broadcast_activity_view_controlle
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastactivityviewcontroller/delegate
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::delegate(
   self : RPBroadcastActivityViewController,
 ) -> RPBroadcastActivityViewControllerDelegate? {
@@ -7796,10 +7565,9 @@ pub fn RPBroadcastActivityViewController::delegate(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpbroadcastactivityviewcontroller/delegate
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::set_delegate(
   self : RPBroadcastActivityViewController,
   value : RPBroadcastActivityViewControllerDelegate?,
@@ -7817,10 +7585,9 @@ pub fn RPBroadcastActivityViewController::set_delegate(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(nibname:bundle:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::init_with_nib_name(
   self : RPBroadcastActivityViewController,
   nib_name_or_nil? : @Foundation.NSString,
@@ -7852,10 +7619,9 @@ pub fn RPBroadcastActivityViewController::init_with_nib_name(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(coder:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::init_with_coder(
   self : RPBroadcastActivityViewController,
   coder : @Foundation.NSCoder,
@@ -7873,10 +7639,9 @@ pub fn RPBroadcastActivityViewController::init_with_coder(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/attemptrotationtodeviceorientation()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::attempt_rotation_to_device_orientation() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityViewController"),
@@ -7885,10 +7650,9 @@ pub fn RPBroadcastActivityViewController::attempt_rotation_to_device_orientation
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastActivityViewController::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -7901,10 +7665,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastActivityViewController::clear_text
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityViewController"),
@@ -7913,10 +7676,9 @@ pub fn RPBroadcastActivityViewController::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityViewController"),
@@ -7925,10 +7687,9 @@ pub fn RPBroadcastActivityViewController::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::init(
   self : RPBroadcastActivityViewController,
 ) -> RPBroadcastActivityViewController {
@@ -7945,10 +7706,9 @@ pub fn RPBroadcastActivityViewController::init(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::new() -> RPBroadcastActivityViewController {
   RPBroadcastActivityViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -7963,10 +7723,9 @@ pub fn RPBroadcastActivityViewController::new() -> RPBroadcastActivityViewContro
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::alloc() -> RPBroadcastActivityViewController {
   RPBroadcastActivityViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -7981,10 +7740,9 @@ pub fn RPBroadcastActivityViewController::alloc() -> RPBroadcastActivityViewCont
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -7996,10 +7754,9 @@ pub fn RPBroadcastActivityViewController::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -8011,10 +7768,9 @@ pub fn RPBroadcastActivityViewController::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -8031,10 +7787,9 @@ pub fn RPBroadcastActivityViewController::instance_method_signature_for_selector
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -8046,10 +7801,9 @@ pub fn RPBroadcastActivityViewController::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -8061,10 +7815,9 @@ pub fn RPBroadcastActivityViewController::resolve_class_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -8076,10 +7829,9 @@ pub fn RPBroadcastActivityViewController::resolve_instance_method(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityViewController"),
@@ -8088,10 +7840,9 @@ pub fn RPBroadcastActivityViewController::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityViewController"),
@@ -8100,10 +7851,9 @@ pub fn RPBroadcastActivityViewController::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityViewController"),
@@ -8112,10 +7862,9 @@ pub fn RPBroadcastActivityViewController::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -8129,10 +7878,9 @@ pub fn RPBroadcastActivityViewController::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -8146,10 +7894,9 @@ pub fn RPBroadcastActivityViewController::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityViewController"),
@@ -8158,10 +7905,9 @@ pub fn RPBroadcastActivityViewController::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -8173,10 +7919,9 @@ pub fn RPBroadcastActivityViewController::set_version(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -8200,10 +7945,9 @@ pub fn RPBroadcastActivityViewController::cancel_previous_perform_requests_with_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -8215,10 +7959,9 @@ pub fn RPBroadcastActivityViewController::cancel_previous_perform_requests_with_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityViewController"),
@@ -8227,10 +7970,9 @@ pub fn RPBroadcastActivityViewController::access_instance_variables_directly() -
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityViewController"),
@@ -8239,10 +7981,9 @@ pub fn RPBroadcastActivityViewController::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastActivityViewController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -8262,10 +8003,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastActivityViewController::key_paths_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastActivityViewController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -8278,10 +8018,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastActivityViewController::automatica
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] RPBroadcastActivityViewController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -8299,10 +8038,9 @@ pub fn[S : @Foundation.ToNSString] RPBroadcastActivityViewController::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -8320,10 +8058,9 @@ pub fn RPBroadcastActivityViewController::class_fallbacks_for_keyed_archiver() -
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPBroadcastActivityViewController"),
@@ -8351,7 +8088,6 @@ pub fn RPBroadcastActivityViewController::new_with_nib_name(
 
 ///|
 /// `RPBroadcastActivityViewController::alloc()` then `RPBroadcastActivityViewController::init_with_coder`.
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
 pub fn RPBroadcastActivityViewController::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> RPBroadcastActivityViewController? {
@@ -8362,10 +8098,9 @@ pub fn RPBroadcastActivityViewController::new_with_coder(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpsystembroadcastpickerview/preferredextension
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::preferred_extension(
   self : RPSystemBroadcastPickerView,
 ) -> String? {
@@ -8377,10 +8112,9 @@ pub fn RPSystemBroadcastPickerView::preferred_extension(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpsystembroadcastpickerview/preferredextension
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_preferred_extension(
   self : RPSystemBroadcastPickerView,
   value : @Foundation.NSString?,
@@ -8398,10 +8132,9 @@ pub fn RPSystemBroadcastPickerView::set_preferred_extension(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpsystembroadcastpickerview/showsmicrophonebutton
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::shows_microphone_button(
   self : RPSystemBroadcastPickerView,
 ) -> Bool {
@@ -8412,10 +8145,9 @@ pub fn RPSystemBroadcastPickerView::shows_microphone_button(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/replaykit/rpsystembroadcastpickerview/showsmicrophonebutton
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_shows_microphone_button(
   self : RPSystemBroadcastPickerView,
   value : Bool,
@@ -8428,8 +8160,7 @@ pub fn RPSystemBroadcastPickerView::set_shows_microphone_button(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 pub fn RPSystemBroadcastPickerView::appearance() -> RPSystemBroadcastPickerView {
   RPSystemBroadcastPickerView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -8444,8 +8175,7 @@ pub fn RPSystemBroadcastPickerView::appearance() -> RPSystemBroadcastPickerView 
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 pub fn RPSystemBroadcastPickerView::appearance_when_contained_in_instances_of_classes(
   container_types : @Foundation.NSArray,
 ) -> RPSystemBroadcastPickerView {
@@ -8465,8 +8195,7 @@ pub fn RPSystemBroadcastPickerView::appearance_when_contained_in_instances_of_cl
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 pub fn RPSystemBroadcastPickerView::appearance_for_trait_collection(
   trait_ : @UIKit.UITraitCollection,
 ) -> RPSystemBroadcastPickerView {
@@ -8484,8 +8213,7 @@ pub fn RPSystemBroadcastPickerView::appearance_for_trait_collection(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 pub fn RPSystemBroadcastPickerView::appearance_for_trait_collection_when_contained_in_instances_of_classes(
   trait_ : @UIKit.UITraitCollection,
   container_types : @Foundation.NSArray,
@@ -8507,10 +8235,9 @@ pub fn RPSystemBroadcastPickerView::appearance_for_trait_collection_when_contain
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/layerclass
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::layer_class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -8519,10 +8246,9 @@ pub fn RPSystemBroadcastPickerView::layer_class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(frame:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::init_with_frame(
   self : RPSystemBroadcastPickerView,
   frame : @CoreFoundation.CGRect,
@@ -8544,10 +8270,9 @@ pub fn RPSystemBroadcastPickerView::init_with_frame(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(coder:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::init_with_coder(
   self : RPSystemBroadcastPickerView,
   coder : @Foundation.NSCoder,
@@ -8565,10 +8290,9 @@ pub fn RPSystemBroadcastPickerView::init_with_coder(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init()
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::init(
   self : RPSystemBroadcastPickerView,
 ) -> RPSystemBroadcastPickerView {
@@ -8590,10 +8314,9 @@ extern "C" fn rpsystembroadcastpickerview_userInterfaceLayoutDirectionForSemanti
 ) -> Int64 = "objc2_RPSystemBroadcastPickerView_userInterfaceLayoutDirectionForSemanticContentAttribute_"
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::user_interface_layout_direction_for_semantic_content_attribute(
   attribute : @UIKit.UISemanticContentAttribute,
 ) -> @UIKit.UIUserInterfaceLayoutDirection {
@@ -8612,10 +8335,9 @@ extern "C" fn rpsystembroadcastpickerview_userInterfaceLayoutDirectionForSemanti
 ) -> Int64 = "objc2_RPSystemBroadcastPickerView_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_"
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:relativeto:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(
   semantic_content_attribute : @UIKit.UISemanticContentAttribute,
   layout_direction : @UIKit.UIUserInterfaceLayoutDirection,
@@ -8630,10 +8352,9 @@ pub fn RPSystemBroadcastPickerView::user_interface_layout_direction_for_semantic
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationsenabled(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_animations_enabled(
   enabled : Bool,
 ) -> Unit {
@@ -8645,10 +8366,9 @@ pub fn RPSystemBroadcastPickerView::set_animations_enabled(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/areanimationsenabled
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::are_animations_enabled() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -8657,10 +8377,9 @@ pub fn RPSystemBroadcastPickerView::are_animations_enabled() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/performwithoutanimation(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::perform_without_animation(
   actions_without_animation : () -> Unit,
 ) -> Unit {
@@ -8683,10 +8402,9 @@ pub fn RPSystemBroadcastPickerView::perform_without_animation_raw(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/inheritedanimationduration
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::inherited_animation_duration() -> Double {
   @Objc2Runtime.msg_send_f64_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -8695,10 +8413,9 @@ pub fn RPSystemBroadcastPickerView::inherited_animation_duration() -> Double {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::animate_with_duration_delay(
   duration : Double,
   delay : Double,
@@ -8745,10 +8462,9 @@ pub fn RPSystemBroadcastPickerView::animate_with_duration_delay_raw(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::animate_with_duration_animations_completion(
   duration : Double,
   animations : () -> Unit,
@@ -8783,10 +8499,9 @@ pub fn RPSystemBroadcastPickerView::animate_with_duration_animations_completion_
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::animate_with_duration(
   duration : Double,
   animations~ : () -> Unit,
@@ -8817,10 +8532,9 @@ pub fn RPSystemBroadcastPickerView::animate_with_duration_raw(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::animate_with_spring_duration(
   duration : Double,
   bounce~ : Double,
@@ -8879,10 +8593,9 @@ pub fn RPSystemBroadcastPickerView::animate_with_spring_duration_raw(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::animate_with_duration_delay_using_spring_with_damping(
   duration : Double,
   delay : Double,
@@ -8941,10 +8654,9 @@ pub fn RPSystemBroadcastPickerView::animate_with_duration_delay_using_spring_wit
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::transition_with_view(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -8991,10 +8703,9 @@ pub fn RPSystemBroadcastPickerView::transition_with_view_raw(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::transition_from_view(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -9041,10 +8752,9 @@ pub fn RPSystemBroadcastPickerView::transition_from_view_raw(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::perform_system_animation(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -9096,10 +8806,9 @@ pub fn RPSystemBroadcastPickerView::perform_system_animation_raw(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/modifyanimations(withrepeatcount:autoreverses:animations:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::modify_animations_with_repeat_count(
   count : Double,
   autoreverses~ : Bool,
@@ -9134,10 +8843,9 @@ pub fn RPSystemBroadcastPickerView::modify_animations_with_repeat_count_raw(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::animate_keyframes_with_duration(
   duration : Double,
   delay~ : Double,
@@ -9184,10 +8892,9 @@ pub fn RPSystemBroadcastPickerView::animate_keyframes_with_duration_raw(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/addkeyframe(withrelativestarttime:relativeduration:animations:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::add_keyframe_with_relative_start_time(
   frame_start_time : Double,
   relative_duration~ : Double,
@@ -9224,10 +8931,9 @@ pub fn RPSystemBroadcastPickerView::add_keyframe_with_relative_start_time_raw(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/requiresconstraintbasedlayout
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -9243,10 +8949,9 @@ extern "C" fn rpsystembroadcastpickerview_beginAnimations_context_(
 ) -> Unit = "objc2_RPSystemBroadcastPickerView_beginAnimations_context_"
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/beginanimations(_:context:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::begin_animations(
   animation_id : @Foundation.NSString?,
   context~ : Bytes,
@@ -9263,10 +8968,9 @@ pub fn RPSystemBroadcastPickerView::begin_animations(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/commitanimations()
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::commit_animations() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -9275,10 +8979,9 @@ pub fn RPSystemBroadcastPickerView::commit_animations() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelegate(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_animation_delegate(
   delegate : @Foundation.NSObject?,
 ) -> Unit {
@@ -9301,10 +9004,9 @@ extern "C" fn rpsystembroadcastpickerview_setAnimationWillStartSelector_(
 ) -> Unit = "objc2_RPSystemBroadcastPickerView_setAnimationWillStartSelector_"
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationwillstart(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_animation_will_start_selector(
   selector : Sel?,
 ) -> Unit {
@@ -9320,10 +9022,9 @@ extern "C" fn rpsystembroadcastpickerview_setAnimationDidStopSelector_(
 ) -> Unit = "objc2_RPSystemBroadcastPickerView_setAnimationDidStopSelector_"
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdidstop(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_animation_did_stop_selector(
   selector : Sel?,
 ) -> Unit {
@@ -9338,10 +9039,9 @@ extern "C" fn rpsystembroadcastpickerview_setAnimationDuration_(
 ) -> Unit = "objc2_RPSystemBroadcastPickerView_setAnimationDuration_"
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationduration(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_animation_duration(
   duration : Double,
 ) -> Unit {
@@ -9354,19 +9054,17 @@ extern "C" fn rpsystembroadcastpickerview_setAnimationDelay_(
 ) -> Unit = "objc2_RPSystemBroadcastPickerView_setAnimationDelay_"
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelay(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_animation_delay(delay : Double) -> Unit {
   rpsystembroadcastpickerview_setAnimationDelay_(delay)
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationstart(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_animation_start_date(
   start_date : @Foundation.NSDate,
 ) -> Unit {
@@ -9378,10 +9076,9 @@ pub fn RPSystemBroadcastPickerView::set_animation_start_date(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationcurve(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_animation_curve(
   curve : @UIKit.UIViewAnimationCurve,
 ) -> Unit {
@@ -9398,10 +9095,9 @@ extern "C" fn rpsystembroadcastpickerview_setAnimationRepeatCount_(
 ) -> Unit = "objc2_RPSystemBroadcastPickerView_setAnimationRepeatCount_"
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatcount(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_animation_repeat_count(
   repeat_count : Double,
 ) -> Unit {
@@ -9409,10 +9105,9 @@ pub fn RPSystemBroadcastPickerView::set_animation_repeat_count(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatautoreverses(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_animation_repeat_autoreverses(
   repeat_autoreverses : Bool,
 ) -> Unit {
@@ -9424,10 +9119,9 @@ pub fn RPSystemBroadcastPickerView::set_animation_repeat_autoreverses(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationbeginsfromcurrentstate(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_animation_begins_from_current_state(
   from_current_state : Bool,
 ) -> Unit {
@@ -9447,10 +9141,9 @@ extern "C" fn rpsystembroadcastpickerview_setAnimationTransition_forView_cache_(
 ) -> Unit = "objc2_RPSystemBroadcastPickerView_setAnimationTransition_forView_cache_"
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationtransition(_:for:cache:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_animation_transition(
   transition : @UIKit.UIViewAnimationTransition,
   for_view~ : @UIKit.UIView,
@@ -9465,10 +9158,9 @@ pub fn RPSystemBroadcastPickerView::set_animation_transition(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn[S : @Foundation.ToNSString] RPSystemBroadcastPickerView::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -9481,10 +9173,9 @@ pub fn[S : @Foundation.ToNSString] RPSystemBroadcastPickerView::clear_text_input
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -9493,10 +9184,9 @@ pub fn RPSystemBroadcastPickerView::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -9505,10 +9195,9 @@ pub fn RPSystemBroadcastPickerView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::new() -> RPSystemBroadcastPickerView {
   RPSystemBroadcastPickerView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9523,10 +9212,9 @@ pub fn RPSystemBroadcastPickerView::new() -> RPSystemBroadcastPickerView {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::alloc() -> RPSystemBroadcastPickerView {
   RPSystemBroadcastPickerView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9541,10 +9229,9 @@ pub fn RPSystemBroadcastPickerView::alloc() -> RPSystemBroadcastPickerView {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -9556,10 +9243,9 @@ pub fn RPSystemBroadcastPickerView::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -9571,10 +9257,9 @@ pub fn RPSystemBroadcastPickerView::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -9591,10 +9276,9 @@ pub fn RPSystemBroadcastPickerView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -9606,10 +9290,9 @@ pub fn RPSystemBroadcastPickerView::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -9619,10 +9302,9 @@ pub fn RPSystemBroadcastPickerView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -9632,10 +9314,9 @@ pub fn RPSystemBroadcastPickerView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -9644,10 +9325,9 @@ pub fn RPSystemBroadcastPickerView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -9656,10 +9336,9 @@ pub fn RPSystemBroadcastPickerView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -9668,10 +9347,9 @@ pub fn RPSystemBroadcastPickerView::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -9685,10 +9363,9 @@ pub fn RPSystemBroadcastPickerView::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -9702,10 +9379,9 @@ pub fn RPSystemBroadcastPickerView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -9714,10 +9390,9 @@ pub fn RPSystemBroadcastPickerView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -9727,10 +9402,9 @@ pub fn RPSystemBroadcastPickerView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -9754,10 +9428,9 @@ pub fn RPSystemBroadcastPickerView::cancel_previous_perform_requests_with_target
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -9769,10 +9442,9 @@ pub fn RPSystemBroadcastPickerView::cancel_previous_perform_requests_with_target
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -9781,10 +9453,9 @@ pub fn RPSystemBroadcastPickerView::access_instance_variables_directly() -> Bool
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -9793,10 +9464,9 @@ pub fn RPSystemBroadcastPickerView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn[S : @Foundation.ToNSString] RPSystemBroadcastPickerView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -9816,10 +9486,9 @@ pub fn[S : @Foundation.ToNSString] RPSystemBroadcastPickerView::key_paths_for_va
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn[S : @Foundation.ToNSString] RPSystemBroadcastPickerView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -9832,10 +9501,9 @@ pub fn[S : @Foundation.ToNSString] RPSystemBroadcastPickerView::automatically_no
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn[S : @Foundation.ToNSString] RPSystemBroadcastPickerView::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -9853,10 +9521,9 @@ pub fn[S : @Foundation.ToNSString] RPSystemBroadcastPickerView::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -9874,10 +9541,9 @@ pub fn RPSystemBroadcastPickerView::class_fallbacks_for_keyed_archiver() -> @Fou
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"RPSystemBroadcastPickerView"),
@@ -9886,10 +9552,9 @@ pub fn RPSystemBroadcastPickerView::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub async fn RPSystemBroadcastPickerView::animate_with_duration_delay_options_animations_async(
   duration : Double,
   delay : Double,
@@ -9909,10 +9574,9 @@ pub async fn RPSystemBroadcastPickerView::animate_with_duration_delay_options_an
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub async fn RPSystemBroadcastPickerView::animate_with_duration_animations_async(
   duration : Double,
   animations : () -> Unit,
@@ -9928,10 +9592,9 @@ pub async fn RPSystemBroadcastPickerView::animate_with_duration_animations_async
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub async fn RPSystemBroadcastPickerView::animate_with_spring_duration_async(
   duration : Double,
   bounce~ : Double,
@@ -9956,10 +9619,9 @@ pub async fn RPSystemBroadcastPickerView::animate_with_spring_duration_async(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub async fn RPSystemBroadcastPickerView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(
   duration : Double,
   delay : Double,
@@ -9983,10 +9645,9 @@ pub async fn RPSystemBroadcastPickerView::animate_with_duration_delay_using_spri
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub async fn RPSystemBroadcastPickerView::transition_with_view_async(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -10006,10 +9667,9 @@ pub async fn RPSystemBroadcastPickerView::transition_with_view_async(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub async fn RPSystemBroadcastPickerView::transition_from_view_async(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -10029,10 +9689,9 @@ pub async fn RPSystemBroadcastPickerView::transition_from_view_async(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub async fn RPSystemBroadcastPickerView::perform_system_animation_async(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -10054,10 +9713,9 @@ pub async fn RPSystemBroadcastPickerView::perform_system_animation_async(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use ScreenCaptureKit SCContentSharingPicker instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub async fn RPSystemBroadcastPickerView::animate_keyframes_with_duration_async(
   duration : Double,
   delay~ : Double,
@@ -10080,7 +9738,6 @@ pub async fn RPSystemBroadcastPickerView::animate_keyframes_with_duration_async(
 
 ///|
 /// `RPSystemBroadcastPickerView::alloc()` then `RPSystemBroadcastPickerView::init_with_frame`.
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::new_with_frame(
   frame : @CoreFoundation.CGRect,
 ) -> RPSystemBroadcastPickerView {
@@ -10094,7 +9751,6 @@ pub fn RPSystemBroadcastPickerView::new_with_frame(
 
 ///|
 /// `RPSystemBroadcastPickerView::alloc()` then `RPSystemBroadcastPickerView::init_with_coder`.
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use ScreenCaptureKit SCContentSharingPicker instead.")
 pub fn RPSystemBroadcastPickerView::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> RPSystemBroadcastPickerView? {
@@ -10110,7 +9766,7 @@ pub fn RPSystemBroadcastPickerView::new_with_coder(
 /// Parameters:
 /// - `handler`: block which will be supplied a bundleID, displayName and an optional appIcon.
 ///
-/// Deprecated on macOS 27.0; still current on the other platforms. No longer supported.
+/// Deprecated in macOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 pub fn ns_extension_context_load_broadcasting_application_info_with_completion(
   objc2_self : @Foundation.NSExtensionContext,
   handler : (@Foundation.NSString, @Foundation.NSString, Object?) -> Unit,
@@ -10144,8 +9800,7 @@ pub fn ns_extension_context_load_broadcasting_application_info_with_completion_r
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. No longer supported.")
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 pub fn ns_extension_context_complete_request_with_broadcast_url_setup_info(
   objc2_self : @Foundation.NSExtensionContext,
   broadcast_url : @Foundation.NSURL,

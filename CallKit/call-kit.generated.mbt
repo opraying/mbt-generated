@@ -9913,10 +9913,10 @@ pub fn CXProviderConfiguration::init(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, visionOS 1.0. Use init instead.
 ///
 /// Docs: https://developer.apple.com/documentation/callkit/cxproviderconfiguration/init(localizedname:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, visionOS 1.0. Use init instead.")
 pub fn[S : @Foundation.ToNSString] CXProviderConfiguration::init_with_localized_name(
   self : CXProviderConfiguration,
   localized_name : S,
@@ -10264,7 +10264,7 @@ pub fn CXProviderConfiguration::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `CXProviderConfiguration::alloc()` then `CXProviderConfiguration::init_with_localized_name`.
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, visionOS 1.0. Use init instead.")
 pub fn[S : @Foundation.ToNSString] CXProviderConfiguration::new_with_localized_name(
   localized_name : S,
 ) -> CXProviderConfiguration {

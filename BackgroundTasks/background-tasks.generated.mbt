@@ -3967,10 +3967,9 @@ pub fn BGTaskScheduler::supported_resources() -> @Objc2Runtime.Bitflags[
 ///   - error: If an error occurs, upon return contains an error object that indicates why the request was rejected
 /// - Returns: `YES` if the request was successfully submitted; `NO` if there was an error
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. Use -submitTaskRequest:completionHandler: (Swift: submitTaskRequest(_:completionHandler:), or 'try await submitTaskRequest(_:)') to capture all error conditions.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use -submitTaskRequest:completionHandler: (Swift: submitTaskRequest(_:completionHandler:), or 'try await submitTaskRequest(_:)') to capture all error conditions.
 ///
 /// Docs: https://developer.apple.com/documentation/backgroundtasks/bgtaskscheduler/submit(_:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. Use -submitTaskRequest:completionHandler: (Swift: submitTaskRequest(_:completionHandler:), or 'try await submitTaskRequest(_:)') to capture all error conditions.")
 pub fn BGTaskScheduler::submit_task_request(
   self : BGTaskScheduler,
   task_request : BGTaskRequest,

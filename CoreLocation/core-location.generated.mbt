@@ -2251,7 +2251,7 @@ pub impl @Foundation.IsNSObject for CLPlacemark with fn as_nsobject(self) {
 }
 
 ///|
-/// Deprecated in the SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder
 pub struct CLGeocoder(Object)
@@ -2909,10 +2909,10 @@ pub fn CLLocationManagerDelegate::location_manager_did_determine_state(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.15, iOS 13.0.
+/// Deprecated (SDK): macOS 10.15, iOS 13.0. Use Use locationManager:didRangeBeacons:satisfyingConstraint: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/cllocationmanagerdelegate/locationmanager(_:didrangebeacons:in:)
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0.")
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0. Use Use locationManager:didRangeBeacons:satisfyingConstraint: instead.")
 pub fn CLLocationManagerDelegate::location_manager_did_range_beacons_in_region(
   self : CLLocationManagerDelegate,
   manager : CLLocationManager,
@@ -2930,10 +2930,10 @@ pub fn CLLocationManagerDelegate::location_manager_did_range_beacons_in_region(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.15, iOS 13.0.
+/// Deprecated (SDK): macOS 10.15, iOS 13.0. Use Use locationManager:didFailRangingBeaconsForConstraint:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/cllocationmanagerdelegate/locationmanager(_:rangingbeaconsdidfailfor:witherror:)
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0.")
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0. Use Use locationManager:didFailRangingBeaconsForConstraint:error: instead.")
 pub fn CLLocationManagerDelegate::location_manager_ranging_beacons_did_fail_for_region(
   self : CLLocationManagerDelegate,
   manager : CLLocationManager,
@@ -3062,10 +3062,10 @@ pub fn CLLocationManagerDelegate::location_manager_monitoring_did_fail_for_regio
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0. Use -locationManagerDidChangeAuthorization: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/cllocationmanagerdelegate/locationmanager(_:didchangeauthorization:)
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0. Use -locationManagerDidChangeAuthorization: instead.")
 pub fn CLLocationManagerDelegate::location_manager_did_change_authorization_status(
   self : CLLocationManagerDelegate,
   manager : CLLocationManager,
@@ -6618,10 +6618,10 @@ pub fn[S : @Foundation.ToNSString] CLBeaconRegion::init_with_uuid(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0.
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0. Use -initWithUUID:identifier: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clbeaconregion/init(proximityuuid:identifier:)
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0.")
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0. Use -initWithUUID:identifier: instead.")
 pub fn[S : @Foundation.ToNSString] CLBeaconRegion::init_with_proximity_uuid(
   self : CLBeaconRegion,
   proximity_uuid : @Foundation.NSUUID,
@@ -6667,10 +6667,10 @@ pub fn[S : @Foundation.ToNSString] CLBeaconRegion::init_with_uuid_major(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0.
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0. Use -initWithUUID:major:identifier: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clbeaconregion/init(proximityuuid:major:identifier:)
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0.")
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0. Use -initWithUUID:major:identifier: instead.")
 pub fn[S : @Foundation.ToNSString] CLBeaconRegion::init_with_proximity_uuid_major(
   self : CLBeaconRegion,
   proximity_uuid : @Foundation.NSUUID,
@@ -6738,10 +6738,10 @@ extern "C" fn clbeaconregion_initWithProximityUUID_major_minor_identifier_(
 ) -> NullableObject = "objc2_CLBeaconRegion_initWithProximityUUID_major_minor_identifier_"
 
 ///|
-/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0.
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0. Use -initWithUUID:major:identifier: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clbeaconregion/init(proximityuuid:major:minor:identifier:)
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0.")
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0. Use -initWithUUID:major:identifier: instead.")
 pub fn[S : @Foundation.ToNSString] CLBeaconRegion::init_with_proximity_uuid_major_minor(
   self : CLBeaconRegion,
   proximity_uuid : @Foundation.NSUUID,
@@ -6849,10 +6849,10 @@ pub fn CLBeaconRegion::uuid(self : CLBeaconRegion) -> @Foundation.NSUUID {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0.
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0. Use -initWithUUID:identifier: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clbeaconregion/proximityuuid
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0.")
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0. Use -initWithUUID:identifier: instead.")
 pub fn CLBeaconRegion::proximity_uuid(
   self : CLBeaconRegion,
 ) -> @Foundation.NSUUID {
@@ -11007,10 +11007,10 @@ pub fn CLLocationManager::is_monitoring_available_for_class(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10, iOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 7.0, visionOS 1.0. Use +isMonitoringAvailableForClass: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/cllocationmanager/regionmonitoringavailable()
-#deprecated("Apple SDK: macOS 10.10, iOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 7.0, visionOS 1.0. Use +isMonitoringAvailableForClass: instead.")
 pub fn CLLocationManager::region_monitoring_available() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CLLocationManager"),
@@ -11054,10 +11054,10 @@ pub fn CLLocationManager::authorization_status(
 }
 
 ///|
-/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use -authorizationStatus instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/cllocationmanager/authorizationstatus()
-#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use -authorizationStatus instead.")
 pub fn CLLocationManager::authorization_status_cls() -> CLAuthorizationStatus {
   (
     @Objc2Runtime.enum_from_i32(
@@ -11345,10 +11345,9 @@ pub fn CLLocationManager::set_heading_filter(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, watchOS 27.0.
+/// Deprecated in macOS 27.0, iOS 27.0, watchOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/cllocationmanager/headingorientation
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, watchOS 27.0.")
 pub fn CLLocationManager::heading_orientation(
   self : CLLocationManager,
 ) -> CLDeviceOrientation {
@@ -11362,10 +11361,9 @@ pub fn CLLocationManager::heading_orientation(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, watchOS 27.0.
+/// Deprecated in macOS 27.0, iOS 27.0, watchOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/cllocationmanager/headingorientation
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, watchOS 27.0.")
 pub fn CLLocationManager::set_heading_orientation(
   self : CLLocationManager,
   value : CLDeviceOrientation,
@@ -11653,10 +11651,10 @@ pub fn CLLocationManager::stop_monitoring_significant_location_changes(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.15, iOS 6.0.
+/// Deprecated (SDK): macOS 10.15, iOS 6.0. Use -startMonitoringForRegion: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/cllocationmanager/startmonitoring(for:desiredaccuracy:)
-#deprecated("Apple SDK: macOS 10.15, iOS 6.0.")
+#deprecated("Apple SDK: macOS 10.15, iOS 6.0. Use -startMonitoringForRegion: instead.")
 pub fn CLLocationManager::start_monitoring_for_region_desired_accuracy(
   self : CLLocationManager,
   region : CLRegion,
@@ -13334,10 +13332,9 @@ pub fn CLPlacemark::new_with_placemark(placemark : CLPlacemark) -> CLPlacemark {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/isgeocoding
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::is_geocoding(self : CLGeocoder) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -13346,10 +13343,9 @@ pub fn CLGeocoder::is_geocoding(self : CLGeocoder) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKReverseGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/reversegeocodelocation(_:completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.")
 pub fn CLGeocoder::reverse_geocode_location(
   self : CLGeocoder,
   location : @Foundation.NSObject,
@@ -13384,10 +13380,9 @@ pub fn CLGeocoder::reverse_geocode_location_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKReverseGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/reversegeocodelocation(_:preferredlocale:completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.")
 pub fn CLGeocoder::reverse_geocode_location_preferred_locale(
   self : CLGeocoder,
   location : @Foundation.NSObject,
@@ -13471,10 +13466,9 @@ pub fn CLGeocoder::geocode_address_dictionary_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/geocodeaddressstring(_:in:completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0. Use MapKit.")
 pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region(
   self : CLGeocoder,
   address_string : S,
@@ -13522,10 +13516,9 @@ pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0. Use MKGeocodingRequest.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/geocodeaddressstring(_:in:preferredlocale:completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0. Use MKGeocodingRequest.")
 pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_preferred_locale(
   self : CLGeocoder,
   address_string : S,
@@ -13582,10 +13575,9 @@ pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKGeocodingRequest.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/geocodeaddressstring(_:completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKGeocodingRequest.")
 pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string(
   self : CLGeocoder,
   address_string : S,
@@ -13622,10 +13614,9 @@ pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKGeocodingRequest.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/cancelgeocode()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKGeocodingRequest.")
 pub fn CLGeocoder::cancel_geocode(self : CLGeocoder) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -13634,10 +13625,9 @@ pub fn CLGeocoder::cancel_geocode(self : CLGeocoder) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.
+/// Deprecated in macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKReverseGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/geocodepostaladdress(_:completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.")
 pub fn CLGeocoder::geocode_postal_address(
   self : CLGeocoder,
   postal_address : @Contacts.CNPostalAddress,
@@ -13672,10 +13662,9 @@ pub fn CLGeocoder::geocode_postal_address_raw(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.
+/// Deprecated in macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKReverseGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/geocodepostaladdress(_:preferredlocale:completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.")
 pub fn CLGeocoder::geocode_postal_address_preferred_locale(
   self : CLGeocoder,
   postal_address : @Contacts.CNPostalAddress,
@@ -13721,10 +13710,9 @@ pub fn CLGeocoder::geocode_postal_address_preferred_locale_raw(
 }
 
 ///|
-/// Deprecated (SDK): visionOS 26.0. Use MKGeocodingRequest.
+/// Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/geocodeaddressstring(_:inregioncenteredat:inregionradius:preferredlocale:completionhandler:)
-#deprecated("Apple SDK: visionOS 26.0. Use MKGeocodingRequest.")
 pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_centered_at(
   self : CLGeocoder,
   address_string : S,
@@ -13794,10 +13782,9 @@ pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CLGeocoder"),
@@ -13806,10 +13793,9 @@ pub fn CLGeocoder::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CLGeocoder"),
@@ -13818,10 +13804,9 @@ pub fn CLGeocoder::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::init(self : CLGeocoder) -> CLGeocoder {
   CLGeocoder::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13836,10 +13821,9 @@ pub fn CLGeocoder::init(self : CLGeocoder) -> CLGeocoder {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::new() -> CLGeocoder {
   CLGeocoder::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13854,10 +13838,9 @@ pub fn CLGeocoder::new() -> CLGeocoder {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::alloc() -> CLGeocoder {
   CLGeocoder::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13872,10 +13855,9 @@ pub fn CLGeocoder::alloc() -> CLGeocoder {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CLGeocoder"),
@@ -13885,10 +13867,9 @@ pub fn CLGeocoder::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -13900,10 +13881,9 @@ pub fn CLGeocoder::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -13920,10 +13900,9 @@ pub fn CLGeocoder::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"CLGeocoder"),
@@ -13933,10 +13912,9 @@ pub fn CLGeocoder::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CLGeocoder"),
@@ -13946,10 +13924,9 @@ pub fn CLGeocoder::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CLGeocoder"),
@@ -13959,10 +13936,9 @@ pub fn CLGeocoder::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CLGeocoder"),
@@ -13971,10 +13947,9 @@ pub fn CLGeocoder::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CLGeocoder"),
@@ -13983,10 +13958,9 @@ pub fn CLGeocoder::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CLGeocoder"),
@@ -13995,10 +13969,9 @@ pub fn CLGeocoder::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -14012,10 +13985,9 @@ pub fn CLGeocoder::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -14029,10 +14001,9 @@ pub fn CLGeocoder::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CLGeocoder"),
@@ -14041,10 +14012,9 @@ pub fn CLGeocoder::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"CLGeocoder"),
@@ -14054,10 +14024,9 @@ pub fn CLGeocoder::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -14081,10 +14050,9 @@ pub fn CLGeocoder::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -14096,10 +14064,9 @@ pub fn CLGeocoder::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CLGeocoder"),
@@ -14108,10 +14075,9 @@ pub fn CLGeocoder::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CLGeocoder"),
@@ -14120,10 +14086,9 @@ pub fn CLGeocoder::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn[S : @Foundation.ToNSString] CLGeocoder::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -14143,10 +14108,9 @@ pub fn[S : @Foundation.ToNSString] CLGeocoder::key_paths_for_values_affecting_va
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn[S : @Foundation.ToNSString] CLGeocoder::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -14159,10 +14123,9 @@ pub fn[S : @Foundation.ToNSString] CLGeocoder::automatically_notifies_observers_
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn[S : @Foundation.ToNSString] CLGeocoder::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -14180,10 +14143,9 @@ pub fn[S : @Foundation.ToNSString] CLGeocoder::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -14201,10 +14163,9 @@ pub fn CLGeocoder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MapKit.")
 pub fn CLGeocoder::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CLGeocoder"),
@@ -14213,10 +14174,9 @@ pub fn CLGeocoder::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKReverseGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/reversegeocodelocation(_:completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.")
 pub async fn CLGeocoder::reverse_geocode_location_async(
   self : CLGeocoder,
   location : @Foundation.NSObject,
@@ -14235,10 +14195,9 @@ pub async fn CLGeocoder::reverse_geocode_location_async(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKReverseGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/reversegeocodelocation(_:preferredlocale:completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.")
 pub async fn CLGeocoder::reverse_geocode_location_preferred_locale_async(
   self : CLGeocoder,
   location : @Foundation.NSObject,
@@ -14281,7 +14240,7 @@ pub async fn CLGeocoder::geocode_address_dictionary_async(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0. Use MapKit.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MapKit.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/geocodeaddressstring(_:in:completionhandler:)
 pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_async(
@@ -14305,7 +14264,7 @@ pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_r
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0. Use MKGeocodingRequest.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/geocodeaddressstring(_:in:preferredlocale:completionhandler:)
 pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_preferred_locale_async(
@@ -14331,7 +14290,7 @@ pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_r
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKGeocodingRequest.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/geocodeaddressstring(_:completionhandler:)
 pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_async(
@@ -14353,10 +14312,9 @@ pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_asyn
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.
+/// Deprecated in macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKReverseGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/geocodepostaladdress(_:completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.")
 pub async fn CLGeocoder::geocode_postal_address_async(
   self : CLGeocoder,
   postal_address : @Contacts.CNPostalAddress,
@@ -14375,10 +14333,9 @@ pub async fn CLGeocoder::geocode_postal_address_async(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.
+/// Deprecated in macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKReverseGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/geocodepostaladdress(_:preferredlocale:completionhandler:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0. Use MKReverseGeocodingRequest.")
 pub async fn CLGeocoder::geocode_postal_address_preferred_locale_async(
   self : CLGeocoder,
   postal_address : @Contacts.CNPostalAddress,
@@ -14399,7 +14356,7 @@ pub async fn CLGeocoder::geocode_postal_address_preferred_locale_async(
 }
 
 ///|
-/// Deprecated (SDK): visionOS 26.0. Use MKGeocodingRequest.
+/// Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKGeocodingRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clgeocoder/geocodeaddressstring(_:inregioncenteredat:inregionradius:preferredlocale:completionhandler:)
 pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_centered_at_async(

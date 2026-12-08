@@ -19319,7 +19319,7 @@ pub impl @Foundation.IsNSObject for AVAssetDownloadContentConfiguration with fn 
 ///
 /// Subclasses of this type that are used from Swift must fulfill the requirements of a Sendable type.
 ///
-/// Deprecated in the SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avaggregateassetdownloadtask
 pub struct AVAggregateAssetDownloadTask(Object)
@@ -43893,10 +43893,9 @@ pub fn AVMetricEventStreamSubscriber::on_publisher(
 /// - Parameter assetDownloadTask: The AVAssetDownloadTask whose downloaded completed.
 /// - Parameter location: The location the asset has been downloaded to.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, watchOS 27.0, visionOS 27.0. Use URLSession:assetDownloadTask:willDownloadToURL: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use URLSession:assetDownloadTask:willDownloadToURL: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloaddelegate/urlsession(_:assetdownloadtask:didfinishdownloadingto:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, watchOS 27.0, visionOS 27.0. Use URLSession:assetDownloadTask:willDownloadToURL: instead.")
 pub fn AVAssetDownloadDelegate::url_session_asset_download_task_did_finish_downloading_to_url(
   self : AVAssetDownloadDelegate,
   session : @Foundation.NSURLSession,
@@ -43948,10 +43947,9 @@ extern "C" fn avassetdownloaddelegate_URLSession_assetDownloadTask_didLoadTimeRa
 /// - Parameter loadedTimeRanges: A NSArray of NSValues of CMTimeRanges indicating all the time ranges loaded by this asset download task.
 /// - Parameter timeRangeExpectedToLoad: A CMTimeRange indicating the single time range that is expected to be loaded when the download is complete.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use NSURLSessionTask.progress instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use NSURLSessionTask.progress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloaddelegate/urlsession(_:assetdownloadtask:didload:totaltimerangesloaded:timerangeexpectedtoload:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use NSURLSessionTask.progress instead.")
 pub fn AVAssetDownloadDelegate::url_session_asset_download_task_did_load_time_range(
   self : AVAssetDownloadDelegate,
   session : @Foundation.NSURLSession,
@@ -44053,10 +44051,9 @@ pub fn AVAssetDownloadDelegate::url_session_asset_download_task_will_download_to
 /// - Parameter aggregateAssetDownloadTask: The AVAggregateAssetDownloadTask.
 /// - Parameter location: The file URL this task will download media data to.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use URLSession:assetDownloadTask:willDownloadToURL: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use URLSession:assetDownloadTask:willDownloadToURL: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloaddelegate/urlsession(_:aggregateassetdownloadtask:willdownloadto:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use URLSession:assetDownloadTask:willDownloadToURL: instead.")
 pub fn AVAssetDownloadDelegate::url_session_aggregate_asset_download_task_will_download_to_url(
   self : AVAssetDownloadDelegate,
   session : @Foundation.NSURLSession,
@@ -44081,10 +44078,9 @@ pub fn AVAssetDownloadDelegate::url_session_aggregate_asset_download_task_will_d
 /// - Parameter aggregateAssetDownloadTask: The AVAggregateAssetDownloadTask.
 /// - Parameter mediaSelection: The AVMediaSelection which is now fully available for offline use.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use the NSURLSessionDownloadDelegate method instead, URLSession:task:didCompleteWithError:.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use the NSURLSessionDownloadDelegate method instead, URLSession:task:didCompleteWithError:.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloaddelegate/urlsession(_:aggregateassetdownloadtask:didcompletefor:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use the NSURLSessionDownloadDelegate method instead, URLSession:task:didCompleteWithError:.")
 pub fn AVAssetDownloadDelegate::url_session_aggregate_asset_download_task_did_complete_for_media_selection(
   self : AVAssetDownloadDelegate,
   session : @Foundation.NSURLSession,
@@ -44138,10 +44134,9 @@ extern "C" fn avassetdownloaddelegate_URLSession_aggregateAssetDownloadTask_didL
 /// - Parameter timeRangeExpectedToLoad: A CMTimeRange indicating the single time range that is expected to be loaded when the download is complete for the media selection being downloaded.
 /// - Parameter mediaSelection: The media selection which has additional media data loaded for offline use.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use NSURLSessionTask.progress: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use NSURLSessionTask.progress: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloaddelegate/urlsession(_:aggregateassetdownloadtask:didload:totaltimerangesloaded:timerangeexpectedtoload:for:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use NSURLSessionTask.progress: instead.")
 pub fn AVAssetDownloadDelegate::url_session_aggregate_asset_download_task_did_load_time_range(
   self : AVAssetDownloadDelegate,
   session : @Foundation.NSURLSession,
@@ -47967,10 +47962,10 @@ extern "C" fn avcapturephotocapturedelegate_captureOutput_didFinishProcessingPho
 ///
 ///    If you've requested a single processed image (uncompressed or compressed) capture, the photo is delivered here. If you've requested a bracketed capture, this callback is fired bracketedSettings.count times (once for each photo in the bracket).
 ///
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0.
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0. Use -captureOutput:didFinishProcessingPhoto:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotocapturedelegate/photooutput(_:didfinishprocessingphoto:previewphoto:resolvedsettings:bracketsettings:error:)
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0.")
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0. Use -captureOutput:didFinishProcessingPhoto:error: instead.")
 pub fn AVCapturePhotoCaptureDelegate::capture_output_did_finish_processing_photo_sample_buffer(
   self : AVCapturePhotoCaptureDelegate,
   output : AVCapturePhotoOutput,
@@ -48041,10 +48036,10 @@ extern "C" fn avcapturephotocapturedelegate_captureOutput_didFinishProcessingRaw
 ///
 ///    Single RAW image and bracketed RAW photos are delivered here. If you've requested a RAW bracketed capture, this callback is fired bracketedSettings.count times (once for each photo in the bracket).
 ///
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0.
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0. Use -captureOutput:didFinishProcessingPhoto:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotocapturedelegate/photooutput(_:didfinishprocessingrawphoto:previewphoto:resolvedsettings:bracketsettings:error:)
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0.")
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0. Use -captureOutput:didFinishProcessingPhoto:error: instead.")
 pub fn AVCapturePhotoCaptureDelegate::capture_output_did_finish_processing_raw_photo_sample_buffer(
   self : AVCapturePhotoCaptureDelegate,
   output : AVCapturePhotoOutput,
@@ -50769,10 +50764,10 @@ pub fn AVContentKeyRequest::make_optional_streaming_content_key_request_data_for
 ///
 /// When you receive an AVContentKeyRequest via -contentKeySession:didProvideContentKeyRequest: and you want the resulting key response to produce a key that can persist across multiple playback sessions, you must invoke -respondByRequestingPersistableContentKeyRequest on that AVContentKeyRequest in order to signal that you want to process an AVPersistableContentKeyRequest instead. If the underlying protocol supports persistable content keys, in response your delegate will receive an AVPersistableContentKeyRequest via -contentKeySession:didProvidePersistableContentKeyRequest:. NSInternalInconsistencyException will be raised, if you are attempting to create and use a persistable key but your AVContentKeySession delegate does not respond to contentKeySession:didProvidePersistableContentKeyRequest:.
 ///
-/// Deprecated (SDK): iOS 11.2.
+/// Deprecated (SDK): iOS 11.2. Use respondByRequestingPersistableContentKeyRequestAndReturnError: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcontentkeyrequest/respondbyrequestingpersistablecontentkeyrequest()
-#deprecated("Apple SDK: iOS 11.2.")
+#deprecated("Apple SDK: iOS 11.2. Use respondByRequestingPersistableContentKeyRequestAndReturnError: instead.")
 pub fn AVContentKeyRequest::respond_by_requesting_persistable_content_key_request(
   self : AVContentKeyRequest,
 ) -> Unit {
@@ -55806,10 +55801,9 @@ pub fn AVAsset::tracks(self : AVAsset) -> @Foundation.NSArrayOf[AVAssetTrack] {
 ///
 /// - Returns: An instance of AVAssetTrack; may be nil if no track of the specified trackID is available.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadTrackWithTrackID:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/track(withtrackid:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.")
 pub fn AVAsset::track_with_track_id(
   self : AVAsset,
   track_id : Int32,
@@ -55875,10 +55869,9 @@ pub fn AVAsset::load_track_with_track_id_raw(
 ///
 /// - Returns: An NSArray of AVAssetTracks; may be empty if no tracks of the specified media type are available.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadTracksWithMediaType:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/tracks(withmediatype:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVAsset::tracks_with_media_type(
   self : AVAsset,
   media_type : S,
@@ -55949,10 +55942,9 @@ pub fn[S : @Foundation.ToNSString] AVAsset::load_tracks_with_media_type_raw(
 ///
 /// - Returns: An NSArray of AVAssetTracks; may be empty if no tracks with the specified characteristic are available.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaCharacteristic:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadTracksWithMediaCharacteristic:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/tracks(withmediacharacteristic:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaCharacteristic:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVAsset::tracks_with_media_characteristic(
   self : AVAsset,
   media_characteristic : S,
@@ -56135,10 +56127,9 @@ pub fn AVAsset::available_metadata_formats(
 ///
 /// - Returns: An NSArray containing AVMetadataItems; may be empty if there is no metadata of the specified format.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadMetadataForFormat:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadMetadataForFormat:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/metadata(forformat:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadMetadataForFormat:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVAsset::metadata_for_format(
   self : AVAsset,
   format : S,
@@ -56234,10 +56225,9 @@ pub fn AVAsset::available_chapter_locales(
 ///
 /// - Returns: An NSArray of AVTimedMetadataGroup.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadChapterMetadataGroupsWithTitleLocale:containingItemsWithCommonKeys:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadChapterMetadataGroupsWithTitleLocale:containingItemsWithCommonKeys:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/chaptermetadatagroups(withtitlelocale:containingitemswithcommonkeys:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadChapterMetadataGroupsWithTitleLocale:containingItemsWithCommonKeys:completionHandler: instead.")
 pub fn AVAsset::chapter_metadata_groups_with_title_locale(
   self : AVAsset,
   locale : @Foundation.NSLocale,
@@ -56348,10 +56338,9 @@ pub fn AVAsset::load_chapter_metadata_groups_with_title_locale_raw(
 ///
 /// - Returns: An NSArray of AVTimedMetadataGroup.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadChapterMetadataGroupsBestMatchingPreferredLanguages:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadChapterMetadataGroupsBestMatchingPreferredLanguages:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/chaptermetadatagroups(bestmatchingpreferredlanguages:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadChapterMetadataGroupsBestMatchingPreferredLanguages:completionHandler: instead.")
 pub fn AVAsset::chapter_metadata_groups_best_matching_preferred_languages(
   self : AVAsset,
   preferred_languages : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -56462,10 +56451,9 @@ pub fn AVAsset::available_media_characteristics_with_media_selection_options(
 ///
 /// - Returns: An instance of AVMediaSelectionGroup. May be nil.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadMediaSelectionGroupForMediaCharacteristic:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadMediaSelectionGroupForMediaCharacteristic:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/mediaselectiongroup(formediacharacteristic:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadMediaSelectionGroupForMediaCharacteristic:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVAsset::media_selection_group_for_media_characteristic(
   self : AVAsset,
   media_characteristic : S,
@@ -56696,10 +56684,9 @@ pub fn AVAsset::is_compatible_with_air_play_video(self : AVAsset) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use findUnusedTrackIDWithCompletionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use findUnusedTrackIDWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/unusedtrackid()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use findUnusedTrackIDWithCompletionHandler: instead.")
 pub fn AVAsset::unused_track_id(self : AVAsset) -> Int32 {
   @Objc2Runtime.msg_send_i32(
     self.as_object(),
@@ -57291,10 +57278,9 @@ pub async fn[S : @Foundation.ToNSString] AVAsset::load_media_selection_group_for
 ///
 /// - Returns: An NSArray of UTIs identifying the file types the AVURLAsset class understands.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use audiovisualContentTypes instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use audiovisualContentTypes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avurlasset/audiovisualtypes()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use audiovisualContentTypes instead.")
 pub fn AVURLAsset::audiovisual_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -57536,10 +57522,9 @@ pub fn AVURLAsset::asset_cache(self : AVURLAsset) -> AVAssetCache? {
 ///
 /// - Returns: an instance of AVAssetTrack
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use findCompatibleTrackForCompositionTrack:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use findCompatibleTrackForCompositionTrack:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avurlasset/compatibletrack(for:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use findCompatibleTrackForCompositionTrack:completionHandler: instead.")
 pub fn AVURLAsset::compatible_track_for_composition_track(
   self : AVURLAsset,
   composition_track : AVCompositionTrack,
@@ -58758,10 +58743,9 @@ pub fn AVFragmentedAsset::tracks(
 ///
 /// - Returns: An instance of AVFragmentedAssetTrack; may be nil if no track of the specified trackID is available.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadTrackWithTrackID:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avfragmentedasset/track(withtrackid:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.")
 pub fn AVFragmentedAsset::track_with_track_id(
   self : AVFragmentedAsset,
   track_id : Int32,
@@ -58827,10 +58811,9 @@ pub fn AVFragmentedAsset::load_track_with_track_id_raw(
 ///
 /// - Returns: An NSArray of AVFragmentedAssetTracks; may be empty if no tracks of the specified media type are available.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadTracksWithMediaType:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avfragmentedasset/tracks(withmediatype:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVFragmentedAsset::tracks_with_media_type(
   self : AVFragmentedAsset,
   media_type : S,
@@ -58901,10 +58884,9 @@ pub fn[S : @Foundation.ToNSString] AVFragmentedAsset::load_tracks_with_media_typ
 ///
 /// - Returns: An NSArray of AVFragmentedAssetTracks; may be empty if no tracks with the specified characteristic are available.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaCharacteristic:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadTracksWithMediaCharacteristic:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avfragmentedasset/tracks(withmediacharacteristic:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaCharacteristic:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVFragmentedAsset::tracks_with_media_characteristic(
   self : AVFragmentedAsset,
   media_characteristic : S,
@@ -61461,10 +61443,10 @@ pub fn AVAssetExportSession::all_export_presets() -> @Foundation.NSArrayOf[
 ///                 The array is a complete list of the valid identifiers that can be used as arguments to
 ///                 initWithAsset:presetName: with the specified asset.
 ///
-/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0.
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0. Use determineCompatibilityOfExportPreset:withAsset:outputFileType:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetexportsession/exportpresets(compatiblewith:)
-#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0.")
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0. Use determineCompatibilityOfExportPreset:withAsset:outputFileType:completionHandler: instead.")
 pub fn AVAssetExportSession::export_presets_compatible_with_asset(
   asset : AVAsset,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] {
@@ -61685,10 +61667,9 @@ extern "C" fn avassetexportsession_maxDuration_pack(obj : Object) -> Int64 = "ob
 ///|
 /// Provides an estimate of the maximum duration of exported media that is possible given the source asset, the export preset, and the current value of fileLengthLimit. The export will not stop when it reaches this maximum duration; set the timeRange property to export only a certain time range.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use estimateMaximumDurationWithCompletionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use estimateMaximumDurationWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetexportsession/maxduration
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use estimateMaximumDurationWithCompletionHandler: instead.")
 pub fn AVAssetExportSession::max_duration(
   self : AVAssetExportSession,
 ) -> @CoreMedia.CMTime {
@@ -61710,10 +61691,9 @@ pub fn AVAssetExportSession::max_duration(
 ///|
 /// Indicates the estimated byte size of exported file. Returns zero when export preset is AVAssetExportPresetPassthrough, AVAssetExportPresetAppleProRes422LPCM or AVAssetExportPresetAppleProRes4444LPCM. This property will also return zero if a numeric value (ie. not invalid, indefinite, or infinite) for the timeRange property has not been set. Note that the returned value does not take into account the source asset information. For a more accurate estimation, use estimateOutputFileLengthWithCompletionHandler.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use estimateOutputFileLengthWithCompletionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use estimateOutputFileLengthWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetexportsession/estimatedoutputfilelength
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use estimateOutputFileLengthWithCompletionHandler: instead.")
 pub fn AVAssetExportSession::estimated_output_file_length(
   self : AVAssetExportSession,
 ) -> Int64 {
@@ -63117,10 +63097,9 @@ extern "C" fn avassetimagegenerator_copyCGImageAtTime_actualTime_error_(
 ///
 ///   On iOS and tvOS, it is particularly important to avoid blocking.  To preserve responsiveness, a synchronous request that blocks for too long (eg, a request to generate an image from an asset on a slow HTTP server) may lead to media services being reset.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use generateCGImageAsynchronouslyForTime:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use generateCGImageAsynchronouslyForTime:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetimagegenerator/copycgimage(at:actualtime:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use generateCGImageAsynchronouslyForTime:completionHandler: instead.")
 pub fn AVAssetImageGenerator::copy_cg_image_at_time_actual_time(
   self : AVAssetImageGenerator,
   requested_time : @CoreMedia.CMTime,
@@ -64346,10 +64325,9 @@ extern "C" fn avassettrack_segmentForTrackTime_(
 ///
 /// - Returns: An AVAssetTrackSegment.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadSegmentForTrackTime:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadSegmentForTrackTime:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassettrack/segment(fortracktime:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadSegmentForTrackTime:completionHandler: instead.")
 pub fn AVAssetTrack::segment_for_track_time(
   self : AVAssetTrack,
   track_time : @CoreMedia.CMTime,
@@ -64437,10 +64415,9 @@ extern "C" fn avassettrack_samplePresentationTimeForTrackTime__pack(
 ///
 /// - Returns: A CMTime; will be invalid if the trackTime is out of range
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadSamplePresentationTimeForTrackTime:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadSamplePresentationTimeForTrackTime:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassettrack/samplepresentationtime(fortracktime:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadSamplePresentationTimeForTrackTime:completionHandler: instead.")
 pub fn AVAssetTrack::sample_presentation_time_for_track_time(
   self : AVAssetTrack,
   track_time : @CoreMedia.CMTime,
@@ -64588,10 +64565,9 @@ pub fn AVAssetTrack::available_metadata_formats(
 ///
 /// - Returns: An NSArray containing AVMetadataItems.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadMetadataForFormat:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadMetadataForFormat:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassettrack/metadata(forformat:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadMetadataForFormat:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVAssetTrack::metadata_for_format(
   self : AVAssetTrack,
   format : S,
@@ -64682,10 +64658,9 @@ pub fn AVAssetTrack::available_track_association_types(
 ///
 /// - Returns: An NSArray containing AVAssetTracks; may be empty if there is no associated tracks of the specified type.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadAssociatedTracksOfType:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadAssociatedTracksOfType:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassettrack/associatedtracks(oftype:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadAssociatedTracksOfType:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVAssetTrack::associated_tracks_of_type(
   self : AVAssetTrack,
   track_association_type : S,
@@ -68435,10 +68410,9 @@ extern "C" fn avmutablecomposition_insertTimeRange_ofAsset_atTime_error_(
 ///   Existing content at the specified startTime will be pushed out by the duration of timeRange.
 ///   Note that this operation only inserts one or more track segments into affected AVMutableCompositionTracks; it does not affect the values of other track properties, either to match the corresponding values of tracks in the source asset or for any other purpose.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use insertTimeRange:ofAsset:atTime:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avmutablecomposition/inserttimerange(_:of:at:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.")
 pub fn AVMutableComposition::insert_time_range(
   self : AVMutableComposition,
   time_range : @CoreMedia.CMTimeRange,
@@ -85002,10 +84976,9 @@ pub fn AVVideoCompositionInstruction::class_for_keyed_unarchiver() -> Class {
 ///
 /// - Returns: An instance of AVVideoComposition.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithPropertiesOfAsset:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use videoCompositionWithPropertiesOfAsset:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideocomposition/init(propertiesof:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithPropertiesOfAsset:completionHandler: instead.")
 pub fn AVVideoComposition::video_composition_with_properties_of_asset(
   asset : AVAsset,
 ) -> AVVideoComposition {
@@ -85367,10 +85340,9 @@ pub fn AVVideoComposition::per_frame_hdr_display_metadata_policy(
 ///
 /// - Returns: An instance of AVVideoComposition.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideocomposition/init(asset:applyingcifilterswithhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler: instead.")
 pub fn AVVideoComposition::video_composition_with_asset(
   asset : AVAsset,
   applying_ci_filters_with_handler~ : (AVAsynchronousCIImageFilteringRequest) -> Unit,
@@ -85518,10 +85490,9 @@ extern "C" fn avvideocomposition_isValidForAsset_timeRange_validationDelegate_(
 /// - Parameter timeRange: A CMTimeRange. Only those instructions with timeRanges that overlap with the specified timeRange will be validated. To validate all instructions that may be used for playback or other processing, regardless of timeRange, pass CMTimeRangeMake(kCMTimeZero, kCMTimePositiveInfinity).
 /// - Parameter validationDelegate: Indicates an object implementing the AVVideoCompositionValidationHandling protocol to receive information about troublesome portions of a video composition during processing of -isValidForAsset:. May be nil.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use isValidForTracks:assetDuration:timeRange:validationDelegate: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use isValidForTracks:assetDuration:timeRange:validationDelegate: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideocomposition/isvalid(for:timerange:validationdelegate:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use isValidForTracks:assetDuration:timeRange:validationDelegate: instead.")
 pub fn AVVideoComposition::is_valid_for_asset(
   self : AVVideoComposition,
   asset : AVAsset?,
@@ -85564,10 +85535,9 @@ pub fn AVVideoComposition::is_valid_for_asset(
 /// - Parameter validationDelegate: Indicates an object implementing the AVVideoCompositionValidationHandling protocol to receive information about troublesome portions of a video composition during processing of -determineValidityForAsset:. May be nil.
 /// - Parameter completionHandler: A block that is invoked when a determination is made about whether the video composition is valid. If the `isValid` parameter is NO, either the video composition is not valid, in which case the `error` parameter will be nil, or the answer could not be determined, in which case the `error` parameter will be non-nil and describe the failure that occurred.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use isValidForTracks:assetDuration:timeRange:validationDelegate: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideocomposition/determinevalidity(for:timerange:validationdelegate:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub fn AVVideoComposition::determine_validity_for_asset(
   self : AVVideoComposition,
   asset : AVAsset?,
@@ -86161,10 +86131,9 @@ pub async fn AVVideoComposition::video_composition_with_asset_applying_ci_filter
 /// - Parameter validationDelegate: Indicates an object implementing the AVVideoCompositionValidationHandling protocol to receive information about troublesome portions of a video composition during processing of -determineValidityForAsset:. May be nil.
 /// - Parameter completionHandler: A block that is invoked when a determination is made about whether the video composition is valid. If the `isValid` parameter is NO, either the video composition is not valid, in which case the `error` parameter will be nil, or the answer could not be determined, in which case the `error` parameter will be non-nil and describe the failure that occurred.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use isValidForTracks:assetDuration:timeRange:validationDelegate: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideocomposition/determinevalidity(for:timerange:validationdelegate:completionhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub async fn AVVideoComposition::determine_validity_for_asset_async(
   self : AVVideoComposition,
   asset : AVAsset?,
@@ -86219,10 +86188,9 @@ pub fn AVMutableVideoComposition::video_composition() -> AVMutableVideoCompositi
 ///
 /// - Returns: An instance of AVMutableVideoComposition.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithPropertiesOfAsset:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use videoCompositionWithPropertiesOfAsset:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avmutablevideocomposition/init(propertiesof:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithPropertiesOfAsset:completionHandler: instead.")
 pub fn AVMutableVideoComposition::video_composition_with_properties_of_asset(
   asset : AVAsset,
 ) -> AVMutableVideoComposition {
@@ -86304,10 +86272,9 @@ pub fn AVMutableVideoComposition::video_composition_with_properties_of_asset_com
 ///
 /// - Returns: An instance of AVMutableVideoComposition.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithPropertiesOfAsset:prototypeInstruction:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use videoCompositionWithPropertiesOfAsset:prototypeInstruction:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avmutablevideocomposition/init(propertiesof:prototypeinstruction:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithPropertiesOfAsset:prototypeInstruction:completionHandler: instead.")
 pub fn AVMutableVideoComposition::video_composition_with_properties_of_asset_prototype_instruction(
   asset : AVAsset,
   prototype_instruction : AVVideoCompositionInstruction,
@@ -86912,10 +86879,9 @@ pub fn[S : @Foundation.ToNSString] AVMutableVideoComposition::set_per_frame_hdr_
 ///
 /// - Returns: An instance of AVMutableVideoComposition.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avmutablevideocomposition/init(asset:applyingcifilterswithhandler:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler: instead.")
 pub fn AVMutableVideoComposition::video_composition_with_asset(
   asset : AVAsset,
   applying_ci_filters_with_handler~ : (AVAsynchronousCIImageFilteringRequest) -> Unit,
@@ -94694,10 +94660,9 @@ pub fn AVAssetResourceLoadingRequest::finish_loading_with_error(
 ///
 /// Returns: The key request data that must be transmitted to the key vendor to obtain the content key.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use -[AVContentKeyRequest makeStreamingContentKeyRequestDataForApp:contentIdentifier:options:completionHandler:] instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use -[AVContentKeyRequest makeStreamingContentKeyRequestDataForApp:contentIdentifier:options:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetresourceloadingrequest/streamingcontentkeyrequestdata(forapp:contentidentifier:options:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use -[AVContentKeyRequest makeStreamingContentKeyRequestDataForApp:contentIdentifier:options:completionHandler:] instead.")
 pub fn AVAssetResourceLoadingRequest::streaming_content_key_request_data_for_app(
   self : AVAssetResourceLoadingRequest,
   app_identifier : @Foundation.NSData,
@@ -94742,10 +94707,9 @@ pub fn AVAssetResourceLoadingRequest::streaming_content_key_request_data_for_app
 ///
 /// The data returned from this method may be used to immediately satisfy an AVAssetResourceLoadingDataRequest, as well as any subsequent requests for the same key url. The value of AVAssetResourceLoadingContentInformationRequest.contentType must be set to AVStreamingKeyDeliveryPersistentContentKeyType when responding with data created with this method.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use -[AVPersistableContentKeyRequest persistableContentKeyFromKeyVendorResponse:options:error:] instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use -[AVPersistableContentKeyRequest persistableContentKeyFromKeyVendorResponse:options:error:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetresourceloadingrequest/persistentcontentkey(fromkeyvendorresponse:options:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use -[AVPersistableContentKeyRequest persistableContentKeyFromKeyVendorResponse:options:error:] instead.")
 pub fn AVAssetResourceLoadingRequest::persistent_content_key_from_key_vendor_response(
   self : AVAssetResourceLoadingRequest,
   key_vendor_response : @Foundation.NSData,
@@ -101539,10 +101503,10 @@ pub fn AVAssetWriter::cancel_writing(self : AVAssetWriter) -> Unit {
 ///
 /// - Returns: A BOOL indicating whether writing successfully finished.
 ///
-/// Deprecated (SDK): macOS 10.9, iOS 6.0, tvOS 9.0.
+/// Deprecated (SDK): macOS 10.9, iOS 6.0, tvOS 9.0. Use finishWritingWithCompletionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetwriter/finishwriting()
-#deprecated("Apple SDK: macOS 10.9, iOS 6.0, tvOS 9.0.")
+#deprecated("Apple SDK: macOS 10.9, iOS 6.0, tvOS 9.0. Use finishWritingWithCompletionHandler: instead.")
 pub fn AVAssetWriter::finish_writing(self : AVAssetWriter) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -117770,10 +117734,9 @@ pub fn AVAssetDownloadTask::url_asset(self : AVAssetDownloadTask) -> AVURLAsset 
 ///|
 /// The options supplied to the download task upon initialization.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use AVAssetDownloadConfiguration instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use AVAssetDownloadConfiguration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloadtask/options
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use AVAssetDownloadConfiguration instead.")
 pub fn AVAssetDownloadTask::options(
   self : AVAssetDownloadTask,
 ) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]? {
@@ -117794,10 +117757,9 @@ pub fn AVAssetDownloadTask::options(
 ///
 /// Returns an NSArray of NSValues containing CMTimeRanges.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use NSURLSessionTask.progress instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use NSURLSessionTask.progress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloadtask/loadedtimeranges
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use NSURLSessionTask.progress instead.")
 pub fn AVAssetDownloadTask::loaded_time_ranges(
   self : AVAssetDownloadTask,
 ) -> @Foundation.NSArrayOf[@Foundation.NSValue] {
@@ -119133,10 +119095,9 @@ pub fn AVAssetDownloadContentConfiguration::class_for_keyed_unarchiver() -> Clas
 ///|
 /// The asset supplied to the download task upon initialization.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avaggregateassetdownloadtask/urlasset
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::url_asset(
   self : AVAggregateAssetDownloadTask,
 ) -> AVURLAsset {
@@ -119153,10 +119114,9 @@ pub fn AVAggregateAssetDownloadTask::url_asset(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119165,10 +119125,9 @@ pub fn AVAggregateAssetDownloadTask::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119177,10 +119136,9 @@ pub fn AVAggregateAssetDownloadTask::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::alloc() -> AVAggregateAssetDownloadTask {
   AVAggregateAssetDownloadTask::from_object(
     @Objc2Runtime.nonnull_result(
@@ -119195,10 +119153,9 @@ pub fn AVAggregateAssetDownloadTask::alloc() -> AVAggregateAssetDownloadTask {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -119210,10 +119167,9 @@ pub fn AVAggregateAssetDownloadTask::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -119225,10 +119181,9 @@ pub fn AVAggregateAssetDownloadTask::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -119245,10 +119200,9 @@ pub fn AVAggregateAssetDownloadTask::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -119260,10 +119214,9 @@ pub fn AVAggregateAssetDownloadTask::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119273,10 +119226,9 @@ pub fn AVAggregateAssetDownloadTask::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119286,10 +119238,9 @@ pub fn AVAggregateAssetDownloadTask::resolve_instance_method(sel : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119298,10 +119249,9 @@ pub fn AVAggregateAssetDownloadTask::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119310,10 +119260,9 @@ pub fn AVAggregateAssetDownloadTask::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119322,10 +119271,9 @@ pub fn AVAggregateAssetDownloadTask::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -119339,10 +119287,9 @@ pub fn AVAggregateAssetDownloadTask::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -119356,10 +119303,9 @@ pub fn AVAggregateAssetDownloadTask::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119368,10 +119314,9 @@ pub fn AVAggregateAssetDownloadTask::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119381,10 +119326,9 @@ pub fn AVAggregateAssetDownloadTask::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -119408,10 +119352,9 @@ pub fn AVAggregateAssetDownloadTask::cancel_previous_perform_requests_with_targe
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -119423,10 +119366,9 @@ pub fn AVAggregateAssetDownloadTask::cancel_previous_perform_requests_with_targe
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119435,10 +119377,9 @@ pub fn AVAggregateAssetDownloadTask::access_instance_variables_directly() -> Boo
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119447,10 +119388,9 @@ pub fn AVAggregateAssetDownloadTask::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -119470,10 +119410,9 @@ pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::key_paths_for_v
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -119486,10 +119425,9 @@ pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::automatically_n
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -119507,10 +119445,9 @@ pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -119528,10 +119465,9 @@ pub fn AVAggregateAssetDownloadTask::class_fallbacks_for_keyed_archiver() -> @Fo
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119590,10 +119526,9 @@ pub fn AVAssetDownloadURLSession::session_with_configuration(
 /// - Parameter artworkData: NSData representing artwork data for this asset. Optional. Will show up in the usage pane of the settings app. Must work with +[UIImage imageWithData:].
 /// - Parameter options: See AVAssetDownloadTask*Key above. Configures non-default behavior for the download task. Using this parameter is required for downloading non-default media selections for HLS assets.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloadurlsession/makeassetdownloadtask(asset:assettitle:assetartworkdata:options:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn[S : @Foundation.ToNSString] AVAssetDownloadURLSession::asset_download_task_with_url_asset_asset_title(
   self : AVAssetDownloadURLSession,
   url_asset : AVURLAsset,
@@ -119641,10 +119576,9 @@ pub fn[S : @Foundation.ToNSString] AVAssetDownloadURLSession::asset_download_tas
 /// - Parameter artworkData: Artwork data for this asset. Optional. Will show up in the usage pane of the settings app.
 /// - Parameter options: See AVAssetDownloadTask*Key above. Configures non-default behavior for the download task.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use assetDownloadTaskWithConfiguration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloadurlsession/aggregateassetdownloadtask(with:mediaselections:assettitle:assetartworkdata:options:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn[S : @Foundation.ToNSString] AVAssetDownloadURLSession::aggregate_asset_download_task_with_url_asset(
   self : AVAssetDownloadURLSession,
   url_asset : AVURLAsset,
@@ -137680,10 +137614,9 @@ pub fn[S : @Foundation.ToNSString] AVMovie::is_compatible_with_file_type(
 ///
 /// - Returns: An instance of AVMovieTrack; may be nil if no track of the specified trackID is available.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadTrackWithTrackID:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avmovie/track(withtrackid:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.")
 pub fn AVMovie::track_with_track_id(
   self : AVMovie,
   track_id : Int32,
@@ -137749,10 +137682,9 @@ pub fn AVMovie::load_track_with_track_id_raw(
 ///
 /// - Returns: An NSArray of AVMovieTracks; may be empty if no tracks of the specified media type are available.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadTracksWithMediaType:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avmovie/tracks(withmediatype:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVMovie::tracks_with_media_type(
   self : AVMovie,
   media_type : S,
@@ -137823,10 +137755,9 @@ pub fn[S : @Foundation.ToNSString] AVMovie::load_tracks_with_media_type_raw(
 ///
 /// - Returns: An NSArray of AVMovieTracks; may be empty if no tracks with the specified characteristic are available.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTracksWithMediaCharacteristic:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadTracksWithMediaCharacteristic:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avmovie/tracks(withmediacharacteristic:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTracksWithMediaCharacteristic:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVMovie::tracks_with_media_characteristic(
   self : AVMovie,
   media_characteristic : S,
@@ -140561,10 +140492,9 @@ pub fn AVFragmentedMovie::tracks(
 ///
 /// - Returns: An instance of AVFragmentedMovieTrack; may be nil if no track of the specified trackID is available.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadTrackWithTrackID:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avfragmentedmovie/track(withtrackid:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.")
 pub fn AVFragmentedMovie::track_with_track_id(
   self : AVFragmentedMovie,
   track_id : Int32,
@@ -140630,10 +140560,9 @@ pub fn AVFragmentedMovie::load_track_with_track_id_raw(
 ///
 /// - Returns: An NSArray of AVFragmentedMovieTracks; may be empty if no tracks of the specified media type are available.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use loadTracksWithMediaType:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avfragmentedmovie/tracks(withmediatype:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVFragmentedMovie::tracks_with_media_type(
   self : AVFragmentedMovie,
   media_type : S,
@@ -140704,10 +140633,9 @@ pub fn[S : @Foundation.ToNSString] AVFragmentedMovie::load_tracks_with_media_typ
 ///
 /// - Returns: An NSArray of AVFragmentedMovieTracks; may be empty if no tracks with the specified characteristic are available.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0. loadTracksWithMediaCharacteristic:completionHandler:.
+/// Deprecated in macOS 15.0, iOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). loadTracksWithMediaCharacteristic:completionHandler:.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avfragmentedmovie/tracks(withmediacharacteristic:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0. loadTracksWithMediaCharacteristic:completionHandler:.")
 pub fn[S : @Foundation.ToNSString] AVFragmentedMovie::tracks_with_media_characteristic(
   self : AVFragmentedMovie,
   media_characteristic : S,
@@ -144316,10 +144244,9 @@ extern "C" fn avplayer_masterClock(obj : Object) -> @CoreMedia.CMClock = "objc2_
 ///|
 /// Use sourceClock instead.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayer/masterclock
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0.")
 pub fn AVPlayer::master_clock(self : AVPlayer) -> @CoreMedia.CMClock {
   avplayer_masterClock(self.as_object())
 }
@@ -144334,10 +144261,9 @@ extern "C" fn avplayer_setMasterClock_(
 ///|
 /// Use sourceClock instead.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayer/masterclock
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0.")
 pub fn AVPlayer::set_master_clock(
   self : AVPlayer,
   value : @CoreMedia.CMClock?,
@@ -144588,10 +144514,9 @@ pub fn AVPlayer::set_uses_air_play_video_while_air_play_screen_is_active(
 ///
 /// This property indicates all of the HDR modes that the device can play. Each value indicates that an appropriate HDR display is available for the specified HDR mode. Additionally, the device must be capable of playing the specified HDR type. This property does not indicate whether video contains HDR content, whether HDR video is currently playing, or whether video is playing on an HDR display.
 ///
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use eligibleForHDRPlayback instead.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use eligibleForHDRPlayback instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayer/availablehdrmodes
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use eligibleForHDRPlayback instead.")
 pub fn AVPlayer::available_hdr_modes() -> @Objc2Runtime.Bitflags[
   AVPlayerHDRMode,
 ] {
@@ -151252,10 +151177,9 @@ extern "C" fn avvideooutputspecification_setOutputPixelBufferAttributes_forTagCo
 ///
 /// Since: macOS 14.2, iOS 17.2, tvOS 17.2, watchOS 10.2, visionOS 1.1 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use setOutputSettings:forTagCollection: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideooutputspecification/setoutputpixelbufferattributes:fortagcollection:
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVVideoOutputSpecification::set_output_pixel_buffer_attributes(
   self : AVVideoOutputSpecification,
   pixel_buffer_attributes : @Foundation.NSDictionary?,
@@ -151364,10 +151288,9 @@ pub fn AVVideoOutputSpecification::preferred_tag_collections(
 ///
 /// Since: macOS 14.2, iOS 17.2, tvOS 17.2, watchOS 10.2, visionOS 1.1 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideooutputspecification/defaultpixelbufferattributes
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVVideoOutputSpecification::default_pixel_buffer_attributes(
   self : AVVideoOutputSpecification,
 ) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]? raise @Objc2Runtime.CocoaError {
@@ -151397,10 +151320,9 @@ pub fn AVVideoOutputSpecification::default_pixel_buffer_attributes(
 ///
 /// Since: macOS 14.2, iOS 17.2, tvOS 17.2, watchOS 10.2, visionOS 1.1 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideooutputspecification/defaultpixelbufferattributes
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVVideoOutputSpecification::set_default_pixel_buffer_attributes(
   self : AVVideoOutputSpecification,
   value : @Foundation.NSDictionary?,
@@ -153883,10 +153805,9 @@ pub fn[S : @Foundation.ToNSString] AVPlayerItem::set_audio_time_pitch_algorithm(
 ///
 /// When audio spatialization is allowed for an AVPlayerItem, the AVPlayer may render multichannel audio if available even if the output device doesn't support multichannel audio on its own, via use of a synthetic channel layout. When audio spatialization is not allowed, the AVPlayer must render audio with a channel layout that best matches the capabilities of the output device. This property is not observable. Defaults to YES.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0. Use allowedAudioSpatializationFormats instead.
+/// Deprecated in macOS 15.0, iOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use allowedAudioSpatializationFormats instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritem/isaudiospatializationallowed
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0. Use allowedAudioSpatializationFormats instead.")
 pub fn AVPlayerItem::is_audio_spatialization_allowed(
   self : AVPlayerItem,
 ) -> Bool {
@@ -153901,10 +153822,9 @@ pub fn AVPlayerItem::is_audio_spatialization_allowed(
 ///
 /// When audio spatialization is allowed for an AVPlayerItem, the AVPlayer may render multichannel audio if available even if the output device doesn't support multichannel audio on its own, via use of a synthetic channel layout. When audio spatialization is not allowed, the AVPlayer must render audio with a channel layout that best matches the capabilities of the output device. This property is not observable. Defaults to YES.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0. Use allowedAudioSpatializationFormats instead.
+/// Deprecated in macOS 15.0, iOS 18.0, newer than the minimum OS (no warning while older systems are supported). Use allowedAudioSpatializationFormats instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritem/isaudiospatializationallowed
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0. Use allowedAudioSpatializationFormats instead.")
 pub fn AVPlayerItem::set_audio_spatialization_allowed(
   self : AVPlayerItem,
   value : Bool,
@@ -154736,10 +154656,9 @@ pub fn AVPlayerItem::effective_media_presentation_settings_for_media_selection_g
 ///
 /// - Returns: An autoreleased AVPlayerItemAccessLog instance.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use fetchAccessLogWithCompletionHandler:.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use fetchAccessLogWithCompletionHandler:.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritem/accesslog()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use fetchAccessLogWithCompletionHandler:.")
 pub fn AVPlayerItem::access_log(self : AVPlayerItem) -> AVPlayerItemAccessLog? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -154763,10 +154682,9 @@ pub fn AVPlayerItem::access_log(self : AVPlayerItem) -> AVPlayerItemAccessLog? {
 ///
 /// - Returns: An autoreleased AVPlayerItemErrorLog instance.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use fetchErrorLogWithCompletionHandler:.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use fetchErrorLogWithCompletionHandler:.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritem/errorlog()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use fetchErrorLogWithCompletionHandler:.")
 pub fn AVPlayerItem::error_log(self : AVPlayerItem) -> AVPlayerItemErrorLog? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -165206,10 +165124,9 @@ extern "C" fn avplayerinterstitialevent_interstitialEventWithPrimaryItem_identif
 ///
 /// - Returns: An instance of AVPlayerInterstitialEvent.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use interstitialEventWithPrimaryItem:time: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use interstitialEventWithPrimaryItem:time: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayerinterstitialevent/interstitialeventwithprimaryitem:identifier:time:templateitems:restrictions:resumptionoffset:playoutlimit:userdefinedattributes:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use interstitialEventWithPrimaryItem:time: instead.")
 pub fn AVPlayerInterstitialEvent::interstitial_event_with_primary_item_identifier_time(
   primary_item : AVPlayerItem,
   identifier : @Foundation.NSString?,
@@ -165290,10 +165207,9 @@ extern "C" fn avplayerinterstitialevent_interstitialEventWithPrimaryItem_identif
 ///
 /// - Returns: An instance of AVPlayerInterstitialEvent.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use interstitialEventWithPrimaryItem:date: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, newer than the minimum OS (no warning while older systems are supported). Use interstitialEventWithPrimaryItem:date: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayerinterstitialevent/interstitialeventwithprimaryitem:identifier:date:templateitems:restrictions:resumptionoffset:playoutlimit:userdefinedattributes:
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use interstitialEventWithPrimaryItem:date: instead.")
 pub fn AVPlayerInterstitialEvent::interstitial_event_with_primary_item_identifier_date(
   primary_item : AVPlayerItem,
   identifier : @Foundation.NSString?,
@@ -170619,10 +170535,9 @@ pub fn AVRouteDetector::multiple_routes_detected(
 ///
 ///  Only set this to YES if also using AVCustomRoutingController.
 ///
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Please use AVSystemRouting.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Please use AVSystemRouting.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avroutedetector/detectscustomroutes
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Please use AVSystemRouting.")
 pub fn AVRouteDetector::detects_custom_routes(self : AVRouteDetector) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -170635,10 +170550,9 @@ pub fn AVRouteDetector::detects_custom_routes(self : AVRouteDetector) -> Bool {
 ///
 ///  Only set this to YES if also using AVCustomRoutingController.
 ///
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Please use AVSystemRouting.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Please use AVSystemRouting.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avroutedetector/detectscustomroutes
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Please use AVSystemRouting.")
 pub fn AVRouteDetector::set_detects_custom_routes(
   self : AVRouteDetector,
   value : Bool,
@@ -171927,10 +171841,9 @@ extern "C" fn avsamplebufferdisplaylayer_timebase(
 ///
 /// The timebase is read-only. Use the AVSampleBufferRenderSynchronizer to set the rate or time.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's timebase instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use sampleBufferRenderer's timebase instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/timebase
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's timebase instead.")
 pub fn AVSampleBufferDisplayLayer::timebase(
   self : AVSampleBufferDisplayLayer,
 ) -> @CoreMedia.CMTimebase {
@@ -171944,10 +171857,9 @@ pub fn AVSampleBufferDisplayLayer::timebase(
 ///
 /// This property is key value observable.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's status instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use sampleBufferRenderer's status instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/status
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's status instead.")
 pub fn AVSampleBufferDisplayLayer::status(
   self : AVSampleBufferDisplayLayer,
 ) -> AVQueuedSampleBufferRenderingStatus {
@@ -171965,10 +171877,9 @@ pub fn AVSampleBufferDisplayLayer::status(
 ///
 /// The value of this property is an NSError that describes what caused the display layer to no longer be able to enqueue sample buffers. If the status is not AVQueuedSampleBufferRenderingStatusFailed, the value of this property is nil.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's error instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use sampleBufferRenderer's error instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/error
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's error instead.")
 pub fn AVSampleBufferDisplayLayer::error(
   self : AVSampleBufferDisplayLayer,
 ) -> @Foundation.NSError? {
@@ -172017,10 +171928,9 @@ extern "C" fn avsamplebufferdisplaylayer_enqueueSampleBuffer_(
 ///
 /// The combination of either a non-NULL controlTimebase or an AVSampleBufferRenderSynchronizer with the use of kCMSampleAttachmentKey_DisplayImmediately as an attachment to the CMSampleBuffers that are enqueued for display is not recommended.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's enqueueSampleBuffer: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use sampleBufferRenderer's enqueueSampleBuffer: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/enqueue(_:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's enqueueSampleBuffer: instead.")
 pub fn AVSampleBufferDisplayLayer::enqueue_sample_buffer(
   self : AVSampleBufferDisplayLayer,
   sample_buffer : @CoreMedia.CMSampleBuffer,
@@ -172038,10 +171948,9 @@ pub fn AVSampleBufferDisplayLayer::enqueue_sample_buffer(
 /// so the next frame passed to enqueueSampleBuffer: should be an IDR frame
 /// (also known as a key frame or sync sample).
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's flush instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use sampleBufferRenderer's flush instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/flush()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's flush instead.")
 pub fn AVSampleBufferDisplayLayer::flush(
   self : AVSampleBufferDisplayLayer,
 ) -> Unit {
@@ -172058,10 +171967,9 @@ pub fn AVSampleBufferDisplayLayer::flush(
 /// so the next frame passed to enqueueSampleBuffer: should be an IDR frame
 /// (also known as a key frame or sync sample).
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's flushWithRemovalOfDisplayedImage:completionHandler: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use sampleBufferRenderer's flushWithRemovalOfDisplayedImage:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/flushandremoveimage()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's flushWithRemovalOfDisplayedImage:completionHandler: instead.")
 pub fn AVSampleBufferDisplayLayer::flush_and_remove_image(
   self : AVSampleBufferDisplayLayer,
 ) -> Unit {
@@ -172079,10 +171987,9 @@ pub fn AVSampleBufferDisplayLayer::flush_and_remove_image(
 /// Clients can track changes to this property via AVSampleBufferDisplayLayerRequiresFlushToResumeDecodingDidChangeNotification.
 /// This property is not key value observable.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's requiresFlushToResumeDecoding instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use sampleBufferRenderer's requiresFlushToResumeDecoding instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/requiresflushtoresumedecoding
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's requiresFlushToResumeDecoding instead.")
 pub fn AVSampleBufferDisplayLayer::requires_flush_to_resume_decoding(
   self : AVSampleBufferDisplayLayer,
 ) -> Bool {
@@ -172117,10 +172024,9 @@ pub fn AVSampleBufferDisplayLayer::requires_flush_to_resume_decoding(
 ///
 /// This property is not key value observable.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's readyForMoreMediaData instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use sampleBufferRenderer's readyForMoreMediaData instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/isreadyformoremediadata
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's readyForMoreMediaData instead.")
 pub fn AVSampleBufferDisplayLayer::is_ready_for_more_media_data(
   self : AVSampleBufferDisplayLayer,
 ) -> Bool {
@@ -172145,10 +172051,9 @@ pub fn AVSampleBufferDisplayLayer::is_ready_for_more_media_data(
 /// AVSampleBufferDisplayLayer without a call to stopRequestingMediaData will result
 /// in undefined behavior.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's requestMediaDataWhenReadyOnQueue:usingBlock: instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use sampleBufferRenderer's requestMediaDataWhenReadyOnQueue:usingBlock: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/requestmediadatawhenready(on:using:)
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's requestMediaDataWhenReadyOnQueue:usingBlock: instead.")
 pub fn AVSampleBufferDisplayLayer::request_media_data_when_ready_on_queue(
   self : AVSampleBufferDisplayLayer,
   queue : @Dispatch.DispatchQueue,
@@ -172184,10 +172089,9 @@ pub fn AVSampleBufferDisplayLayer::request_media_data_when_ready_on_queue_raw(
 ///
 /// This method may be called from outside the block or from within the block.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's stopRequestingMediaData instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use sampleBufferRenderer's stopRequestingMediaData instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/stoprequestingmediadata()
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's stopRequestingMediaData instead.")
 pub fn AVSampleBufferDisplayLayer::stop_requesting_media_data(
   self : AVSampleBufferDisplayLayer,
 ) -> Unit {
@@ -172202,10 +172106,9 @@ pub fn AVSampleBufferDisplayLayer::stop_requesting_media_data(
 ///
 /// Clients should fetch the value of this property to learn if the renderer has had enough media data enqueued to start playback reliably. Starting playback when this property is NO may prevent smooth playback following an immediate start.
 ///
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's hasSufficientMediaDataForReliablePlaybackStart instead.
+/// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use sampleBufferRenderer's hasSufficientMediaDataForReliablePlaybackStart instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/hassufficientmediadataforreliableplaybackstart
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's hasSufficientMediaDataForReliablePlaybackStart instead.")
 pub fn AVSampleBufferDisplayLayer::has_sufficient_media_data_for_reliable_playback_start(
   self : AVSampleBufferDisplayLayer,
 ) -> Bool {
@@ -190228,8 +190131,7 @@ pub fn AVCaptureDeviceFormat::video_max_zoom_factor_for_depth_data_delivery(
 ///|
 ///    A deprecated property. Please use supportedVideoZoomRangesForDepthDataDelivery
 ///
-/// Deprecated (SDK): iOS 17.2, tvOS 17.2.
-#deprecated("Apple SDK: iOS 17.2, tvOS 17.2.")
+/// Deprecated in iOS 17.2, tvOS 17.2, newer than the minimum OS (no warning while older systems are supported).
 pub fn AVCaptureDeviceFormat::supported_video_zoom_factors_for_depth_data_delivery(
   self : AVCaptureDeviceFormat,
 ) -> @Foundation.NSArrayOf[@Foundation.NSNumber] {
@@ -210093,10 +209995,10 @@ extern "C" fn avcapturephotooutput_JPEGPhotoDataRepresentationForJPEGSampleBuffe
 ///
 ///    AVCapturePhotoOutput's depecrated -captureOutput:didFinishProcessingPhotoSampleBuffer:previewPhotoSampleBuffer:resolvedSettings:bracketSettings:error: callback delivers JPEG photos to clients as CMSampleBuffers. To re-package these buffers in a data format suitable for writing to a JPEG file, you may call this class method, optionally inserting your own metadata into the JPEG CMSampleBuffer first, and optionally passing a preview image to be written to the JPEG file format as a thumbnail image.
 ///
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0.
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0. Use -[AVCapturePhoto fileDataRepresentation] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/jpegphotodatarepresentation(forjpegsamplebuffer:previewphotosamplebuffer:)
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0.")
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0. Use -[AVCapturePhoto fileDataRepresentation] instead.")
 pub fn AVCapturePhotoOutput::jpeg_photo_data_representation_for_jpeg_sample_buffer(
   jpeg_sample_buffer : @CoreMedia.CMSampleBuffer,
   preview_photo_sample_buffer? : @CoreMedia.CMSampleBuffer,
@@ -210134,10 +210036,10 @@ extern "C" fn avcapturephotooutput_DNGPhotoDataRepresentationForRawSampleBuffer_
 ///
 ///    AVCapturePhotoOutput's deprecated -captureOutput:didFinishProcessingRawPhotoSampleBuffer:previewPhotoSampleBuffer:resolvedSettings:bracketSettings:error: callback delivers RAW photos to clients as CMSampleBuffers. To re-package these buffers in a data format suitable for writing to a DNG file, you may call this class method, optionally inserting your own metadata into the RAW CMSampleBuffer first, and optionally passing a preview image to be written to the DNG file format as a thumbnail image. Only RAW images from Apple built-in cameras are supported.
 ///
-/// Deprecated (SDK): iOS 11.0, watchOS 4.0.
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0. Use -[AVCapturePhoto fileDataRepresentation] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/dngphotodatarepresentation(forrawsamplebuffer:previewphotosamplebuffer:)
-#deprecated("Apple SDK: iOS 11.0, watchOS 4.0.")
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0. Use -[AVCapturePhoto fileDataRepresentation] instead.")
 pub fn AVCapturePhotoOutput::dng_photo_data_representation_for_raw_sample_buffer(
   raw_sample_buffer : @CoreMedia.CMSampleBuffer,
   preview_photo_sample_buffer? : @CoreMedia.CMSampleBuffer,
@@ -214861,10 +214763,10 @@ extern "C" fn avcapturephoto_fileDataRepresentationWithReplacementMetadata_repla
 /// Returns:
 ///    An NSData containing bits in the file container's format, or nil if the flattening process fails.
 ///
-/// Deprecated (SDK): iOS 12.0.
+/// Deprecated (SDK): iOS 12.0. Use fileDataRepresentationWithCustomizer: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephoto/filedatarepresentation(withreplacementmetadata:replacementembeddedthumbnailphotoformat:replacementembeddedthumbnailpixelbuffer:replacementdepthdata:)
-#deprecated("Apple SDK: iOS 12.0.")
+#deprecated("Apple SDK: iOS 12.0. Use fileDataRepresentationWithCustomizer: instead.")
 pub fn AVCapturePhoto::file_data_representation_with_replacement_metadata(
   self : AVCapturePhoto,
   replacement_metadata? : @Foundation.NSDictionary,
@@ -233475,10 +233377,9 @@ pub fn AVExternalStorageDevice::reasons_not_recommended_for_capture_use(
 ///
 ///    This property is used to let the client know if the external storage device is not suitable for camera capture.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0. Use reasonsNotRecommendedForCaptureUse instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use reasonsNotRecommendedForCaptureUse instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avexternalstoragedevice/isnotrecommendedforcaptureuse
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0. Use reasonsNotRecommendedForCaptureUse instead.")
 pub fn AVExternalStorageDevice::is_not_recommended_for_capture_use(
   self : AVExternalStorageDevice,
 ) -> Bool {

@@ -86214,7 +86214,7 @@ pub impl @Foundation.IsNSObject for UIWindowSceneProminentPlacement with fn as_n
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); absent on older systems (`static_class()` is `None`).
 ///
-/// Deprecated in the SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindowscenereplaceplacement-c.class
 pub struct UIWindowSceneReplacePlacement(Object)
@@ -111992,10 +111992,10 @@ pub fn UIContextMenuInteractionDelegate::context_menu_interaction_will_end_for_c
 /// - `interaction`: The UIContextMenuInteraction requesting a highlighting preview.
 /// - `configuration`: The configuration of the menu about to be displayed by this interaction.
 ///
-/// Deprecated (SDK): iOS 16.0, watchOS 9.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 16.0, watchOS 9.0, visionOS 1.0. Use contextMenuInteraction:configuration:highlightPreviewForItemWithIdentifier: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicontextmenuinteractiondelegate/contextmenuinteraction(_:previewforhighlightingmenuwithconfiguration:)
-#deprecated("Apple SDK: iOS 16.0, watchOS 9.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 16.0, watchOS 9.0, visionOS 1.0. Use contextMenuInteraction:configuration:highlightPreviewForItemWithIdentifier: instead.")
 pub fn UIContextMenuInteractionDelegate::context_menu_interaction_preview_for_highlighting_menu_with_configuration(
   self : UIContextMenuInteractionDelegate,
   interaction : UIContextMenuInteraction,
@@ -112027,10 +112027,10 @@ pub fn UIContextMenuInteractionDelegate::context_menu_interaction_preview_for_hi
 /// Returns: Return a UITargetedPreview describing the desired dismissal target. Return nil to cause the menu to
 ///         animate away without morphing into a specific view.
 ///
-/// Deprecated (SDK): iOS 16.0, watchOS 9.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 16.0, watchOS 9.0, visionOS 1.0. Use contextMenuInteraction:configuration:dismissalPreviewForItemWithIdentifier: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicontextmenuinteractiondelegate/contextmenuinteraction(_:previewfordismissingmenuwithconfiguration:)
-#deprecated("Apple SDK: iOS 16.0, watchOS 9.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 16.0, watchOS 9.0, visionOS 1.0. Use contextMenuInteraction:configuration:dismissalPreviewForItemWithIdentifier: instead.")
 pub fn UIContextMenuInteractionDelegate::context_menu_interaction_preview_for_dismissing_menu_with_configuration(
   self : UIContextMenuInteractionDelegate,
   interaction : UIContextMenuInteraction,
@@ -123904,10 +123904,9 @@ pub fn UIApplicationDelegate::application_did_finish_launching_with_options(
 /// Tells the delegate that the application has become active
 /// - Note: This method is not called if `UIScene` lifecycle has been adopted.
 ///
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and sceneDidBecomeActive(_:) from UISceneDelegate or the UIApplication.didBecomeActiveNotification instead.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use UIScene lifecycle and sceneDidBecomeActive(_:) from UISceneDelegate or the UIApplication.didBecomeActiveNotification instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/applicationdidbecomeactive(_:)
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and sceneDidBecomeActive(_:) from UISceneDelegate or the UIApplication.didBecomeActiveNotification instead.")
 pub fn UIApplicationDelegate::application_did_become_active(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -123923,10 +123922,9 @@ pub fn UIApplicationDelegate::application_did_become_active(
 /// Tells the delegate that the application is about to become inactive
 /// - Note: This method is not called if `UIScene` lifecycle has been adopted.
 ///
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and sceneWillResignActive(_:) from UISceneDelegate or the UIApplication.willResignActiveNotification instead.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use UIScene lifecycle and sceneWillResignActive(_:) from UISceneDelegate or the UIApplication.willResignActiveNotification instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/applicationwillresignactive(_:)
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and sceneWillResignActive(_:) from UISceneDelegate or the UIApplication.willResignActiveNotification instead.")
 pub fn UIApplicationDelegate::application_will_resign_active(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -123942,7 +123940,7 @@ pub fn UIApplicationDelegate::application_will_resign_active(
 /// Tells the delegate that the application is now in the background
 /// - Note: This method is not called if `UIScene` lifecycle has been adopted.
 ///
-/// Deprecated on tvOS 26.0, visionOS 26.0; still current on the other platforms. Use UIScene lifecycle and sceneDidEnterBackground(_:) from UISceneDelegate or the UIApplication.didEnterBackgroundNotification instead.
+/// Deprecated in tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use UIScene lifecycle and sceneDidEnterBackground(_:) from UISceneDelegate or the UIApplication.didEnterBackgroundNotification instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/applicationdidenterbackground(_:)
 pub fn UIApplicationDelegate::application_did_enter_background(
@@ -123960,10 +123958,9 @@ pub fn UIApplicationDelegate::application_did_enter_background(
 /// Tells the delegate that the application is about to enter the foreground
 /// - Note: This method is not called if `UIScene` lifecycle has been adopted.
 ///
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and sceneWillEnterForeground(_:) from UISceneDelegate or the UIApplication.willEnterForegroundNotification instead.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use UIScene lifecycle and sceneWillEnterForeground(_:) from UISceneDelegate or the UIApplication.willEnterForegroundNotification instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/applicationwillenterforeground(_:)
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and sceneWillEnterForeground(_:) from UISceneDelegate or the UIApplication.willEnterForegroundNotification instead.")
 pub fn UIApplicationDelegate::application_will_enter_foreground(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -123976,10 +123973,10 @@ pub fn UIApplicationDelegate::application_will_enter_foreground(
 }
 
 ///|
-/// Deprecated (SDK): iOS 9.0.
+/// Deprecated (SDK): iOS 9.0. Use application:openURL:options: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:handleopen:)
-#deprecated("Apple SDK: iOS 9.0.")
+#deprecated("Apple SDK: iOS 9.0. Use application:openURL:options: instead.")
 pub fn UIApplicationDelegate::application_handle_open_url(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -123994,10 +123991,10 @@ pub fn UIApplicationDelegate::application_handle_open_url(
 }
 
 ///|
-/// Deprecated (SDK): iOS 9.0.
+/// Deprecated (SDK): iOS 9.0. Use application:openURL:options: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:open:sourceapplication:annotation:)
-#deprecated("Apple SDK: iOS 9.0.")
+#deprecated("Apple SDK: iOS 9.0. Use application:openURL:options: instead.")
 pub fn UIApplicationDelegate::application_open_url_source_application(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124025,10 +124022,9 @@ pub fn UIApplicationDelegate::application_open_url_source_application(
 ///|
 /// Return NO if the application can't open the `url` for some reason
 ///
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:openURLContexts:) from UISceneDelegate instead.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use UIScene lifecycle and scene(_:openURLContexts:) from UISceneDelegate instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:open:options:)
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:openURLContexts:) from UISceneDelegate instead.")
 pub fn UIApplicationDelegate::application_open_url(
   self : UIApplicationDelegate,
   app : UIApplication,
@@ -124550,10 +124546,9 @@ pub fn UIApplicationDelegate::application_perform_fetch_raw(
 /// Called when the user activates your application by selecting a shortcut on the home screen, except when `application(_:willFinishLaunchingWithOptions:)`
 /// or `application(_:didFinishLaunchingWithOptions:)` returns `false`.
 ///
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use UIScene lifecycle and windowScene(_:performActionFor:completionHandler:) from UIWindowSceneDelegate instead.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use UIScene lifecycle and windowScene(_:performActionFor:completionHandler:) from UIWindowSceneDelegate instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:performactionfor:completionhandler:)
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use UIScene lifecycle and windowScene(_:performActionFor:completionHandler:) from UIWindowSceneDelegate instead.")
 pub fn UIApplicationDelegate::application_perform_action_for_shortcut_item(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124743,10 +124738,9 @@ pub fn UIApplicationDelegate::set_window(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use UIWindowSceneDelegate.supportedInterfaceOrientations(for:) instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use UIWindowSceneDelegate.supportedInterfaceOrientations(for:) instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:supportedinterfaceorientationsfor:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use UIWindowSceneDelegate.supportedInterfaceOrientations(for:) instead.")
 pub fn UIApplicationDelegate::application_supported_interface_orientations_for_window(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124921,10 +124915,9 @@ pub fn UIApplicationDelegate::application_should_restore_application_state(
 /// For each `application(_:willContinueUserActivityWithType:)` invocation, you are guaranteed to get exactly one invocation of `application(_:continue:restorationHandler:)`
 /// on success, or `application(_:didFailToContinueUserActivityWithType:error:)` if an error was encountered.
 ///
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:willContinueUserActivityWithType:) from UISceneDelegate instead.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use UIScene lifecycle and scene(_:willContinueUserActivityWithType:) from UISceneDelegate instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:willcontinueuseractivitywithtype:)
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:willContinueUserActivityWithType:) from UISceneDelegate instead.")
 pub fn[S : @Foundation.ToNSString] UIApplicationDelegate::application_will_continue_user_activity_with_type(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124945,10 +124938,9 @@ pub fn[S : @Foundation.ToNSString] UIApplicationDelegate::application_will_conti
 /// `UIResponder` `restoreUserActivityState:` method invoked with the user activity. Invoking the `restorationHandler` is optional. It may be copied and
 /// invoked later, and it will bounce to the main thread to complete its work and call `restoreUserActivityState` on all objects.
 ///
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:continue:) from UISceneDelegate instead.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use UIScene lifecycle and scene(_:continue:) from UISceneDelegate instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:continue:restorationhandler:)
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:continue:) from UISceneDelegate instead.")
 pub fn UIApplicationDelegate::application_continue_user_activity(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124990,10 +124982,9 @@ pub fn UIApplicationDelegate::application_continue_user_activity_raw(
 ///|
 /// If the user activity cannot be fetched after `application(_:willContinueUserActivityWithType:)` is called, this will be called on the main thread when implemented.
 ///
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:didFailToContinueUserActivityWithType:error:) from UISceneDelegate instead.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use UIScene lifecycle and scene(_:didFailToContinueUserActivityWithType:error:) from UISceneDelegate instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didfailtocontinueuseractivitywithtype:error:)
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:didFailToContinueUserActivityWithType:error:) from UISceneDelegate instead.")
 pub fn[S : @Foundation.ToNSString] UIApplicationDelegate::application_did_fail_to_continue_user_activity_with_type(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -125015,10 +125006,9 @@ pub fn[S : @Foundation.ToNSString] UIApplicationDelegate::application_did_fail_t
 ///|
 /// This is called on the main thread when a user activity managed by UIKit has been updated. You can use this as a last chance to add additional data to the userActivity.
 ///
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:didUpdate) from UISceneDelegate instead.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use UIScene lifecycle and scene(_:didUpdate) from UISceneDelegate instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didupdate:)
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:didUpdate) from UISceneDelegate instead.")
 pub fn UIApplicationDelegate::application_did_update_user_activity(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -125037,10 +125027,9 @@ pub fn UIApplicationDelegate::application_did_update_user_activity(
 /// You should use the `CKShareMetadata` object's `shareURL` and `containerIdentifier` to schedule a `CKAcceptSharesOperation`, then start using
 /// the resulting `CKShare` and its associated record(s), which will appear in the `CKContainer`'s shared database in a zone matching that of the record's owner.
 ///
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and windowScene(_:userDidAcceptCloudKitShareWith:) from UIWindowSceneDelegate instead.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use UIScene lifecycle and windowScene(_:userDidAcceptCloudKitShareWith:) from UIWindowSceneDelegate instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:userdidacceptcloudkitsharewith:)
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and windowScene(_:userDidAcceptCloudKitShareWith:) from UIWindowSceneDelegate instead.")
 pub fn UIApplicationDelegate::application_user_did_accept_cloud_kit_share_with_metadata(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -125255,10 +125244,9 @@ pub async fn UIApplicationDelegate::application_perform_fetch_async(
 /// Called when the user activates your application by selecting a shortcut on the home screen, except when `application(_:willFinishLaunchingWithOptions:)`
 /// or `application(_:didFinishLaunchingWithOptions:)` returns `false`.
 ///
-/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use UIScene lifecycle and windowScene(_:performActionFor:completionHandler:) from UIWindowSceneDelegate instead.
+/// Deprecated in iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use UIScene lifecycle and windowScene(_:performActionFor:completionHandler:) from UIWindowSceneDelegate instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:performactionfor:completionhandler:)
-#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use UIScene lifecycle and windowScene(_:performActionFor:completionHandler:) from UIWindowSceneDelegate instead.")
 pub async fn UIApplicationDelegate::application_perform_action_for_shortcut_item_async(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -130356,10 +130344,10 @@ pub fn[S : @Foundation.ToNSString] UICollectionViewDelegate::collection_view_did
 }
 
 ///|
-/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use collectionView:contextMenuConfigurationForItemsAtIndexPaths:point: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:shouldshowmenuforitemat:)
-#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use collectionView:contextMenuConfigurationForItemsAtIndexPaths:point: instead.")
 pub fn UICollectionViewDelegate::collection_view_should_show_menu_for_item_at_index_path(
   self : UICollectionViewDelegate,
   collection_view : UICollectionView,
@@ -130386,10 +130374,10 @@ extern "C" fn uicollectionviewdelegate_collectionView_canPerformAction_forItemAt
 ) -> Bool = "objc2_UICollectionViewDelegate_collectionView_canPerformAction_forItemAtIndexPath_withSender_"
 
 ///|
-/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use collectionView:contextMenuConfigurationForItemsAtIndexPaths:point: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:canperformaction:foritemat:withsender:)
-#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use collectionView:contextMenuConfigurationForItemsAtIndexPaths:point: instead.")
 pub fn UICollectionViewDelegate::collection_view_can_perform_action(
   self : UICollectionViewDelegate,
   collection_view : UICollectionView,
@@ -130424,10 +130412,10 @@ extern "C" fn uicollectionviewdelegate_collectionView_performAction_forItemAtInd
 ) -> Unit = "objc2_UICollectionViewDelegate_collectionView_performAction_forItemAtIndexPath_withSender_"
 
 ///|
-/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use collectionView:contextMenuConfigurationForItemsAtIndexPaths:point: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:performaction:foritemat:withsender:)
-#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use collectionView:contextMenuConfigurationForItemsAtIndexPaths:point: instead.")
 pub fn UICollectionViewDelegate::collection_view_perform_action(
   self : UICollectionViewDelegate,
   collection_view : UICollectionView,
@@ -130597,10 +130585,10 @@ pub fn UICollectionViewDelegate::collection_view_target_index_path_for_move_of_i
 }
 
 ///|
-/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. Use collectionView:targetIndexPathForMoveOfItemFromOriginalIndexPath:atCurrentIndexPath:toProposedIndexPath: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:targetindexpathformovefromitemat:toproposedindexpath:)
-#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. Use collectionView:targetIndexPathForMoveOfItemFromOriginalIndexPath:atCurrentIndexPath:toProposedIndexPath: instead.")
 pub fn UICollectionViewDelegate::collection_view_target_index_path_for_move_from_item_at_index_path(
   self : UICollectionViewDelegate,
   collection_view : UICollectionView,
@@ -130990,10 +130978,10 @@ extern "C" fn uicollectionviewdelegate_collectionView_contextMenuConfigurationFo
 ///         to indicate to users that it's possible for a menu to be presented from this element, but that there are no actions to
 ///         present at this particular time. If the non-deprecated replacement for the configuration, highlight preview, or dismissal preview methods is implemented this method is not called.
 ///
-/// Deprecated (SDK): iOS 16.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. Use collectionView:contextMenuConfigurationForItemsAtIndexPaths:point: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:contextmenuconfigurationforitemat:point:)
-#deprecated("Apple SDK: iOS 16.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. Use collectionView:contextMenuConfigurationForItemsAtIndexPaths:point: instead.")
 pub fn UICollectionViewDelegate::collection_view_context_menu_configuration_for_item_at_index_path(
   self : UICollectionViewDelegate,
   collection_view : UICollectionView,
@@ -131019,10 +131007,10 @@ pub fn UICollectionViewDelegate::collection_view_context_menu_configuration_for_
 /// - `collectionView`: The @c UICollectionView.
 /// - `configuration`: The configuration of the menu about to be displayed by this interaction.
 ///
-/// Deprecated (SDK): iOS 16.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. Use collectionView:contextMenuConfiguration:highlightPreviewForItemAtIndexPath: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:previewforhighlightingcontextmenuwithconfiguration:)
-#deprecated("Apple SDK: iOS 16.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. Use collectionView:contextMenuConfiguration:highlightPreviewForItemAtIndexPath: instead.")
 pub fn UICollectionViewDelegate::collection_view_preview_for_highlighting_context_menu_with_configuration(
   self : UICollectionViewDelegate,
   collection_view : UICollectionView,
@@ -131052,10 +131040,10 @@ pub fn UICollectionViewDelegate::collection_view_preview_for_highlighting_contex
 /// - `collectionView`: The @c UICollectionView.
 /// - `configuration`: The configuration of the menu displayed by this interaction.
 ///
-/// Deprecated (SDK): iOS 16.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. Use collectionView:contextMenuConfiguration:dismissalPreviewForItemAtIndexPath: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:previewfordismissingcontextmenuwithconfiguration:)
-#deprecated("Apple SDK: iOS 16.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. Use collectionView:contextMenuConfiguration:dismissalPreviewForItemAtIndexPath: instead.")
 pub fn UICollectionViewDelegate::collection_view_preview_for_dismissing_context_menu_with_configuration(
   self : UICollectionViewDelegate,
   collection_view : UICollectionView,
@@ -135911,10 +135899,10 @@ pub fn UITableViewDelegate::table_view_title_for_delete_confirmation_button_for_
 }
 
 ///|
-/// Deprecated (SDK): iOS 13.0.
+/// Deprecated (SDK): iOS 13.0. Use tableView:trailingSwipeActionsConfigurationForRowAtIndexPath: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:editactionsforrowat:)
-#deprecated("Apple SDK: iOS 13.0.")
+#deprecated("Apple SDK: iOS 13.0. Use tableView:trailingSwipeActionsConfigurationForRowAtIndexPath: instead.")
 pub fn UITableViewDelegate::table_view_edit_actions_for_row_at_index_path(
   self : UITableViewDelegate,
   table_view : UITableView,
@@ -136072,10 +136060,10 @@ pub fn UITableViewDelegate::table_view_indentation_level_for_row_at_index_path(
 }
 
 ///|
-/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use tableView:contextMenuConfigurationForRowAtIndexPath:point: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:shouldshowmenuforrowat:)
-#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use tableView:contextMenuConfigurationForRowAtIndexPath:point: instead.")
 pub fn UITableViewDelegate::table_view_should_show_menu_for_row_at_index_path(
   self : UITableViewDelegate,
   table_view : UITableView,
@@ -136100,10 +136088,10 @@ extern "C" fn uitableviewdelegate_tableView_canPerformAction_forRowAtIndexPath_w
 ) -> Bool = "objc2_UITableViewDelegate_tableView_canPerformAction_forRowAtIndexPath_withSender_"
 
 ///|
-/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use tableView:contextMenuConfigurationForRowAtIndexPath:point: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:canperformaction:forrowat:withsender:)
-#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use tableView:contextMenuConfigurationForRowAtIndexPath:point: instead.")
 pub fn UITableViewDelegate::table_view_can_perform_action(
   self : UITableViewDelegate,
   table_view : UITableView,
@@ -136138,10 +136126,10 @@ extern "C" fn uitableviewdelegate_tableView_performAction_forRowAtIndexPath_with
 ) -> Unit = "objc2_UITableViewDelegate_tableView_performAction_forRowAtIndexPath_withSender_"
 
 ///|
-/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use tableView:contextMenuConfigurationForRowAtIndexPath: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:performaction:forrowat:withsender:)
-#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use tableView:contextMenuConfigurationForRowAtIndexPath: instead.")
 pub fn UITableViewDelegate::table_view_perform_action(
   self : UITableViewDelegate,
   table_view : UITableView,
@@ -140853,10 +140841,10 @@ pub fn UIDocumentPickerDelegate::document_picker_was_cancelled(
 }
 
 ///|
-/// Deprecated (SDK): iOS 11.0, tvOS 11.0.
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0. Use documentPicker:didPickDocumentsAtURLs: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerdelegate/documentpicker(_:didpickdocumentat:)
-#deprecated("Apple SDK: iOS 11.0, tvOS 11.0.")
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0. Use documentPicker:didPickDocumentsAtURLs: instead.")
 pub fn UIDocumentPickerDelegate::document_picker_did_pick_document_at_url(
   self : UIDocumentPickerDelegate,
   controller : UIDocumentPickerViewController,
@@ -142694,10 +142682,9 @@ extern "C" fn uiwindowscenedelegate_windowScene_didUpdateCoordinateSpace_interfa
 ///
 /// Always called when a UIWindowScene moves between screens.
 ///
-/// Deprecated (SDK): iOS 26.0, watchOS 26.0, visionOS 26.0. Use windowScene(_: didUpdateEffectiveGeometry:) to be notified of the scene's geometry changes, or use traits whose values are inherited from the scene via the traitCollection of views and view controllers instead.
+/// Deprecated in iOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use windowScene(_: didUpdateEffectiveGeometry:) to be notified of the scene's geometry changes, or use traits whose values are inherited from the scene via the traitCollection of views and view controllers instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindowscenedelegate/windowscene(_:didupdate:interfaceorientation:traitcollection:)
-#deprecated("Apple SDK: iOS 26.0, watchOS 26.0, visionOS 26.0. Use windowScene(_: didUpdateEffectiveGeometry:) to be notified of the scene's geometry changes, or use traits whose values are inherited from the scene via the traitCollection of views and view controllers instead.")
 pub fn UIWindowSceneDelegate::window_scene_did_update_coordinate_space(
   self : UIWindowSceneDelegate,
   window_scene : UIWindowScene,
@@ -145510,10 +145497,10 @@ pub fn UIViewControllerTransitionCoordinator::animate_alongside_transition_in_vi
 }
 
 ///|
-/// Deprecated (SDK): iOS 10.0, tvOS 10.0.
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0. Use notifyWhenInteractionChangesUsingBlock instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioncoordinator/notifywheninteractionends(_:)
-#deprecated("Apple SDK: iOS 10.0, tvOS 10.0.")
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0. Use notifyWhenInteractionChangesUsingBlock instead.")
 pub fn UIViewControllerTransitionCoordinator::notify_when_interaction_ends_using_block(
   self : UIViewControllerTransitionCoordinator,
   handler : (UIViewControllerTransitionCoordinatorContext) -> Unit,
@@ -148876,10 +148863,10 @@ pub fn UISplitViewControllerDelegate::split_view_controller_will_show_view_contr
 }
 
 ///|
-/// Deprecated (SDK): iOS 8.0.
+/// Deprecated (SDK): iOS 8.0. Use splitViewController:willChangeToDisplayMode: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisplitviewcontrollerdelegate/splitviewcontroller(_:popovercontroller:willpresent:)
-#deprecated("Apple SDK: iOS 8.0.")
+#deprecated("Apple SDK: iOS 8.0. Use splitViewController:willChangeToDisplayMode: instead.")
 pub fn UISplitViewControllerDelegate::split_view_controller_popover_controller(
   self : UISplitViewControllerDelegate,
   svc : UISplitViewController,
@@ -148899,10 +148886,10 @@ pub fn UISplitViewControllerDelegate::split_view_controller_popover_controller(
 }
 
 ///|
-/// Deprecated (SDK): iOS 8.0.
+/// Deprecated (SDK): iOS 8.0. Use preferredDisplayMode instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisplitviewcontrollerdelegate/splitviewcontroller(_:shouldhide:in:)
-#deprecated("Apple SDK: iOS 8.0.")
+#deprecated("Apple SDK: iOS 8.0. Use preferredDisplayMode instead.")
 pub fn UISplitViewControllerDelegate::split_view_controller_should_hide_view_controller(
   self : UISplitViewControllerDelegate,
   svc : UISplitViewController,
@@ -153300,10 +153287,10 @@ extern "C" fn uitextviewdelegate_textView_shouldInteractWithURL_inRange_(
 ) -> Bool = "objc2_UITextViewDelegate_textView_shouldInteractWithURL_inRange_"
 
 ///|
-/// Deprecated (SDK): iOS 10.0, tvOS 10.0.
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0. Use textView:shouldInteractWithURL:inRange:interaction: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitextviewdelegate/textview(_:shouldinteractwith:in:)-98tho
-#deprecated("Apple SDK: iOS 10.0, tvOS 10.0.")
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0. Use textView:shouldInteractWithURL:inRange:interaction: instead.")
 pub fn UITextViewDelegate::text_view_should_interact_with_url(
   self : UITextViewDelegate,
   text_view : UITextView,
@@ -153331,10 +153318,10 @@ extern "C" fn uitextviewdelegate_textView_shouldInteractWithTextAttachment_inRan
 ) -> Bool = "objc2_UITextViewDelegate_textView_shouldInteractWithTextAttachment_inRange_"
 
 ///|
-/// Deprecated (SDK): iOS 10.0, tvOS 10.0.
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0. Use textView:shouldInteractWithTextAttachment:inRange:interaction: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitextviewdelegate/textview(_:shouldinteractwith:in:)-97zx6
-#deprecated("Apple SDK: iOS 10.0, tvOS 10.0.")
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0. Use textView:shouldInteractWithTextAttachment:inRange:interaction: instead.")
 pub fn UITextViewDelegate::text_view_should_interact_with_text_attachment(
   self : UITextViewDelegate,
   text_view : UITextView,
@@ -157600,10 +157587,10 @@ pub fn UIPopoverPresentationControllerDelegate::prepare_for_popover_presentation
 }
 
 ///|
-/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use presentationControllerShouldDismiss: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopoverpresentationcontrollerdelegate/popoverpresentationcontrollershoulddismisspopover(_:)
-#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use presentationControllerShouldDismiss: instead.")
 pub fn UIPopoverPresentationControllerDelegate::popover_presentation_controller_should_dismiss_popover(
   self : UIPopoverPresentationControllerDelegate,
   popover_presentation_controller : UIPopoverPresentationController,
@@ -157618,10 +157605,10 @@ pub fn UIPopoverPresentationControllerDelegate::popover_presentation_controller_
 }
 
 ///|
-/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use presentationControllerDidDismiss: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopoverpresentationcontrollerdelegate/popoverpresentationcontrollerdiddismisspopover(_:)
-#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use presentationControllerDidDismiss: instead.")
 pub fn UIPopoverPresentationControllerDelegate::popover_presentation_controller_did_dismiss_popover(
   self : UIPopoverPresentationControllerDelegate,
   popover_presentation_controller : UIPopoverPresentationController,
@@ -158340,10 +158327,9 @@ pub fn UITextInteractionDelegate::on_interaction_did_end(
 ///
 /// Since: visionOS 26.2 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 17.5, tvOS 17.5, watchOS 10.5, visionOS 1.2. Use pencilInteraction(_:didReceiveTap:) instead.
+/// Deprecated in iOS 17.5, tvOS 17.5, watchOS 10.5, visionOS 1.2, newer than the minimum OS (no warning while older systems are supported). Use pencilInteraction(_:didReceiveTap:) instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipencilinteractiondelegate/pencilinteractiondidtap(_:)
-#deprecated("Apple SDK: iOS 17.5, tvOS 17.5, watchOS 10.5, visionOS 1.2. Use pencilInteraction(_:didReceiveTap:) instead.")
 pub fn UIPencilInteractionDelegate::pencil_interaction_did_tap(
   self : UIPencilInteractionDelegate,
   interaction : UIPencilInteraction,
@@ -160466,10 +160452,10 @@ pub fn UIPointerInteractionAnimating::on_add(
 ///|
 /// Called when the `selectedColor` changes.
 ///
-/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use colorPickerViewController:didSelectColor:continuously: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicolorpickerviewcontrollerdelegate/colorpickerviewcontrollerdidselectcolor(_:)
-#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use colorPickerViewController:didSelectColor:continuously: instead.")
 pub fn UIColorPickerViewControllerDelegate::color_picker_view_controller_did_select_color(
   self : UIColorPickerViewControllerDelegate,
   view_controller : UIColorPickerViewController,
@@ -164386,10 +164372,9 @@ pub fn UIWritingToolsCoordinatorDelegate::writing_tools_coordinator(
 ///
 /// Since: iOS 18.2, tvOS 18.2, watchOS 11.2 (floor iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): iOS 18.4, tvOS 18.4, watchOS 11.4. In iOS 18.4 and later and visionOS 2.4 and later, UIWritingToolsCoordinator automatically determines the location of the character at the specified point in your view's coordinate system and no longer calls this method.
+/// Deprecated in iOS 18.4, tvOS 18.4, watchOS 11.4, newer than the minimum OS (no warning while older systems are supported). In iOS 18.4 and later and visionOS 2.4 and later, UIWritingToolsCoordinator automatically determines the location of the character at the specified point in your view's coordinate system and no longer calls this method.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwritingtoolscoordinator/delegate-swift.protocol/writingtoolscoordinator(_:requestsrangeincontextwithidentifierfor:completion:)
-#deprecated("Apple SDK: iOS 18.4, tvOS 18.4, watchOS 11.4. In iOS 18.4 and later and visionOS 2.4 and later, UIWritingToolsCoordinator automatically determines the location of the character at the specified point in your view's coordinate system and no longer calls this method.")
 pub fn UIWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_range_in_context_with_identifier_for_point(
   self : UIWritingToolsCoordinatorDelegate,
   writing_tools_coordinator : UIWritingToolsCoordinator,
@@ -165915,10 +165900,10 @@ pub fn UIWritingToolsCoordinatorDelegate::on_requests_range_in_context_with_iden
 /// Called when the user validates a selection of items to open or pick.
 /// If you have created this document manager to open files, you should then open the document, potentially using a @c UIDocumentBrowserTransitionController for the transition.
 ///
-/// Deprecated (SDK): iOS 12.0.
+/// Deprecated (SDK): iOS 12.0. Use documentBrowser:didPickDocumentsAtURLs: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentbrowserviewcontrollerdelegate/documentbrowser(_:didpickdocumenturls:)
-#deprecated("Apple SDK: iOS 12.0.")
+#deprecated("Apple SDK: iOS 12.0. Use documentBrowser:didPickDocumentsAtURLs: instead.")
 pub fn UIDocumentBrowserViewControllerDelegate::document_browser_did_pick_document_urls(
   self : UIDocumentBrowserViewControllerDelegate,
   controller : UIDocumentBrowserViewController,
@@ -186571,10 +186556,10 @@ extern "C" fn nslayoutmanager_showCGGlyphs_positions_count_font_matrix_attribute
 ) -> Unit = "objc2_NSLayoutManager_showCGGlyphs_positions_count_font_matrix_attributes_inContext_"
 
 ///|
-/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use showCGGlyphs:positions:count:font:textMatrix:attributes:inContext: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/showcgglyphs(_:positions:count:font:matrix:attributes:in:)
-#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use showCGGlyphs:positions:count:font:textMatrix:attributes:inContext: instead.")
 pub fn NSLayoutManager::show_cg_glyphs_positions_count_font_matrix_attributes_in_context(
   self : NSLayoutManager,
   glyphs : ArrayView[Int32],
@@ -203877,10 +203862,10 @@ extern "C" fn uikeycommand_keyCommandWithInput_modifierFlags_action_discoverabil
 ) -> NullableObject = "objc2_UIKeyCommand_keyCommandWithInput_modifierFlags_action_discoverabilityTitle_"
 
 ///|
-/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use keyCommandWithInput:modifierFlags:action: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uikeycommand/init(input:modifierflags:action:discoverabilitytitle:)
-#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use keyCommandWithInput:modifierFlags:action: instead.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] UIKeyCommand::key_command_with_input_modifier_flags(
   input : S,
   modifier_flags : @Objc2Runtime.Bitflags[UIKeyModifierFlags],
@@ -267259,10 +267244,10 @@ pub fn UIApplication::set_idle_timer_disabled(
 }
 
 ///|
-/// Deprecated (SDK): iOS 10.0, tvOS 10.0.
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0. Use openURL:options:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/openurl(_:)
-#deprecated("Apple SDK: iOS 10.0, tvOS 10.0.")
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0. Use openURL:options:completionHandler: instead.")
 pub fn UIApplication::open_url(
   self : UIApplication,
   url : @Foundation.NSURL,
@@ -267275,10 +267260,9 @@ pub fn UIApplication::open_url(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. Prefer attempting to open URLs and handling any failures.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Prefer attempting to open URLs and handling any failures.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/canopenurl(_:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. Prefer attempting to open URLs and handling any failures.")
 pub fn UIApplication::can_open_url(
   self : UIApplication,
   url : @Foundation.NSURL,
@@ -267449,10 +267433,9 @@ pub fn UIApplication::set_network_activity_indicator_visible(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use UIWindowSceneDelegate.supportedInterfaceOrientations(for:) instead.
+/// Deprecated in iOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use UIWindowSceneDelegate.supportedInterfaceOrientations(for:) instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/supportedinterfaceorientations(for:)
-#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use UIWindowSceneDelegate.supportedInterfaceOrientations(for:) instead.")
 pub fn UIApplication::supported_interface_orientations_for_window(
   self : UIApplication,
   window : UIWindow?,
@@ -270168,10 +270151,10 @@ extern "C" fn uiviewcontroller_canPerformUnwindSegueAction_fromViewController_wi
 ) -> Bool = "objc2_UIViewController_canPerformUnwindSegueAction_fromViewController_withSender_"
 
 ///|
-/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use canPerformUnwindSegueAction:fromViewController:sender: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/canperformunwindsegueaction(_:from:withsender:)
-#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use canPerformUnwindSegueAction:fromViewController:sender: instead.")
 pub fn UIViewController::can_perform_unwind_segue_action_from_view_controller_with_sender(
   self : UIViewController,
   action : Sel,
@@ -284009,10 +283992,9 @@ pub fn UIBackgroundConfiguration::shadow_properties(
 ///|
 /// Returns the default configuration for a plain list cell.
 ///
-/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use listCellConfiguration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibackgroundconfiguration-c.class/listplaincellconfiguration
-#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub fn UIBackgroundConfiguration::list_plain_cell_configuration() -> UIBackgroundConfiguration {
   UIBackgroundConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -284029,10 +284011,9 @@ pub fn UIBackgroundConfiguration::list_plain_cell_configuration() -> UIBackgroun
 ///|
 /// Returns the default configuration for a grouped list cell.
 ///
-/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use listCellConfiguration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibackgroundconfiguration-c.class/listgroupedcellconfiguration
-#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub fn UIBackgroundConfiguration::list_grouped_cell_configuration() -> UIBackgroundConfiguration {
   UIBackgroundConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -284049,10 +284030,9 @@ pub fn UIBackgroundConfiguration::list_grouped_cell_configuration() -> UIBackgro
 ///|
 /// Returns the default configuration for a sidebar list cell.
 ///
-/// Deprecated (SDK): iOS 18.0, visionOS 2.0.
+/// Deprecated in iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use listCellConfiguration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibackgroundconfiguration-c.class/listsidebarcellconfiguration
-#deprecated("Apple SDK: iOS 18.0, visionOS 2.0.")
 pub fn UIBackgroundConfiguration::list_sidebar_cell_configuration() -> UIBackgroundConfiguration {
   UIBackgroundConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -284069,10 +284049,9 @@ pub fn UIBackgroundConfiguration::list_sidebar_cell_configuration() -> UIBackgro
 ///|
 /// Returns the default configuration for a plain list header or footer.
 ///
-/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0. Use +listHeaderConfiguration or +listFooterConfiguration.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use +listHeaderConfiguration or +listFooterConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibackgroundconfiguration-c.class/listplainheaderfooterconfiguration
-#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0. Use +listHeaderConfiguration or +listFooterConfiguration.")
 pub fn UIBackgroundConfiguration::list_plain_header_footer_configuration() -> UIBackgroundConfiguration {
   UIBackgroundConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -284089,10 +284068,9 @@ pub fn UIBackgroundConfiguration::list_plain_header_footer_configuration() -> UI
 ///|
 /// Returns the default configuration for a grouped list header or footer.
 ///
-/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0. Use +listHeaderConfiguration or +listFooterConfiguration.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use +listHeaderConfiguration or +listFooterConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibackgroundconfiguration-c.class/listgroupedheaderfooterconfiguration
-#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0. Use +listHeaderConfiguration or +listFooterConfiguration.")
 pub fn UIBackgroundConfiguration::list_grouped_header_footer_configuration() -> UIBackgroundConfiguration {
   UIBackgroundConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -284109,10 +284087,9 @@ pub fn UIBackgroundConfiguration::list_grouped_header_footer_configuration() -> 
 ///|
 /// Returns the default configuration for a sidebar list header.
 ///
-/// Deprecated (SDK): iOS 18.0, visionOS 2.0. Use +listHeaderConfiguration or +listFooterConfiguration.
+/// Deprecated in iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use +listHeaderConfiguration or +listFooterConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibackgroundconfiguration-c.class/listsidebarheaderconfiguration
-#deprecated("Apple SDK: iOS 18.0, visionOS 2.0. Use +listHeaderConfiguration or +listFooterConfiguration.")
 pub fn UIBackgroundConfiguration::list_sidebar_header_configuration() -> UIBackgroundConfiguration {
   UIBackgroundConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -316255,10 +316232,10 @@ pub fn NSCollectionLayoutGroup::visual_description(
 }
 
 ///|
-/// Deprecated (SDK): iOS 16.0, tvOS 16.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 16.0, tvOS 16.0, visionOS 1.0. Use +horizontalGroupWithLayoutSize:repeatingSubitem:count: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionlayoutgroup/horizontal(layoutsize:subitem:count:)
-#deprecated("Apple SDK: iOS 16.0, tvOS 16.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 16.0, tvOS 16.0, visionOS 1.0. Use +horizontalGroupWithLayoutSize:repeatingSubitem:count: instead.")
 pub fn NSCollectionLayoutGroup::horizontal_group_with_layout_size_subitem(
   layout_size : NSCollectionLayoutSize,
   subitem : NSCollectionLayoutItem,
@@ -316282,10 +316259,10 @@ pub fn NSCollectionLayoutGroup::horizontal_group_with_layout_size_subitem(
 }
 
 ///|
-/// Deprecated (SDK): iOS 16.0, tvOS 16.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 16.0, tvOS 16.0, visionOS 1.0. Use +verticalGroupWithLayoutSize:repeatingSubitem:count: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionlayoutgroup/vertical(layoutsize:subitem:count:)
-#deprecated("Apple SDK: iOS 16.0, tvOS 16.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 16.0, tvOS 16.0, visionOS 1.0. Use +verticalGroupWithLayoutSize:repeatingSubitem:count: instead.")
 pub fn NSCollectionLayoutGroup::vertical_group_with_layout_size_subitem(
   layout_size : NSCollectionLayoutSize,
   subitem : NSCollectionLayoutItem,
@@ -348612,10 +348589,9 @@ pub fn UIListContentConfiguration::set_alpha(
 ///|
 /// Returns the default configuration for a sidebar list cell.
 ///
-/// Deprecated (SDK): iOS 18.0, visionOS 2.0.
+/// Deprecated in iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use cellConfiguration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-c.class/sidebarcellconfiguration
-#deprecated("Apple SDK: iOS 18.0, visionOS 2.0.")
 pub fn UIListContentConfiguration::sidebar_cell_configuration() -> UIListContentConfiguration {
   UIListContentConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -348632,10 +348608,9 @@ pub fn UIListContentConfiguration::sidebar_cell_configuration() -> UIListContent
 ///|
 /// Returns the default configuration for a sidebar list cell with subtitle text.
 ///
-/// Deprecated (SDK): iOS 18.0, visionOS 2.0.
+/// Deprecated in iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use subtitleCellConfiguration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-c.class/sidebarsubtitlecellconfiguration
-#deprecated("Apple SDK: iOS 18.0, visionOS 2.0.")
 pub fn UIListContentConfiguration::sidebar_subtitle_cell_configuration() -> UIListContentConfiguration {
   UIListContentConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -348652,10 +348627,9 @@ pub fn UIListContentConfiguration::sidebar_subtitle_cell_configuration() -> UILi
 ///|
 /// Returns the default configuration for a plain list header.
 ///
-/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use headerConfiguration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-c.class/plainheaderconfiguration
-#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub fn UIListContentConfiguration::plain_header_configuration() -> UIListContentConfiguration {
   UIListContentConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -348672,10 +348646,9 @@ pub fn UIListContentConfiguration::plain_header_configuration() -> UIListContent
 ///|
 /// Returns the default configuration for a plain list footer.
 ///
-/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use footerConfiguration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-c.class/plainfooterconfiguration
-#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub fn UIListContentConfiguration::plain_footer_configuration() -> UIListContentConfiguration {
   UIListContentConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -348692,10 +348665,9 @@ pub fn UIListContentConfiguration::plain_footer_configuration() -> UIListContent
 ///|
 /// Returns the default configuration for a grouped list header.
 ///
-/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use headerConfiguration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-c.class/groupedheaderconfiguration
-#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub fn UIListContentConfiguration::grouped_header_configuration() -> UIListContentConfiguration {
   UIListContentConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -348712,10 +348684,9 @@ pub fn UIListContentConfiguration::grouped_header_configuration() -> UIListConte
 ///|
 /// Returns the default configuration for a grouped list footer.
 ///
-/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0.
+/// Deprecated in iOS 18.0, tvOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use footerConfiguration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-c.class/groupedfooterconfiguration
-#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub fn UIListContentConfiguration::grouped_footer_configuration() -> UIListContentConfiguration {
   UIListContentConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -348732,10 +348703,9 @@ pub fn UIListContentConfiguration::grouped_footer_configuration() -> UIListConte
 ///|
 /// Returns the default configuration for a sidebar list header.
 ///
-/// Deprecated (SDK): iOS 18.0, visionOS 2.0.
+/// Deprecated in iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use headerConfiguration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-c.class/sidebarheaderconfiguration
-#deprecated("Apple SDK: iOS 18.0, visionOS 2.0.")
 pub fn UIListContentConfiguration::sidebar_header_configuration() -> UIListContentConfiguration {
   UIListContentConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -357683,10 +357653,10 @@ pub fn UIDocumentViewControllerLaunchOptions::class_for_keyed_unarchiver() -> Cl
 }
 
 ///|
-/// Deprecated (SDK): iOS 14.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use use initForOpeningContentTypes:asCopy: or initForOpeningContentTypes: instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerviewcontroller/init(documenttypes:in:)
-#deprecated("Apple SDK: iOS 14.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use use initForOpeningContentTypes:asCopy: or initForOpeningContentTypes: instead instead.")
 pub fn UIDocumentPickerViewController::init_with_document_types(
   self : UIDocumentPickerViewController,
   allowed_ut_is : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -357776,10 +357746,10 @@ pub fn UIDocumentPickerViewController::init_with_coder(
 }
 
 ///|
-/// Deprecated (SDK): iOS 14.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use use initForExportingURLs:asCopy: or initForExportingURLs: instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerviewcontroller/init(url:in:)
-#deprecated("Apple SDK: iOS 14.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use use initForExportingURLs:asCopy: or initForExportingURLs: instead instead.")
 pub fn UIDocumentPickerViewController::init_with_url(
   self : UIDocumentPickerViewController,
   url : @Foundation.NSURL,
@@ -357801,10 +357771,10 @@ pub fn UIDocumentPickerViewController::init_with_url(
 }
 
 ///|
-/// Deprecated (SDK): iOS 14.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use use initForExportingURLs:asCopy: or initForExportingURLs: instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerviewcontroller/init(urls:in:)
-#deprecated("Apple SDK: iOS 14.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use use initForExportingURLs:asCopy: or initForExportingURLs: instead instead.")
 pub fn UIDocumentPickerViewController::init_with_urls(
   self : UIDocumentPickerViewController,
   urls : @Foundation.NSArrayOf[@Foundation.NSURL],
@@ -366470,10 +366440,9 @@ pub fn UIFontPickerViewControllerConfiguration::set_filtered_traits(
 }
 
 ///|
-/// Deprecated (SDK): iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use languageFilter.
+/// Deprecated in iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use languageFilter.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uifontpickerviewcontroller/configuration-swift.class/filteredlanguagespredicate
-#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use languageFilter.")
 pub fn UIFontPickerViewControllerConfiguration::filtered_languages_predicate(
   self : UIFontPickerViewControllerConfiguration,
 ) -> @Foundation.NSPredicate? {
@@ -366489,10 +366458,9 @@ pub fn UIFontPickerViewControllerConfiguration::filtered_languages_predicate(
 }
 
 ///|
-/// Deprecated (SDK): iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use languageFilter.
+/// Deprecated in iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use languageFilter.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uifontpickerviewcontroller/configuration-swift.class/filteredlanguagespredicate
-#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use languageFilter.")
 pub fn UIFontPickerViewControllerConfiguration::set_filtered_languages_predicate(
   self : UIFontPickerViewControllerConfiguration,
   value : @Foundation.NSPredicate?,
@@ -366510,10 +366478,9 @@ pub fn UIFontPickerViewControllerConfiguration::set_filtered_languages_predicate
 }
 
 ///|
-/// Deprecated (SDK): iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use languageFilter.
+/// Deprecated in iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use languageFilter.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uifontpickerviewcontroller/configuration-swift.class/filterpredicate(forfilteredlanguages:)
-#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use languageFilter.")
 pub fn UIFontPickerViewControllerConfiguration::filter_predicate_for_filtered_languages(
   filtered_languages : @Foundation.NSArrayOf[@Foundation.NSString],
 ) -> @Foundation.NSPredicate? {
@@ -367359,7 +367326,7 @@ pub fn UIFontPickerViewController::new_with_coder(
 }
 
 ///|
-/// Deprecated on tvOS 11.0; still current on the other platforms.
+/// Deprecated on tvOS 11.0; still current on the other platforms. Use preferredFormat instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uigraphicsrendererformat/default()
 pub fn UIGraphicsRendererFormat::default_format() -> UIGraphicsRendererFormat {
@@ -388800,10 +388767,9 @@ pub fn UIWindowScene::screen(self : UIWindowScene) -> UIScreen {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, watchOS 26.0, visionOS 26.0. Use effectiveGeometry.interfaceOrientation instead.
+/// Deprecated in iOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use effectiveGeometry.interfaceOrientation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindowscene/interfaceorientation
-#deprecated("Apple SDK: iOS 26.0, watchOS 26.0, visionOS 26.0. Use effectiveGeometry.interfaceOrientation instead.")
 pub fn UIWindowScene::interface_orientation(
   self : UIWindowScene,
 ) -> UIInterfaceOrientation {
@@ -388817,10 +388783,9 @@ pub fn UIWindowScene::interface_orientation(
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use effectiveGeometry.coordinateSpace instead.
+/// Deprecated in iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use effectiveGeometry.coordinateSpace instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindowscene/coordinatespace
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use effectiveGeometry.coordinateSpace instead.")
 pub fn UIWindowScene::coordinate_space(
   self : UIWindowScene,
 ) -> @Foundation.NSObject {
@@ -417768,10 +417733,9 @@ pub fn UIScreen::screens() -> @Foundation.NSArrayOf[UIScreen] {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiscreen/main
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context.")
 pub fn UIScreen::main_screen() -> UIScreen {
   UIScreen::from_object(
     @Objc2Runtime.nonnull_result(
@@ -418039,10 +418003,9 @@ extern "C" fn uiscreen_displayLinkWithTarget_selector_(
 ) -> NullableObject = "objc2_UIScreen_displayLinkWithTarget_selector_"
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. Use the equivalent display link API on UIWindowScene.
+/// Deprecated in iOS 27.0, tvOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use the equivalent display link API on UIWindowScene.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiscreen/displaylink(withtarget:selector:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. Use the equivalent display link API on UIWindowScene.")
 pub fn UIScreen::display_link_with_target(
   self : UIScreen,
   target : @Foundation.NSObject,
@@ -459994,10 +459957,9 @@ pub fn UIWindow::init_with_window_scene(
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use init(windowScene:) instead.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use init(windowScene:) instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindow/init(frame:)
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use init(windowScene:) instead.")
 pub fn UIWindow::init_with_frame(
   self : UIWindow,
   frame : @CoreFoundation.CGRect,
@@ -460019,10 +459981,9 @@ pub fn UIWindow::init_with_frame(
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use init(windowScene:) instead.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use init(windowScene:) instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindow/init()
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use init(windowScene:) instead.")
 pub fn UIWindow::init(self : UIWindow) -> UIWindow {
   UIWindow::from_object(
     @Objc2Runtime.nonnull_result(
@@ -461760,7 +461721,6 @@ pub fn UIWindow::new_with_window_scene(
 
 ///|
 /// `UIWindow::alloc()` then `UIWindow::init_with_frame`.
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use init(windowScene:) instead.")
 pub fn UIWindow::new_with_frame(frame : @CoreFoundation.CGRect) -> UIWindow {
   UIWindow::init_with_frame(UIWindow::alloc(), frame)
 }
@@ -468303,10 +468263,9 @@ pub fn UINavigationBarAppearance::set_back_indicator_image(
 ///|
 /// The appearance for done-style bar button items
 ///
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uinavigationbarappearance/donebuttonappearance
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn UINavigationBarAppearance::done_button_appearance(
   self : UINavigationBarAppearance,
 ) -> UIBarButtonItemAppearance {
@@ -468325,10 +468284,9 @@ pub fn UINavigationBarAppearance::done_button_appearance(
 ///|
 /// The appearance for done-style bar button items
 ///
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uinavigationbarappearance/donebuttonappearance
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn UINavigationBarAppearance::set_done_button_appearance(
   self : UINavigationBarAppearance,
   value : UIBarButtonItemAppearance,
@@ -468857,10 +468815,9 @@ pub fn UIToolbarAppearance::set_prominent_button_appearance(
 ///|
 /// The appearance for done-style bar button items
 ///
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitoolbarappearance/donebuttonappearance
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn UIToolbarAppearance::done_button_appearance(
   self : UIToolbarAppearance,
 ) -> UIBarButtonItemAppearance {
@@ -468879,10 +468836,9 @@ pub fn UIToolbarAppearance::done_button_appearance(
 ///|
 /// The appearance for done-style bar button items
 ///
-/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0.
+/// Deprecated in iOS 26.0, tvOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitoolbarappearance/donebuttonappearance
-#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn UIToolbarAppearance::set_done_button_appearance(
   self : UIToolbarAppearance,
   value : UIBarButtonItemAppearance,
@@ -503553,10 +503509,9 @@ pub fn UIWindowSceneProminentPlacement::class_for_keyed_unarchiver() -> Class {
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindowscenereplaceplacement-c.class/placementtoreplacescenesession:
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::placement_to_replace_scene_session(
   scene_session : UISceneSession,
 ) -> UIWindowSceneReplacePlacement raise @Objc2Runtime.CocoaError {
@@ -503580,10 +503535,9 @@ pub fn UIWindowSceneReplacePlacement::placement_to_replace_scene_session(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::load() -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::load", 0, 0, 0, 0, 20000, 0,
@@ -503597,10 +503551,9 @@ pub fn UIWindowSceneReplacePlacement::load() -> Unit raise @Objc2Runtime.CocoaEr
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::initialize() -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::initialize", 0, 0, 0, 0, 20000, 0,
@@ -503614,10 +503567,9 @@ pub fn UIWindowSceneReplacePlacement::initialize() -> Unit raise @Objc2Runtime.C
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::init(
   self : UIWindowSceneReplacePlacement,
 ) -> UIWindowSceneReplacePlacement raise @Objc2Runtime.CocoaError {
@@ -503639,10 +503591,9 @@ pub fn UIWindowSceneReplacePlacement::init(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::new() -> UIWindowSceneReplacePlacement raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::new", 0, 0, 0, 0, 20000, 0,
@@ -503662,10 +503613,9 @@ pub fn UIWindowSceneReplacePlacement::new() -> UIWindowSceneReplacePlacement rai
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::alloc() -> UIWindowSceneReplacePlacement raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::alloc", 0, 0, 0, 0, 20000, 0,
@@ -503685,10 +503635,9 @@ pub fn UIWindowSceneReplacePlacement::alloc() -> UIWindowSceneReplacePlacement r
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -503706,10 +503655,9 @@ pub fn UIWindowSceneReplacePlacement::instances_respond_to_selector(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -503726,10 +503674,9 @@ pub fn UIWindowSceneReplacePlacement::conforms_to_protocol(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
@@ -503752,10 +503699,9 @@ pub fn UIWindowSceneReplacePlacement::instance_method_signature_for_selector(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::is_subclass_of_class(
   a_class : Class,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -503772,10 +503718,9 @@ pub fn UIWindowSceneReplacePlacement::is_subclass_of_class(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::resolve_class_method(
   sel : Sel,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -503792,10 +503737,9 @@ pub fn UIWindowSceneReplacePlacement::resolve_class_method(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::resolve_instance_method(
   sel : Sel,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -503813,10 +503757,9 @@ pub fn UIWindowSceneReplacePlacement::resolve_instance_method(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::hash", 0, 0, 0, 0, 20000, 0,
@@ -503830,10 +503773,9 @@ pub fn UIWindowSceneReplacePlacement::hash() -> UInt64 raise @Objc2Runtime.Cocoa
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::superclass() -> Class raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::superclass", 0, 0, 0, 0, 20000, 0,
@@ -503847,10 +503789,9 @@ pub fn UIWindowSceneReplacePlacement::superclass() -> Class raise @Objc2Runtime.
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::class() -> Class raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::class", 0, 0, 0, 0, 20000, 0,
@@ -503864,10 +503805,9 @@ pub fn UIWindowSceneReplacePlacement::class() -> Class raise @Objc2Runtime.Cocoa
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::description() -> String? raise @Objc2Runtime.CocoaError {
   ({
     @Objc2Runtime.require_os(
@@ -503888,10 +503828,9 @@ pub fn UIWindowSceneReplacePlacement::description() -> String? raise @Objc2Runti
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::debug_description() -> String? raise @Objc2Runtime.CocoaError {
   ({
     @Objc2Runtime.require_os(
@@ -503912,10 +503851,9 @@ pub fn UIWindowSceneReplacePlacement::debug_description() -> String? raise @Objc
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::version() -> Int64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::version", 0, 0, 0, 0, 20000, 0,
@@ -503929,10 +503867,9 @@ pub fn UIWindowSceneReplacePlacement::version() -> Int64 raise @Objc2Runtime.Coc
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::set_version(
   a_version : Int64,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -503949,10 +503886,9 @@ pub fn UIWindowSceneReplacePlacement::set_version(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -503982,10 +503918,9 @@ pub fn UIWindowSceneReplacePlacement::cancel_previous_perform_requests_with_targ
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -504003,10 +503938,9 @@ pub fn UIWindowSceneReplacePlacement::cancel_previous_perform_requests_with_targ
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::access_instance_variables_directly", 0, 0, 0,
@@ -504021,10 +503955,9 @@ pub fn UIWindowSceneReplacePlacement::access_instance_variables_directly() -> Bo
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::use_stored_accessor", 0, 0, 0, 0, 20000, 0,
@@ -504038,10 +503971,9 @@ pub fn UIWindowSceneReplacePlacement::use_stored_accessor() -> Bool raise @Objc2
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn[S : @Foundation.ToNSString] UIWindowSceneReplacePlacement::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
@@ -504069,10 +504001,9 @@ pub fn[S : @Foundation.ToNSString] UIWindowSceneReplacePlacement::key_paths_for_
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn[S : @Foundation.ToNSString] UIWindowSceneReplacePlacement::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -504091,10 +504022,9 @@ pub fn[S : @Foundation.ToNSString] UIWindowSceneReplacePlacement::automatically_
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] raise @Objc2Runtime.CocoaError {
@@ -504120,10 +504050,9 @@ pub fn UIWindowSceneReplacePlacement::class_fallbacks_for_keyed_archiver() -> @F
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+/// Deprecated in visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::class_for_keyed_unarchiver() -> Class raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::class_for_keyed_unarchiver", 0, 0, 0, 0, 20000,
@@ -552492,10 +552421,10 @@ pub fn UIMessageConversationContext::class_for_keyed_unarchiver() -> Class raise
 /// Parameters:
 /// - `allowedContentTypes`: The document types that the user should be able to open. If nil, the types specified via the CFBundleDocumentTypes key in the application plist will be used instead.
 ///
-/// Deprecated (SDK): iOS 14.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use use initForOpeningContentTypes: instead instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentbrowserviewcontroller/init(foropeningfileswithcontenttypes:)
-#deprecated("Apple SDK: iOS 14.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use use initForOpeningContentTypes: instead instead.")
 pub fn UIDocumentBrowserViewController::init_for_opening_files_with_content_types(
   self : UIDocumentBrowserViewController,
   allowed_content_types? : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -553016,10 +552945,10 @@ pub fn UIDocumentBrowserViewController::transition_controller_for_document_at_ur
 }
 
 ///|
-/// Deprecated (SDK): iOS 12.0.
+/// Deprecated (SDK): iOS 12.0. Use transitionControllerForDocumentAtURL: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentbrowserviewcontroller/transitioncontroller(fordocumenturl:)
-#deprecated("Apple SDK: iOS 12.0.")
+#deprecated("Apple SDK: iOS 12.0. Use transitionControllerForDocumentAtURL: instead.")
 pub fn UIDocumentBrowserViewController::transition_controller_for_document_url(
   self : UIDocumentBrowserViewController,
   document_url : @Foundation.NSURL,
@@ -553612,7 +553541,7 @@ pub async fn[S : @Foundation.ToNSString] UIDocumentBrowserViewController::rename
 
 ///|
 /// `UIDocumentBrowserViewController::alloc()` then `UIDocumentBrowserViewController::init_for_opening_files_with_content_types`.
-#deprecated("Apple SDK: iOS 14.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use use initForOpeningContentTypes: instead instead.")
 pub fn UIDocumentBrowserViewController::new_for_opening_files_with_content_types(
   allowed_content_types? : @Foundation.NSArrayOf[@Foundation.NSString],
 ) -> UIDocumentBrowserViewController {
@@ -563932,8 +563861,8 @@ extern "C" fn nsattributedstring_initWithFileURL_options_documentAttributes_erro
 ) -> NullableObject = "objc2_NSAttributedString_UIKit_initWithFileURL_options_documentAttributes_error_"
 
 ///|
-/// Deprecated (SDK): iOS 9.0, watchOS 2.0.
-#deprecated("Apple SDK: iOS 9.0, watchOS 2.0.")
+/// Deprecated (SDK): iOS 9.0, watchOS 2.0. Use initWithURL:options:documentAttributes:error: instead.
+#deprecated("Apple SDK: iOS 9.0, watchOS 2.0. Use initWithURL:options:documentAttributes:error: instead.")
 pub fn ns_attributed_string_init_with_file_url_options_document_attributes_error(
   objc2_self : @Foundation.NSAttributedString,
   url : @Foundation.NSURL,
@@ -564157,8 +564086,8 @@ extern "C" fn nsmutableattributedstring_readFromFileURL_options_documentAttribut
 ) -> Bool = "objc2_NSMutableAttributedString_UIKit_readFromFileURL_options_documentAttributes_error_"
 
 ///|
-/// Deprecated (SDK): iOS 9.0, watchOS 2.0.
-#deprecated("Apple SDK: iOS 9.0, watchOS 2.0.")
+/// Deprecated (SDK): iOS 9.0, watchOS 2.0. Use readFromURL:options:documentAttributes:error: instead.
+#deprecated("Apple SDK: iOS 9.0, watchOS 2.0. Use readFromURL:options:documentAttributes:error: instead.")
 pub fn ns_mutable_attributed_string_read_from_file_url_options_document_attributes_error(
   objc2_self : @Foundation.NSMutableAttributedString,
   url : @Foundation.NSURL,
@@ -564362,8 +564291,8 @@ extern "C" fn nsstring_sizeWithFont__pack(
 ) -> Double = "objc2_NSString_UIKit_sizeWithFont__pack"
 
 ///|
-/// Deprecated (SDK): iOS 7.0.
-#deprecated("Apple SDK: iOS 7.0.")
+/// Deprecated (SDK): iOS 7.0. Use sizeWithAttributes: instead.
+#deprecated("Apple SDK: iOS 7.0. Use sizeWithAttributes: instead.")
 pub fn[S : @Foundation.ToNSString] ns_string_size_with_font(
   objc2_self : S,
   font : UIFont,
@@ -564388,8 +564317,8 @@ extern "C" fn nsstring_sizeWithFont_forWidth_lineBreakMode__pack(
 ) -> Double = "objc2_NSString_UIKit_sizeWithFont_forWidth_lineBreakMode__pack"
 
 ///|
-/// Deprecated (SDK): iOS 7.0.
-#deprecated("Apple SDK: iOS 7.0.")
+/// Deprecated (SDK): iOS 7.0. Use boundingRectWithSize:options:attributes:context: instead.
+#deprecated("Apple SDK: iOS 7.0. Use boundingRectWithSize:options:attributes:context: instead.")
 pub fn[S : @Foundation.ToNSString] ns_string_size_with_font_for_width_line_break_mode(
   objc2_self : S,
   font : UIFont,
@@ -564418,8 +564347,8 @@ extern "C" fn nsstring_drawAtPoint_withFont__pack(
 ) -> Double = "objc2_NSString_UIKit_drawAtPoint_withFont__pack"
 
 ///|
-/// Deprecated (SDK): iOS 7.0.
-#deprecated("Apple SDK: iOS 7.0.")
+/// Deprecated (SDK): iOS 7.0. Use drawAtPoint:withAttributes: instead.
+#deprecated("Apple SDK: iOS 7.0. Use drawAtPoint:withAttributes: instead.")
 pub fn[S : @Foundation.ToNSString] ns_string_draw_at_point_with_font(
   objc2_self : S,
   point : @CoreFoundation.CGPoint,
@@ -564449,8 +564378,8 @@ extern "C" fn nsstring_drawAtPoint_forWidth_withFont_lineBreakMode__pack(
 ) -> Double = "objc2_NSString_UIKit_drawAtPoint_forWidth_withFont_lineBreakMode__pack"
 
 ///|
-/// Deprecated (SDK): iOS 7.0.
-#deprecated("Apple SDK: iOS 7.0.")
+/// Deprecated (SDK): iOS 7.0. Use drawInRect:withAttributes: instead.
+#deprecated("Apple SDK: iOS 7.0. Use drawInRect:withAttributes: instead.")
 pub fn[S : @Foundation.ToNSString] ns_string_draw_at_point_for_width_with_font_line_break_mode(
   objc2_self : S,
   point : @CoreFoundation.CGPoint,
@@ -564482,8 +564411,8 @@ extern "C" fn nsstring_sizeWithFont_constrainedToSize__pack(
 ) -> Double = "objc2_NSString_UIKit_sizeWithFont_constrainedToSize__pack"
 
 ///|
-/// Deprecated (SDK): iOS 7.0.
-#deprecated("Apple SDK: iOS 7.0.")
+/// Deprecated (SDK): iOS 7.0. Use boundingRectWithSize:options:attributes:context: instead.
+#deprecated("Apple SDK: iOS 7.0. Use boundingRectWithSize:options:attributes:context: instead.")
 pub fn[S : @Foundation.ToNSString] ns_string_size_with_font_constrained_to_size(
   objc2_self : S,
   font : UIFont,
@@ -564512,8 +564441,8 @@ extern "C" fn nsstring_sizeWithFont_constrainedToSize_lineBreakMode__pack(
 ) -> Double = "objc2_NSString_UIKit_sizeWithFont_constrainedToSize_lineBreakMode__pack"
 
 ///|
-/// Deprecated (SDK): iOS 7.0.
-#deprecated("Apple SDK: iOS 7.0.")
+/// Deprecated (SDK): iOS 7.0. Use boundingRectWithSize:options:attributes:context: instead.
+#deprecated("Apple SDK: iOS 7.0. Use boundingRectWithSize:options:attributes:context: instead.")
 pub fn[S : @Foundation.ToNSString] ns_string_size_with_font_constrained_to_size_line_break_mode(
   objc2_self : S,
   font : UIFont,
@@ -564545,8 +564474,8 @@ extern "C" fn nsstring_drawInRect_withFont__pack(
 ) -> Double = "objc2_NSString_UIKit_drawInRect_withFont__pack"
 
 ///|
-/// Deprecated (SDK): iOS 7.0.
-#deprecated("Apple SDK: iOS 7.0.")
+/// Deprecated (SDK): iOS 7.0. Use drawInRect:withAttributes: instead.
+#deprecated("Apple SDK: iOS 7.0. Use drawInRect:withAttributes: instead.")
 pub fn[S : @Foundation.ToNSString] ns_string_draw_in_rect_with_font(
   objc2_self : S,
   rect : @CoreFoundation.CGRect,
@@ -564579,8 +564508,8 @@ extern "C" fn nsstring_drawInRect_withFont_lineBreakMode__pack(
 ) -> Double = "objc2_NSString_UIKit_drawInRect_withFont_lineBreakMode__pack"
 
 ///|
-/// Deprecated (SDK): iOS 7.0.
-#deprecated("Apple SDK: iOS 7.0.")
+/// Deprecated (SDK): iOS 7.0. Use drawInRect:withAttributes: instead.
+#deprecated("Apple SDK: iOS 7.0. Use drawInRect:withAttributes: instead.")
 pub fn[S : @Foundation.ToNSString] ns_string_draw_in_rect_with_font_line_break_mode(
   objc2_self : S,
   rect : @CoreFoundation.CGRect,
@@ -564616,8 +564545,8 @@ extern "C" fn nsstring_drawInRect_withFont_lineBreakMode_alignment__pack(
 ) -> Double = "objc2_NSString_UIKit_drawInRect_withFont_lineBreakMode_alignment__pack"
 
 ///|
-/// Deprecated (SDK): iOS 7.0.
-#deprecated("Apple SDK: iOS 7.0.")
+/// Deprecated (SDK): iOS 7.0. Use drawInRect:withAttributes: instead.
+#deprecated("Apple SDK: iOS 7.0. Use drawInRect:withAttributes: instead.")
 pub fn[S : @Foundation.ToNSString] ns_string_draw_in_rect_with_font_line_break_mode_alignment(
   objc2_self : S,
   rect : @CoreFoundation.CGRect,
@@ -564691,8 +564620,8 @@ extern "C" fn nsstring_drawAtPoint_forWidth_withFont_fontSize_lineBreakMode_base
 ) -> Double = "objc2_NSString_UIKit_drawAtPoint_forWidth_withFont_fontSize_lineBreakMode_baselineAdjustment__pack"
 
 ///|
-/// Deprecated (SDK): iOS 7.0.
-#deprecated("Apple SDK: iOS 7.0.")
+/// Deprecated (SDK): iOS 7.0. Use drawInRect:withAttributes: instead.
+#deprecated("Apple SDK: iOS 7.0. Use drawInRect:withAttributes: instead.")
 pub fn[S : @Foundation.ToNSString] ns_string_draw_at_point_for_width_with_font_font_size_line_break_mode_baseline_adjustment(
   objc2_self : S,
   point : @CoreFoundation.CGPoint,
@@ -564733,8 +564662,8 @@ extern "C" fn nsstring_drawAtPoint_forWidth_withFont_minFontSize_actualFontSize_
 ) -> Double = "objc2_NSString_UIKit_drawAtPoint_forWidth_withFont_minFontSize_actualFontSize_lineBreakMode_baselineAdjustment__pack"
 
 ///|
-/// Deprecated (SDK): iOS 7.0.
-#deprecated("Apple SDK: iOS 7.0.")
+/// Deprecated (SDK): iOS 7.0. Use drawInRect:withAttributes: instead.
+#deprecated("Apple SDK: iOS 7.0. Use drawInRect:withAttributes: instead.")
 pub fn[S : @Foundation.ToNSString] ns_string_draw_at_point_for_width_with_font_min_font_size_actual_font_size_line_break_mode_baseline_adjustment(
   objc2_self : S,
   point : @CoreFoundation.CGPoint,
@@ -608591,10 +608520,9 @@ pub fn ui_accessibility_bold_text_status_did_change_notification() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 26.1, tvOS 26.1, visionOS 26.1.
+/// Deprecated in iOS 26.1, tvOS 26.1, visionOS 26.1, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiaccessibility/buttonshapesenabled
-#deprecated("Apple SDK: iOS 26.1, tvOS 26.1, visionOS 26.1.")
 pub extern "C" fn ui_accessibility_button_shapes_enabled() -> Bool = "objc2_UIAccessibilityButtonShapesEnabled"
 
 ///|

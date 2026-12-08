@@ -7195,10 +7195,9 @@ extern "C" fn objc2_ffi_ql_thumbnail_image_create(
 /// QLThumbnailImageCreate() does not replace IconServices.
 ///             Also QLThumbnailImageCreate() will block until the thumbnail is generated so you should consider calling it in a thread.
 ///
-/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing to generate thumbnails for files.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing to generate thumbnails for files.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailimagecreate(_:_:_:_:)
-#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing to generate thumbnails for files.")
 pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_image_create(
   allocator? : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
@@ -7228,10 +7227,9 @@ pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_image_create(
 extern "C" fn objc2_ffi_ql_thumbnail_get_type_id() -> Int64 = "objc2_QLThumbnailGetTypeID"
 
 ///|
-/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgettypeid()
-#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn ql_thumbnail_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ql_thumbnail_get_type_id", b"QLThumbnailGetTypeID",
@@ -7250,10 +7248,9 @@ extern "C" fn objc2_ffi_ql_thumbnail_create(
 ) -> QLThumbnail = "objc2_QLThumbnailCreate"
 
 ///|
-/// Deprecated (SDK): macOS 15.0. Use QLThumbnailGenerationRequest in QuickLookThumbnailing to generate thumbnails.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QLThumbnailGenerationRequest in QuickLookThumbnailing to generate thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcreate(_:_:_:_:)
-#deprecated("Apple SDK: macOS 15.0. Use QLThumbnailGenerationRequest in QuickLookThumbnailing to generate thumbnails.")
 pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_create(
   allocator? : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
@@ -7284,10 +7281,9 @@ extern "C" fn objc2_ffi_ql_thumbnail_copy_document_url(
 ) -> @CoreFoundation.CFURL = "objc2_QLThumbnailCopyDocumentURL"
 
 ///|
-/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopydocumenturl(_:)
-#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn ql_thumbnail_copy_document_url(
   thumbnail : QLThumbnail,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
@@ -7306,10 +7302,9 @@ extern "C" fn objc2_pack_ql_thumbnail_get_maximum_size(
 ) -> Double = "objc2_QLThumbnailGetMaximumSize_pack"
 
 ///|
-/// Deprecated (SDK): macOS 15.0. Use QLThumbnailGenerationRequest in QuickLookThumbnailing.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QLThumbnailGenerationRequest in QuickLookThumbnailing.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgetmaximumsize(_:)
-#deprecated("Apple SDK: macOS 15.0. Use QLThumbnailGenerationRequest in QuickLookThumbnailing.")
 pub fn ql_thumbnail_get_maximum_size(
   thumbnail : QLThumbnail,
 ) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
@@ -7329,10 +7324,9 @@ extern "C" fn objc2_ffi_ql_thumbnail_copy_options(
 ) -> @CoreFoundation.CFDictionary = "objc2_QLThumbnailCopyOptions"
 
 ///|
-/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopyoptions(_:)
-#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn ql_thumbnail_copy_options(
   thumbnail : QLThumbnail,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -7345,10 +7339,9 @@ pub fn ql_thumbnail_copy_options(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0. Use QLThumbnailGenerator in QuickLookThumbnailing to generate thumbnails.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QLThumbnailGenerator in QuickLookThumbnailing to generate thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnaildispatchasync(_:_:_:)
-#deprecated("Apple SDK: macOS 15.0. Use QLThumbnailGenerator in QuickLookThumbnailing to generate thumbnails.")
 pub fn ql_thumbnail_dispatch_async(
   thumbnail : QLThumbnail,
   queue : @Dispatch.DispatchQueue,
@@ -7397,10 +7390,9 @@ extern "C" fn objc2_ffi_ql_thumbnail_copy_image(
 ) -> @CoreGraphics.CGImage = "objc2_QLThumbnailCopyImage"
 
 ///|
-/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopyimage(_:)
-#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn ql_thumbnail_copy_image(
   thumbnail : QLThumbnail,
 ) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError {
@@ -7417,10 +7409,9 @@ extern "C" fn objc2_pack_ql_thumbnail_get_content_rect(
 ) -> Double = "objc2_QLThumbnailGetContentRect_pack"
 
 ///|
-/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgetcontentrect(_:)
-#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn ql_thumbnail_get_content_rect(
   thumbnail : QLThumbnail,
 ) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError {
@@ -7439,19 +7430,17 @@ pub fn ql_thumbnail_get_content_rect(
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0. Use [QLThumbnailGenerator cancelRequest:] in QuickLookThumbnailing.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use [QLThumbnailGenerator cancelRequest:] in QuickLookThumbnailing.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcancel(_:)
 #borrow(thumbnail)
-#deprecated("Apple SDK: macOS 15.0. Use [QLThumbnailGenerator cancelRequest:] in QuickLookThumbnailing.")
 pub extern "C" fn ql_thumbnail_cancel(thumbnail : QLThumbnail) -> Unit = "objc2_QLThumbnailCancel"
 
 ///|
-/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailiscancelled(_:)
 #borrow(thumbnail)
-#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub extern "C" fn ql_thumbnail_is_cancelled(thumbnail : QLThumbnail) -> Bool = "objc2_QLThumbnailIsCancelled"
 
 ///|
@@ -8161,10 +8150,9 @@ pub fn QLPreviewRequest::flush_context(
 
 ///|
 /// Method form of `ql_thumbnail_copy_document_url`.
-/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopydocumenturl(_:)
-#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn QLThumbnail::copy_document_url(
   self : QLThumbnail,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
@@ -8173,10 +8161,9 @@ pub fn QLThumbnail::copy_document_url(
 
 ///|
 /// Method form of `ql_thumbnail_get_maximum_size`.
-/// Deprecated (SDK): macOS 15.0. Use QLThumbnailGenerationRequest in QuickLookThumbnailing.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QLThumbnailGenerationRequest in QuickLookThumbnailing.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgetmaximumsize(_:)
-#deprecated("Apple SDK: macOS 15.0. Use QLThumbnailGenerationRequest in QuickLookThumbnailing.")
 pub fn QLThumbnail::maximum_size(
   self : QLThumbnail,
 ) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
@@ -8185,10 +8172,9 @@ pub fn QLThumbnail::maximum_size(
 
 ///|
 /// Method form of `ql_thumbnail_copy_options`.
-/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopyoptions(_:)
-#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn QLThumbnail::copy_options(
   self : QLThumbnail,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -8197,10 +8183,9 @@ pub fn QLThumbnail::copy_options(
 
 ///|
 /// Method form of `ql_thumbnail_dispatch_async`.
-/// Deprecated (SDK): macOS 15.0. Use QLThumbnailGenerator in QuickLookThumbnailing to generate thumbnails.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QLThumbnailGenerator in QuickLookThumbnailing to generate thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnaildispatchasync(_:_:_:)
-#deprecated("Apple SDK: macOS 15.0. Use QLThumbnailGenerator in QuickLookThumbnailing to generate thumbnails.")
 pub fn QLThumbnail::dispatch_async(
   self : QLThumbnail,
   queue : @Dispatch.DispatchQueue,
@@ -8223,10 +8208,9 @@ pub fn QLThumbnail::dispatch_async_raw(
 
 ///|
 /// Method form of `ql_thumbnail_copy_image`.
-/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopyimage(_:)
-#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn QLThumbnail::copy_image(
   self : QLThumbnail,
 ) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError {
@@ -8235,10 +8219,9 @@ pub fn QLThumbnail::copy_image(
 
 ///|
 /// Method form of `ql_thumbnail_get_content_rect`.
-/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgetcontentrect(_:)
-#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn QLThumbnail::content_rect(
   self : QLThumbnail,
 ) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError {

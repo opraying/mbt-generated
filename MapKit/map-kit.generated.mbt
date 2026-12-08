@@ -1481,7 +1481,7 @@ pub impl @Foundation.IsNSObject for MKMapItemIdentifier with fn as_nsobject(
 }
 
 ///|
-/// Deprecated in the SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkplacemark
 pub struct MKPlacemark(Object)
@@ -16978,10 +16978,9 @@ pub fn MKMapItemIdentifier::class_for_keyed_unarchiver() -> Class raise @Objc2Ru
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkplacemark/init(coordinate:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::init_with_coordinate(
   self : MKPlacemark,
   coordinate : @CoreLocation.CLLocationCoordinate2D,
@@ -17010,10 +17009,9 @@ extern "C" fn mkplacemark_initWithCoordinate_addressDictionary_(
 ) -> NullableObject = "objc2_MKPlacemark_initWithCoordinate_addressDictionary_"
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkplacemark/init(coordinate:addressdictionary:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::init_with_coordinate_address_dictionary(
   self : MKPlacemark,
   coordinate : @CoreLocation.CLLocationCoordinate2D,
@@ -17047,10 +17045,9 @@ extern "C" fn mkplacemark_initWithCoordinate_postalAddress_(
 ) -> NullableObject = "objc2_MKPlacemark_initWithCoordinate_postalAddress_"
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkplacemark/init(coordinate:postaladdress:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::init_with_coordinate_postal_address(
   self : MKPlacemark,
   coordinate : @CoreLocation.CLLocationCoordinate2D,
@@ -17070,10 +17067,9 @@ pub fn MKPlacemark::init_with_coordinate_postal_address(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkplacemark/countrycode
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::country_code(self : MKPlacemark) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -17083,8 +17079,7 @@ pub fn MKPlacemark::country_code(self : MKPlacemark) -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 pub fn MKPlacemark::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17093,10 +17088,9 @@ pub fn MKPlacemark::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clplacemark/init(placemark:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::init_with_placemark(
   self : MKPlacemark,
   placemark : @CoreLocation.CLPlacemark,
@@ -17115,10 +17109,9 @@ pub fn MKPlacemark::init_with_placemark(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clplacemark/init
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::init(self : MKPlacemark) -> MKPlacemark {
   MKPlacemark::from_object(
     @Objc2Runtime.nonnull_result(
@@ -17133,10 +17126,9 @@ pub fn MKPlacemark::init(self : MKPlacemark) -> MKPlacemark {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/corelocation/clplacemark/new
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::new() -> MKPlacemark {
   MKPlacemark::from_object(
     @Objc2Runtime.nonnull_result(
@@ -17151,10 +17143,9 @@ pub fn MKPlacemark::new() -> MKPlacemark {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17163,10 +17154,9 @@ pub fn MKPlacemark::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17175,10 +17165,9 @@ pub fn MKPlacemark::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::alloc() -> MKPlacemark {
   MKPlacemark::from_object(
     @Objc2Runtime.nonnull_result(
@@ -17193,10 +17182,9 @@ pub fn MKPlacemark::alloc() -> MKPlacemark {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17206,10 +17194,9 @@ pub fn MKPlacemark::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -17221,10 +17208,9 @@ pub fn MKPlacemark::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -17241,10 +17227,9 @@ pub fn MKPlacemark::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17254,10 +17239,9 @@ pub fn MKPlacemark::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17267,10 +17251,9 @@ pub fn MKPlacemark::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17280,10 +17263,9 @@ pub fn MKPlacemark::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17292,10 +17274,9 @@ pub fn MKPlacemark::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17304,10 +17285,9 @@ pub fn MKPlacemark::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17316,10 +17296,9 @@ pub fn MKPlacemark::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -17333,10 +17312,9 @@ pub fn MKPlacemark::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -17350,10 +17328,9 @@ pub fn MKPlacemark::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17362,10 +17339,9 @@ pub fn MKPlacemark::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17375,10 +17351,9 @@ pub fn MKPlacemark::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -17402,10 +17377,9 @@ pub fn MKPlacemark::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -17417,10 +17391,9 @@ pub fn MKPlacemark::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17429,10 +17402,9 @@ pub fn MKPlacemark::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17441,10 +17413,9 @@ pub fn MKPlacemark::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn[S : @Foundation.ToNSString] MKPlacemark::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -17464,10 +17435,9 @@ pub fn[S : @Foundation.ToNSString] MKPlacemark::key_paths_for_values_affecting_v
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn[S : @Foundation.ToNSString] MKPlacemark::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -17480,10 +17450,9 @@ pub fn[S : @Foundation.ToNSString] MKPlacemark::automatically_notifies_observers
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn[S : @Foundation.ToNSString] MKPlacemark::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -17501,10 +17470,9 @@ pub fn[S : @Foundation.ToNSString] MKPlacemark::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -17522,10 +17490,9 @@ pub fn MKPlacemark::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayO
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17537,7 +17504,6 @@ pub fn MKPlacemark::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MKPlacemark::alloc()` then `MKPlacemark::init_with_coordinate`.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::new_with_coordinate(
   coordinate : @CoreLocation.CLLocationCoordinate2D,
 ) -> MKPlacemark {
@@ -17548,7 +17514,6 @@ pub fn MKPlacemark::new_with_coordinate(
 
 ///|
 /// `MKPlacemark::alloc()` then `MKPlacemark::init_with_coordinate_address_dictionary`.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::new_with_coordinate_address_dictionary(
   coordinate : @CoreLocation.CLLocationCoordinate2D,
   address_dictionary? : @Foundation.NSDictionary,
@@ -17564,7 +17529,6 @@ pub fn MKPlacemark::new_with_coordinate_address_dictionary(
 
 ///|
 /// `MKPlacemark::alloc()` then `MKPlacemark::init_with_coordinate_postal_address`.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::new_with_coordinate_postal_address(
   coordinate : @CoreLocation.CLLocationCoordinate2D,
   postal_address : @Contacts.CNPostalAddress,
@@ -17580,7 +17544,6 @@ pub fn MKPlacemark::new_with_coordinate_postal_address(
 
 ///|
 /// `MKPlacemark::alloc()` then `MKPlacemark::init_with_placemark`.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::new_with_placemark(
   placemark : @CoreLocation.CLPlacemark,
 ) -> MKPlacemark {
@@ -17635,10 +17598,9 @@ pub fn MKMapItem::alternate_identifiers(
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use location, address and addressRepresentations instead.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use location, address and addressRepresentations instead.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkmapitem/placemark
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use location, address and addressRepresentations instead.")
 pub fn MKMapItem::placemark(self : MKMapItem) -> MKPlacemark {
   MKPlacemark::from_object(
     @Objc2Runtime.nonnull_result(
@@ -17887,10 +17849,9 @@ pub fn MKMapItem::map_item_for_current_location() -> MKMapItem {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use init(location:address:).
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use init(location:address:).
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkmapitem/init(placemark:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use init(location:address:).")
 pub fn MKMapItem::init_with_placemark(
   self : MKMapItem,
   placemark : MKPlacemark,
@@ -18670,7 +18631,6 @@ pub async fn MKMapItem::open_maps_with_items_launch_options_from_scene_async(
 
 ///|
 /// `MKMapItem::alloc()` then `MKMapItem::init_with_placemark`.
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use init(location:address:).")
 pub fn MKMapItem::new_with_placemark(placemark : MKPlacemark) -> MKMapItem {
   MKMapItem::init_with_placemark(MKMapItem::alloc(), placemark)
 }

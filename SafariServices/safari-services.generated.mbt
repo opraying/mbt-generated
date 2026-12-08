@@ -11695,10 +11695,10 @@ pub fn SFSafariViewController::init_with_url_configuration(
 /// - `entersReaderIfAvailable`: indicates if the Safari Reader version of content should be shown automatically
 ///   when Safari Reader is available on a web page.
 ///
-/// Deprecated (SDK): iOS 11.0.
+/// Deprecated (SDK): iOS 11.0. Use -initWithURL:configuration: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/init(url:entersreaderifavailable:)-3aatz
-#deprecated("Apple SDK: iOS 11.0.")
+#deprecated("Apple SDK: iOS 11.0. Use -initWithURL:configuration: instead.")
 pub fn SFSafariViewController::init_with_url_enters_reader_if_available(
   self : SFSafariViewController,
   url : @Foundation.NSURL,
@@ -11805,10 +11805,9 @@ pub fn SFSafariViewController::configuration(
 /// Browsing mode or is displaying an anti-phishing warning page, this color will be ignored. Changes made after the view controller
 /// has been presented will not be reflected.
 ///
-/// Deprecated (SDK): iOS 26.0. Tinting the bars interferes with background effects that the system provides.
+/// Deprecated in iOS 26.0, newer than the minimum OS (no warning while older systems are supported). Tinting the bars interferes with background effects that the system provides.
 ///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/preferredbartintcolor
-#deprecated("Apple SDK: iOS 26.0. Tinting the bars interferes with background effects that the system provides.")
 pub fn SFSafariViewController::preferred_bar_tint_color(
   self : SFSafariViewController,
 ) -> @UIKit.UIColor? {
@@ -11828,10 +11827,9 @@ pub fn SFSafariViewController::preferred_bar_tint_color(
 /// Browsing mode or is displaying an anti-phishing warning page, this color will be ignored. Changes made after the view controller
 /// has been presented will not be reflected.
 ///
-/// Deprecated (SDK): iOS 26.0. Tinting the bars interferes with background effects that the system provides.
+/// Deprecated in iOS 26.0, newer than the minimum OS (no warning while older systems are supported). Tinting the bars interferes with background effects that the system provides.
 ///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/preferredbartintcolor
-#deprecated("Apple SDK: iOS 26.0. Tinting the bars interferes with background effects that the system provides.")
 pub fn SFSafariViewController::set_preferred_bar_tint_color(
   self : SFSafariViewController,
   value : @UIKit.UIColor?,
@@ -11853,10 +11851,9 @@ pub fn SFSafariViewController::set_preferred_bar_tint_color(
 /// Browsing mode or is displaying an anti-phishing warning page, this color will be ignored. Changes made after the view controller
 /// has been presented will not be reflected.
 ///
-/// Deprecated (SDK): iOS 26.0. Tinting the controls interferes with background effects that the system provides.
+/// Deprecated in iOS 26.0, newer than the minimum OS (no warning while older systems are supported). Tinting the controls interferes with background effects that the system provides.
 ///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/preferredcontroltintcolor
-#deprecated("Apple SDK: iOS 26.0. Tinting the controls interferes with background effects that the system provides.")
 pub fn SFSafariViewController::preferred_control_tint_color(
   self : SFSafariViewController,
 ) -> @UIKit.UIColor? {
@@ -11876,10 +11873,9 @@ pub fn SFSafariViewController::preferred_control_tint_color(
 /// Browsing mode or is displaying an anti-phishing warning page, this color will be ignored. Changes made after the view controller
 /// has been presented will not be reflected.
 ///
-/// Deprecated (SDK): iOS 26.0. Tinting the controls interferes with background effects that the system provides.
+/// Deprecated in iOS 26.0, newer than the minimum OS (no warning while older systems are supported). Tinting the controls interferes with background effects that the system provides.
 ///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/preferredcontroltintcolor
-#deprecated("Apple SDK: iOS 26.0. Tinting the controls interferes with background effects that the system provides.")
 pub fn SFSafariViewController::set_preferred_control_tint_color(
   self : SFSafariViewController,
   value : @UIKit.UIColor?,
@@ -12335,7 +12331,7 @@ pub fn SFSafariViewController::new_with_url_configuration(
 
 ///|
 /// `SFSafariViewController::alloc()` then `SFSafariViewController::init_with_url_enters_reader_if_available`.
-#deprecated("Apple SDK: iOS 11.0.")
+#deprecated("Apple SDK: iOS 11.0. Use -initWithURL:configuration: instead.")
 pub fn SFSafariViewController::new_with_url_enters_reader_if_available(
   url : @Foundation.NSURL,
   enters_reader_if_available : Bool,

@@ -14946,10 +14946,9 @@ extern "C" fn avaudioformat_initWithCMAudioFormatDescription_(
 ///
 ///   If formatDescription is invalid, this method fails (returns nil).
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use initWithFormatDescription: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioformat/init(cmaudioformatdescription:)-8rdfj
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioFormat::init_with_cm_audio_format_description(
   self : AVAudioFormat,
   format_description : @CoreMedia.CMAudioFormatDescription,
@@ -15676,7 +15675,6 @@ pub fn AVAudioFormat::new_with_settings(
 
 ///|
 /// `AVAudioFormat::alloc()` then `AVAudioFormat::init_with_cm_audio_format_description`.
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioFormat::new_with_cm_audio_format_description(
   format_description : @CoreMedia.CMAudioFormatDescription,
 ) -> AVAudioFormat {
@@ -18218,10 +18216,9 @@ pub fn AVAudioNode::name_for_output_bus(
 ///  start engine
 /// </pre>
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use installTapOnBus:bufferSize:format:error:block instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudionode/installtap(onbus:buffersize:format:block:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioNode::install_tap_on_bus(
   self : AVAudioNode,
   bus : UInt64,
@@ -20680,10 +20677,9 @@ extern "C" fn avaudioengine_connect_to_fromBus_toBus_format_(
 /// Note that any pre-existing connection(s) involving the source's output bus or the
 /// destination's input bus will be broken.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use connect:to:fromBus:toBus:format:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioengine/connect(_:to:frombus:tobus:format:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioEngine::connect_to_from_bus(
   self : AVAudioEngine,
   node1 : AVAudioNode,
@@ -20788,10 +20784,9 @@ pub fn AVAudioEngine::connect_to_from_bus_to_bus_format_error(
 /// and bus 0 on the destination node, except in the case of a destination which is a mixer,
 /// in which case the destination is the mixer's nextAvailableInputBus.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use connect:to:format:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioengine/connect(_:to:format:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioEngine::connect_to_format(
   self : AVAudioEngine,
   node1 : AVAudioNode,
@@ -20902,10 +20897,9 @@ extern "C" fn avaudioengine_connect_toConnectionPoints_fromBus_format_(
 ///   - any AVAudioUnitTimeEffect
 ///   - any sample rate conversion
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use connect:toConnectionPoints:fromBus:format:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioengine/connect(_:to:frombus:format:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioEngine::connect_to_connection_points(
   self : AVAudioEngine,
   source_node : AVAudioNode,
@@ -21737,10 +21731,10 @@ pub fn AVAudioEngine::manual_rendering_sample_time(
 /// Any client installed block on the source node's audio unit `AUMIDIOutputEventBlock`
 /// will be overwritten when making the MIDI connection.
 ///
-/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0. Use connectMIDI:to:format:eventListBlock: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioengine/connectmidi(_:to:format:block:)-3bc13
-#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0. Use connectMIDI:to:format:eventListBlock: instead.")
 pub fn AVAudioEngine::connect_midi_to_format_block(
   self : AVAudioEngine,
   source_node : AVAudioNode,
@@ -21900,10 +21894,10 @@ pub fn AVAudioEngine::connect_midi_to_format_event_list_provider_raw(
 /// Any client installed block on the source node's audio unit `AUMIDIOutputEventBlock`
 /// will be overwritten when making the MIDI connection.
 ///
-/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0. Use connectMIDI:toNodes:format:eventListBlock: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioengine/connectmidi(_:to:format:block:)-666bc
-#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0. Use connectMIDI:toNodes:format:eventListBlock: instead.")
 pub fn AVAudioEngine::connect_midi_to_nodes_format_block(
   self : AVAudioEngine,
   source_node : AVAudioNode,
@@ -26746,10 +26740,9 @@ pub fn AVAudioEnvironmentNode::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Deprecated - use initForReading or initForWriting.
+/// Deprecated in macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Deprecated - use initForReading or initForWriting.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiofile/init()
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Deprecated - use initForReading or initForWriting.")
 pub fn AVAudioFile::init(self : AVAudioFile) -> AVAudioFile {
   AVAudioFile::from_object(
     @Objc2Runtime.nonnull_result(
@@ -32519,10 +32512,10 @@ extern "C" fn avaudiosession_setActive_withFlags_error_(
 ) -> Bool = "objc2_AVAudioSession_setActive_withFlags_error_"
 
 ///|
-/// Deprecated (SDK): iOS 6.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 6.0, visionOS 1.0. Use -setActive:withOptions:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosession/setactive(_:withflags:)
-#deprecated("Apple SDK: iOS 6.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 6.0, visionOS 1.0. Use -setActive:withOptions:error: instead.")
 pub fn AVAudioSession::set_active_with_flags(
   self : AVAudioSession,
   active : Bool,
@@ -32596,10 +32589,10 @@ extern "C" fn avaudiosession_setPreferredHardwareSampleRate_error_(
 ) -> Bool = "objc2_AVAudioSession_setPreferredHardwareSampleRate_error_"
 
 ///|
-/// Deprecated (SDK): iOS 6.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 6.0, visionOS 1.0. Use setPreferredSampleRate:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosession/setpreferredhardwaresamplerate(_:)
-#deprecated("Apple SDK: iOS 6.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 6.0, visionOS 1.0. Use setPreferredSampleRate:error: instead.")
 pub fn AVAudioSession::set_preferred_hardware_sample_rate(
   self : AVAudioSession,
   sample_rate : Double,
@@ -36142,10 +36135,9 @@ pub fn AVAudioPlayerNode::prepare_with_frame_count(
 ///
 ///   equivalent to playAtTime:nil
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use playAndReturnError: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioplayernode/play()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioPlayerNode::play(self : AVAudioPlayerNode) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -36212,10 +36204,9 @@ pub fn AVAudioPlayerNode::play_and_return_error(
 /// }
 /// </pre>
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use playAtTime:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioplayernode/play(at:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioPlayerNode::play_at_time(
   self : AVAudioPlayerNode,
   when? : AVAudioTime,

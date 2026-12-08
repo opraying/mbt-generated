@@ -2924,10 +2924,9 @@ pub fn SFSpeechLanguageModelConfiguration::new_with_language_model_vocabulary_we
 ///|
 /// Since: tvOS 18.0 (floor tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use +prepareCustomLanguageModelForUrl:configuration:completion: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/speech/sfspeechlanguagemodel/preparecustomlanguagemodel(for:clientidentifier:configuration:completion:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier(
   asset : @Foundation.NSURL,
   client_identifier : S,
@@ -2979,10 +2978,9 @@ pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_languag
 ///|
 /// Since: tvOS 18.0 (floor tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use +prepareCustomLanguageModelForUrl:configuration:ignoresCache:completion: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/speech/sfspeechlanguagemodel/preparecustomlanguagemodel(for:clientidentifier:configuration:ignorescache:completion:)
-#deprecated("Apple SDK: macOS 26.0, iOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache(
   asset : @Foundation.NSURL,
   client_identifier : S,
@@ -3475,7 +3473,7 @@ pub fn SFSpeechLanguageModel::class_for_keyed_unarchiver() -> Class {
 ///|
 /// Since: tvOS 18.0 (floor tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use +prepareCustomLanguageModelForUrl:configuration:completion: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/speech/sfspeechlanguagemodel/preparecustomlanguagemodel(for:clientidentifier:configuration:completion:)
 pub async fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_async(
@@ -3502,7 +3500,7 @@ pub async fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_l
 ///|
 /// Since: tvOS 18.0 (floor tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
-/// Deprecated (SDK): macOS 26.0, iOS 26.0, visionOS 26.0.
+/// Deprecated in macOS 26.0, iOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). Use +prepareCustomLanguageModelForUrl:configuration:ignoresCache:completion: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/speech/sfspeechlanguagemodel/preparecustomlanguagemodel(for:clientidentifier:configuration:ignorescache:completion:)
 pub async fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache_async(

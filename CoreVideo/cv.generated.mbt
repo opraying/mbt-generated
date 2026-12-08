@@ -680,10 +680,9 @@ pub fn cv_get_host_clock_minimum_time_delta() -> UInt32 raise @Objc2Runtime.Coco
 extern "C" fn objc2_ffi_cv_display_link_get_type_id() -> Int64 = "objc2_CVDisplayLinkGetTypeID"
 
 ///|
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgettypeid()
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cv_display_link_get_type_id", b"CVDisplayLinkGetTypeID",
@@ -710,7 +709,7 @@ extern "C" fn objc2_ffi_cv_display_link_create_with_cg_displays(
 ///
 /// Returns: returns kCVReturnSuccess on success.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithcgdisplays(_:_:_:)
 fn objc2_st_cv_display_link_create_with_cg_displays(
@@ -749,12 +748,11 @@ pub fn cv_display_link_create_with_cg_displays_status(
 ///
 /// Returns: returns kCVReturnSuccess on success.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithcgdisplays(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_create_with_cg_displays_status` returns the raw code.
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_create_with_cg_displays(
   display_array : Bytes,
   count : Int64,
@@ -785,7 +783,7 @@ extern "C" fn objc2_ffi_cv_display_link_create_with_open_gl_display_mask(
 ///
 /// Returns: returns kCVReturnSuccess on success.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithopengldisplaymask(_:_:)
 fn objc2_st_cv_display_link_create_with_open_gl_display_mask(
@@ -821,12 +819,11 @@ pub fn cv_display_link_create_with_open_gl_display_mask_status(
 ///
 /// Returns: returns kCVReturnSuccess on success.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithopengldisplaymask(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_create_with_open_gl_display_mask_status` returns the raw code.
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_create_with_open_gl_display_mask(
   mask : UInt32,
 ) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise {
@@ -856,7 +853,7 @@ extern "C" fn objc2_ffi_cv_display_link_create_with_cg_display(
 ///
 /// Returns: returns kCVReturnSuccess on success.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithcgdisplay(_:_:)
 fn objc2_st_cv_display_link_create_with_cg_display(
@@ -892,12 +889,11 @@ pub fn cv_display_link_create_with_cg_display_status(
 ///
 /// Returns: returns kCVReturnSuccess on success.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithcgdisplay(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_create_with_cg_display_status` returns the raw code.
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_create_with_cg_display(
   display_id : UInt32,
 ) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise {
@@ -922,7 +918,7 @@ extern "C" fn objc2_ffi_cv_display_link_create_with_active_cg_displays() -> CVDi
 ///
 /// Returns: kCVReturnSuccess if the device was created, or failure
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithactivecgdisplays(_:)
 fn objc2_st_cv_display_link_create_with_active_cg_displays() -> @Objc2Runtime.CFRetained[
@@ -954,12 +950,11 @@ pub fn cv_display_link_create_with_active_cg_displays_status() -> (
 ///
 /// Returns: kCVReturnSuccess if the device was created, or failure
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithactivecgdisplays(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_create_with_active_cg_displays_status` returns the raw code.
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_create_with_active_cg_displays() -> @Objc2Runtime.CFRetained[
   CVDisplayLink,
 ]? raise {
@@ -990,10 +985,9 @@ extern "C" fn objc2_ffi_cv_display_link_set_current_cg_display(
 ///
 /// Returns: CVReturn. kCVReturnSuccess if successfull.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetcurrentcgdisplay(_:_:)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_set_current_cg_display_status(
   display_link : CVDisplayLink,
   display_id : UInt32,
@@ -1019,12 +1013,11 @@ pub fn cv_display_link_set_current_cg_display_status(
 ///
 /// Returns: CVReturn. kCVReturnSuccess if successfull.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetcurrentcgdisplay(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_set_current_cg_display_status` returns the raw code.
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_set_current_cg_display(
   display_link : CVDisplayLink,
   display_id : UInt32,
@@ -1048,11 +1041,10 @@ pub fn cv_display_link_set_current_cg_display(
 ///
 /// Returns: kCVReturnSuccess if a device was found, or failure.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetcurrentcgdisplayfromopenglcontext(_:_:_:)
 #borrow(display_link, cgl_context, cgl_pixel_format)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_set_current_cg_display_from_open_gl_context_status(
   display_link : CVDisplayLink,
   cgl_context : @Objc2Runtime.CGLContextObj,
@@ -1093,10 +1085,9 @@ extern "C" fn objc2_ffi_cv_display_link_get_current_cg_display(
 ///
 /// Returns: CGDirectDisplayID
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetcurrentcgdisplay(_:)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_get_current_cg_display(
   display_link : CVDisplayLink,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -1118,11 +1109,10 @@ pub fn cv_display_link_get_current_cg_display(
 ///
 /// Returns: CVReturn. kCVReturnSuccess if successfull.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetoutputcallback(_:_:_:)
 #borrow(display_link, callback, user_info)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_set_output_callback_status(
   display_link : CVDisplayLink,
   callback : @Objc2Runtime.Ptr,
@@ -1158,10 +1148,9 @@ pub fn cv_display_link_set_output_callback(
 ///
 /// Returns: CVReturn. kCVReturnSuccess if successful.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetoutputhandler(_:_:)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_set_output_handler(
   display_link : CVDisplayLink,
   handler : (
@@ -1230,11 +1219,10 @@ pub fn cv_display_link_set_output_handler_raw(
 /// Returns: CVReturn. kCVReturnSuccess if successfull.
 ///             kCVReturnDisplayLinkCallbacksNotSet The DisplayLink cannot be started until the output callback is set.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkstart(_:)
 #borrow(display_link)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_start_status(
   display_link : CVDisplayLink,
 ) -> Int32 = "objc2_CVDisplayLinkStart"
@@ -1259,11 +1247,10 @@ pub fn cv_display_link_start(display_link : CVDisplayLink) -> Unit raise {
 ///
 /// Returns: CVReturn. kCVReturnSuccess if successfull.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkstop(_:)
 #borrow(display_link)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_stop_status(
   display_link : CVDisplayLink,
 ) -> Int32 = "objc2_CVDisplayLinkStop"
@@ -1294,10 +1281,9 @@ extern "C" fn objc2_pack_cv_display_link_get_nominal_output_video_refresh_period
 ///
 /// Returns: A CVTime struct that holds the nominal refresh period.    This value may be indefinite.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetnominaloutputvideorefreshperiod(_:)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_get_nominal_output_video_refresh_period(
   display_link : CVDisplayLink,
 ) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
@@ -1326,10 +1312,9 @@ extern "C" fn objc2_pack_cv_display_link_get_output_video_latency(
 ///
 /// Returns: A CVTime struct that holds the latency.   This value may be indefinite.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetoutputvideolatency(_:)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_get_output_video_latency(
   display_link : CVDisplayLink,
 ) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
@@ -1352,11 +1337,10 @@ pub fn cv_display_link_get_output_video_latency(
 ///
 /// Returns: A double containing the actual refresh period.   This value may be zero if the device is not running, or is otherwise unavailable.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetactualoutputvideorefreshperiod(_:)
 #borrow(display_link)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_get_actual_output_video_refresh_period(
   display_link : CVDisplayLink,
 ) -> Double = "objc2_CVDisplayLinkGetActualOutputVideoRefreshPeriod"
@@ -1371,11 +1355,10 @@ pub extern "C" fn cv_display_link_get_actual_output_video_refresh_period(
 ///
 /// Returns: A boolean describing the running state. It returns true if it is running and false if it is not running or the CVDisplayLink is invalid.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkisrunning(_:)
 #borrow(display_link)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_is_running(
   display_link : CVDisplayLink,
 ) -> Bool = "objc2_CVDisplayLinkIsRunning"
@@ -1391,11 +1374,10 @@ pub extern "C" fn cv_display_link_is_running(
 ///
 /// Returns: kCVReturnSuccess if the current time could be retrieved, otherwise an error indicating why the operation failed.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetcurrenttime(_:_:)
 #borrow(display_link, out_time)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_get_current_time_status(
   display_link : CVDisplayLink,
   out_time : @Objc2Runtime.Ptr,
@@ -1429,11 +1411,10 @@ pub fn cv_display_link_get_current_time(
 ///
 /// Returns: kCVReturnSuccess if the time could be translated, otherwise an error indicating why the operation failed.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinktranslatetime(_:_:_:)
 #borrow(display_link, in_time, out_time)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_translate_time_status(
   display_link : CVDisplayLink,
   in_time : @Objc2Runtime.Ptr,
@@ -1472,10 +1453,9 @@ extern "C" fn objc2_ffi_cv_display_link_retain(
 ///
 /// Returns: If successfull the passed in dislplayLink
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkretain
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_retain(
   display_link : CVDisplayLink?,
 ) -> CVDisplayLink raise @Objc2Runtime.CocoaError {
@@ -7795,12 +7775,11 @@ fn objc2_blk_i32_of_oCVDisplayLink_ptr_ptr_u64_ptr(
 ///
 /// Returns: CVReturn. kCVReturnSuccess if successfull.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetcurrentcgdisplay(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_set_current_cg_display_status` returns the raw code.
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn CVDisplayLink::set_current_cg_display(
   self : CVDisplayLink,
   display_id : UInt32,
@@ -7832,10 +7811,9 @@ pub fn CVDisplayLink::set_current_cg_display_from_open_gl_context(
 ///
 /// Returns: CGDirectDisplayID
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetcurrentcgdisplay(_:)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn CVDisplayLink::current_cg_display(
   self : CVDisplayLink,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -7865,10 +7843,9 @@ pub fn CVDisplayLink::set_output_callback(
 ///
 /// Returns: CVReturn. kCVReturnSuccess if successful.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetoutputhandler(_:_:)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn CVDisplayLink::set_output_handler(
   self : CVDisplayLink,
   handler : (
@@ -7917,10 +7894,9 @@ pub fn CVDisplayLink::stop(self : CVDisplayLink) -> Unit raise {
 ///
 /// Returns: A CVTime struct that holds the nominal refresh period.    This value may be indefinite.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetnominaloutputvideorefreshperiod(_:)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn CVDisplayLink::nominal_output_video_refresh_period(
   self : CVDisplayLink,
 ) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
@@ -7938,10 +7914,9 @@ pub fn CVDisplayLink::nominal_output_video_refresh_period(
 ///
 /// Returns: A CVTime struct that holds the latency.   This value may be indefinite.
 ///
-/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+/// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetoutputvideolatency(_:)
-#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn CVDisplayLink::output_video_latency(
   self : CVDisplayLink,
 ) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {

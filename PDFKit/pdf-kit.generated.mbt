@@ -15794,10 +15794,9 @@ pub fn PDFView::visible_pages(self : PDFView) -> @Foundation.NSArrayOf[PDFPage] 
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfview/enabledatadetectors
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn PDFView::enable_data_detectors(self : PDFView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -15806,10 +15805,9 @@ pub fn PDFView::enable_data_detectors(self : PDFView) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+/// Deprecated in macOS 15.0, iOS 18.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfview/enabledatadetectors
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn PDFView::set_enable_data_detectors(self : PDFView, value : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),

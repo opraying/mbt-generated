@@ -21904,10 +21904,9 @@ pub extern "C" fn cg_shielding_window_level() -> Int32 = "objc2_CGShieldingWindo
 extern "C" fn objc2_ffi_cg_display_create_image(display_id : Int32) -> CGImage = "objc2_CGDisplayCreateImage"
 
 ///|
-/// Deprecated (SDK): macOS 14.4. Please use ScreenCaptureKit instead.
+/// Deprecated in macOS 14.4, newer than the minimum OS (no warning while older systems are supported). Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaycreateimage
-#deprecated("Apple SDK: macOS 14.4. Please use ScreenCaptureKit instead.")
 pub fn cg_display_create_image(
   display_id : UInt32,
 ) -> @Objc2Runtime.CFRetained[CGImage]? raise @Objc2Runtime.CocoaError {
@@ -21929,10 +21928,9 @@ extern "C" fn objc2_ffi_cg_display_create_image_for_rect(
 ) -> CGImage = "objc2_CGDisplayCreateImageForRect"
 
 ///|
-/// Deprecated (SDK): macOS 14.4. Please use ScreenCaptureKit instead.
+/// Deprecated in macOS 14.4, newer than the minimum OS (no warning while older systems are supported). Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaycreateimageforrect
-#deprecated("Apple SDK: macOS 14.4. Please use ScreenCaptureKit instead.")
 pub fn cg_display_create_image_for_rect(
   display : UInt32,
   rect : @CoreFoundation.CGRect,

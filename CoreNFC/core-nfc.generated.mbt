@@ -4485,10 +4485,10 @@ pub fn NFCISO15693Tag::write_dsfid_with_request_flag_raw(
 ///
 /// Use the replacement -lockDSFIDWithRequestFlag:completionHandler:.
 ///
-/// Deprecated (SDK): iOS 14.0.
+/// Deprecated (SDK): iOS 14.0. Use lockDSFIDWithRequestFlag:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corenfc/nfciso15693tag/lockdfsid(requestflags:completionhandler:)
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use lockDSFIDWithRequestFlag:completionHandler: instead.")
 pub fn NFCISO15693Tag::lock_dfsid_with_request_flag(
   self : NFCISO15693Tag,
   flags : @Objc2Runtime.Bitflags[NFCISO15693RequestFlag],
@@ -4574,10 +4574,10 @@ pub fn NFCISO15693Tag::lock_dsfid_with_request_flag_raw(
 ///
 /// Use the replacement -getSystemInfoAndUIDWithRequestFlag:completionHandler:.
 ///
-/// Deprecated (SDK): iOS 14.0.
+/// Deprecated (SDK): iOS 14.0. Use getSystemInfoAndUIDWithRequestFlag:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corenfc/nfciso15693tag/getsysteminfo(requestflags:completionhandler:)
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use getSystemInfoAndUIDWithRequestFlag:completionHandler: instead.")
 pub fn NFCISO15693Tag::get_system_info_with_request_flag(
   self : NFCISO15693Tag,
   flags : @Objc2Runtime.Bitflags[NFCISO15693RequestFlag],
@@ -6011,10 +6011,10 @@ pub async fn NFCISO15693Tag::write_dsfid_with_request_flag_async(
 ///
 /// Use the replacement -lockDSFIDWithRequestFlag:completionHandler:.
 ///
-/// Deprecated (SDK): iOS 14.0.
+/// Deprecated (SDK): iOS 14.0. Use lockDSFIDWithRequestFlag:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corenfc/nfciso15693tag/lockdfsid(requestflags:completionhandler:)
-#deprecated("Apple SDK: iOS 14.0.")
+#deprecated("Apple SDK: iOS 14.0. Use lockDSFIDWithRequestFlag:completionHandler: instead.")
 pub async fn NFCISO15693Tag::lock_dfsid_with_request_flag_async(
   self : NFCISO15693Tag,
   flags : @Objc2Runtime.Bitflags[NFCISO15693RequestFlag],
@@ -14650,10 +14650,10 @@ pub fn[S : @Foundation.ToNSString] NFCNDEFPayload::well_known_type_text_payload_
 }
 
 ///|
-/// Deprecated (SDK): iOS 13.0.
+/// Deprecated (SDK): iOS 13.0. Use -wellKnownTypeTextPayloadWithString:locale instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corenfc/nfcndefpayload/wellknowtypetextpayload(string:locale:)
-#deprecated("Apple SDK: iOS 13.0.")
+#deprecated("Apple SDK: iOS 13.0. Use -wellKnownTypeTextPayloadWithString:locale instead.")
 pub fn[S : @Foundation.ToNSString] NFCNDEFPayload::well_know_type_text_payload_with_string(
   text : S,
   locale~ : @Foundation.NSLocale,

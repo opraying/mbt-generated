@@ -23553,7 +23553,7 @@ extern "C" fn objc2_ffi_sec_keychain_item_export(
 ) -> @CoreFoundation.CFData = "objc2_SecKeychainItemExport"
 
 ///|
-/// Deprecated (SDK): macOS 10.7.
+/// Deprecated (SDK): macOS 10.7. Use SecItemExport instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemexport
 fn objc2_st_sec_keychain_item_export(
@@ -23589,12 +23589,12 @@ pub fn[S : @Objc2Runtime.IsCFType] sec_keychain_item_export_status(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.7.
+/// Deprecated (SDK): macOS 10.7. Use SecItemExport instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemexport
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_export_status` returns the raw code.
-#deprecated("Apple SDK: macOS 10.7.")
+#deprecated("Apple SDK: macOS 10.7. Use SecItemExport instead.")
 pub fn[S : @Objc2Runtime.IsCFType] sec_keychain_item_export(
   keychain_item_or_array : S,
   output_format : SecExternalFormat,
@@ -23685,7 +23685,7 @@ extern "C" fn objc2_ffi_sec_keychain_item_import(
 ) -> @CoreFoundation.CFArray = "objc2_SecKeychainItemImport"
 
 ///|
-/// Deprecated (SDK): macOS 10.7.
+/// Deprecated (SDK): macOS 10.7. Use SecItemImport instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemimport
 fn objc2_st_sec_keychain_item_import(
@@ -23767,12 +23767,12 @@ pub fn[S : @CoreFoundation.AsCFData] sec_keychain_item_import_status(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.7.
+/// Deprecated (SDK): macOS 10.7. Use SecItemImport instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemimport
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_import_status` returns the raw code.
-#deprecated("Apple SDK: macOS 10.7.")
+#deprecated("Apple SDK: macOS 10.7. Use SecItemImport instead.")
 pub fn[S : @CoreFoundation.AsCFData] sec_keychain_item_import(
   imported_data : S,
   file_name_or_extension : @CoreFoundation.CFString?,
@@ -24478,10 +24478,10 @@ extern "C" fn objc2_ffi_sec_trust_evaluate(
 /// dispatch queue, or in a separate thread from your application's main
 /// run loop. Alternatively, you can use the SecTrustEvaluateAsync function.
 ///
-/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use SecTrustEvaluateWithError instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustevaluate(_:_:)
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use SecTrustEvaluateWithError instead.")
 pub fn sec_trust_evaluate_status(
   trust : SecTrust,
   result : Ref[SecTrustResultType],
@@ -24516,12 +24516,12 @@ pub fn sec_trust_evaluate_status(
 /// dispatch queue, or in a separate thread from your application's main
 /// run loop. Alternatively, you can use the SecTrustEvaluateAsync function.
 ///
-/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use SecTrustEvaluateWithError instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustevaluate(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trust_evaluate_status` returns the raw code.
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use SecTrustEvaluateWithError instead.")
 pub fn sec_trust_evaluate(
   trust : SecTrust,
   result : Ref[SecTrustResultType],
@@ -25565,10 +25565,9 @@ pub fn sec_trust_copy_anchor_certificates() -> @Objc2Runtime.CFRetained[
 ///
 /// Note: since a request involving shared web credentials may potentially require user interaction or other verification to be approved, this function is dispatched asynchronously; your code provides a completion handler that will be called once the results (if any) are available.
 ///
-/// Deprecated (SDK): macOS 26.2, iOS 26.2, visionOS 26.2. Use ASCredentialDataManager.save(password:for:title:anchor:)  (AuthenticationServices framework).
+/// Deprecated in macOS 26.2, iOS 26.2, visionOS 26.2, newer than the minimum OS (no warning while older systems are supported). Use ASCredentialDataManager.save(password:for:title:anchor:)  (AuthenticationServices framework).
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaddsharedwebcredential(_:_:_:_:)
-#deprecated("Apple SDK: macOS 26.2, iOS 26.2, visionOS 26.2. Use ASCredentialDataManager.save(password:for:title:anchor:)  (AuthenticationServices framework).")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sec_add_shared_web_credential(
   fqdn : S,
   account : S2,
@@ -25939,11 +25938,10 @@ pub fn sec_certificate_copy_ref(
 ///
 /// Returns: A NULL-terminated string carrying the negotiated protocol.
 ///
-/// Deprecated (SDK): macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5.
+/// Deprecated in macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_negotiated_protocol(_:)
 #borrow(metadata)
-#deprecated("Apple SDK: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5.")
 pub extern "C" fn sec_protocol_metadata_get_negotiated_protocol(
   metadata : Object,
 ) -> Bytes = "objc2_sec_protocol_metadata_get_negotiated_protocol"
@@ -26172,11 +26170,10 @@ pub extern "C" fn sec_protocol_metadata_access_supported_signature_algorithms_ra
 /// Returns: Returns A NULL-terminated string carrying the server name, or NULL
 ///      if none was provided.
 ///
-/// Deprecated (SDK): macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5.
+/// Deprecated in macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_server_name(_:)
 #borrow(metadata)
-#deprecated("Apple SDK: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5.")
 pub extern "C" fn sec_protocol_metadata_get_server_name(
   metadata : Object,
 ) -> Bytes = "objc2_sec_protocol_metadata_get_server_name"
@@ -37994,10 +37991,10 @@ extern "C" fn objc2_cfp_cms_decoder_set_search_keychain_status(
 ) -> Int32 = "objc2_CMSDecoderSetSearchKeychain"
 
 ///|
-/// Deprecated (SDK): macOS 10.13.
+/// Deprecated (SDK): macOS 10.13. Use SecKeychainSetSearchList instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cmsdecodersetsearchkeychain(_:_:)
-#deprecated("Apple SDK: macOS 10.13.")
+#deprecated("Apple SDK: macOS 10.13. Use SecKeychainSetSearchList instead.")
 pub fn[S : @Objc2Runtime.IsCFType] cms_decoder_set_search_keychain_status(
   cms_decoder : CMSDecoder,
   keychain_or_array : S,
@@ -38891,11 +38888,11 @@ pub fn cms_encoder_get_has_detached_content(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.7.
+/// Deprecated (SDK): macOS 10.7. Use CMSEncoderSetEncapsulatedContentTypeOID instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cmsencodersetencapsulatedcontenttype
 #borrow(cms_encoder, e_content_type)
-#deprecated("Apple SDK: macOS 10.7.")
+#deprecated("Apple SDK: macOS 10.7. Use CMSEncoderSetEncapsulatedContentTypeOID instead.")
 pub extern "C" fn cms_encoder_set_encapsulated_content_type_status(
   cms_encoder : CMSEncoder,
   e_content_type : @Objc2Runtime.Ptr,
@@ -39306,7 +39303,7 @@ extern "C" fn objc2_ffi_cms_encode(
 ) -> @CoreFoundation.CFData = "objc2_CMSEncode"
 
 ///|
-/// Deprecated (SDK): macOS 10.7.
+/// Deprecated (SDK): macOS 10.7. Use CMSEncodeContent instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cmsencode
 fn objc2_st_cms_encode(
@@ -39357,12 +39354,12 @@ pub fn cms_encode_status(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.7.
+/// Deprecated (SDK): macOS 10.7. Use CMSEncodeContent instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cmsencode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cms_encode_status` returns the raw code.
-#deprecated("Apple SDK: macOS 10.7.")
+#deprecated("Apple SDK: macOS 10.7. Use CMSEncodeContent instead.")
 pub fn cms_encode(
   signers : CFType?,
   recipients : CFType?,
@@ -52865,12 +52862,12 @@ pub fn SecTrust::verify_time(self : SecTrust) -> Double {
 /// dispatch queue, or in a separate thread from your application's main
 /// run loop. Alternatively, you can use the SecTrustEvaluateAsync function.
 ///
-/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use SecTrustEvaluateWithError instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustevaluate(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trust_evaluate_status` returns the raw code.
-#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use SecTrustEvaluateWithError instead.")
 pub fn SecTrust::evaluate(
   self : SecTrust,
   result : Ref[SecTrustResultType],

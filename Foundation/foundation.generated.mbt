@@ -4146,7 +4146,7 @@ pub impl IsNSObject for NSBundle with fn as_nsobject(self) {
 /// > Important:
 /// > An ``NSBundleResourceRequest`` object can only be used for one successful resource request.
 ///
-/// Deprecated in the SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest
 pub struct NSBundleResourceRequest(Object)
@@ -41868,10 +41868,10 @@ pub fn NSObject::class_for_archiver(self : NSObject) -> Class {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.13.
+/// Deprecated (SDK): macOS 10.13. Use replacementObjectForCoder: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/replacementobject(for:)-8ih2x
-#deprecated("Apple SDK: macOS 10.13.")
+#deprecated("Apple SDK: macOS 10.13. Use replacementObjectForCoder: instead.")
 pub fn NSObject::replacement_object_for_archiver(
   self : NSObject,
   archiver : NSArchiver,
@@ -54267,10 +54267,9 @@ pub fn NSItemProvider::load_object_of_class_raw(
 ///   - typeIdentifier: A string that represents the UTI of the item. If `item` is not `nil`, this parameter must not be `nil`.
 /// - Returns: An item provider for the specified item.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use initWithObject: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use initWithObject: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsitemprovider/init(item:typeidentifier:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use initWithObject: instead.")
 pub fn NSItemProvider::init_with_item(
   self : NSItemProvider,
   item? : NSObject,
@@ -54341,10 +54340,9 @@ pub fn NSItemProvider::init_with_contents_of_url(
 ///   - typeIdentifier: A string that represents the desired UTI.
 ///   - loadHandler: A block capable of returning the data item as the specified type.
 ///
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use registerObjectOfClass:visibility:loadHandler: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use registerObjectOfClass:visibility:loadHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsitemprovider/registeritem(fortypeidentifier:loadhandler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use registerObjectOfClass:visibility:loadHandler: instead.")
 pub fn[S : ToNSString] NSItemProvider::register_item_for_type_identifier(
   self : NSItemProvider,
   type_identifier : S,
@@ -54360,10 +54358,9 @@ pub fn[S : ToNSString] NSItemProvider::register_item_for_type_identifier(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use loadObjectOfClass:completionHandler: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use loadObjectOfClass:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsitemprovider/loaditem(fortypeidentifier:options:completionhandler:)
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use loadObjectOfClass:completionHandler: instead.")
 pub fn[S : ToNSString] NSItemProvider::load_item_for_type_identifier(
   self : NSItemProvider,
   type_identifier : S,
@@ -54889,7 +54886,7 @@ pub async fn NSItemProvider::load_object_of_class_async(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use loadObjectOfClass:completionHandler: instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use loadObjectOfClass:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsitemprovider/loaditem(fortypeidentifier:options:completionhandler:)
 pub async fn[S : ToNSString] NSItemProvider::load_item_for_type_identifier_async(
@@ -75441,10 +75438,9 @@ pub fn NSBundle::executable_architectures(
 /// - `priority`: A number specifying the relative priority of preserving the resources. Possible values are between @c 0.0 and @c 1.0. The default is @c 0.0.
 /// - `tags`: A set of tag names specifying resources stored in the bundle. Must not be @c nil.
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/bundle/setpreservationpriority(_:fortags:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundle::set_preservation_priority(
   self : NSBundle,
   priority : Double,
@@ -75468,10 +75464,9 @@ pub fn NSBundle::set_preservation_priority(
 ///
 /// Returns: The preservation priority for the specified @c tag. Possible values are between @c 0.0 and @c 1.0.
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/bundle/preservationpriority(fortag:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn[S : ToNSString] NSBundle::preservation_priority_for_tag(
   self : NSBundle,
   tag : S,
@@ -75831,10 +75826,9 @@ pub fn NSBundle::new_with_url(url : NSURL) -> NSBundle? {
 ///
 /// Resources are looked up in the main bundle.
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/init(tags:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::init_with_tags(
   self : NSBundleResourceRequest,
   tags : NSSetOf[NSString],
@@ -75856,10 +75850,9 @@ pub fn NSBundleResourceRequest::init_with_tags(
 ///|
 /// Creates a resource request with the specified tags and bundle.
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/init(tags:bundle:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::init_with_tags_bundle(
   self : NSBundleResourceRequest,
   tags : NSSetOf[NSString],
@@ -75885,10 +75878,9 @@ pub fn NSBundleResourceRequest::init_with_tags_bundle(
 ///
 /// Values are limited to between `0` and `1`, with `1` being the highest priority. The default priority is `0.5`.
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/loadingpriority
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::loading_priority(
   self : NSBundleResourceRequest,
 ) -> Double {
@@ -75903,10 +75895,9 @@ pub fn NSBundleResourceRequest::loading_priority(
 ///
 /// Values are limited to between `0` and `1`, with `1` being the highest priority. The default priority is `0.5`.
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/loadingpriority
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::set_loading_priority(
   self : NSBundleResourceRequest,
   value : Double,
@@ -75921,10 +75912,9 @@ pub fn NSBundleResourceRequest::set_loading_priority(
 ///|
 /// The tags managed by this request.
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/tags
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::tags(
   self : NSBundleResourceRequest,
 ) -> NSSetOf[NSString] {
@@ -75944,10 +75934,9 @@ pub fn NSBundleResourceRequest::tags(
 ///|
 /// The bundle object that will hold the requested resources.
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/bundle
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::bundle(
   self : NSBundleResourceRequest,
 ) -> NSBundle {
@@ -75968,10 +75957,9 @@ pub fn NSBundleResourceRequest::bundle(
 ///
 /// Resources will not be purged while in use. When you are finished with the resources, invoke `-endAccessingResources`. The completion block will be invoked on a non-main serial queue when the resources are available or an error has occurred.
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/beginaccessingresources(completionhandler:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::begin_accessing_resources(
   self : NSBundleResourceRequest,
   completion_handler : (@Objc2Runtime.CocoaError?) -> Unit,
@@ -76003,10 +75991,9 @@ pub fn NSBundleResourceRequest::begin_accessing_resources_raw(
 ///
 /// The completion handler will be invoked with `YES` if the resources are available. If so, you must invoke `-endAccessingResources` when done. Otherwise, use `-beginAccessingResourcesWithCompletionHandler:` to initiate a download.
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/conditionallybeginaccessingresources(completionhandler:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::conditionally_begin_accessing_resources(
   self : NSBundleResourceRequest,
   completion_handler : (Bool) -> Unit,
@@ -76036,10 +76023,9 @@ pub fn NSBundleResourceRequest::conditionally_begin_accessing_resources_raw(
 ///|
 /// Informs the system that you are finished with the resources that were part of the tag set in this request.
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/endaccessingresources()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::end_accessing_resources(
   self : NSBundleResourceRequest,
 ) -> Unit {
@@ -76054,10 +76040,9 @@ pub fn NSBundleResourceRequest::end_accessing_resources(
 ///
 /// The progress object will be valid at initialization and begin updating after `-beginAccessingResourcesWithCompletionHandler:` is called.
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/progress
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::progress(
   self : NSBundleResourceRequest,
 ) -> NSProgress {
@@ -76074,10 +76059,9 @@ pub fn NSBundleResourceRequest::progress(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76086,10 +76070,9 @@ pub fn NSBundleResourceRequest::load() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76098,10 +76081,9 @@ pub fn NSBundleResourceRequest::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::new() -> NSBundleResourceRequest {
   NSBundleResourceRequest::from_object(
     @Objc2Runtime.nonnull_result(
@@ -76116,10 +76098,9 @@ pub fn NSBundleResourceRequest::new() -> NSBundleResourceRequest {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::alloc() -> NSBundleResourceRequest {
   NSBundleResourceRequest::from_object(
     @Objc2Runtime.nonnull_result(
@@ -76134,10 +76115,9 @@ pub fn NSBundleResourceRequest::alloc() -> NSBundleResourceRequest {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -76149,10 +76129,9 @@ pub fn NSBundleResourceRequest::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::conforms_to_protocol(
   protocol : NSObject,
 ) -> Bool {
@@ -76164,10 +76143,9 @@ pub fn NSBundleResourceRequest::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -76184,10 +76162,9 @@ pub fn NSBundleResourceRequest::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76197,10 +76174,9 @@ pub fn NSBundleResourceRequest::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76210,10 +76186,9 @@ pub fn NSBundleResourceRequest::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76223,10 +76198,9 @@ pub fn NSBundleResourceRequest::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76235,10 +76209,9 @@ pub fn NSBundleResourceRequest::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76247,10 +76220,9 @@ pub fn NSBundleResourceRequest::superclass() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76259,10 +76231,9 @@ pub fn NSBundleResourceRequest::class() -> Class {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -76276,10 +76247,9 @@ pub fn NSBundleResourceRequest::description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -76293,10 +76263,9 @@ pub fn NSBundleResourceRequest::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76305,10 +76274,9 @@ pub fn NSBundleResourceRequest::version() -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76318,10 +76286,9 @@ pub fn NSBundleResourceRequest::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -76345,10 +76312,9 @@ pub fn NSBundleResourceRequest::cancel_previous_perform_requests_with_target_sel
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -76360,10 +76326,9 @@ pub fn NSBundleResourceRequest::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76372,10 +76337,9 @@ pub fn NSBundleResourceRequest::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76384,10 +76348,9 @@ pub fn NSBundleResourceRequest::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn[S : ToNSString] NSBundleResourceRequest::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -76407,10 +76370,9 @@ pub fn[S : ToNSString] NSBundleResourceRequest::key_paths_for_values_affecting_v
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn[S : ToNSString] NSBundleResourceRequest::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -76423,10 +76385,9 @@ pub fn[S : ToNSString] NSBundleResourceRequest::automatically_notifies_observers
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn[S : ToNSString] NSBundleResourceRequest::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -76444,10 +76405,9 @@ pub fn[S : ToNSString] NSBundleResourceRequest::set_keys(
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
   NSString,
 ] {
@@ -76465,10 +76425,9 @@ pub fn NSBundleResourceRequest::class_fallbacks_for_keyed_archiver() -> NSArrayO
 }
 
 ///|
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76481,10 +76440,9 @@ pub fn NSBundleResourceRequest::class_for_keyed_unarchiver() -> Class {
 ///
 /// Resources will not be purged while in use. When you are finished with the resources, invoke `-endAccessingResources`. The completion block will be invoked on a non-main serial queue when the resources are available or an error has occurred.
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/beginaccessingresources(completionhandler:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub async fn NSBundleResourceRequest::begin_accessing_resources_async(
   self : NSBundleResourceRequest,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -76502,10 +76460,9 @@ pub async fn NSBundleResourceRequest::begin_accessing_resources_async(
 ///
 /// The completion handler will be invoked with `YES` if the resources are available. If so, you must invoke `-endAccessingResources` when done. Otherwise, use `-beginAccessingResourcesWithCompletionHandler:` to initiate a download.
 ///
-/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+/// Deprecated in iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Background Assets instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/conditionallybeginaccessingresources(completionhandler:)
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub async fn NSBundleResourceRequest::conditionally_begin_accessing_resources_async(
   self : NSBundleResourceRequest,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -76522,7 +76479,6 @@ pub async fn NSBundleResourceRequest::conditionally_begin_accessing_resources_as
 
 ///|
 /// `NSBundleResourceRequest::alloc()` then `NSBundleResourceRequest::init_with_tags`.
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::new_with_tags(
   tags : NSSetOf[NSString],
 ) -> NSBundleResourceRequest {
@@ -76536,7 +76492,6 @@ pub fn NSBundleResourceRequest::new_with_tags(
 
 ///|
 /// `NSBundleResourceRequest::alloc()` then `NSBundleResourceRequest::init_with_tags_bundle`.
-#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::new_with_tags_bundle(
   tags : NSSetOf[NSString],
   bundle : NSBundle,
@@ -124957,10 +124912,9 @@ pub fn NSDecimalNumberHandler::new_with_rounding_mode(
 }
 
 ///|
-/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use -[NSError initWithDomain:code:userInfo:] to specify an error domain and code instead.
+/// Deprecated in macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use -[NSError initWithDomain:code:userInfo:] to specify an error domain and code instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nserror/init()
-#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use -[NSError initWithDomain:code:userInfo:] to specify an error domain and code instead.")
 pub fn NSError::init(self : NSError) -> NSError {
   NSError::from_object(
     @Objc2Runtime.nonnull_result(
@@ -181902,10 +181856,9 @@ pub fn NSURLRequest::http_should_handle_cookies(self : NSURLRequest) -> Bool {
 ///|
 /// A Boolean value that indicates whether the request should not wait for the previous response before transmitting.
 ///
-/// Deprecated (SDK): macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
+/// Deprecated in macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4, newer than the minimum OS (no warning while older systems are supported). Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlrequest/httpshouldusepipelining
-#deprecated("Apple SDK: macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.")
 pub fn NSURLRequest::http_should_use_pipelining(self : NSURLRequest) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -183026,10 +182979,9 @@ pub fn NSMutableURLRequest::set_http_should_handle_cookies(
 /// no effect if an HTTP proxy is configured, or if the HTTP request uses an unsafe request method (e.g., POST
 /// requests will not pipeline).
 ///
-/// Deprecated (SDK): macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
+/// Deprecated in macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4, newer than the minimum OS (no warning while older systems are supported). Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmutableurlrequest/httpshouldusepipelining
-#deprecated("Apple SDK: macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.")
 pub fn NSMutableURLRequest::http_should_use_pipelining(
   self : NSMutableURLRequest,
 ) -> Bool {
@@ -183046,8 +182998,7 @@ pub fn NSMutableURLRequest::http_should_use_pipelining(
 /// no effect if an HTTP proxy is configured, or if the HTTP request uses an unsafe request method (e.g., POST
 /// requests will not pipeline).
 ///
-/// Deprecated (SDK): macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
-#deprecated("Apple SDK: macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.")
+/// Deprecated in macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4, newer than the minimum OS (no warning while older systems are supported). Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
 pub fn NSMutableURLRequest::set_http_should_use_pipelining(
   self : NSMutableURLRequest,
   value : Bool,
@@ -216854,10 +216805,9 @@ pub fn NSURLSessionConfiguration::set_connection_proxy_dictionary(
 ///
 /// The default value is `NO`.
 ///
-/// Deprecated (SDK): macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
+/// Deprecated in macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4, newer than the minimum OS (no warning while older systems are supported). Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionconfiguration/httpshouldusepipelining
-#deprecated("Apple SDK: macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.")
 pub fn NSURLSessionConfiguration::http_should_use_pipelining(
   self : NSURLSessionConfiguration,
 ) -> Bool {
@@ -216872,8 +216822,7 @@ pub fn NSURLSessionConfiguration::http_should_use_pipelining(
 ///
 /// The default value is `NO`.
 ///
-/// Deprecated (SDK): macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
-#deprecated("Apple SDK: macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.")
+/// Deprecated in macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4, newer than the minimum OS (no warning while older systems are supported). Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
 pub fn NSURLSessionConfiguration::set_http_should_use_pipelining(
   self : NSURLSessionConfiguration,
   value : Bool,
@@ -217184,10 +217133,9 @@ pub fn NSURLSessionConfiguration::set_url_cache(
 /// A Boolean value that indicates whether TCP connections should be kept open when the app
 /// moves to the background.
 ///
-/// Deprecated (SDK): macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Not supported.
+/// Deprecated in macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4, newer than the minimum OS (no warning while older systems are supported). Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionconfiguration/shoulduseextendedbackgroundidlemode
-#deprecated("Apple SDK: macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Not supported.")
 pub fn NSURLSessionConfiguration::should_use_extended_background_idle_mode(
   self : NSURLSessionConfiguration,
 ) -> Bool {
@@ -217201,10 +217149,9 @@ pub fn NSURLSessionConfiguration::should_use_extended_background_idle_mode(
 /// A Boolean value that indicates whether TCP connections should be kept open when the app
 /// moves to the background.
 ///
-/// Deprecated (SDK): macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Not supported.
+/// Deprecated in macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4, newer than the minimum OS (no warning while older systems are supported). Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionconfiguration/shoulduseextendedbackgroundidlemode
-#deprecated("Apple SDK: macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Not supported.")
 pub fn NSURLSessionConfiguration::set_should_use_extended_background_idle_mode(
   self : NSURLSessionConfiguration,
   value : Bool,
@@ -217396,10 +217343,10 @@ pub fn NSURLSessionConfiguration::new() -> NSURLSessionConfiguration {
 /// - Parameter identifier: The unique identifier for the configuration object. This parameter must not be `nil` or an empty string.
 /// - Returns: A URL session configuration object that causes upload and download tasks to be performed by the system in a separate process.
 ///
-/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0.
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -backgroundSessionConfigurationWithIdentifier: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionconfiguration/backgroundsessionconfiguration(_:)
-#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0.")
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -backgroundSessionConfigurationWithIdentifier: instead.")
 pub fn[S : ToNSString] NSURLSessionConfiguration::background_session_configuration(
   identifier : S,
 ) -> NSURLSessionConfiguration {
@@ -226648,10 +226595,10 @@ pub fn NSCalendarDate::date_by_adding_years(
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
+/// Deprecated (SDK): macOS 10.10. Use -[NSCalendar component:fromDate:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/dayofcommonera
-#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
+#deprecated("Apple SDK: macOS 10.10. Use -[NSCalendar component:fromDate:] instead.")
 pub fn NSCalendarDate::day_of_common_era(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226660,10 +226607,10 @@ pub fn NSCalendarDate::day_of_common_era(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
+/// Deprecated (SDK): macOS 10.10. Use -[NSCalendar component:fromDate:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/dayofmonth
-#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
+#deprecated("Apple SDK: macOS 10.10. Use -[NSCalendar component:fromDate:] instead.")
 pub fn NSCalendarDate::day_of_month(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226672,10 +226619,10 @@ pub fn NSCalendarDate::day_of_month(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
+/// Deprecated (SDK): macOS 10.10. Use -[NSCalendar component:fromDate:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/dayofweek
-#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
+#deprecated("Apple SDK: macOS 10.10. Use -[NSCalendar component:fromDate:] instead.")
 pub fn NSCalendarDate::day_of_week(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226684,10 +226631,10 @@ pub fn NSCalendarDate::day_of_week(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
+/// Deprecated (SDK): macOS 10.10. Use -[NSCalendar component:fromDate:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/dayofyear
-#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
+#deprecated("Apple SDK: macOS 10.10. Use -[NSCalendar component:fromDate:] instead.")
 pub fn NSCalendarDate::day_of_year(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226696,10 +226643,10 @@ pub fn NSCalendarDate::day_of_year(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
+/// Deprecated (SDK): macOS 10.10. Use -[NSCalendar component:fromDate:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/hourofday
-#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
+#deprecated("Apple SDK: macOS 10.10. Use -[NSCalendar component:fromDate:] instead.")
 pub fn NSCalendarDate::hour_of_day(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226708,10 +226655,10 @@ pub fn NSCalendarDate::hour_of_day(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
+/// Deprecated (SDK): macOS 10.10. Use -[NSCalendar component:fromDate:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/minuteofhour
-#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
+#deprecated("Apple SDK: macOS 10.10. Use -[NSCalendar component:fromDate:] instead.")
 pub fn NSCalendarDate::minute_of_hour(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226720,10 +226667,10 @@ pub fn NSCalendarDate::minute_of_hour(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
+/// Deprecated (SDK): macOS 10.10. Use -[NSCalendar component:fromDate:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/monthofyear
-#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
+#deprecated("Apple SDK: macOS 10.10. Use -[NSCalendar component:fromDate:] instead.")
 pub fn NSCalendarDate::month_of_year(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226732,10 +226679,10 @@ pub fn NSCalendarDate::month_of_year(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
+/// Deprecated (SDK): macOS 10.10. Use -[NSCalendar component:fromDate:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/secondofminute
-#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
+#deprecated("Apple SDK: macOS 10.10. Use -[NSCalendar component:fromDate:] instead.")
 pub fn NSCalendarDate::second_of_minute(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226744,10 +226691,10 @@ pub fn NSCalendarDate::second_of_minute(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
+/// Deprecated (SDK): macOS 10.10. Use -[NSCalendar component:fromDate:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/yearofcommonera
-#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
+#deprecated("Apple SDK: macOS 10.10. Use -[NSCalendar component:fromDate:] instead.")
 pub fn NSCalendarDate::year_of_common_era(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -227059,10 +227006,10 @@ extern "C" fn nscalendardate_years_months_days_hours_minutes_seconds_sinceDate_(
 ) -> Unit = "objc2_NSCalendarDate_years_months_days_hours_minutes_seconds_sinceDate_"
 
 ///|
-/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
+/// Deprecated (SDK): macOS 10.10. Use -[NSCalendar components:fromDate:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/years:months:days:hours:minutes:seconds:sincedate:
-#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
+#deprecated("Apple SDK: macOS 10.10. Use -[NSCalendar components:fromDate:] instead.")
 pub fn NSCalendarDate::years(
   self : NSCalendarDate,
   yp : Ref[Int64],
@@ -248155,10 +248102,10 @@ pub fn[S : ToNSString] NSScriptClassDescription::has_writable_property_for_key(
 /// - Parameter key: The identifying key for a property of the receiver.
 /// - Returns: `true` if the property specified by `key` exists in the receiver or in the `NSScriptClassDescription` for any superclass, and is read only; otherwise, `false`.
 ///
-/// Deprecated (SDK): macOS 10.5.
+/// Deprecated (SDK): macOS 10.5. Use -hasWritablePropertyForKey: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsscriptclassdescription/isreadonlykey:
-#deprecated("Apple SDK: macOS 10.5.")
+#deprecated("Apple SDK: macOS 10.5. Use -hasWritablePropertyForKey: instead.")
 pub fn[S : ToNSString] NSScriptClassDescription::is_read_only_key(
   self : NSScriptClassDescription,
   key : S,

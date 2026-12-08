@@ -15669,10 +15669,9 @@ pub fn PKPass::organization_name(self : PKPass) -> String {
 }
 
 ///|
-/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use relevantDates.
+/// Deprecated in macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use relevantDates.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpass/relevantdate
-#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use relevantDates.")
 pub fn PKPass::relevant_date(self : PKPass) -> @Foundation.NSDate? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -17505,7 +17504,7 @@ pub fn PKPassLibrary::activate_secure_element_pass_raw(
 }
 
 ///|
-/// Deprecated on iOS 26.0, watchOS 26.0, visionOS 26.0; still current on the other platforms. No longer supported.
+/// Deprecated in iOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpasslibrary/sign(_:using:completion:)
 pub fn PKPassLibrary::sign_data(
@@ -18227,7 +18226,7 @@ pub async fn PKPassLibrary::activate_secure_element_pass_async(
 }
 
 ///|
-/// Deprecated on iOS 26.0, watchOS 26.0, visionOS 26.0; still current on the other platforms. No longer supported.
+/// Deprecated in iOS 26.0, watchOS 26.0, visionOS 26.0, newer than the minimum OS (no warning while older systems are supported). No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpasslibrary/sign(_:using:completion:)
 pub async fn PKPassLibrary::sign_data_async(

@@ -13944,10 +13944,10 @@ pub fn NSFileProviderExtension::write_placeholder_at_url(
 /// performance. To write out a placeholder, use the writePlaceHolderAtURL: method
 /// above.
 ///
-/// Deprecated (SDK): iOS 11.0, visionOS 1.0.
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use NSFileProviderManager +placeholderURLForURL: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/fileprovider/nsfileproviderextension/placeholderurl(for:)
-#deprecated("Apple SDK: iOS 11.0, visionOS 1.0.")
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use NSFileProviderManager +placeholderURLForURL: instead.")
 pub fn NSFileProviderExtension::placeholder_url_for_url(
   url : @Foundation.NSURL,
 ) -> @Foundation.NSURL {
