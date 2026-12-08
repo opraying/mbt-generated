@@ -3,7 +3,10 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(
+  a : @Objc2Runtime.Ptr,
+  b : @Objc2Runtime.Ptr,
+) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -44,7 +47,7 @@ pub fn AAHeader::from_ptr(p : @Objc2Runtime.Ptr) -> AAHeader {
 }
 
 ///|
-pub impl Eq for AAHeader with equal(self, other) {
+pub impl Eq for AAHeader with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -90,7 +93,7 @@ pub fn AAPathList::from_ptr(p : @Objc2Runtime.Ptr) -> AAPathList {
 }
 
 ///|
-pub impl Eq for AAPathList with equal(self, other) {
+pub impl Eq for AAPathList with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -136,7 +139,7 @@ pub fn AEAContext::from_ptr(p : @Objc2Runtime.Ptr) -> AEAContext {
 }
 
 ///|
-pub impl Eq for AEAContext with equal(self, other) {
+pub impl Eq for AEAContext with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -182,7 +185,7 @@ pub fn AEAAuthData::from_ptr(p : @Objc2Runtime.Ptr) -> AEAAuthData {
 }
 
 ///|
-pub impl Eq for AEAAuthData with equal(self, other) {
+pub impl Eq for AEAAuthData with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -215,7 +218,9 @@ extern "C" fn objc2_aabytestream_to_ptr(p : AAByteStream) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aabytestream_from_ptr(p : @Objc2Runtime.Ptr) -> AAByteStream = "objc2_assume_object"
+extern "C" fn objc2_aabytestream_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> AAByteStream = "objc2_assume_object"
 
 ///|
 pub fn AAByteStream::as_ptr(self : AAByteStream) -> @Objc2Runtime.Ptr {
@@ -228,7 +233,7 @@ pub fn AAByteStream::from_ptr(p : @Objc2Runtime.Ptr) -> AAByteStream {
 }
 
 ///|
-pub impl Eq for AAByteStream with equal(self, other) {
+pub impl Eq for AAByteStream with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -257,11 +262,15 @@ pub fn adopt_aafieldkeyset(p : AAFieldKeySet) -> AAFieldKeySet? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aafieldkeyset_to_ptr(p : AAFieldKeySet) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_aafieldkeyset_to_ptr(
+  p : AAFieldKeySet,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aafieldkeyset_from_ptr(p : @Objc2Runtime.Ptr) -> AAFieldKeySet = "objc2_assume_object"
+extern "C" fn objc2_aafieldkeyset_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> AAFieldKeySet = "objc2_assume_object"
 
 ///|
 pub fn AAFieldKeySet::as_ptr(self : AAFieldKeySet) -> @Objc2Runtime.Ptr {
@@ -274,7 +283,7 @@ pub fn AAFieldKeySet::from_ptr(p : @Objc2Runtime.Ptr) -> AAFieldKeySet {
 }
 
 ///|
-pub impl Eq for AAFieldKeySet with equal(self, other) {
+pub impl Eq for AAFieldKeySet with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -303,11 +312,15 @@ pub fn adopt_aaentryaclblob(p : AAEntryACLBlob) -> AAEntryACLBlob? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aaentryaclblob_to_ptr(p : AAEntryACLBlob) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_aaentryaclblob_to_ptr(
+  p : AAEntryACLBlob,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aaentryaclblob_from_ptr(p : @Objc2Runtime.Ptr) -> AAEntryACLBlob = "objc2_assume_object"
+extern "C" fn objc2_aaentryaclblob_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> AAEntryACLBlob = "objc2_assume_object"
 
 ///|
 pub fn AAEntryACLBlob::as_ptr(self : AAEntryACLBlob) -> @Objc2Runtime.Ptr {
@@ -320,7 +333,7 @@ pub fn AAEntryACLBlob::from_ptr(p : @Objc2Runtime.Ptr) -> AAEntryACLBlob {
 }
 
 ///|
-pub impl Eq for AAEntryACLBlob with equal(self, other) {
+pub impl Eq for AAEntryACLBlob with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -349,11 +362,15 @@ pub fn adopt_aaentryxatblob(p : AAEntryXATBlob) -> AAEntryXATBlob? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aaentryxatblob_to_ptr(p : AAEntryXATBlob) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_aaentryxatblob_to_ptr(
+  p : AAEntryXATBlob,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aaentryxatblob_from_ptr(p : @Objc2Runtime.Ptr) -> AAEntryXATBlob = "objc2_assume_object"
+extern "C" fn objc2_aaentryxatblob_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> AAEntryXATBlob = "objc2_assume_object"
 
 ///|
 pub fn AAEntryXATBlob::as_ptr(self : AAEntryXATBlob) -> @Objc2Runtime.Ptr {
@@ -366,7 +383,7 @@ pub fn AAEntryXATBlob::from_ptr(p : @Objc2Runtime.Ptr) -> AAEntryXATBlob {
 }
 
 ///|
-pub impl Eq for AAEntryXATBlob with equal(self, other) {
+pub impl Eq for AAEntryXATBlob with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -395,11 +412,15 @@ pub fn adopt_aaarchivestream(p : AAArchiveStream) -> AAArchiveStream? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aaarchivestream_to_ptr(p : AAArchiveStream) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_aaarchivestream_to_ptr(
+  p : AAArchiveStream,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aaarchivestream_from_ptr(p : @Objc2Runtime.Ptr) -> AAArchiveStream = "objc2_assume_object"
+extern "C" fn objc2_aaarchivestream_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> AAArchiveStream = "objc2_assume_object"
 
 ///|
 pub fn AAArchiveStream::as_ptr(self : AAArchiveStream) -> @Objc2Runtime.Ptr {
@@ -412,10 +433,9 @@ pub fn AAArchiveStream::from_ptr(p : @Objc2Runtime.Ptr) -> AAArchiveStream {
 }
 
 ///|
-pub impl Eq for AAArchiveStream with equal(self, other) {
+pub impl Eq for AAArchiveStream with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend AAArchiveStream with Eq::{equal, not_equal}
-

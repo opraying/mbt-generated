@@ -2,20 +2,25 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 pub struct OS_object(Object)
 
+///|
 pub fn OS_object::from_object(obj : Object) -> OS_object {
   OS_object(obj)
 }
 
+///|
 pub fn OS_object::as_object(self : OS_object) -> Object {
   self.0
 }
 
+///|
 pub fn OS_object::as_nsobject(self : OS_object) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn OS_object::adopt(p : NullableObject) -> OS_object? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -23,57 +28,73 @@ pub fn OS_object::adopt(p : NullableObject) -> OS_object? {
   }
 }
 
+///|
 pub fn OS_object::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"OS_object"))
 }
 
+///|
 pub fn[S : @Objc2Runtime.ObjCObject] OS_object::cast(x : S) -> OS_object? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for OS_object with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for OS_object with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for OS_object with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for OS_object with fn from_object(obj) {
   OS_object::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for OS_object with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for OS_object with fn static_class() {
   OS_object::static_class()
 }
 
+///|
 pub extend OS_object with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for OS_object with equal(self, other) {
+///|
+pub impl Eq for OS_object with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend OS_object with Eq::{equal, not_equal}
 
-pub impl Hash for OS_object with hash_combine(self, hasher) {
+///|
+pub impl Hash for OS_object with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend OS_object with Hash::{hash_combine}
 
-pub impl Show for OS_object with output(self, logger) {
+///|
+pub impl Show for OS_object with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend OS_object with Show::{output, to_string}
 
+///|
 pub(open) trait IsOS_object {
-  as_os_object(Self) -> OS_object
+  fn as_os_object(Self) -> OS_object
 }
 
-pub impl IsOS_object for OS_object with as_os_object(self) {
+///|
+pub impl IsOS_object for OS_object with fn as_os_object(self) {
   self
 }
 
+///|
 pub extend OS_object with IsOS_object::{as_os_object}
 
-pub impl @Foundation.IsNSObject for OS_object with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for OS_object with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -89,22 +110,29 @@ pub impl @Foundation.IsNSObject for OS_object with as_nsobject(self) {
 /// participants in the workload.
 pub struct OS_os_workgroup(Object)
 
+///|
 pub fn OS_os_workgroup::from_object(obj : Object) -> OS_os_workgroup {
   OS_os_workgroup(obj)
 }
 
+///|
 pub fn OS_os_workgroup::as_object(self : OS_os_workgroup) -> Object {
   self.0
 }
 
+///|
 pub fn OS_os_workgroup::as_os_object(self : OS_os_workgroup) -> OS_object {
   OS_object::from_object(self.0)
 }
 
-pub fn OS_os_workgroup::as_nsobject(self : OS_os_workgroup) -> @Foundation.NSObject {
+///|
+pub fn OS_os_workgroup::as_nsobject(
+  self : OS_os_workgroup,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn OS_os_workgroup::adopt(p : NullableObject) -> OS_os_workgroup? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -112,61 +140,80 @@ pub fn OS_os_workgroup::adopt(p : NullableObject) -> OS_os_workgroup? {
   }
 }
 
+///|
 pub fn OS_os_workgroup::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"OS_os_workgroup"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] OS_os_workgroup::cast(x : S) -> OS_os_workgroup? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] OS_os_workgroup::cast(
+  x : S,
+) -> OS_os_workgroup? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup with fn from_object(obj) {
   OS_os_workgroup::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup with fn static_class() {
   OS_os_workgroup::static_class()
 }
 
+///|
 pub extend OS_os_workgroup with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for OS_os_workgroup with equal(self, other) {
+///|
+pub impl Eq for OS_os_workgroup with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend OS_os_workgroup with Eq::{equal, not_equal}
 
-pub impl Hash for OS_os_workgroup with hash_combine(self, hasher) {
+///|
+pub impl Hash for OS_os_workgroup with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend OS_os_workgroup with Hash::{hash_combine}
 
-pub impl Show for OS_os_workgroup with output(self, logger) {
+///|
+pub impl Show for OS_os_workgroup with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend OS_os_workgroup with Show::{output, to_string}
 
+///|
 pub(open) trait IsOS_os_workgroup {
-  as_os_os_workgroup(Self) -> OS_os_workgroup
+  fn as_os_os_workgroup(Self) -> OS_os_workgroup
 }
 
-pub impl IsOS_os_workgroup for OS_os_workgroup with as_os_os_workgroup(self) {
+///|
+pub impl IsOS_os_workgroup for OS_os_workgroup with fn as_os_os_workgroup(self) {
   self
 }
 
+///|
 pub extend OS_os_workgroup with IsOS_os_workgroup::{as_os_os_workgroup}
 
-pub impl IsOS_object for OS_os_workgroup with as_os_object(self) {
+///|
+pub impl IsOS_object for OS_os_workgroup with fn as_os_object(self) {
   self.as_os_object()
 }
 
-pub impl @Foundation.IsNSObject for OS_os_workgroup with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for OS_os_workgroup with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -175,92 +222,144 @@ pub impl @Foundation.IsNSObject for OS_os_workgroup with as_nsobject(self) {
 /// a repeating interval-driven workload.
 pub struct OS_os_workgroup_interval(Object)
 
-pub fn OS_os_workgroup_interval::from_object(obj : Object) -> OS_os_workgroup_interval {
+///|
+pub fn OS_os_workgroup_interval::from_object(
+  obj : Object,
+) -> OS_os_workgroup_interval {
   OS_os_workgroup_interval(obj)
 }
 
-pub fn OS_os_workgroup_interval::as_object(self : OS_os_workgroup_interval) -> Object {
+///|
+pub fn OS_os_workgroup_interval::as_object(
+  self : OS_os_workgroup_interval,
+) -> Object {
   self.0
 }
 
-pub fn OS_os_workgroup_interval::as_os_os_workgroup(self : OS_os_workgroup_interval) -> OS_os_workgroup {
+///|
+pub fn OS_os_workgroup_interval::as_os_os_workgroup(
+  self : OS_os_workgroup_interval,
+) -> OS_os_workgroup {
   OS_os_workgroup::from_object(self.0)
 }
 
-pub fn OS_os_workgroup_interval::as_os_object(self : OS_os_workgroup_interval) -> OS_object {
+///|
+pub fn OS_os_workgroup_interval::as_os_object(
+  self : OS_os_workgroup_interval,
+) -> OS_object {
   OS_object::from_object(self.0)
 }
 
-pub fn OS_os_workgroup_interval::as_nsobject(self : OS_os_workgroup_interval) -> @Foundation.NSObject {
+///|
+pub fn OS_os_workgroup_interval::as_nsobject(
+  self : OS_os_workgroup_interval,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn OS_os_workgroup_interval::adopt(p : NullableObject) -> OS_os_workgroup_interval? {
+///|
+pub fn OS_os_workgroup_interval::adopt(
+  p : NullableObject,
+) -> OS_os_workgroup_interval? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(OS_os_workgroup_interval::from_object(o))
   }
 }
 
+///|
 pub fn OS_os_workgroup_interval::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] OS_os_workgroup_interval::cast(x : S) -> OS_os_workgroup_interval? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] OS_os_workgroup_interval::cast(
+  x : S,
+) -> OS_os_workgroup_interval? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_interval with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_interval with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_interval with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_interval with fn from_object(
+  obj,
+) {
   OS_os_workgroup_interval::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_interval with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_interval with fn static_class() {
   OS_os_workgroup_interval::static_class()
 }
 
+///|
 pub extend OS_os_workgroup_interval with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for OS_os_workgroup_interval with equal(self, other) {
+///|
+pub impl Eq for OS_os_workgroup_interval with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend OS_os_workgroup_interval with Eq::{equal, not_equal}
 
-pub impl Hash for OS_os_workgroup_interval with hash_combine(self, hasher) {
+///|
+pub impl Hash for OS_os_workgroup_interval with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend OS_os_workgroup_interval with Hash::{hash_combine}
 
-pub impl Show for OS_os_workgroup_interval with output(self, logger) {
+///|
+pub impl Show for OS_os_workgroup_interval with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend OS_os_workgroup_interval with Show::{output, to_string}
 
+///|
 pub(open) trait IsOS_os_workgroup_interval {
-  as_os_os_workgroup_interval(Self) -> OS_os_workgroup_interval
+  fn as_os_os_workgroup_interval(Self) -> OS_os_workgroup_interval
 }
 
-pub impl IsOS_os_workgroup_interval for OS_os_workgroup_interval with as_os_os_workgroup_interval(self) {
+///|
+pub impl IsOS_os_workgroup_interval for OS_os_workgroup_interval with fn as_os_os_workgroup_interval(
+  self,
+) {
   self
 }
 
-pub extend OS_os_workgroup_interval with IsOS_os_workgroup_interval::{as_os_os_workgroup_interval}
+///|
+pub extend OS_os_workgroup_interval with IsOS_os_workgroup_interval::{
+  as_os_os_workgroup_interval,
+}
 
-pub impl IsOS_os_workgroup for OS_os_workgroup_interval with as_os_os_workgroup(self) {
+///|
+pub impl IsOS_os_workgroup for OS_os_workgroup_interval with fn as_os_os_workgroup(
+  self,
+) {
   self.as_os_os_workgroup()
 }
 
-pub impl IsOS_object for OS_os_workgroup_interval with as_os_object(self) {
+///|
+pub impl IsOS_object for OS_os_workgroup_interval with fn as_os_object(self) {
   self.as_os_object()
 }
 
-pub impl @Foundation.IsNSObject for OS_os_workgroup_interval with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for OS_os_workgroup_interval with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -268,141 +367,242 @@ pub impl @Foundation.IsNSObject for OS_os_workgroup_interval with as_nsobject(se
 /// A subclass of an os_workgroup_t for tracking parallel work.
 pub struct OS_os_workgroup_parallel(Object)
 
-pub fn OS_os_workgroup_parallel::from_object(obj : Object) -> OS_os_workgroup_parallel {
+///|
+pub fn OS_os_workgroup_parallel::from_object(
+  obj : Object,
+) -> OS_os_workgroup_parallel {
   OS_os_workgroup_parallel(obj)
 }
 
-pub fn OS_os_workgroup_parallel::as_object(self : OS_os_workgroup_parallel) -> Object {
+///|
+pub fn OS_os_workgroup_parallel::as_object(
+  self : OS_os_workgroup_parallel,
+) -> Object {
   self.0
 }
 
-pub fn OS_os_workgroup_parallel::as_os_os_workgroup(self : OS_os_workgroup_parallel) -> OS_os_workgroup {
+///|
+pub fn OS_os_workgroup_parallel::as_os_os_workgroup(
+  self : OS_os_workgroup_parallel,
+) -> OS_os_workgroup {
   OS_os_workgroup::from_object(self.0)
 }
 
-pub fn OS_os_workgroup_parallel::as_os_object(self : OS_os_workgroup_parallel) -> OS_object {
+///|
+pub fn OS_os_workgroup_parallel::as_os_object(
+  self : OS_os_workgroup_parallel,
+) -> OS_object {
   OS_object::from_object(self.0)
 }
 
-pub fn OS_os_workgroup_parallel::as_nsobject(self : OS_os_workgroup_parallel) -> @Foundation.NSObject {
+///|
+pub fn OS_os_workgroup_parallel::as_nsobject(
+  self : OS_os_workgroup_parallel,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn OS_os_workgroup_parallel::adopt(p : NullableObject) -> OS_os_workgroup_parallel? {
+///|
+pub fn OS_os_workgroup_parallel::adopt(
+  p : NullableObject,
+) -> OS_os_workgroup_parallel? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(OS_os_workgroup_parallel::from_object(o))
   }
 }
 
+///|
 pub fn OS_os_workgroup_parallel::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] OS_os_workgroup_parallel::cast(x : S) -> OS_os_workgroup_parallel? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] OS_os_workgroup_parallel::cast(
+  x : S,
+) -> OS_os_workgroup_parallel? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_parallel with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_parallel with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_parallel with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_parallel with fn from_object(
+  obj,
+) {
   OS_os_workgroup_parallel::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_parallel with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_parallel with fn static_class() {
   OS_os_workgroup_parallel::static_class()
 }
 
+///|
 pub extend OS_os_workgroup_parallel with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for OS_os_workgroup_parallel with equal(self, other) {
+///|
+pub impl Eq for OS_os_workgroup_parallel with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend OS_os_workgroup_parallel with Eq::{equal, not_equal}
 
-pub impl Hash for OS_os_workgroup_parallel with hash_combine(self, hasher) {
+///|
+pub impl Hash for OS_os_workgroup_parallel with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend OS_os_workgroup_parallel with Hash::{hash_combine}
 
-pub impl Show for OS_os_workgroup_parallel with output(self, logger) {
+///|
+pub impl Show for OS_os_workgroup_parallel with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend OS_os_workgroup_parallel with Show::{output, to_string}
 
+///|
 pub(open) trait IsOS_os_workgroup_parallel {
-  as_os_os_workgroup_parallel(Self) -> OS_os_workgroup_parallel
+  fn as_os_os_workgroup_parallel(Self) -> OS_os_workgroup_parallel
 }
 
-pub impl IsOS_os_workgroup_parallel for OS_os_workgroup_parallel with as_os_os_workgroup_parallel(self) {
+///|
+pub impl IsOS_os_workgroup_parallel for OS_os_workgroup_parallel with fn as_os_os_workgroup_parallel(
+  self,
+) {
   self
 }
 
-pub extend OS_os_workgroup_parallel with IsOS_os_workgroup_parallel::{as_os_os_workgroup_parallel}
+///|
+pub extend OS_os_workgroup_parallel with IsOS_os_workgroup_parallel::{
+  as_os_os_workgroup_parallel,
+}
 
-pub impl IsOS_os_workgroup for OS_os_workgroup_parallel with as_os_os_workgroup(self) {
+///|
+pub impl IsOS_os_workgroup for OS_os_workgroup_parallel with fn as_os_os_workgroup(
+  self,
+) {
   self.as_os_os_workgroup()
 }
 
-pub impl IsOS_object for OS_os_workgroup_parallel with as_os_object(self) {
+///|
+pub impl IsOS_object for OS_os_workgroup_parallel with fn as_os_object(self) {
   self.as_os_object()
 }
 
-pub impl @Foundation.IsNSObject for OS_os_workgroup_parallel with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for OS_os_workgroup_parallel with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn OS_object::init(self : OS_object) -> OS_object {
-  OS_object::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "OS_object::init"))
+  OS_object::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "OS_object::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn OS_object::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"OS_object"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn OS_object::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"OS_object"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn OS_object::new() -> OS_object {
-  OS_object::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "OS_object::new"))
+  OS_object::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"OS_object"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "OS_object::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn OS_object::alloc() -> OS_object {
-  OS_object::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "OS_object::alloc"))
+  OS_object::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"OS_object"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "OS_object::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn OS_object::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"OS_object"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn OS_object::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"OS_object"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn OS_object::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn OS_object::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"OS_object"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -411,107 +611,185 @@ pub fn OS_object::instance_method_signature_for_selector(a_selector : Sel) -> @F
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn OS_object::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"OS_object"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn OS_object::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"OS_object"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn OS_object::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"OS_object"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn OS_object::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"OS_object"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn OS_object::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"OS_object"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn OS_object::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"OS_object"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn OS_object::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"OS_object"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn OS_object::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_object"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"OS_object"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn OS_os_workgroup::init(self : OS_os_workgroup) -> OS_os_workgroup {
-  OS_os_workgroup::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "OS_os_workgroup::init"))
+  OS_os_workgroup::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "OS_os_workgroup::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn OS_os_workgroup::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn OS_os_workgroup::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn OS_os_workgroup::new() -> OS_os_workgroup {
-  OS_os_workgroup::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "OS_os_workgroup::new"))
+  OS_os_workgroup::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"OS_os_workgroup"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "OS_os_workgroup::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn OS_os_workgroup::alloc() -> OS_os_workgroup {
-  OS_os_workgroup::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "OS_os_workgroup::alloc"))
+  OS_os_workgroup::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"OS_os_workgroup"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "OS_os_workgroup::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn OS_os_workgroup::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn OS_os_workgroup::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn OS_os_workgroup::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn OS_os_workgroup::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn OS_os_workgroup::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"OS_os_workgroup"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -520,107 +798,189 @@ pub fn OS_os_workgroup::instance_method_signature_for_selector(a_selector : Sel)
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn OS_os_workgroup::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn OS_os_workgroup::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn OS_os_workgroup::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn OS_os_workgroup::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn OS_os_workgroup::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn OS_os_workgroup::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn OS_os_workgroup::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"OS_os_workgroup"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn OS_os_workgroup::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_os_workgroup"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"OS_os_workgroup"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn OS_os_workgroup_interval::init(self : OS_os_workgroup_interval) -> OS_os_workgroup_interval {
-  OS_os_workgroup_interval::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "OS_os_workgroup_interval::init"))
+pub fn OS_os_workgroup_interval::init(
+  self : OS_os_workgroup_interval,
+) -> OS_os_workgroup_interval {
+  OS_os_workgroup_interval::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "OS_os_workgroup_interval::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn OS_os_workgroup_interval::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn OS_os_workgroup_interval::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn OS_os_workgroup_interval::new() -> OS_os_workgroup_interval {
-  OS_os_workgroup_interval::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "OS_os_workgroup_interval::new"))
+  OS_os_workgroup_interval::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "OS_os_workgroup_interval::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn OS_os_workgroup_interval::alloc() -> OS_os_workgroup_interval {
-  OS_os_workgroup_interval::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "OS_os_workgroup_interval::alloc"))
+  OS_os_workgroup_interval::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "OS_os_workgroup_interval::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn OS_os_workgroup_interval::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn OS_os_workgroup_interval::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn OS_os_workgroup_interval::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn OS_os_workgroup_interval::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn OS_os_workgroup_interval::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn OS_os_workgroup_interval::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -629,107 +989,189 @@ pub fn OS_os_workgroup_interval::instance_method_signature_for_selector(a_select
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn OS_os_workgroup_interval::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn OS_os_workgroup_interval::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn OS_os_workgroup_interval::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn OS_os_workgroup_interval::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn OS_os_workgroup_interval::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn OS_os_workgroup_interval::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn OS_os_workgroup_interval::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn OS_os_workgroup_interval::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_os_workgroup_interval"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"OS_os_workgroup_interval"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn OS_os_workgroup_parallel::init(self : OS_os_workgroup_parallel) -> OS_os_workgroup_parallel {
-  OS_os_workgroup_parallel::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "OS_os_workgroup_parallel::init"))
+pub fn OS_os_workgroup_parallel::init(
+  self : OS_os_workgroup_parallel,
+) -> OS_os_workgroup_parallel {
+  OS_os_workgroup_parallel::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "OS_os_workgroup_parallel::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn OS_os_workgroup_parallel::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn OS_os_workgroup_parallel::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn OS_os_workgroup_parallel::new() -> OS_os_workgroup_parallel {
-  OS_os_workgroup_parallel::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "OS_os_workgroup_parallel::new"))
+  OS_os_workgroup_parallel::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "OS_os_workgroup_parallel::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn OS_os_workgroup_parallel::alloc() -> OS_os_workgroup_parallel {
-  OS_os_workgroup_parallel::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "OS_os_workgroup_parallel::alloc"))
+  OS_os_workgroup_parallel::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "OS_os_workgroup_parallel::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn OS_os_workgroup_parallel::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn OS_os_workgroup_parallel::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn OS_os_workgroup_parallel::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn OS_os_workgroup_parallel::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn OS_os_workgroup_parallel::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn OS_os_workgroup_parallel::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -738,58 +1180,85 @@ pub fn OS_os_workgroup_parallel::instance_method_signature_for_selector(a_select
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn OS_os_workgroup_parallel::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn OS_os_workgroup_parallel::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn OS_os_workgroup_parallel::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn OS_os_workgroup_parallel::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn OS_os_workgroup_parallel::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn OS_os_workgroup_parallel::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn OS_os_workgroup_parallel::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn OS_os_workgroup_parallel::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"OS_os_workgroup_parallel"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"OS_os_workgroup_parallel"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
@@ -797,96 +1266,123 @@ pub fn OS_os_workgroup_parallel::debug_description() -> String? {
 /// C enum `OsClockid`. Cases are `OsClockid::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct OsClockid(UInt)
+pub(all) struct OsClockid(UInt32)
 
+///|
 pub extend OsClockid with Eq::{equal, not_equal}
 
+///|
 pub extend OsClockid with Hash::{hash, hash_combine}
 
+///|
 pub extend OsClockid with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend OsClockid with @debug.Debug::{to_repr}
 
-pub impl Show for OsClockid with output(self, logger) {
+///|
+pub impl Show for OsClockid with fn output(self, logger) {
   logger.write_string("OsClockid(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend OsClockid with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for OsClockid with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for OsClockid with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for OsClockid with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for OsClockid with fn from_raw(raw) {
   OsClockid(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend OsClockid with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `OsUnfairLockFlags`. Cases are `OsUnfairLockFlags::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct OsUnfairLockFlags(UInt)
+pub(all) struct OsUnfairLockFlags(UInt32)
 
+///|
 pub extend OsUnfairLockFlags with Eq::{equal, not_equal}
 
+///|
 pub extend OsUnfairLockFlags with Hash::{hash, hash_combine}
 
+///|
 pub extend OsUnfairLockFlags with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend OsUnfairLockFlags with @debug.Debug::{to_repr}
 
-pub impl Show for OsUnfairLockFlags with output(self, logger) {
+///|
+pub impl Show for OsUnfairLockFlags with fn output(self, logger) {
   logger.write_string("OsUnfairLockFlags(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend OsUnfairLockFlags with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for OsUnfairLockFlags with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for OsUnfairLockFlags with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for OsUnfairLockFlags with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for OsUnfairLockFlags with fn from_raw(raw) {
   OsUnfairLockFlags(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend OsUnfairLockFlags with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `OsActivityFlag`. Cases are `OsActivityFlag::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct OsActivityFlag(UInt)
+pub(all) struct OsActivityFlag(UInt32)
 
+///|
 pub extend OsActivityFlag with Eq::{equal, not_equal}
 
+///|
 pub extend OsActivityFlag with Hash::{hash, hash_combine}
 
+///|
 pub extend OsActivityFlag with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend OsActivityFlag with @debug.Debug::{to_repr}
 
-pub impl Show for OsActivityFlag with output(self, logger) {
+///|
+pub impl Show for OsActivityFlag with fn output(self, logger) {
   logger.write_string("OsActivityFlag(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend OsActivityFlag with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for OsActivityFlag with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for OsActivityFlag with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for OsActivityFlag with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for OsActivityFlag with fn from_raw(raw) {
   OsActivityFlag(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend OsActivityFlag with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -969,8 +1465,9 @@ pub fn OsClockid::clock_mach_absolute_time() -> OsClockid {
   OsClockid(OS_CLOCK_MACH_ABSOLUTE_TIME)
 }
 
+///|
 /// Raw value of `OsClockid::clock_mach_absolute_time()` (usable as a `match` pattern on `.0`).
-pub const OS_CLOCK_MACH_ABSOLUTE_TIME : UInt = 32U
+pub const OS_CLOCK_MACH_ABSOLUTE_TIME : UInt32 = 32U
 
 ///|
 /// Supported log message types.
@@ -989,7 +1486,7 @@ pub const OS_CLOCK_MACH_ABSOLUTE_TIME : UInt = 32U
 /// Equivalent type for "os_log_fault()" messages, i.e., messages indicating
 /// that an unexpected condition occurred that likely indicates the presence of a
 /// bug.
-pub const OS_LOG_TYPE_DEFAULT : Int = 0
+pub const OS_LOG_TYPE_DEFAULT : Int32 = 0
 
 ///|
 /// Supported log message types.
@@ -1008,7 +1505,7 @@ pub const OS_LOG_TYPE_DEFAULT : Int = 0
 /// Equivalent type for "os_log_fault()" messages, i.e., messages indicating
 /// that an unexpected condition occurred that likely indicates the presence of a
 /// bug.
-pub const OS_LOG_TYPE_INFO : Int = 1
+pub const OS_LOG_TYPE_INFO : Int32 = 1
 
 ///|
 /// Supported log message types.
@@ -1027,7 +1524,7 @@ pub const OS_LOG_TYPE_INFO : Int = 1
 /// Equivalent type for "os_log_fault()" messages, i.e., messages indicating
 /// that an unexpected condition occurred that likely indicates the presence of a
 /// bug.
-pub const OS_LOG_TYPE_DEBUG : Int = 2
+pub const OS_LOG_TYPE_DEBUG : Int32 = 2
 
 ///|
 /// Supported log message types.
@@ -1046,7 +1543,7 @@ pub const OS_LOG_TYPE_DEBUG : Int = 2
 /// Equivalent type for "os_log_fault()" messages, i.e., messages indicating
 /// that an unexpected condition occurred that likely indicates the presence of a
 /// bug.
-pub const OS_LOG_TYPE_ERROR : Int = 16
+pub const OS_LOG_TYPE_ERROR : Int32 = 16
 
 ///|
 /// Supported log message types.
@@ -1065,19 +1562,19 @@ pub const OS_LOG_TYPE_ERROR : Int = 16
 /// Equivalent type for "os_log_fault()" messages, i.e., messages indicating
 /// that an unexpected condition occurred that likely indicates the presence of a
 /// bug.
-pub const OS_LOG_TYPE_FAULT : Int = 17
+pub const OS_LOG_TYPE_FAULT : Int32 = 17
 
 ///|
 /// The type of a signpost tracepoint, do not use directly.
-pub const OS_SIGNPOST_EVENT : Int = 0
+pub const OS_SIGNPOST_EVENT : Int32 = 0
 
 ///|
 /// The type of a signpost tracepoint, do not use directly.
-pub const OS_SIGNPOST_INTERVAL_BEGIN : Int = 1
+pub const OS_SIGNPOST_INTERVAL_BEGIN : Int32 = 1
 
 ///|
 /// The type of a signpost tracepoint, do not use directly.
-pub const OS_SIGNPOST_INTERVAL_END : Int = 2
+pub const OS_SIGNPOST_INTERVAL_END : Int32 = 2
 
 ///|
 /// This flag allows the caller of os_unfair_lock_lock_with_flags API to spin
@@ -1088,8 +1585,9 @@ pub fn OsUnfairLockFlags::flag_none() -> OsUnfairLockFlags {
   OsUnfairLockFlags(OS_UNFAIR_LOCK_FLAG_NONE)
 }
 
+///|
 /// Raw value of `OsUnfairLockFlags::flag_none()` (usable as a `match` pattern on `.0`).
-pub const OS_UNFAIR_LOCK_FLAG_NONE : UInt = 0U
+pub const OS_UNFAIR_LOCK_FLAG_NONE : UInt32 = 0U
 
 ///|
 /// This flag allows the caller of os_unfair_lock_lock_with_flags API to spin
@@ -1100,8 +1598,9 @@ pub fn OsUnfairLockFlags::flag_adaptive_spin() -> OsUnfairLockFlags {
   OsUnfairLockFlags(OS_UNFAIR_LOCK_FLAG_ADAPTIVE_SPIN)
 }
 
+///|
 /// Raw value of `OsUnfairLockFlags::flag_adaptive_spin()` (usable as a `match` pattern on `.0`).
-pub const OS_UNFAIR_LOCK_FLAG_ADAPTIVE_SPIN : UInt = 262144U
+pub const OS_UNFAIR_LOCK_FLAG_ADAPTIVE_SPIN : UInt32 = 262144U
 
 ///|
 /// Support flags for os_activity_create or os_activity_start.
@@ -1124,8 +1623,9 @@ pub fn OsActivityFlag::default() -> OsActivityFlag {
   OsActivityFlag(OS_ACTIVITY_FLAG_DEFAULT)
 }
 
+///|
 /// Raw value of `OsActivityFlag::default()` (usable as a `match` pattern on `.0`).
-pub const OS_ACTIVITY_FLAG_DEFAULT : UInt = 0U
+pub const OS_ACTIVITY_FLAG_DEFAULT : UInt32 = 0U
 
 ///|
 /// Support flags for os_activity_create or os_activity_start.
@@ -1148,8 +1648,9 @@ pub fn OsActivityFlag::detached() -> OsActivityFlag {
   OsActivityFlag(OS_ACTIVITY_FLAG_DETACHED)
 }
 
+///|
 /// Raw value of `OsActivityFlag::detached()` (usable as a `match` pattern on `.0`).
-pub const OS_ACTIVITY_FLAG_DETACHED : UInt = 1U
+pub const OS_ACTIVITY_FLAG_DETACHED : UInt32 = 1U
 
 ///|
 /// Support flags for os_activity_create or os_activity_start.
@@ -1172,8 +1673,9 @@ pub fn OsActivityFlag::if_none_present() -> OsActivityFlag {
   OsActivityFlag(OS_ACTIVITY_FLAG_IF_NONE_PRESENT)
 }
 
+///|
 /// Raw value of `OsActivityFlag::if_none_present()` (usable as a `match` pattern on `.0`).
-pub const OS_ACTIVITY_FLAG_IF_NONE_PRESENT : UInt = 2U
+pub const OS_ACTIVITY_FLAG_IF_NONE_PRESENT : UInt32 = 2U
 
 ///|
 /// Increment the reference count of an os_object.
@@ -1204,8 +1706,12 @@ pub extern "C" fn os_release(object : @Objc2Runtime.Ptr) -> Unit = "os_release"
 
 ///|
 #borrow(wg, mach_port_out)
-extern "C" fn objc2_ffi_os_workgroup_copy_port(wg : Object, mach_port_out : Bytes) -> Int32 = "objc2_os_workgroup_copy_port"
+extern "C" fn objc2_ffi_os_workgroup_copy_port(
+  wg : Object,
+  mach_port_out : Bytes,
+) -> Int32 = "objc2_os_workgroup_copy_port"
 
+///|
 /// Returns a reference to a send right representing this workgroup that is to be
 /// sent to other processes. This port is to be passed to
 /// os_workgroup_create_with_port() to create a workgroup object.
@@ -1213,8 +1719,13 @@ extern "C" fn objc2_ffi_os_workgroup_copy_port(wg : Object, mach_port_out : Byte
 /// It is the client's responsibility to release the send right reference.
 ///
 /// If an error is encountered, errno is set and returned.
-pub fn os_workgroup_copy_port(wg : OS_os_workgroup, mach_port_out : Ref[UInt]) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("os_workgroup_copy_port", b"os_workgroup_copy_port")
+pub fn os_workgroup_copy_port(
+  wg : OS_os_workgroup,
+  mach_port_out : Ref[UInt32],
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "os_workgroup_copy_port", b"os_workgroup_copy_port",
+  )
   let objc2_mach_port_out_buf = @Objc2Runtime.ref_u32_buf(mach_port_out)
   defer @Objc2Runtime.ref_u32_back(objc2_mach_port_out_buf, mach_port_out)
   objc2_ffi_os_workgroup_copy_port(wg.as_object(), objc2_mach_port_out_buf)
@@ -1222,8 +1733,12 @@ pub fn os_workgroup_copy_port(wg : OS_os_workgroup, mach_port_out : Ref[UInt]) -
 
 ///|
 #borrow(name)
-extern "C" fn objc2_ffi_os_workgroup_create_with_port(name : Bytes, mach_port : Int32) -> NullableObject = "objc2_os_workgroup_create_with_port"
+extern "C" fn objc2_ffi_os_workgroup_create_with_port(
+  name : Bytes,
+  mach_port : Int32,
+) -> NullableObject = "objc2_os_workgroup_create_with_port"
 
+///|
 /// Create an os_workgroup_t object from a send right returned by a previous
 /// call to os_workgroup_copy_port, potentially in a different process.
 ///
@@ -1238,15 +1753,29 @@ extern "C" fn objc2_ffi_os_workgroup_create_with_port(name : Bytes, mach_port : 
 /// - `mach_port`
 ///   The send right to create the workgroup from. No reference is consumed
 ///   on the specified send right.
-pub fn os_workgroup_create_with_port(name : Bytes, mach_port : UInt) -> OS_os_workgroup? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("os_workgroup_create_with_port", b"os_workgroup_create_with_port")
-  OS_os_workgroup::adopt(objc2_ffi_os_workgroup_create_with_port(name, mach_port.reinterpret_as_int()))
+pub fn os_workgroup_create_with_port(
+  name : Bytes,
+  mach_port : UInt32,
+) -> OS_os_workgroup? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "os_workgroup_create_with_port", b"os_workgroup_create_with_port",
+  )
+  OS_os_workgroup::adopt(
+    objc2_ffi_os_workgroup_create_with_port(
+      name,
+      mach_port.reinterpret_as_int(),
+    ),
+  )
 }
 
 ///|
 #borrow(name, wg)
-extern "C" fn objc2_ffi_os_workgroup_create_with_workgroup(name : Bytes, wg : Object) -> NullableObject = "objc2_os_workgroup_create_with_workgroup"
+extern "C" fn objc2_ffi_os_workgroup_create_with_workgroup(
+  name : Bytes,
+  wg : Object,
+) -> NullableObject = "objc2_os_workgroup_create_with_workgroup"
 
+///|
 /// Create a new os_workgroup object from an existing os_workgroup.
 ///
 /// The newly created os_workgroup has no initial member threads - in particular
@@ -1259,14 +1788,23 @@ extern "C" fn objc2_ffi_os_workgroup_create_with_workgroup(name : Bytes, wg : Ob
 ///
 /// - `wg`
 ///   The existing workgroup to create a new workgroup object from.
-pub fn os_workgroup_create_with_workgroup(name : Bytes, wg : OS_os_workgroup) -> OS_os_workgroup? {
-  OS_os_workgroup::adopt(objc2_ffi_os_workgroup_create_with_workgroup(name, wg.as_object()))
+pub fn os_workgroup_create_with_workgroup(
+  name : Bytes,
+  wg : OS_os_workgroup,
+) -> OS_os_workgroup? {
+  OS_os_workgroup::adopt(
+    objc2_ffi_os_workgroup_create_with_workgroup(name, wg.as_object()),
+  )
 }
 
 ///|
 #borrow(wg, token_out)
-extern "C" fn objc2_ffi_os_workgroup_join(wg : Object, token_out : @Objc2Runtime.Ptr) -> Int32 = "objc2_os_workgroup_join"
+extern "C" fn objc2_ffi_os_workgroup_join(
+  wg : Object,
+  token_out : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_os_workgroup_join"
 
+///|
 /// Joins the current thread to the specified workgroup and populates the join
 /// token that has been passed in. This API is real-time safe.
 ///
@@ -1284,14 +1822,21 @@ extern "C" fn objc2_ffi_os_workgroup_join(wg : Object, token_out : @Objc2Runtime
 /// EALREADY    The thread is already part of a workgroup that the specified
 ///        workgroup does not nest with
 /// EINVAL    The workgroup has been cancelled
-pub fn os_workgroup_join(wg : OS_os_workgroup, token_out : @Objc2Runtime.Ptr) -> Int32 {
+pub fn os_workgroup_join(
+  wg : OS_os_workgroup,
+  token_out : @Objc2Runtime.Ptr,
+) -> Int32 {
   objc2_ffi_os_workgroup_join(wg.as_object(), token_out)
 }
 
 ///|
 #borrow(wg, token)
-extern "C" fn objc2_ffi_os_workgroup_leave(wg : Object, token : @Objc2Runtime.Ptr) -> Unit = "objc2_os_workgroup_leave"
+extern "C" fn objc2_ffi_os_workgroup_leave(
+  wg : Object,
+  token : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_os_workgroup_leave"
 
+///|
 /// This removes the current thread from a workgroup it has previously
 /// joined. Threads must leave all workgroups in the reverse order that they
 /// have joined them. Failing to do so before exiting will result in undefined
@@ -1308,14 +1853,23 @@ extern "C" fn objc2_ffi_os_workgroup_leave(wg : Object, token : @Objc2Runtime.Pt
 /// - `token`
 ///   This is the join token populated by the most recent call to
 ///   os_workgroup_join().
-pub fn os_workgroup_leave(wg : OS_os_workgroup, token : @Objc2Runtime.Ptr) -> Unit {
+pub fn os_workgroup_leave(
+  wg : OS_os_workgroup,
+  token : @Objc2Runtime.Ptr,
+) -> Unit {
   objc2_ffi_os_workgroup_leave(wg.as_object(), token)
 }
 
 ///|
 #borrow(wg, arena, destructor)
-extern "C" fn objc2_ffi_os_workgroup_set_working_arena(wg : Object, arena : @Objc2Runtime.Ptr, max_workers : Int32, destructor : @Objc2Runtime.Ptr) -> Int32 = "objc2_os_workgroup_set_working_arena"
+extern "C" fn objc2_ffi_os_workgroup_set_working_arena(
+  wg : Object,
+  arena : @Objc2Runtime.Ptr,
+  max_workers : Int32,
+  destructor : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_os_workgroup_set_working_arena"
 
+///|
 /// Associates a client defined working arena with the workgroup. The arena
 /// is local to the workgroup object in the process. This is intended for
 /// distributing a manually managed memory allocation between member threads
@@ -1341,14 +1895,28 @@ extern "C" fn objc2_ffi_os_workgroup_set_working_arena(wg : Object, arena : @Obj
 ///
 /// - `destructor`
 ///   A destructor to call on the previously assigned working arena, if any
-pub fn os_workgroup_set_working_arena(wg : OS_os_workgroup, arena : @Objc2Runtime.Ptr, max_workers : UInt, destructor : @Objc2Runtime.Ptr) -> Int32 {
-  objc2_ffi_os_workgroup_set_working_arena(wg.as_object(), arena, max_workers.reinterpret_as_int(), destructor)
+pub fn os_workgroup_set_working_arena(
+  wg : OS_os_workgroup,
+  arena : @Objc2Runtime.Ptr,
+  max_workers : UInt32,
+  destructor : @Objc2Runtime.Ptr,
+) -> Int32 {
+  objc2_ffi_os_workgroup_set_working_arena(
+    wg.as_object(),
+    arena,
+    max_workers.reinterpret_as_int(),
+    destructor,
+  )
 }
 
 ///|
 #borrow(wg, index_out)
-extern "C" fn objc2_ffi_os_workgroup_get_working_arena(wg : Object, index_out : Bytes) -> @Objc2Runtime.Ptr = "objc2_os_workgroup_get_working_arena"
+extern "C" fn objc2_ffi_os_workgroup_get_working_arena(
+  wg : Object,
+  index_out : Bytes,
+) -> @Objc2Runtime.Ptr = "objc2_os_workgroup_get_working_arena"
 
+///|
 /// Returns the working arena associated with the workgroup and the current
 /// thread's index in the workgroup. This function can only be called by a member
 /// of the workgroup. Multiple calls to this API by a member thread will return
@@ -1369,7 +1937,10 @@ extern "C" fn objc2_ffi_os_workgroup_get_working_arena(wg : Object, index_out : 
 /// - `index_out`
 ///   A pointer to a os_workgroup_index which will be populated by the caller's
 ///   index in the workgroup.
-pub fn os_workgroup_get_working_arena(wg : OS_os_workgroup, index_out : Ref[UInt]?) -> @Objc2Runtime.Ptr {
+pub fn os_workgroup_get_working_arena(
+  wg : OS_os_workgroup,
+  index_out : Ref[UInt32]?,
+) -> @Objc2Runtime.Ptr {
   let objc2_index_out_buf = @Objc2Runtime.ref_opt_u32_buf(index_out)
   defer @Objc2Runtime.ref_opt_u32_back(objc2_index_out_buf, index_out)
   objc2_ffi_os_workgroup_get_working_arena(wg.as_object(), objc2_index_out_buf)
@@ -1379,6 +1950,7 @@ pub fn os_workgroup_get_working_arena(wg : OS_os_workgroup, index_out : Ref[UInt
 #borrow(wg)
 extern "C" fn objc2_ffi_os_workgroup_cancel(wg : Object) -> Unit = "objc2_os_workgroup_cancel"
 
+///|
 /// This API invalidates a workgroup and indicates to the system that the
 /// workload is no longer relevant to the caller.
 ///
@@ -1405,6 +1977,7 @@ pub fn os_workgroup_cancel(wg : OS_os_workgroup) -> Unit {
 #borrow(wg)
 extern "C" fn objc2_ffi_os_workgroup_testcancel(wg : Object) -> Bool = "objc2_os_workgroup_testcancel"
 
+///|
 /// Returns true if the workgroup object has been cancelled. See also
 /// os_workgroup_cancel
 pub fn os_workgroup_testcancel(wg : OS_os_workgroup) -> Bool {
@@ -1413,8 +1986,12 @@ pub fn os_workgroup_testcancel(wg : OS_os_workgroup) -> Bool {
 
 ///|
 #borrow(wg, attr)
-extern "C" fn objc2_ffi_os_workgroup_max_parallel_threads(wg : Object, attr : OsWorkgroupMptAttr) -> Int32 = "objc2_os_workgroup_max_parallel_threads"
+extern "C" fn objc2_ffi_os_workgroup_max_parallel_threads(
+  wg : Object,
+  attr : OsWorkgroupMptAttr,
+) -> Int32 = "objc2_os_workgroup_max_parallel_threads"
 
+///|
 /// Returns the system's recommendation for maximum number of threads the client
 /// should make for a multi-threaded workload in a given workgroup.
 ///
@@ -1431,7 +2008,10 @@ extern "C" fn objc2_ffi_os_workgroup_max_parallel_threads(wg : Object, attr : Os
 ///
 /// - `attr`
 ///   This value is currently unused and should be NULL.
-pub fn os_workgroup_max_parallel_threads(wg : OS_os_workgroup, attr : OsWorkgroupMptAttr?) -> Int32 {
+pub fn os_workgroup_max_parallel_threads(
+  wg : OS_os_workgroup,
+  attr : OsWorkgroupMptAttr?,
+) -> Int32 {
   let objc2_attr_raw = match attr {
     Some(v) => v
     None => null_osworkgroupmptattr()
@@ -1441,8 +2021,14 @@ pub fn os_workgroup_max_parallel_threads(wg : OS_os_workgroup, attr : OsWorkgrou
 
 ///|
 #borrow(wg, data)
-extern "C" fn objc2_ffi_os_workgroup_interval_start(wg : Object, start : Int64, deadline : Int64, data : @Objc2Runtime.Ptr) -> Int32 = "objc2_os_workgroup_interval_start"
+extern "C" fn objc2_ffi_os_workgroup_interval_start(
+  wg : Object,
+  start : Int64,
+  deadline : Int64,
+  data : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_os_workgroup_interval_start"
 
+///|
 /// Indicates to the system that the member threads of this
 /// os_workgroup_interval_t have begun working on an instance of the repeatable
 /// interval workload with the specified timestamps. This function is real time
@@ -1470,14 +2056,29 @@ extern "C" fn objc2_ffi_os_workgroup_interval_start(wg : Object, start : Int64, 
 ///
 /// - `data`
 ///   This field is currently unused and should be NULL
-pub fn os_workgroup_interval_start(wg : OS_os_workgroup, start : UInt64, deadline : UInt64, data : @Objc2Runtime.Ptr) -> Int32 {
-  objc2_ffi_os_workgroup_interval_start(wg.as_object(), start.reinterpret_as_int64(), deadline.reinterpret_as_int64(), data)
+pub fn os_workgroup_interval_start(
+  wg : OS_os_workgroup,
+  start : UInt64,
+  deadline : UInt64,
+  data : @Objc2Runtime.Ptr,
+) -> Int32 {
+  objc2_ffi_os_workgroup_interval_start(
+    wg.as_object(),
+    start.reinterpret_as_int64(),
+    deadline.reinterpret_as_int64(),
+    data,
+  )
 }
 
 ///|
 #borrow(wg, data)
-extern "C" fn objc2_ffi_os_workgroup_interval_update(wg : Object, deadline : Int64, data : @Objc2Runtime.Ptr) -> Int32 = "objc2_os_workgroup_interval_update"
+extern "C" fn objc2_ffi_os_workgroup_interval_update(
+  wg : Object,
+  deadline : Int64,
+  data : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_os_workgroup_interval_update"
 
+///|
 /// Updates an already started workgroup interval to have the new
 /// deadline specified. This function is real time safe.
 ///
@@ -1497,14 +2098,26 @@ extern "C" fn objc2_ffi_os_workgroup_interval_update(wg : Object, deadline : Int
 ///
 /// - `data`
 ///   This field is currently unused and should be NULL
-pub fn os_workgroup_interval_update(wg : OS_os_workgroup, deadline : UInt64, data : @Objc2Runtime.Ptr) -> Int32 {
-  objc2_ffi_os_workgroup_interval_update(wg.as_object(), deadline.reinterpret_as_int64(), data)
+pub fn os_workgroup_interval_update(
+  wg : OS_os_workgroup,
+  deadline : UInt64,
+  data : @Objc2Runtime.Ptr,
+) -> Int32 {
+  objc2_ffi_os_workgroup_interval_update(
+    wg.as_object(),
+    deadline.reinterpret_as_int64(),
+    data,
+  )
 }
 
 ///|
 #borrow(wg, data)
-extern "C" fn objc2_ffi_os_workgroup_interval_finish(wg : Object, data : @Objc2Runtime.Ptr) -> Int32 = "objc2_os_workgroup_interval_finish"
+extern "C" fn objc2_ffi_os_workgroup_interval_finish(
+  wg : Object,
+  data : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_os_workgroup_interval_finish"
 
+///|
 /// Indicates to the system that the member threads of
 /// this os_workgroup_interval_t have finished working on the current instance
 /// of the interval workload. This function is real time safe.
@@ -1519,14 +2132,21 @@ extern "C" fn objc2_ffi_os_workgroup_interval_finish(wg : Object, data : @Objc2R
 /// Parameters:
 /// - `data`
 ///   This field is currently unused and should be NULL
-pub fn os_workgroup_interval_finish(wg : OS_os_workgroup, data : @Objc2Runtime.Ptr) -> Int32 {
+pub fn os_workgroup_interval_finish(
+  wg : OS_os_workgroup,
+  data : @Objc2Runtime.Ptr,
+) -> Int32 {
   objc2_ffi_os_workgroup_interval_finish(wg.as_object(), data)
 }
 
 ///|
 #borrow(name, attr)
-extern "C" fn objc2_ffi_os_workgroup_parallel_create(name : Bytes, attr : @Objc2Runtime.Ptr) -> NullableObject = "objc2_os_workgroup_parallel_create"
+extern "C" fn objc2_ffi_os_workgroup_parallel_create(
+  name : Bytes,
+  attr : @Objc2Runtime.Ptr,
+) -> NullableObject = "objc2_os_workgroup_parallel_create"
 
+///|
 /// Creates an os_workgroup_t which tracks a parallel workload.
 /// A newly created os_workgroup_interval_t has no initial member threads -
 /// in particular the creating thread does not join the os_workgroup_parallel_t
@@ -1542,7 +2162,10 @@ extern "C" fn objc2_ffi_os_workgroup_parallel_create(name : Bytes, attr : @Objc2
 /// - `attr`
 ///   The requested set of workgroup attributes. NULL is to be specified for the
 ///   default set of attributes.
-pub fn os_workgroup_parallel_create(name : Bytes, attr : @Objc2Runtime.Ptr) -> OS_os_workgroup? {
+pub fn os_workgroup_parallel_create(
+  name : Bytes,
+  attr : @Objc2Runtime.Ptr,
+) -> OS_os_workgroup? {
   OS_os_workgroup::adopt(objc2_ffi_os_workgroup_parallel_create(name, attr))
 }
 
@@ -1599,24 +2222,64 @@ pub extern "C" fn os_trace_debug_enabled() -> Bool = "os_trace_debug_enabled"
 ///
 /// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. use one of the following calls instead: os_log_info, os_log_debug, os_log_error, os_log_fault.
 #deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. use one of the following calls instead: os_log_info, os_log_debug, os_log_error, os_log_fault.")
-pub fn _os_trace_with_buffer(dso : @Objc2Runtime.Ptr, message : String, type_ : Int32, buffer : Bytes, buffer_size : UInt64, payload : (Object?) -> Unit) -> Unit {
-  _os_trace_with_buffer_raw(dso, message, type_, buffer, buffer_size, @Objc2Runtime.block_id(payload).unwrap())
+pub fn _os_trace_with_buffer(
+  dso : @Objc2Runtime.Ptr,
+  message : String,
+  type_ : Int32,
+  buffer : Bytes,
+  buffer_size : UInt64,
+  payload : (Object?) -> Unit,
+) -> Unit {
+  _os_trace_with_buffer_raw(
+    dso,
+    message,
+    type_,
+    buffer,
+    buffer_size,
+    @Objc2Runtime.block_id(payload).unwrap(),
+  )
 }
 
 ///|
 #borrow(dso, message, buffer, payload)
-extern "C" fn objc2_ffi__os_trace_with_buffer(dso : @Objc2Runtime.Ptr, message : Bytes, type_ : Int32, buffer : Bytes, buffer_size : Int64, payload : @Objc2Runtime.Block) -> Unit = "objc2__os_trace_with_buffer"
+extern "C" fn objc2_ffi__os_trace_with_buffer(
+  dso : @Objc2Runtime.Ptr,
+  message : Bytes,
+  type_ : Int32,
+  buffer : Bytes,
+  buffer_size : Int64,
+  payload : @Objc2Runtime.Block,
+) -> Unit = "objc2__os_trace_with_buffer"
 
+///|
 /// Raw form of `_os_trace_with_buffer`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn _os_trace_with_buffer_raw(dso : @Objc2Runtime.Ptr, message : String, type_ : Int32, buffer : Bytes, buffer_size : UInt64, payload : @Objc2Runtime.Block) -> Unit {
-  objc2_ffi__os_trace_with_buffer(dso, @Objc2Runtime.cstring(message), type_, buffer, buffer_size.reinterpret_as_int64(), payload)
+pub fn _os_trace_with_buffer_raw(
+  dso : @Objc2Runtime.Ptr,
+  message : String,
+  type_ : Int32,
+  buffer : Bytes,
+  buffer_size : UInt64,
+  payload : @Objc2Runtime.Block,
+) -> Unit {
+  objc2_ffi__os_trace_with_buffer(
+    dso,
+    @Objc2Runtime.cstring(message),
+    type_,
+    buffer,
+    buffer_size.reinterpret_as_int64(),
+    payload,
+  )
 }
 
 ///|
 #borrow(subsystem, category)
-extern "C" fn objc2_ffi_os_log_create(subsystem : Bytes, category : Bytes) -> NullableObject = "objc2_os_log_create"
+extern "C" fn objc2_ffi_os_log_create(
+  subsystem : Bytes,
+  category : Bytes,
+) -> NullableObject = "objc2_os_log_create"
 
+///|
 /// Creates a log object to be used with other log related functions.
 ///
 /// Creates a log object to be used with other log related functions.  The
@@ -1642,8 +2305,16 @@ extern "C" fn objc2_ffi_os_log_create(subsystem : Bytes, category : Bytes) -> Nu
 /// (e.g. on a per-operation basis) is generally inappropriate.
 ///
 /// A value will always be returned to allow for dynamic enablement.
-pub fn os_log_create(subsystem : String, category : String) -> @Foundation.NSObject? {
-  @Foundation.NSObject::adopt(objc2_ffi_os_log_create(@Objc2Runtime.cstring(subsystem), @Objc2Runtime.cstring(category)))
+pub fn os_log_create(
+  subsystem : String,
+  category : String,
+) -> @Foundation.NSObject? {
+  @Foundation.NSObject::adopt(
+    objc2_ffi_os_log_create(
+      @Objc2Runtime.cstring(subsystem),
+      @Objc2Runtime.cstring(category),
+    ),
+  )
 }
 
 ///|
@@ -1665,46 +2336,149 @@ pub extern "C" fn os_log_type_enabled(oslog : Object, type_ : Int32) -> Bool = "
 
 ///|
 #borrow(dso, log, format, buf)
-extern "C" fn objc2_ffi__os_log_impl(dso : @Objc2Runtime.Ptr, log : Object, type_ : Int32, format : Bytes, buf : Bytes, size : Int32) -> Unit = "objc2__os_log_impl"
+extern "C" fn objc2_ffi__os_log_impl(
+  dso : @Objc2Runtime.Ptr,
+  log : Object,
+  type_ : Int32,
+  format : Bytes,
+  buf : Bytes,
+  size : Int32,
+) -> Unit = "objc2__os_log_impl"
 
+///|
 /// Internal function that takes compiler generated encoding and captures the necessary content.
-pub fn _os_log_impl(dso : @Objc2Runtime.Ptr, log : Object, type_ : Int32, format : String, buf : Bytes, size : UInt) -> Unit {
-  objc2_ffi__os_log_impl(dso, log, type_, @Objc2Runtime.cstring(format), buf, size.reinterpret_as_int())
+pub fn _os_log_impl(
+  dso : @Objc2Runtime.Ptr,
+  log : Object,
+  type_ : Int32,
+  format : String,
+  buf : Bytes,
+  size : UInt32,
+) -> Unit {
+  objc2_ffi__os_log_impl(
+    dso,
+    log,
+    type_,
+    @Objc2Runtime.cstring(format),
+    buf,
+    size.reinterpret_as_int(),
+  )
 }
 
 ///|
 #borrow(dso, log, format, buf)
-extern "C" fn objc2_ffi__os_log_debug_impl(dso : @Objc2Runtime.Ptr, log : Object, type_ : Int32, format : Bytes, buf : Bytes, size : Int32) -> Unit = "objc2__os_log_debug_impl"
+extern "C" fn objc2_ffi__os_log_debug_impl(
+  dso : @Objc2Runtime.Ptr,
+  log : Object,
+  type_ : Int32,
+  format : Bytes,
+  buf : Bytes,
+  size : Int32,
+) -> Unit = "objc2__os_log_debug_impl"
 
+///|
 /// Internal function that is taken for any debug log emitted in the system.
-pub fn _os_log_debug_impl(dso : @Objc2Runtime.Ptr, log : Object, type_ : Int32, format : String, buf : Bytes, size : UInt) -> Unit {
-  objc2_ffi__os_log_debug_impl(dso, log, type_, @Objc2Runtime.cstring(format), buf, size.reinterpret_as_int())
+pub fn _os_log_debug_impl(
+  dso : @Objc2Runtime.Ptr,
+  log : Object,
+  type_ : Int32,
+  format : String,
+  buf : Bytes,
+  size : UInt32,
+) -> Unit {
+  objc2_ffi__os_log_debug_impl(
+    dso,
+    log,
+    type_,
+    @Objc2Runtime.cstring(format),
+    buf,
+    size.reinterpret_as_int(),
+  )
 }
 
 ///|
 #borrow(dso, log, format, buf)
-extern "C" fn objc2_ffi__os_log_error_impl(dso : @Objc2Runtime.Ptr, log : Object, type_ : Int32, format : Bytes, buf : Bytes, size : Int32) -> Unit = "objc2__os_log_error_impl"
+extern "C" fn objc2_ffi__os_log_error_impl(
+  dso : @Objc2Runtime.Ptr,
+  log : Object,
+  type_ : Int32,
+  format : Bytes,
+  buf : Bytes,
+  size : Int32,
+) -> Unit = "objc2__os_log_error_impl"
 
+///|
 /// Internal function that is taken for any error emitted in the system.
-pub fn _os_log_error_impl(dso : @Objc2Runtime.Ptr, log : Object, type_ : Int32, format : String, buf : Bytes, size : UInt) -> Unit {
-  objc2_ffi__os_log_error_impl(dso, log, type_, @Objc2Runtime.cstring(format), buf, size.reinterpret_as_int())
+pub fn _os_log_error_impl(
+  dso : @Objc2Runtime.Ptr,
+  log : Object,
+  type_ : Int32,
+  format : String,
+  buf : Bytes,
+  size : UInt32,
+) -> Unit {
+  objc2_ffi__os_log_error_impl(
+    dso,
+    log,
+    type_,
+    @Objc2Runtime.cstring(format),
+    buf,
+    size.reinterpret_as_int(),
+  )
 }
 
 ///|
 #borrow(dso, log, format, buf)
-extern "C" fn objc2_ffi__os_log_fault_impl(dso : @Objc2Runtime.Ptr, log : Object, type_ : Int32, format : Bytes, buf : Bytes, size : Int32) -> Unit = "objc2__os_log_fault_impl"
+extern "C" fn objc2_ffi__os_log_fault_impl(
+  dso : @Objc2Runtime.Ptr,
+  log : Object,
+  type_ : Int32,
+  format : Bytes,
+  buf : Bytes,
+  size : Int32,
+) -> Unit = "objc2__os_log_fault_impl"
 
+///|
 /// Internal function that is taken for any fault emitted in the system.
-pub fn _os_log_fault_impl(dso : @Objc2Runtime.Ptr, log : Object, type_ : Int32, format : String, buf : Bytes, size : UInt) -> Unit {
-  objc2_ffi__os_log_fault_impl(dso, log, type_, @Objc2Runtime.cstring(format), buf, size.reinterpret_as_int())
+pub fn _os_log_fault_impl(
+  dso : @Objc2Runtime.Ptr,
+  log : Object,
+  type_ : Int32,
+  format : String,
+  buf : Bytes,
+  size : UInt32,
+) -> Unit {
+  objc2_ffi__os_log_fault_impl(
+    dso,
+    log,
+    type_,
+    @Objc2Runtime.cstring(format),
+    buf,
+    size.reinterpret_as_int(),
+  )
 }
 
 ///|
 #borrow(dso, subsystem, category)
-extern "C" fn objc2_ffi__os_log_create(dso : @Objc2Runtime.Ptr, subsystem : Bytes, category : Bytes) -> NullableObject = "objc2__os_log_create"
+extern "C" fn objc2_ffi__os_log_create(
+  dso : @Objc2Runtime.Ptr,
+  subsystem : Bytes,
+  category : Bytes,
+) -> NullableObject = "objc2__os_log_create"
 
-pub fn _os_log_create(dso : @Objc2Runtime.Ptr, subsystem : String, category : String) -> @Foundation.NSObject? {
-  @Foundation.NSObject::adopt(objc2_ffi__os_log_create(dso, @Objc2Runtime.cstring(subsystem), @Objc2Runtime.cstring(category)))
+///|
+pub fn _os_log_create(
+  dso : @Objc2Runtime.Ptr,
+  subsystem : String,
+  category : String,
+) -> @Foundation.NSObject? {
+  @Foundation.NSObject::adopt(
+    objc2_ffi__os_log_create(
+      dso,
+      @Objc2Runtime.cstring(subsystem),
+      @Objc2Runtime.cstring(category),
+    ),
+  )
 }
 
 ///|
@@ -1721,8 +2495,12 @@ pub extern "C" fn os_log_is_debug_enabled(log : Object) -> Bool = "objc2_os_log_
 
 ///|
 #borrow(log, ptr)
-extern "C" fn objc2_ffi_os_signpost_id_make_with_pointer(log : Object, ptr : @Objc2Runtime.Ptr) -> Int64 = "objc2_os_signpost_id_make_with_pointer"
+extern "C" fn objc2_ffi_os_signpost_id_make_with_pointer(
+  log : Object,
+  ptr : @Objc2Runtime.Ptr,
+) -> Int64 = "objc2_os_signpost_id_make_with_pointer"
 
+///|
 /// Make an os_signpost_id from a pointer value.
 ///
 /// Mangles the pointer to create a valid os_signpost_id, including removing
@@ -1741,14 +2519,18 @@ extern "C" fn objc2_ffi_os_signpost_id_make_with_pointer(log : Object, ptr : @Ob
 /// Returns a valid os_signpost_id_t. Returns OS_SIGNPOST_ID_NULL if signposts
 /// are turned off. Returns OS_SIGNPOST_ID_INVALID if the log handle is
 /// system-scoped.
-pub fn os_signpost_id_make_with_pointer(log : Object, ptr : @Objc2Runtime.Ptr) -> UInt64 {
-  (objc2_ffi_os_signpost_id_make_with_pointer(log, ptr)).reinterpret_as_uint64()
+pub fn os_signpost_id_make_with_pointer(
+  log : Object,
+  ptr : @Objc2Runtime.Ptr,
+) -> UInt64 {
+  objc2_ffi_os_signpost_id_make_with_pointer(log, ptr).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(log)
 extern "C" fn objc2_ffi_os_signpost_id_generate(log : Object) -> Int64 = "objc2_os_signpost_id_generate"
 
+///|
 /// Generates an ID guaranteed to be unique within the matching scope of the
 /// provided log handle.
 ///
@@ -1763,7 +2545,7 @@ extern "C" fn objc2_ffi_os_signpost_id_generate(log : Object) -> Int64 = "objc2_
 /// Returns a valid os_signpost_id_t. Returns OS_SIGNPOST_ID_NULL if signposts
 /// are disabled.
 pub fn os_signpost_id_generate(log : Object) -> UInt64 {
-  (objc2_ffi_os_signpost_id_generate(log)).reinterpret_as_uint64()
+  objc2_ffi_os_signpost_id_generate(log).reinterpret_as_uint64()
 }
 
 ///|
@@ -1785,10 +2567,38 @@ pub extern "C" fn os_signpost_enabled(log : Object) -> Bool = "objc2_os_signpost
 
 ///|
 #borrow(dso, log, name, format, buf)
-extern "C" fn objc2_ffi__os_signpost_emit_with_name_impl(dso : @Objc2Runtime.Ptr, log : Object, type_ : Int32, spid : Int64, name : Bytes, format : Bytes, buf : Bytes, size : Int32) -> Unit = "objc2__os_signpost_emit_with_name_impl"
+extern "C" fn objc2_ffi__os_signpost_emit_with_name_impl(
+  dso : @Objc2Runtime.Ptr,
+  log : Object,
+  type_ : Int32,
+  spid : Int64,
+  name : Bytes,
+  format : Bytes,
+  buf : Bytes,
+  size : Int32,
+) -> Unit = "objc2__os_signpost_emit_with_name_impl"
 
-pub fn _os_signpost_emit_with_name_impl(dso : @Objc2Runtime.Ptr, log : Object, type_ : Int32, spid : UInt64, name : String, format : String, buf : Bytes, size : UInt) -> Unit {
-  objc2_ffi__os_signpost_emit_with_name_impl(dso, log, type_, spid.reinterpret_as_int64(), @Objc2Runtime.cstring(name), @Objc2Runtime.cstring(format), buf, size.reinterpret_as_int())
+///|
+pub fn _os_signpost_emit_with_name_impl(
+  dso : @Objc2Runtime.Ptr,
+  log : Object,
+  type_ : Int32,
+  spid : UInt64,
+  name : String,
+  format : String,
+  buf : Bytes,
+  size : UInt32,
+) -> Unit {
+  objc2_ffi__os_signpost_emit_with_name_impl(
+    dso,
+    log,
+    type_,
+    spid.reinterpret_as_int64(),
+    @Objc2Runtime.cstring(name),
+    @Objc2Runtime.cstring(format),
+    buf,
+    size.reinterpret_as_int(),
+  )
 }
 
 ///|
@@ -1860,8 +2670,12 @@ pub extern "C" fn os_unfair_lock_assert_not_owner(lock_f0 : Int32) -> Unit = "ob
 
 ///|
 #borrow(lock)
-extern "C" fn objc2_ffi_os_unfair_lock_lock_with_flags(lock : @Objc2Runtime.Ptr, flags : Int32) -> Unit = "objc2_os_unfair_lock_lock_with_flags"
+extern "C" fn objc2_ffi_os_unfair_lock_lock_with_flags(
+  lock : @Objc2Runtime.Ptr,
+  flags : Int32,
+) -> Unit = "objc2_os_unfair_lock_lock_with_flags"
 
+///|
 /// Locks an os_unfair_lock.
 ///
 /// Parameters:
@@ -1872,54 +2686,137 @@ extern "C" fn objc2_ffi_os_unfair_lock_lock_with_flags(lock : @Objc2Runtime.Ptr,
 ///   Flags to alter the behavior of the lock. See os_unfair_lock_flags_t.
 ///
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn os_unfair_lock_lock_with_flags(lock : @Objc2Runtime.Ptr, flags : OsUnfairLockFlags) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("os_unfair_lock_lock_with_flags", b"os_unfair_lock_lock_with_flags")
-  @Objc2Runtime.require_os("os_unfair_lock_lock_with_flags", 150000, 180000, 180000, 110000, 20000, 180000)
-  objc2_ffi_os_unfair_lock_lock_with_flags(lock, @Objc2Runtime.enum_to_i32(flags))
+pub fn os_unfair_lock_lock_with_flags(
+  lock : @Objc2Runtime.Ptr,
+  flags : OsUnfairLockFlags,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "os_unfair_lock_lock_with_flags", b"os_unfair_lock_lock_with_flags",
+  )
+  @Objc2Runtime.require_os(
+    "os_unfair_lock_lock_with_flags", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  objc2_ffi_os_unfair_lock_lock_with_flags(
+    lock,
+    @Objc2Runtime.enum_to_i32(flags),
+  )
 }
 
 ///|
 #borrow(dso, description, activity)
-extern "C" fn objc2_ffi__os_activity_create(dso : @Objc2Runtime.Ptr, description : Bytes, activity : Object, flags : Int32) -> NullableObject = "objc2__os_activity_create"
+extern "C" fn objc2_ffi__os_activity_create(
+  dso : @Objc2Runtime.Ptr,
+  description : Bytes,
+  activity : Object,
+  flags : Int32,
+) -> NullableObject = "objc2__os_activity_create"
 
-pub fn _os_activity_create(dso : @Objc2Runtime.Ptr, description : String, activity : Object, flags : OsActivityFlag) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi__os_activity_create(dso, @Objc2Runtime.cstring(description), activity, @Objc2Runtime.enum_to_i32(flags)), "_os_activity_create"))
+///|
+pub fn _os_activity_create(
+  dso : @Objc2Runtime.Ptr,
+  description : String,
+  activity : Object,
+  flags : OsActivityFlag,
+) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi__os_activity_create(
+        dso,
+        @Objc2Runtime.cstring(description),
+        activity,
+        @Objc2Runtime.enum_to_i32(flags),
+      ),
+      "_os_activity_create",
+    ),
+  )
 }
 
 ///|
 #borrow(dso, name)
-extern "C" fn objc2_ffi__os_activity_label_useraction(dso : @Objc2Runtime.Ptr, name : Bytes) -> Unit = "_os_activity_label_useraction"
+extern "C" fn objc2_ffi__os_activity_label_useraction(
+  dso : @Objc2Runtime.Ptr,
+  name : Bytes,
+) -> Unit = "_os_activity_label_useraction"
 
+///|
 /// Internal function for use by os_activity_label_useraction.
 ///
 /// Do not use directly.
-pub fn _os_activity_label_useraction(dso : @Objc2Runtime.Ptr, name : String) -> Unit {
+pub fn _os_activity_label_useraction(
+  dso : @Objc2Runtime.Ptr,
+  name : String,
+) -> Unit {
   objc2_ffi__os_activity_label_useraction(dso, @Objc2Runtime.cstring(name))
 }
 
 ///|
 /// Do not use directly because your description will not be preserved.
-pub fn _os_activity_initiate(dso : @Objc2Runtime.Ptr, description : String, flags : OsActivityFlag, activity_block : () -> Unit) -> Unit {
-  _os_activity_initiate_raw(dso, description, flags, @Objc2Runtime.block_void(activity_block).unwrap())
+pub fn _os_activity_initiate(
+  dso : @Objc2Runtime.Ptr,
+  description : String,
+  flags : OsActivityFlag,
+  activity_block : () -> Unit,
+) -> Unit {
+  _os_activity_initiate_raw(
+    dso,
+    description,
+    flags,
+    @Objc2Runtime.block_void(activity_block).unwrap(),
+  )
 }
 
 ///|
 #borrow(dso, description, activity_block)
-extern "C" fn objc2_ffi__os_activity_initiate(dso : @Objc2Runtime.Ptr, description : Bytes, flags : Int32, activity_block : @Objc2Runtime.Block) -> Unit = "objc2__os_activity_initiate"
+extern "C" fn objc2_ffi__os_activity_initiate(
+  dso : @Objc2Runtime.Ptr,
+  description : Bytes,
+  flags : Int32,
+  activity_block : @Objc2Runtime.Block,
+) -> Unit = "objc2__os_activity_initiate"
 
+///|
 /// Raw form of `_os_activity_initiate`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn _os_activity_initiate_raw(dso : @Objc2Runtime.Ptr, description : String, flags : OsActivityFlag, activity_block : @Objc2Runtime.Block) -> Unit {
-  objc2_ffi__os_activity_initiate(dso, @Objc2Runtime.cstring(description), @Objc2Runtime.enum_to_i32(flags), activity_block)
+pub fn _os_activity_initiate_raw(
+  dso : @Objc2Runtime.Ptr,
+  description : String,
+  flags : OsActivityFlag,
+  activity_block : @Objc2Runtime.Block,
+) -> Unit {
+  objc2_ffi__os_activity_initiate(
+    dso,
+    @Objc2Runtime.cstring(description),
+    @Objc2Runtime.enum_to_i32(flags),
+    activity_block,
+  )
 }
 
 ///|
 #borrow(dso, description, context, function)
-extern "C" fn objc2_ffi__os_activity_initiate_f(dso : @Objc2Runtime.Ptr, description : Bytes, flags : Int32, context : @Objc2Runtime.Ptr, function : @Objc2Runtime.Ptr) -> Unit = "_os_activity_initiate_f"
+extern "C" fn objc2_ffi__os_activity_initiate_f(
+  dso : @Objc2Runtime.Ptr,
+  description : Bytes,
+  flags : Int32,
+  context : @Objc2Runtime.Ptr,
+  function : @Objc2Runtime.Ptr,
+) -> Unit = "_os_activity_initiate_f"
 
+///|
 /// Do not use directly because your description will not be preserved.
-pub fn _os_activity_initiate_f(dso : @Objc2Runtime.Ptr, description : String, flags : OsActivityFlag, context : @Objc2Runtime.Ptr, function : @Objc2Runtime.Ptr) -> Unit {
-  objc2_ffi__os_activity_initiate_f(dso, @Objc2Runtime.cstring(description), @Objc2Runtime.enum_to_i32(flags), context, function)
+pub fn _os_activity_initiate_f(
+  dso : @Objc2Runtime.Ptr,
+  description : String,
+  flags : OsActivityFlag,
+  context : @Objc2Runtime.Ptr,
+  function : @Objc2Runtime.Ptr,
+) -> Unit {
+  objc2_ffi__os_activity_initiate_f(
+    dso,
+    @Objc2Runtime.cstring(description),
+    @Objc2Runtime.enum_to_i32(flags),
+    context,
+    function,
+  )
 }
 
 ///|
@@ -1940,7 +2837,10 @@ pub fn os_activity_apply(activity : Object, block : () -> Unit) -> Unit {
 /// Raw form of `os_activity_apply`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(activity, block)
-pub extern "C" fn os_activity_apply_raw(activity : Object, block : @Objc2Runtime.Block) -> Unit = "objc2_os_activity_apply"
+pub extern "C" fn os_activity_apply_raw(
+  activity : Object,
+  block : @Objc2Runtime.Block,
+) -> Unit = "objc2_os_activity_apply"
 
 ///|
 /// Execute a given function with a provided activity.
@@ -1956,7 +2856,11 @@ pub extern "C" fn os_activity_apply_raw(activity : Object, block : @Objc2Runtime
 /// - `function`
 ///   Pass the function to be executed within the context of the given activity.
 #borrow(activity, context, function)
-pub extern "C" fn os_activity_apply_f(activity : Object, context : @Objc2Runtime.Ptr, function : @Objc2Runtime.Ptr) -> Unit = "objc2_os_activity_apply_f"
+pub extern "C" fn os_activity_apply_f(
+  activity : Object,
+  context : @Objc2Runtime.Ptr,
+  function : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_os_activity_apply_f"
 
 ///|
 /// Will change the current execution context to use the provided activity.
@@ -1983,7 +2887,10 @@ pub extern "C" fn os_activity_apply_f(activity : Object, context : @Objc2Runtime
 /// - `state`
 ///   A stack-based struct os_activity_scope_state_s to store the state.
 #borrow(activity, state)
-pub extern "C" fn os_activity_scope_enter(activity : Object, state : @Objc2Runtime.Ptr) -> Unit = "objc2_os_activity_scope_enter"
+pub extern "C" fn os_activity_scope_enter(
+  activity : Object,
+  state : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_os_activity_scope_enter"
 
 ///|
 /// Will pop state up to the state provided.
@@ -1999,8 +2906,12 @@ pub extern "C" fn os_activity_scope_leave(state : @Objc2Runtime.Ptr) -> Unit = "
 
 ///|
 #borrow(entries, count)
-extern "C" fn objc2_ffi_os_activity_get_active(entries : Bytes, count : Bytes) -> Int32 = "objc2_os_activity_get_active"
+extern "C" fn objc2_ffi_os_activity_get_active(
+  entries : Bytes,
+  count : Bytes,
+) -> Int32 = "objc2_os_activity_get_active"
 
+///|
 /// Returns the stack of nested activities associated with the current thread.
 ///
 /// Activities have a sense of nesting and therefore there could be more than
@@ -2021,16 +2932,20 @@ extern "C" fn objc2_ffi_os_activity_get_active(entries : Bytes, count : Bytes) -
 ///
 /// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. No longer supported.
 #deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. No longer supported.")
-pub fn os_activity_get_active(entries : Bytes, count : Ref[UInt]) -> UInt {
+pub fn os_activity_get_active(entries : Bytes, count : Ref[UInt32]) -> UInt32 {
   let objc2_count_buf = @Objc2Runtime.ref_u32_buf(count)
   defer @Objc2Runtime.ref_u32_back(objc2_count_buf, count)
-  (objc2_ffi_os_activity_get_active(entries, objc2_count_buf)).reinterpret_as_uint()
+  objc2_ffi_os_activity_get_active(entries, objc2_count_buf).reinterpret_as_uint()
 }
 
 ///|
 #borrow(activity, parent_id)
-extern "C" fn objc2_ffi_os_activity_get_identifier(activity : Object, parent_id : Bytes) -> Int64 = "objc2_os_activity_get_identifier"
+extern "C" fn objc2_ffi_os_activity_get_identifier(
+  activity : Object,
+  parent_id : Bytes,
+) -> Int64 = "objc2_os_activity_get_identifier"
 
+///|
 /// Returns the current activity ID and will fill the parent_id if present.
 ///
 /// Returns the current activity ID and will fill the parent_id if present.
@@ -2041,23 +2956,44 @@ extern "C" fn objc2_ffi_os_activity_get_identifier(activity : Object, parent_id 
 ///
 /// Returns:
 /// The identifier for the provided activity.
-pub fn os_activity_get_identifier(activity : Object, parent_id : Ref[UInt64]?) -> UInt64 {
+pub fn os_activity_get_identifier(
+  activity : Object,
+  parent_id : Ref[UInt64]?,
+) -> UInt64 {
   let objc2_parent_id_buf = @Objc2Runtime.ref_opt_u64_buf(parent_id)
   defer @Objc2Runtime.ref_opt_u64_back(objc2_parent_id_buf, parent_id)
-  (objc2_ffi_os_activity_get_identifier(activity, objc2_parent_id_buf)).reinterpret_as_uint64()
+  objc2_ffi_os_activity_get_identifier(activity, objc2_parent_id_buf).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(dso, description)
-extern "C" fn objc2_ffi__os_activity_start(dso : @Objc2Runtime.Ptr, description : Bytes, flags : Int32) -> NullableObject = "objc2__os_activity_start"
+extern "C" fn objc2_ffi__os_activity_start(
+  dso : @Objc2Runtime.Ptr,
+  description : Bytes,
+  flags : Int32,
+) -> NullableObject = "objc2__os_activity_start"
 
+///|
 /// Internal function for activity start, do not use directly will not preserve
 /// description.
 ///
 /// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. use combination of os_activity_create and os_activity_apply/os_activity_scope.
 #deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. use combination of os_activity_create and os_activity_apply/os_activity_scope.")
-pub fn _os_activity_start(dso : @Objc2Runtime.Ptr, description : String, flags : OsActivityFlag) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi__os_activity_start(dso, @Objc2Runtime.cstring(description), @Objc2Runtime.enum_to_i32(flags)), "_os_activity_start"))
+pub fn _os_activity_start(
+  dso : @Objc2Runtime.Ptr,
+  description : String,
+  flags : OsActivityFlag,
+) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi__os_activity_start(
+        dso,
+        @Objc2Runtime.cstring(description),
+        @Objc2Runtime.enum_to_i32(flags),
+      ),
+      "_os_activity_start",
+    ),
+  )
 }
 
 ///|
@@ -2070,13 +3006,20 @@ pub extern "C" fn os_activity_end(activity : Object) -> Unit = "objc2_os_activit
 
 ///|
 #borrow(dso, name)
-extern "C" fn objc2_ffi__os_activity_set_breadcrumb(dso : @Objc2Runtime.Ptr, name : Bytes) -> Unit = "_os_activity_set_breadcrumb"
+extern "C" fn objc2_ffi__os_activity_set_breadcrumb(
+  dso : @Objc2Runtime.Ptr,
+  name : Bytes,
+) -> Unit = "_os_activity_set_breadcrumb"
 
+///|
 /// Deprecated, please use os_activity_label_useraction.
 ///
 /// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 #deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
-pub fn _os_activity_set_breadcrumb(dso : @Objc2Runtime.Ptr, name : String) -> Unit {
+pub fn _os_activity_set_breadcrumb(
+  dso : @Objc2Runtime.Ptr,
+  name : String,
+) -> Unit {
   objc2_ffi__os_activity_set_breadcrumb(dso, @Objc2Runtime.cstring(name))
 }
 
@@ -2095,5 +3038,6 @@ pub fn os_workgroup_create_with_port_available() -> Bool {
 ///|
 /// Whether `os_unfair_lock_lock_with_flags` is available on the running OS.
 pub fn os_unfair_lock_lock_with_flags_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"os_unfair_lock_lock_with_flags")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"os_unfair_lock_lock_with_flags")
 }

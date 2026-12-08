@@ -2,6 +2,7 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 /// An SMAppService is used to control helper executables that live inside of an app's main bundle.
 ///
 /// For SMAppServices initialized as LoginItems, the register and unregister APIs provide a replacement for
@@ -25,18 +26,22 @@
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smappservice
 pub struct SMAppService(Object)
 
+///|
 pub fn SMAppService::from_object(obj : Object) -> SMAppService {
   SMAppService(obj)
 }
 
+///|
 pub fn SMAppService::as_object(self : SMAppService) -> Object {
   self.0
 }
 
+///|
 pub fn SMAppService::as_nsobject(self : SMAppService) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn SMAppService::adopt(p : NullableObject) -> SMAppService? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -44,57 +49,73 @@ pub fn SMAppService::adopt(p : NullableObject) -> SMAppService? {
   }
 }
 
+///|
 pub fn SMAppService::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"SMAppService"))
 }
 
+///|
 pub fn[S : @Objc2Runtime.ObjCObject] SMAppService::cast(x : S) -> SMAppService? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for SMAppService with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for SMAppService with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for SMAppService with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for SMAppService with fn from_object(obj) {
   SMAppService::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for SMAppService with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for SMAppService with fn static_class() {
   SMAppService::static_class()
 }
 
+///|
 pub extend SMAppService with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for SMAppService with equal(self, other) {
+///|
+pub impl Eq for SMAppService with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend SMAppService with Eq::{equal, not_equal}
 
-pub impl Hash for SMAppService with hash_combine(self, hasher) {
+///|
+pub impl Hash for SMAppService with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend SMAppService with Hash::{hash_combine}
 
-pub impl Show for SMAppService with output(self, logger) {
+///|
+pub impl Show for SMAppService with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend SMAppService with Show::{output, to_string}
 
+///|
 pub(open) trait IsSMAppService {
-  as_smappservice(Self) -> SMAppService
+  fn as_smappservice(Self) -> SMAppService
 }
 
-pub impl IsSMAppService for SMAppService with as_smappservice(self) {
+///|
+pub impl IsSMAppService for SMAppService with fn as_smappservice(self) {
   self
 }
 
+///|
 pub extend SMAppService with IsSMAppService::{as_smappservice}
 
-pub impl @Foundation.IsNSObject for SMAppService with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for SMAppService with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -109,9 +130,21 @@ pub impl @Foundation.IsNSObject for SMAppService with as_nsobject(self) {
 /// Contents/Library/LoginItems directory
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smappservice/loginitem(identifier:)
-pub fn[S : @Foundation.ToNSString] SMAppService::login_item_service_with_identifier(identifier : S) -> SMAppService {
+pub fn[S : @Foundation.ToNSString] SMAppService::login_item_service_with_identifier(
+  identifier : S,
+) -> SMAppService {
   let identifier = identifier.to_nsstring()
-  SMAppService::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"loginItemServiceWithIdentifier:"), identifier.as_object(), @Objc2Runtime.Other), "SMAppService::loginItemServiceWithIdentifier:"))
+  SMAppService::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"SMAppService"),
+        @Objc2Runtime.sel_register(b"loginItemServiceWithIdentifier:"),
+        identifier.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "SMAppService::loginItemServiceWithIdentifier:",
+    ),
+  )
 }
 
 ///|
@@ -121,7 +154,16 @@ pub fn[S : @Foundation.ToNSString] SMAppService::login_item_service_with_identif
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smappservice/mainapp
 pub fn SMAppService::main_app_service() -> SMAppService {
-  SMAppService::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"mainAppService"), @Objc2Runtime.Other), "SMAppService::mainAppService"))
+  SMAppService::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"SMAppService"),
+        @Objc2Runtime.sel_register(b"mainAppService"),
+        @Objc2Runtime.Other,
+      ),
+      "SMAppService::mainAppService",
+    ),
+  )
 }
 
 ///|
@@ -138,9 +180,21 @@ pub fn SMAppService::main_app_service() -> SMAppService {
 /// apps to support a user relocating the app bundle after installation.
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smappservice/agent(plistname:)
-pub fn[S : @Foundation.ToNSString] SMAppService::agent_service_with_plist_name(plist_name : S) -> SMAppService {
+pub fn[S : @Foundation.ToNSString] SMAppService::agent_service_with_plist_name(
+  plist_name : S,
+) -> SMAppService {
   let plist_name = plist_name.to_nsstring()
-  SMAppService::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"agentServiceWithPlistName:"), plist_name.as_object(), @Objc2Runtime.Other), "SMAppService::agentServiceWithPlistName:"))
+  SMAppService::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"SMAppService"),
+        @Objc2Runtime.sel_register(b"agentServiceWithPlistName:"),
+        plist_name.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "SMAppService::agentServiceWithPlistName:",
+    ),
+  )
 }
 
 ///|
@@ -161,9 +215,21 @@ pub fn[S : @Foundation.ToNSString] SMAppService::agent_service_with_plist_name(p
 /// application bundle live in /Applications
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smappservice/daemon(plistname:)
-pub fn[S : @Foundation.ToNSString] SMAppService::daemon_service_with_plist_name(plist_name : S) -> SMAppService {
+pub fn[S : @Foundation.ToNSString] SMAppService::daemon_service_with_plist_name(
+  plist_name : S,
+) -> SMAppService {
   let plist_name = plist_name.to_nsstring()
-  SMAppService::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"daemonServiceWithPlistName:"), plist_name.as_object(), @Objc2Runtime.Other), "SMAppService::daemonServiceWithPlistName:"))
+  SMAppService::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"SMAppService"),
+        @Objc2Runtime.sel_register(b"daemonServiceWithPlistName:"),
+        plist_name.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "SMAppService::daemonServiceWithPlistName:",
+    ),
+  )
 }
 
 ///|
@@ -203,8 +269,15 @@ pub fn[S : @Foundation.ToNSString] SMAppService::daemon_service_with_plist_name(
 /// SMAppService:unregisterAndReturnError
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smappservice/register()
-pub fn SMAppService::register(self : SMAppService) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_error(self.as_object(), @Objc2Runtime.sel_register(b"registerAndReturnError:")))
+pub fn SMAppService::register(
+  self : SMAppService,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"registerAndReturnError:"),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -232,8 +305,15 @@ pub fn SMAppService::register(self : SMAppService) -> Unit raise @Objc2Runtime.C
 /// SMAppService:registerAndReturnError
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smappservice/unregister()
-pub fn SMAppService::unregister(self : SMAppService) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(@Objc2Runtime.msg_send_bool_error(self.as_object(), @Objc2Runtime.sel_register(b"unregisterAndReturnError:")))
+pub fn SMAppService::unregister(
+  self : SMAppService,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(
+    @Objc2Runtime.msg_send_bool_error(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"unregisterAndReturnError:"),
+    ),
+  )
   @Objc2Runtime.check_nserror()
 }
 
@@ -263,15 +343,30 @@ pub fn SMAppService::unregister(self : SMAppService) -> Unit raise @Objc2Runtime
 /// SMAppService:unregisterAndReturnError
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smappservice/unregister(completionhandler:)
-pub fn SMAppService::unregister_with_completion_handler(self : SMAppService, handler : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit {
-  SMAppService::unregister_with_completion_handler_raw(self, @Objc2Runtime.block_main_id(fn(objc2_b0) { handler(@Objc2Runtime.CocoaError::from_object(objc2_b0)) }).unwrap())
+pub fn SMAppService::unregister_with_completion_handler(
+  self : SMAppService,
+  handler : (@Objc2Runtime.CocoaError?) -> Unit,
+) -> Unit {
+  SMAppService::unregister_with_completion_handler_raw(
+    self,
+    @Objc2Runtime.block_main_id(fn(objc2_b0) {
+      handler(@Objc2Runtime.CocoaError::from_object(objc2_b0))
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `unregister_with_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn SMAppService::unregister_with_completion_handler_raw(self : SMAppService, handler : @Objc2Runtime.Block) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"unregisterWithCompletionHandler:"), @Objc2Runtime.block_as_object(handler))
+pub fn SMAppService::unregister_with_completion_handler_raw(
+  self : SMAppService,
+  handler : @Objc2Runtime.Block,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"unregisterWithCompletionHandler:"),
+    @Objc2Runtime.block_as_object(handler),
+  )
 }
 
 ///|
@@ -286,13 +381,28 @@ pub fn SMAppService::unregister_with_completion_handler_raw(self : SMAppService,
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smappservice/status-swift.property
 pub fn SMAppService::status(self : SMAppService) -> SMAppServiceStatus {
-  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"status"))) : SMAppServiceStatus)
+  (
+    @Objc2Runtime.enum_from_i64(
+      @Objc2Runtime.msg_send_i64(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"status"),
+      ),
+    ) : SMAppServiceStatus)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smappservice/statusforlegacyplist(at:)
-pub fn SMAppService::status_for_legacy_url(url : @Foundation.NSURL) -> SMAppServiceStatus {
-  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64_id_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"statusForLegacyURL:"), url.as_object())) : SMAppServiceStatus)
+pub fn SMAppService::status_for_legacy_url(
+  url : @Foundation.NSURL,
+) -> SMAppServiceStatus {
+  (
+    @Objc2Runtime.enum_from_i64(
+      @Objc2Runtime.msg_send_i64_id_class(
+        @Objc2Runtime.class_get(b"SMAppService"),
+        @Objc2Runtime.sel_register(b"statusForLegacyURL:"),
+        url.as_object(),
+      ),
+    ) : SMAppServiceStatus)
 }
 
 ///|
@@ -304,55 +414,109 @@ pub fn SMAppService::status_for_legacy_url(url : @Foundation.NSURL) -> SMAppServ
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smappservice/opensystemsettingsloginitems()
 pub fn SMAppService::open_system_settings_login_items() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"openSystemSettingsLoginItems"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"openSystemSettingsLoginItems"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn SMAppService::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn SMAppService::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn SMAppService::init(self : SMAppService) -> SMAppService {
-  SMAppService::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "SMAppService::init"))
+  SMAppService::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "SMAppService::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn SMAppService::new() -> SMAppService {
-  SMAppService::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "SMAppService::new"))
+  SMAppService::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"SMAppService"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "SMAppService::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn SMAppService::alloc() -> SMAppService {
-  SMAppService::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "SMAppService::alloc"))
+  SMAppService::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"SMAppService"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "SMAppService::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn SMAppService::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn SMAppService::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn SMAppService::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn SMAppService::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn SMAppService::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"SMAppService"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -361,139 +525,237 @@ pub fn SMAppService::instance_method_signature_for_selector(a_selector : Sel) ->
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn SMAppService::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn SMAppService::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn SMAppService::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn SMAppService::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn SMAppService::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn SMAppService::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn SMAppService::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"SMAppService"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn SMAppService::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"SMAppService"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn SMAppService::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn SMAppService::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn SMAppService::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn SMAppService::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn SMAppService::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn SMAppService::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn SMAppService::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn SMAppService::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] SMAppService::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] SMAppService::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "SMAppService::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"SMAppService"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "SMAppService::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] SMAppService::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] SMAppService::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] SMAppService::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] SMAppService::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn SMAppService::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "SMAppService::classFallbacksForKeyedArchiver"))
-  }
+pub fn SMAppService::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"SMAppService"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "SMAppService::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn SMAppService::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"SMAppService"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"SMAppService"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
@@ -522,9 +784,14 @@ pub fn SMAppService::class_for_keyed_unarchiver() -> Class {
 /// SMAppService:unregisterAndReturnError
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smappservice/unregister(completionhandler:)
-pub async fn SMAppService::unregister_async(self : SMAppService) -> Unit raise @Objc2Runtime.CocoaError {
+pub async fn SMAppService::unregister_async(
+  self : SMAppService,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  SMAppService::unregister_with_completion_handler_raw(self, objc2_box.block_error())
+  SMAppService::unregister_with_completion_handler_raw(
+    self,
+    objc2_box.block_error(),
+  )
   objc2_box.raise_if_thrown()
   objc2_box.wait_error()
 }
@@ -535,30 +802,45 @@ pub async fn SMAppService::unregister_async(self : SMAppService) -> Unit raise @
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct SMAppServiceStatus(Int64)
 
+///|
 pub extend SMAppServiceStatus with Eq::{equal, not_equal}
 
+///|
 pub extend SMAppServiceStatus with Hash::{hash, hash_combine}
 
-pub extend SMAppServiceStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend SMAppServiceStatus with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend SMAppServiceStatus with @debug.Debug::{to_repr}
 
-pub impl Show for SMAppServiceStatus with output(self, logger) {
+///|
+pub impl Show for SMAppServiceStatus with fn output(self, logger) {
   logger.write_string("SMAppServiceStatus(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend SMAppServiceStatus with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for SMAppServiceStatus with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for SMAppServiceStatus with fn to_raw(self) {
   self.0
 }
 
-pub impl @Objc2Runtime.CEnum for SMAppServiceStatus with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for SMAppServiceStatus with fn from_raw(raw) {
   SMAppServiceStatus(raw)
 }
 
+///|
 pub extend SMAppServiceStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -571,47 +853,47 @@ pub let kSMRightModifySystemDaemons : String = "com.apple.ServiceManagement.daem
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmerrorinternalfailure
-pub let kSMErrorInternalFailure : UInt = 2U
+pub let kSMErrorInternalFailure : UInt32 = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmerrorinvalidsignature
-pub let kSMErrorInvalidSignature : UInt = 3U
+pub let kSMErrorInvalidSignature : UInt32 = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmerrorauthorizationfailure
-pub let kSMErrorAuthorizationFailure : UInt = 4U
+pub let kSMErrorAuthorizationFailure : UInt32 = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmerrortoolnotvalid
-pub let kSMErrorToolNotValid : UInt = 5U
+pub let kSMErrorToolNotValid : UInt32 = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmerrorjobnotfound
-pub let kSMErrorJobNotFound : UInt = 6U
+pub let kSMErrorJobNotFound : UInt32 = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmerrorserviceunavailable
-pub let kSMErrorServiceUnavailable : UInt = 7U
+pub let kSMErrorServiceUnavailable : UInt32 = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmerrorjobplistnotfound
-pub let kSMErrorJobPlistNotFound : UInt = 8U
+pub let kSMErrorJobPlistNotFound : UInt32 = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmerrorjobmustbeenabled
-pub let kSMErrorJobMustBeEnabled : UInt = 9U
+pub let kSMErrorJobMustBeEnabled : UInt32 = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmerrorinvalidplist
-pub let kSMErrorInvalidPlist : UInt = 10U
+pub let kSMErrorInvalidPlist : UInt32 = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmerrorlaunchdeniedbyuser
-pub let kSMErrorLaunchDeniedByUser : UInt = 11U
+pub let kSMErrorLaunchDeniedByUser : UInt32 = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmerroralreadyregistered
-pub let kSMErrorAlreadyRegistered : UInt = 12U
+pub let kSMErrorAlreadyRegistered : UInt32 = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smappservice/status-swift.enum/notregistered
@@ -619,6 +901,7 @@ pub fn SMAppServiceStatus::not_registered() -> SMAppServiceStatus {
   SMAppServiceStatus(SMAppServiceStatusNotRegistered)
 }
 
+///|
 /// Raw value of `SMAppServiceStatus::not_registered()` (usable as a `match` pattern on `.0`).
 pub const SMAppServiceStatusNotRegistered : Int64 = 0L
 
@@ -628,6 +911,7 @@ pub fn SMAppServiceStatus::enabled() -> SMAppServiceStatus {
   SMAppServiceStatus(SMAppServiceStatusEnabled)
 }
 
+///|
 /// Raw value of `SMAppServiceStatus::enabled()` (usable as a `match` pattern on `.0`).
 pub const SMAppServiceStatusEnabled : Int64 = 1L
 
@@ -637,6 +921,7 @@ pub fn SMAppServiceStatus::requires_approval() -> SMAppServiceStatus {
   SMAppServiceStatus(SMAppServiceStatusRequiresApproval)
 }
 
+///|
 /// Raw value of `SMAppServiceStatus::requires_approval()` (usable as a `match` pattern on `.0`).
 pub const SMAppServiceStatusRequiresApproval : Int64 = 2L
 
@@ -646,18 +931,24 @@ pub fn SMAppServiceStatus::not_found() -> SMAppServiceStatus {
   SMAppServiceStatus(SMAppServiceStatusNotFound)
 }
 
+///|
 /// Raw value of `SMAppServiceStatus::not_found()` (usable as a `match` pattern on `.0`).
 pub const SMAppServiceStatusNotFound : Int64 = 3L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smappserviceerrordomain
 pub fn sm_app_service_error_domain() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"SMAppServiceErrorDomain"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"SMAppServiceErrorDomain"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 #borrow(identifier)
-extern "C" fn objc2_cfp_sm_login_item_set_enabled(identifier : @CoreFoundation.CFString, enabled : Bool) -> Bool = "objc2_SMLoginItemSetEnabled"
+extern "C" fn objc2_cfp_sm_login_item_set_enabled(
+  identifier : @CoreFoundation.CFString,
+  enabled : Bool,
+) -> Bool = "objc2_SMLoginItemSetEnabled"
 
 ///|
 /// Enable a helper application located in the main application bundle's
@@ -682,15 +973,22 @@ extern "C" fn objc2_cfp_sm_login_item_set_enabled(identifier : @CoreFoundation.C
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smloginitemsetenabled(_:_:)
 #deprecated("Apple SDK: macOS 13.0. Please use SMAppService instead.")
-pub fn[S : @CoreFoundation.AsCFString] sm_login_item_set_enabled(identifier : S, enabled : Bool) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] sm_login_item_set_enabled(
+  identifier : S,
+  enabled : Bool,
+) -> Bool {
   let identifier = identifier.as_cfstring()
   objc2_cfp_sm_login_item_set_enabled(identifier, enabled)
 }
 
 ///|
 #borrow(domain, job_label)
-extern "C" fn objc2_ffi_sm_job_copy_dictionary(domain : @CoreFoundation.CFString, job_label : @CoreFoundation.CFString) -> @CoreFoundation.CFDictionary = "objc2_SMJobCopyDictionary"
+extern "C" fn objc2_ffi_sm_job_copy_dictionary(
+  domain : @CoreFoundation.CFString,
+  job_label : @CoreFoundation.CFString,
+) -> @CoreFoundation.CFDictionary = "objc2_SMJobCopyDictionary"
 
+///|
 /// Copy the job description dictionary for the given job label.
 ///
 /// Parameters:
@@ -714,17 +1012,25 @@ extern "C" fn objc2_ffi_sm_job_copy_dictionary(domain : @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smjobcopydictionary(_:_:)
 #deprecated("Apple SDK: macOS 10.10.")
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sm_job_copy_dictionary(domain : S, job_label : S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sm_job_copy_dictionary(
+  domain : S,
+  job_label : S2,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   let domain = domain.as_cfstring()
   let job_label = job_label.as_cfstring()
   @Objc2Runtime.require_symbol("sm_job_copy_dictionary", b"SMJobCopyDictionary")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sm_job_copy_dictionary(domain, job_label))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_sm_job_copy_dictionary(domain, job_label),
+  )
 }
 
 ///|
 #borrow(domain)
-extern "C" fn objc2_ffi_sm_copy_all_job_dictionaries(domain : @CoreFoundation.CFString) -> @CoreFoundation.CFArray = "objc2_SMCopyAllJobDictionaries"
+extern "C" fn objc2_ffi_sm_copy_all_job_dictionaries(
+  domain : @CoreFoundation.CFString,
+) -> @CoreFoundation.CFArray = "objc2_SMCopyAllJobDictionaries"
 
+///|
 /// Copy the job description dictionaries for all jobs in the given domain.
 ///
 /// Parameters:
@@ -750,10 +1056,16 @@ extern "C" fn objc2_ffi_sm_copy_all_job_dictionaries(domain : @CoreFoundation.CF
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smcopyalljobdictionaries(_:)
 #deprecated("Apple SDK: macOS 10.10.")
-pub fn[S : @CoreFoundation.AsCFString] sm_copy_all_job_dictionaries(domain : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] sm_copy_all_job_dictionaries(
+  domain : S,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   let domain = domain.as_cfstring()
-  @Objc2Runtime.require_symbol("sm_copy_all_job_dictionaries", b"SMCopyAllJobDictionaries")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_sm_copy_all_job_dictionaries(domain))
+  @Objc2Runtime.require_symbol(
+    "sm_copy_all_job_dictionaries", b"SMCopyAllJobDictionaries",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_sm_copy_all_job_dictionaries(domain),
+  )
 }
 
 ///|
@@ -786,11 +1098,19 @@ pub fn[S : @CoreFoundation.AsCFString] sm_copy_all_job_dictionaries(domain : S) 
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smjobsubmit(_:_:_:_:)
 #borrow(domain, job, auth)
-extern "C" fn objc2_ce_sm_job_submit(domain : @CoreFoundation.CFString, job : @CoreFoundation.CFDictionary, auth : @Security.Authorization) -> Bool = "objc2_SMJobSubmit"
+extern "C" fn objc2_ce_sm_job_submit(
+  domain : @CoreFoundation.CFString,
+  job : @CoreFoundation.CFDictionary,
+  auth : @Security.Authorization,
+) -> Bool = "objc2_SMJobSubmit"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] sm_job_submit(domain : S, job : S2, auth : @Security.Authorization) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] sm_job_submit(
+  domain : S,
+  job : S2,
+  auth : @Security.Authorization,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let domain = domain.as_cfstring()
   let job = job.as_cfdictionary()
   @Objc2Runtime.require_symbol("sm_job_submit", b"SMJobSubmit")
@@ -834,11 +1154,21 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] sm_j
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smjobremove(_:_:_:_:_:)
 #borrow(domain, job_label, auth)
-extern "C" fn objc2_ce_sm_job_remove(domain : @CoreFoundation.CFString, job_label : @CoreFoundation.CFString, auth : @Security.Authorization, wait : Bool) -> Bool = "objc2_SMJobRemove"
+extern "C" fn objc2_ce_sm_job_remove(
+  domain : @CoreFoundation.CFString,
+  job_label : @CoreFoundation.CFString,
+  auth : @Security.Authorization,
+  wait : Bool,
+) -> Bool = "objc2_SMJobRemove"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sm_job_remove(domain : S, job_label : S2, auth : @Security.Authorization, wait : Bool) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sm_job_remove(
+  domain : S,
+  job_label : S2,
+  auth : @Security.Authorization,
+  wait : Bool,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let domain = domain.as_cfstring()
   let job_label = job_label.as_cfstring()
   @Objc2Runtime.require_symbol("sm_job_remove", b"SMJobRemove")
@@ -894,11 +1224,19 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sm_job_r
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smjobbless(_:_:_:_:)
 #borrow(domain, executable_label, auth)
-extern "C" fn objc2_ce_sm_job_bless(domain : @CoreFoundation.CFString, executable_label : @CoreFoundation.CFString, auth : @Security.Authorization) -> Bool = "objc2_SMJobBless"
+extern "C" fn objc2_ce_sm_job_bless(
+  domain : @CoreFoundation.CFString,
+  executable_label : @CoreFoundation.CFString,
+  auth : @Security.Authorization,
+) -> Bool = "objc2_SMJobBless"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sm_job_bless(domain : S, executable_label : S2, auth : @Security.Authorization) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sm_job_bless(
+  domain : S,
+  executable_label : S2,
+  auth : @Security.Authorization,
+) -> Bool raise @Objc2Runtime.CocoaError {
   let domain = domain.as_cfstring()
   let executable_label = executable_label.as_cfstring()
   @Objc2Runtime.require_symbol("sm_job_bless", b"SMJobBless")
@@ -910,19 +1248,31 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sm_job_b
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmerrordomainipc
 pub fn k_sm_error_domain_ipc() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSMErrorDomainIPC").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSMErrorDomainIPC").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmerrordomainframework
 pub fn k_sm_error_domain_framework() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSMErrorDomainFramework").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSMErrorDomainFramework").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmerrordomainlaunchd
 pub fn k_sm_error_domain_launchd() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSMErrorDomainLaunchd").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSMErrorDomainLaunchd").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -931,7 +1281,11 @@ pub fn k_sm_error_domain_launchd() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmdomainsystemlaunchd
 pub fn k_sm_domain_system_launchd() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSMDomainSystemLaunchd").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSMDomainSystemLaunchd").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -941,7 +1295,11 @@ pub fn k_sm_domain_system_launchd() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/ksmdomainuserlaunchd
 pub fn k_sm_domain_user_launchd() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kSMDomainUserLaunchd").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kSMDomainUserLaunchd").as_ptr(),
+    ),
+  )
 }
 
 ///|

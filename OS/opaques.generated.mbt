@@ -3,7 +3,10 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(
+  a : @Objc2Runtime.Ptr,
+  b : @Objc2Runtime.Ptr,
+) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -27,27 +30,34 @@ pub fn adopt_osworkgroupmptattr(p : OsWorkgroupMptAttr) -> OsWorkgroupMptAttr? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_osworkgroupmptattr_to_ptr(p : OsWorkgroupMptAttr) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_osworkgroupmptattr_to_ptr(
+  p : OsWorkgroupMptAttr,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_osworkgroupmptattr_from_ptr(p : @Objc2Runtime.Ptr) -> OsWorkgroupMptAttr = "objc2_assume_object"
+extern "C" fn objc2_osworkgroupmptattr_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> OsWorkgroupMptAttr = "objc2_assume_object"
 
 ///|
-pub fn OsWorkgroupMptAttr::as_ptr(self : OsWorkgroupMptAttr) -> @Objc2Runtime.Ptr {
+pub fn OsWorkgroupMptAttr::as_ptr(
+  self : OsWorkgroupMptAttr,
+) -> @Objc2Runtime.Ptr {
   objc2_osworkgroupmptattr_to_ptr(self)
 }
 
 ///|
-pub fn OsWorkgroupMptAttr::from_ptr(p : @Objc2Runtime.Ptr) -> OsWorkgroupMptAttr {
+pub fn OsWorkgroupMptAttr::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> OsWorkgroupMptAttr {
   objc2_osworkgroupmptattr_from_ptr(p)
 }
 
 ///|
-pub impl Eq for OsWorkgroupMptAttr with equal(self, other) {
+pub impl Eq for OsWorkgroupMptAttr with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend OsWorkgroupMptAttr with Eq::{equal, not_equal}
-

@@ -3,7 +3,10 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(
+  a : @Objc2Runtime.Ptr,
+  b : @Objc2Runtime.Ptr,
+) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -44,7 +47,7 @@ pub fn FFTSetup::from_ptr(p : @Objc2Runtime.Ptr) -> FFTSetup {
 }
 
 ///|
-pub impl Eq for FFTSetup with equal(self, other) {
+pub impl Eq for FFTSetup with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -90,7 +93,7 @@ pub fn FFTSetupD::from_ptr(p : @Objc2Runtime.Ptr) -> FFTSetupD {
 }
 
 ///|
-pub impl Eq for FFTSetupD with equal(self, other) {
+pub impl Eq for FFTSetupD with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -123,7 +126,9 @@ extern "C" fn objc2_vdspdftsetup_to_ptr(p : VDSPDFTSetup) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspdftsetup_from_ptr(p : @Objc2Runtime.Ptr) -> VDSPDFTSetup = "objc2_assume_object"
+extern "C" fn objc2_vdspdftsetup_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VDSPDFTSetup = "objc2_assume_object"
 
 ///|
 pub fn VDSPDFTSetup::as_ptr(self : VDSPDFTSetup) -> @Objc2Runtime.Ptr {
@@ -136,7 +141,7 @@ pub fn VDSPDFTSetup::from_ptr(p : @Objc2Runtime.Ptr) -> VDSPDFTSetup {
 }
 
 ///|
-pub impl Eq for VDSPDFTSetup with equal(self, other) {
+pub impl Eq for VDSPDFTSetup with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -165,11 +170,15 @@ pub fn adopt_vdspdftsetupd(p : VDSPDFTSetupD) -> VDSPDFTSetupD? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspdftsetupd_to_ptr(p : VDSPDFTSetupD) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vdspdftsetupd_to_ptr(
+  p : VDSPDFTSetupD,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspdftsetupd_from_ptr(p : @Objc2Runtime.Ptr) -> VDSPDFTSetupD = "objc2_assume_object"
+extern "C" fn objc2_vdspdftsetupd_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VDSPDFTSetupD = "objc2_assume_object"
 
 ///|
 pub fn VDSPDFTSetupD::as_ptr(self : VDSPDFTSetupD) -> @Objc2Runtime.Ptr {
@@ -182,7 +191,7 @@ pub fn VDSPDFTSetupD::from_ptr(p : @Objc2Runtime.Ptr) -> VDSPDFTSetupD {
 }
 
 ///|
-pub impl Eq for VDSPDFTSetupD with equal(self, other) {
+pub impl Eq for VDSPDFTSetupD with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -211,11 +220,15 @@ pub fn adopt_vdspbiquadsetup(p : VDSPBiquadSetup) -> VDSPBiquadSetup? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspbiquadsetup_to_ptr(p : VDSPBiquadSetup) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vdspbiquadsetup_to_ptr(
+  p : VDSPBiquadSetup,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspbiquadsetup_from_ptr(p : @Objc2Runtime.Ptr) -> VDSPBiquadSetup = "objc2_assume_object"
+extern "C" fn objc2_vdspbiquadsetup_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VDSPBiquadSetup = "objc2_assume_object"
 
 ///|
 pub fn VDSPBiquadSetup::as_ptr(self : VDSPBiquadSetup) -> @Objc2Runtime.Ptr {
@@ -228,7 +241,7 @@ pub fn VDSPBiquadSetup::from_ptr(p : @Objc2Runtime.Ptr) -> VDSPBiquadSetup {
 }
 
 ///|
-pub impl Eq for VDSPBiquadSetup with equal(self, other) {
+pub impl Eq for VDSPBiquadSetup with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -257,11 +270,15 @@ pub fn adopt_vdspbiquadsetupd(p : VDSPBiquadSetupD) -> VDSPBiquadSetupD? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspbiquadsetupd_to_ptr(p : VDSPBiquadSetupD) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vdspbiquadsetupd_to_ptr(
+  p : VDSPBiquadSetupD,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspbiquadsetupd_from_ptr(p : @Objc2Runtime.Ptr) -> VDSPBiquadSetupD = "objc2_assume_object"
+extern "C" fn objc2_vdspbiquadsetupd_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VDSPBiquadSetupD = "objc2_assume_object"
 
 ///|
 pub fn VDSPBiquadSetupD::as_ptr(self : VDSPBiquadSetupD) -> @Objc2Runtime.Ptr {
@@ -274,7 +291,7 @@ pub fn VDSPBiquadSetupD::from_ptr(p : @Objc2Runtime.Ptr) -> VDSPBiquadSetupD {
 }
 
 ///|
-pub impl Eq for VDSPBiquadSetupD with equal(self, other) {
+pub impl Eq for VDSPBiquadSetupD with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -303,11 +320,15 @@ pub fn adopt_vdspbiquadmsetup(p : VDSPBiquadmSetup) -> VDSPBiquadmSetup? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspbiquadmsetup_to_ptr(p : VDSPBiquadmSetup) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vdspbiquadmsetup_to_ptr(
+  p : VDSPBiquadmSetup,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspbiquadmsetup_from_ptr(p : @Objc2Runtime.Ptr) -> VDSPBiquadmSetup = "objc2_assume_object"
+extern "C" fn objc2_vdspbiquadmsetup_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VDSPBiquadmSetup = "objc2_assume_object"
 
 ///|
 pub fn VDSPBiquadmSetup::as_ptr(self : VDSPBiquadmSetup) -> @Objc2Runtime.Ptr {
@@ -320,7 +341,7 @@ pub fn VDSPBiquadmSetup::from_ptr(p : @Objc2Runtime.Ptr) -> VDSPBiquadmSetup {
 }
 
 ///|
-pub impl Eq for VDSPBiquadmSetup with equal(self, other) {
+pub impl Eq for VDSPBiquadmSetup with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -349,11 +370,15 @@ pub fn adopt_sparsematrixfloat(p : SparseMatrixFloat) -> SparseMatrixFloat? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sparsematrixfloat_to_ptr(p : SparseMatrixFloat) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_sparsematrixfloat_to_ptr(
+  p : SparseMatrixFloat,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sparsematrixfloat_from_ptr(p : @Objc2Runtime.Ptr) -> SparseMatrixFloat = "objc2_assume_object"
+extern "C" fn objc2_sparsematrixfloat_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SparseMatrixFloat = "objc2_assume_object"
 
 ///|
 pub fn SparseMatrixFloat::as_ptr(self : SparseMatrixFloat) -> @Objc2Runtime.Ptr {
@@ -366,7 +391,7 @@ pub fn SparseMatrixFloat::from_ptr(p : @Objc2Runtime.Ptr) -> SparseMatrixFloat {
 }
 
 ///|
-pub impl Eq for SparseMatrixFloat with equal(self, other) {
+pub impl Eq for SparseMatrixFloat with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -395,11 +420,15 @@ pub fn adopt_vdspbiquadmsetupd(p : VDSPBiquadmSetupD) -> VDSPBiquadmSetupD? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspbiquadmsetupd_to_ptr(p : VDSPBiquadmSetupD) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vdspbiquadmsetupd_to_ptr(
+  p : VDSPBiquadmSetupD,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspbiquadmsetupd_from_ptr(p : @Objc2Runtime.Ptr) -> VDSPBiquadmSetupD = "objc2_assume_object"
+extern "C" fn objc2_vdspbiquadmsetupd_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VDSPBiquadmSetupD = "objc2_assume_object"
 
 ///|
 pub fn VDSPBiquadmSetupD::as_ptr(self : VDSPBiquadmSetupD) -> @Objc2Runtime.Ptr {
@@ -412,7 +441,7 @@ pub fn VDSPBiquadmSetupD::from_ptr(p : @Objc2Runtime.Ptr) -> VDSPBiquadmSetupD {
 }
 
 ///|
-pub impl Eq for VDSPBiquadmSetupD with equal(self, other) {
+pub impl Eq for VDSPBiquadmSetupD with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -441,24 +470,32 @@ pub fn adopt_sparsematrixdouble(p : SparseMatrixDouble) -> SparseMatrixDouble? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sparsematrixdouble_to_ptr(p : SparseMatrixDouble) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_sparsematrixdouble_to_ptr(
+  p : SparseMatrixDouble,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sparsematrixdouble_from_ptr(p : @Objc2Runtime.Ptr) -> SparseMatrixDouble = "objc2_assume_object"
+extern "C" fn objc2_sparsematrixdouble_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SparseMatrixDouble = "objc2_assume_object"
 
 ///|
-pub fn SparseMatrixDouble::as_ptr(self : SparseMatrixDouble) -> @Objc2Runtime.Ptr {
+pub fn SparseMatrixDouble::as_ptr(
+  self : SparseMatrixDouble,
+) -> @Objc2Runtime.Ptr {
   objc2_sparsematrixdouble_to_ptr(self)
 }
 
 ///|
-pub fn SparseMatrixDouble::from_ptr(p : @Objc2Runtime.Ptr) -> SparseMatrixDouble {
+pub fn SparseMatrixDouble::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SparseMatrixDouble {
   objc2_sparsematrixdouble_from_ptr(p)
 }
 
 ///|
-pub impl Eq for SparseMatrixDouble with equal(self, other) {
+pub impl Eq for SparseMatrixDouble with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -474,10 +511,14 @@ pub extern "C" fn null_vdspdftinterleavedsetup() -> VDSPDFTInterleavedSetup = "o
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspdftinterleavedsetup_is_null(p : VDSPDFTInterleavedSetup) -> Bool = "objc2_is_null"
+extern "C" fn objc2_vdspdftinterleavedsetup_is_null(
+  p : VDSPDFTInterleavedSetup,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_vdspdftinterleavedsetup(p : VDSPDFTInterleavedSetup) -> VDSPDFTInterleavedSetup? {
+pub fn adopt_vdspdftinterleavedsetup(
+  p : VDSPDFTInterleavedSetup,
+) -> VDSPDFTInterleavedSetup? {
   if objc2_vdspdftinterleavedsetup_is_null(p) {
     None
   } else {
@@ -487,24 +528,32 @@ pub fn adopt_vdspdftinterleavedsetup(p : VDSPDFTInterleavedSetup) -> VDSPDFTInte
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspdftinterleavedsetup_to_ptr(p : VDSPDFTInterleavedSetup) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vdspdftinterleavedsetup_to_ptr(
+  p : VDSPDFTInterleavedSetup,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspdftinterleavedsetup_from_ptr(p : @Objc2Runtime.Ptr) -> VDSPDFTInterleavedSetup = "objc2_assume_object"
+extern "C" fn objc2_vdspdftinterleavedsetup_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VDSPDFTInterleavedSetup = "objc2_assume_object"
 
 ///|
-pub fn VDSPDFTInterleavedSetup::as_ptr(self : VDSPDFTInterleavedSetup) -> @Objc2Runtime.Ptr {
+pub fn VDSPDFTInterleavedSetup::as_ptr(
+  self : VDSPDFTInterleavedSetup,
+) -> @Objc2Runtime.Ptr {
   objc2_vdspdftinterleavedsetup_to_ptr(self)
 }
 
 ///|
-pub fn VDSPDFTInterleavedSetup::from_ptr(p : @Objc2Runtime.Ptr) -> VDSPDFTInterleavedSetup {
+pub fn VDSPDFTInterleavedSetup::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VDSPDFTInterleavedSetup {
   objc2_vdspdftinterleavedsetup_from_ptr(p)
 }
 
 ///|
-pub impl Eq for VDSPDFTInterleavedSetup with equal(self, other) {
+pub impl Eq for VDSPDFTInterleavedSetup with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -520,10 +569,14 @@ pub extern "C" fn null_sparsematrixfloatcomplex() -> SparseMatrixFloatComplex = 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sparsematrixfloatcomplex_is_null(p : SparseMatrixFloatComplex) -> Bool = "objc2_is_null"
+extern "C" fn objc2_sparsematrixfloatcomplex_is_null(
+  p : SparseMatrixFloatComplex,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_sparsematrixfloatcomplex(p : SparseMatrixFloatComplex) -> SparseMatrixFloatComplex? {
+pub fn adopt_sparsematrixfloatcomplex(
+  p : SparseMatrixFloatComplex,
+) -> SparseMatrixFloatComplex? {
   if objc2_sparsematrixfloatcomplex_is_null(p) {
     None
   } else {
@@ -533,24 +586,32 @@ pub fn adopt_sparsematrixfloatcomplex(p : SparseMatrixFloatComplex) -> SparseMat
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sparsematrixfloatcomplex_to_ptr(p : SparseMatrixFloatComplex) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_sparsematrixfloatcomplex_to_ptr(
+  p : SparseMatrixFloatComplex,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sparsematrixfloatcomplex_from_ptr(p : @Objc2Runtime.Ptr) -> SparseMatrixFloatComplex = "objc2_assume_object"
+extern "C" fn objc2_sparsematrixfloatcomplex_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SparseMatrixFloatComplex = "objc2_assume_object"
 
 ///|
-pub fn SparseMatrixFloatComplex::as_ptr(self : SparseMatrixFloatComplex) -> @Objc2Runtime.Ptr {
+pub fn SparseMatrixFloatComplex::as_ptr(
+  self : SparseMatrixFloatComplex,
+) -> @Objc2Runtime.Ptr {
   objc2_sparsematrixfloatcomplex_to_ptr(self)
 }
 
 ///|
-pub fn SparseMatrixFloatComplex::from_ptr(p : @Objc2Runtime.Ptr) -> SparseMatrixFloatComplex {
+pub fn SparseMatrixFloatComplex::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SparseMatrixFloatComplex {
   objc2_sparsematrixfloatcomplex_from_ptr(p)
 }
 
 ///|
-pub impl Eq for SparseMatrixFloatComplex with equal(self, other) {
+pub impl Eq for SparseMatrixFloatComplex with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -566,10 +627,14 @@ pub extern "C" fn null_vdspdftinterleavedsetupd() -> VDSPDFTInterleavedSetupD = 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspdftinterleavedsetupd_is_null(p : VDSPDFTInterleavedSetupD) -> Bool = "objc2_is_null"
+extern "C" fn objc2_vdspdftinterleavedsetupd_is_null(
+  p : VDSPDFTInterleavedSetupD,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_vdspdftinterleavedsetupd(p : VDSPDFTInterleavedSetupD) -> VDSPDFTInterleavedSetupD? {
+pub fn adopt_vdspdftinterleavedsetupd(
+  p : VDSPDFTInterleavedSetupD,
+) -> VDSPDFTInterleavedSetupD? {
   if objc2_vdspdftinterleavedsetupd_is_null(p) {
     None
   } else {
@@ -579,24 +644,32 @@ pub fn adopt_vdspdftinterleavedsetupd(p : VDSPDFTInterleavedSetupD) -> VDSPDFTIn
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspdftinterleavedsetupd_to_ptr(p : VDSPDFTInterleavedSetupD) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vdspdftinterleavedsetupd_to_ptr(
+  p : VDSPDFTInterleavedSetupD,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vdspdftinterleavedsetupd_from_ptr(p : @Objc2Runtime.Ptr) -> VDSPDFTInterleavedSetupD = "objc2_assume_object"
+extern "C" fn objc2_vdspdftinterleavedsetupd_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VDSPDFTInterleavedSetupD = "objc2_assume_object"
 
 ///|
-pub fn VDSPDFTInterleavedSetupD::as_ptr(self : VDSPDFTInterleavedSetupD) -> @Objc2Runtime.Ptr {
+pub fn VDSPDFTInterleavedSetupD::as_ptr(
+  self : VDSPDFTInterleavedSetupD,
+) -> @Objc2Runtime.Ptr {
   objc2_vdspdftinterleavedsetupd_to_ptr(self)
 }
 
 ///|
-pub fn VDSPDFTInterleavedSetupD::from_ptr(p : @Objc2Runtime.Ptr) -> VDSPDFTInterleavedSetupD {
+pub fn VDSPDFTInterleavedSetupD::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VDSPDFTInterleavedSetupD {
   objc2_vdspdftinterleavedsetupd_from_ptr(p)
 }
 
 ///|
-pub impl Eq for VDSPDFTInterleavedSetupD with equal(self, other) {
+pub impl Eq for VDSPDFTInterleavedSetupD with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -612,10 +685,14 @@ pub extern "C" fn null_sparsematrixdoublecomplex() -> SparseMatrixDoubleComplex 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sparsematrixdoublecomplex_is_null(p : SparseMatrixDoubleComplex) -> Bool = "objc2_is_null"
+extern "C" fn objc2_sparsematrixdoublecomplex_is_null(
+  p : SparseMatrixDoubleComplex,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_sparsematrixdoublecomplex(p : SparseMatrixDoubleComplex) -> SparseMatrixDoubleComplex? {
+pub fn adopt_sparsematrixdoublecomplex(
+  p : SparseMatrixDoubleComplex,
+) -> SparseMatrixDoubleComplex? {
   if objc2_sparsematrixdoublecomplex_is_null(p) {
     None
   } else {
@@ -625,24 +702,32 @@ pub fn adopt_sparsematrixdoublecomplex(p : SparseMatrixDoubleComplex) -> SparseM
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sparsematrixdoublecomplex_to_ptr(p : SparseMatrixDoubleComplex) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_sparsematrixdoublecomplex_to_ptr(
+  p : SparseMatrixDoubleComplex,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sparsematrixdoublecomplex_from_ptr(p : @Objc2Runtime.Ptr) -> SparseMatrixDoubleComplex = "objc2_assume_object"
+extern "C" fn objc2_sparsematrixdoublecomplex_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SparseMatrixDoubleComplex = "objc2_assume_object"
 
 ///|
-pub fn SparseMatrixDoubleComplex::as_ptr(self : SparseMatrixDoubleComplex) -> @Objc2Runtime.Ptr {
+pub fn SparseMatrixDoubleComplex::as_ptr(
+  self : SparseMatrixDoubleComplex,
+) -> @Objc2Runtime.Ptr {
   objc2_sparsematrixdoublecomplex_to_ptr(self)
 }
 
 ///|
-pub fn SparseMatrixDoubleComplex::from_ptr(p : @Objc2Runtime.Ptr) -> SparseMatrixDoubleComplex {
+pub fn SparseMatrixDoubleComplex::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> SparseMatrixDoubleComplex {
   objc2_sparsematrixdoublecomplex_from_ptr(p)
 }
 
 ///|
-pub impl Eq for SparseMatrixDoubleComplex with equal(self, other) {
+pub impl Eq for SparseMatrixDoubleComplex with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -658,10 +743,14 @@ pub extern "C" fn null_vimagemultidimensionaltable() -> VImageMultidimensionalTa
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vimagemultidimensionaltable_is_null(p : VImageMultidimensionalTable) -> Bool = "objc2_is_null"
+extern "C" fn objc2_vimagemultidimensionaltable_is_null(
+  p : VImageMultidimensionalTable,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_vimagemultidimensionaltable(p : VImageMultidimensionalTable) -> VImageMultidimensionalTable? {
+pub fn adopt_vimagemultidimensionaltable(
+  p : VImageMultidimensionalTable,
+) -> VImageMultidimensionalTable? {
   if objc2_vimagemultidimensionaltable_is_null(p) {
     None
   } else {
@@ -671,27 +760,34 @@ pub fn adopt_vimagemultidimensionaltable(p : VImageMultidimensionalTable) -> VIm
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vimagemultidimensionaltable_to_ptr(p : VImageMultidimensionalTable) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vimagemultidimensionaltable_to_ptr(
+  p : VImageMultidimensionalTable,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vimagemultidimensionaltable_from_ptr(p : @Objc2Runtime.Ptr) -> VImageMultidimensionalTable = "objc2_assume_object"
+extern "C" fn objc2_vimagemultidimensionaltable_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VImageMultidimensionalTable = "objc2_assume_object"
 
 ///|
-pub fn VImageMultidimensionalTable::as_ptr(self : VImageMultidimensionalTable) -> @Objc2Runtime.Ptr {
+pub fn VImageMultidimensionalTable::as_ptr(
+  self : VImageMultidimensionalTable,
+) -> @Objc2Runtime.Ptr {
   objc2_vimagemultidimensionaltable_to_ptr(self)
 }
 
 ///|
-pub fn VImageMultidimensionalTable::from_ptr(p : @Objc2Runtime.Ptr) -> VImageMultidimensionalTable {
+pub fn VImageMultidimensionalTable::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VImageMultidimensionalTable {
   objc2_vimagemultidimensionaltable_from_ptr(p)
 }
 
 ///|
-pub impl Eq for VImageMultidimensionalTable with equal(self, other) {
+pub impl Eq for VImageMultidimensionalTable with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend VImageMultidimensionalTable with Eq::{equal, not_equal}
-

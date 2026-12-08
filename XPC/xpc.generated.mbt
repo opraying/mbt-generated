@@ -2,35 +2,51 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 /// C enum `XpcSessionCreateFlags`. Cases are `XpcSessionCreateFlags::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct XpcSessionCreateFlags(UInt64)
 
+///|
 pub extend XpcSessionCreateFlags with Eq::{equal, not_equal}
 
+///|
 pub extend XpcSessionCreateFlags with Hash::{hash, hash_combine}
 
-pub extend XpcSessionCreateFlags with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend XpcSessionCreateFlags with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend XpcSessionCreateFlags with @debug.Debug::{to_repr}
 
-pub impl Show for XpcSessionCreateFlags with output(self, logger) {
+///|
+pub impl Show for XpcSessionCreateFlags with fn output(self, logger) {
   logger.write_string("XpcSessionCreateFlags(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend XpcSessionCreateFlags with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for XpcSessionCreateFlags with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for XpcSessionCreateFlags with fn to_raw(self) {
   self.0.reinterpret_as_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for XpcSessionCreateFlags with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for XpcSessionCreateFlags with fn from_raw(raw) {
   XpcSessionCreateFlags(raw.reinterpret_as_uint64())
 }
 
+///|
 pub extend XpcSessionCreateFlags with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -39,30 +55,45 @@ pub extend XpcSessionCreateFlags with @Objc2Runtime.CEnum::{to_raw, from_raw}
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct XpcListenerCreateFlags(UInt64)
 
+///|
 pub extend XpcListenerCreateFlags with Eq::{equal, not_equal}
 
+///|
 pub extend XpcListenerCreateFlags with Hash::{hash, hash_combine}
 
-pub extend XpcListenerCreateFlags with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend XpcListenerCreateFlags with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend XpcListenerCreateFlags with @debug.Debug::{to_repr}
 
-pub impl Show for XpcListenerCreateFlags with output(self, logger) {
+///|
+pub impl Show for XpcListenerCreateFlags with fn output(self, logger) {
   logger.write_string("XpcListenerCreateFlags(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend XpcListenerCreateFlags with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for XpcListenerCreateFlags with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for XpcListenerCreateFlags with fn to_raw(self) {
   self.0.reinterpret_as_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for XpcListenerCreateFlags with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for XpcListenerCreateFlags with fn from_raw(raw) {
   XpcListenerCreateFlags(raw.reinterpret_as_uint64())
 }
 
+///|
 pub extend XpcListenerCreateFlags with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -78,22 +109,22 @@ pub const XPC_CONNECTION_MACH_SERVICE_LISTENER : Int64 = 1L
 pub const XPC_CONNECTION_MACH_SERVICE_PRIVILEGED : Int64 = 2L
 
 ///|
-pub const XPC_ACTIVITY_STATE_CHECK_IN : UInt = 0U
+pub const XPC_ACTIVITY_STATE_CHECK_IN : UInt32 = 0U
 
 ///|
-pub const XPC_ACTIVITY_STATE_WAIT : UInt = 1U
+pub const XPC_ACTIVITY_STATE_WAIT : UInt32 = 1U
 
 ///|
-pub const XPC_ACTIVITY_STATE_RUN : UInt = 2U
+pub const XPC_ACTIVITY_STATE_RUN : UInt32 = 2U
 
 ///|
-pub const XPC_ACTIVITY_STATE_DEFER : UInt = 3U
+pub const XPC_ACTIVITY_STATE_DEFER : UInt32 = 3U
 
 ///|
-pub const XPC_ACTIVITY_STATE_CONTINUE : UInt = 4U
+pub const XPC_ACTIVITY_STATE_CONTINUE : UInt32 = 4U
 
 ///|
-pub const XPC_ACTIVITY_STATE_DONE : UInt = 5U
+pub const XPC_ACTIVITY_STATE_DONE : UInt32 = 5U
 
 ///|
 /// Constants representing different options available when creating an XPC
@@ -111,6 +142,7 @@ pub fn XpcSessionCreateFlags::none() -> XpcSessionCreateFlags {
   XpcSessionCreateFlags(XPC_SESSION_CREATE_NONE)
 }
 
+///|
 /// Raw value of `XpcSessionCreateFlags::none()` (usable as a `match` pattern on `.0`).
 pub const XPC_SESSION_CREATE_NONE : UInt64 = 0UL
 
@@ -130,6 +162,7 @@ pub fn XpcSessionCreateFlags::inactive() -> XpcSessionCreateFlags {
   XpcSessionCreateFlags(XPC_SESSION_CREATE_INACTIVE)
 }
 
+///|
 /// Raw value of `XpcSessionCreateFlags::inactive()` (usable as a `match` pattern on `.0`).
 pub const XPC_SESSION_CREATE_INACTIVE : UInt64 = 1UL
 
@@ -149,6 +182,7 @@ pub fn XpcSessionCreateFlags::mach_privileged() -> XpcSessionCreateFlags {
   XpcSessionCreateFlags(XPC_SESSION_CREATE_MACH_PRIVILEGED)
 }
 
+///|
 /// Raw value of `XpcSessionCreateFlags::mach_privileged()` (usable as a `match` pattern on `.0`).
 pub const XPC_SESSION_CREATE_MACH_PRIVILEGED : UInt64 = 2UL
 
@@ -167,6 +201,7 @@ pub fn XpcListenerCreateFlags::none() -> XpcListenerCreateFlags {
   XpcListenerCreateFlags(XPC_LISTENER_CREATE_NONE)
 }
 
+///|
 /// Raw value of `XpcListenerCreateFlags::none()` (usable as a `match` pattern on `.0`).
 pub const XPC_LISTENER_CREATE_NONE : UInt64 = 0UL
 
@@ -185,6 +220,7 @@ pub fn XpcListenerCreateFlags::inactive() -> XpcListenerCreateFlags {
   XpcListenerCreateFlags(XPC_LISTENER_CREATE_INACTIVE)
 }
 
+///|
 /// Raw value of `XpcListenerCreateFlags::inactive()` (usable as a `match` pattern on `.0`).
 pub const XPC_LISTENER_CREATE_INACTIVE : UInt64 = 1UL
 
@@ -203,6 +239,7 @@ pub fn XpcListenerCreateFlags::force_mach() -> XpcListenerCreateFlags {
   XpcListenerCreateFlags(XPC_LISTENER_CREATE_FORCE_MACH)
 }
 
+///|
 /// Raw value of `XpcListenerCreateFlags::force_mach()` (usable as a `match` pattern on `.0`).
 pub const XPC_LISTENER_CREATE_FORCE_MACH : UInt64 = 2UL
 
@@ -221,13 +258,17 @@ pub fn XpcListenerCreateFlags::force_xpcservice() -> XpcListenerCreateFlags {
   XpcListenerCreateFlags(XPC_LISTENER_CREATE_FORCE_XPCSERVICE)
 }
 
+///|
 /// Raw value of `XpcListenerCreateFlags::force_xpcservice()` (usable as a `match` pattern on `.0`).
 pub const XPC_LISTENER_CREATE_FORCE_XPCSERVICE : UInt64 = 4UL
 
 ///|
 #borrow(connection)
-extern "C" fn objc2_ffi_xpc_endpoint_create(connection : Object) -> NullableObject = "objc2_xpc_endpoint_create"
+extern "C" fn objc2_ffi_xpc_endpoint_create(
+  connection : Object,
+) -> NullableObject = "objc2_xpc_endpoint_create"
 
+///|
 /// Creates a new endpoint from a connection that is suitable for embedding into
 /// messages.
 ///
@@ -240,7 +281,12 @@ extern "C" fn objc2_ffi_xpc_endpoint_create(connection : Object) -> NullableObje
 /// Returns:
 /// A new endpoint object.
 pub fn xpc_endpoint_create(connection : Object) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_endpoint_create(connection), "xpc_endpoint_create"))
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_endpoint_create(connection),
+      "xpc_endpoint_create",
+    ),
+  )
 }
 
 ///|
@@ -428,7 +474,9 @@ pub fn xpc_activity_require_hdd_spinning() -> Bytes {
 /// activity using the same identifier (for example, an activity taken from a
 /// launchd property list).
 pub fn xpc_activity_check_in() -> @Foundation.NSObject? {
-  @Foundation.NSObject::adopt(@Objc2Runtime.symbol_id_raw(b"XPC_ACTIVITY_CHECK_IN"))
+  @Foundation.NSObject::adopt(
+    @Objc2Runtime.symbol_id_raw(b"XPC_ACTIVITY_CHECK_IN"),
+  )
 }
 
 ///|
@@ -462,38 +510,73 @@ pub fn xpc_activity_check_in() -> @Foundation.NSObject? {
 ///
 /// The handler block is never invoked reentrantly. It will be invoked on a
 /// dispatch queue with an appropriate priority to perform the activity.
-pub fn xpc_activity_register(identifier : String, criteria : Object, handler : (Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_activity_register", b"xpc_activity_register")
-  xpc_activity_register_raw(identifier, criteria, @Objc2Runtime.block_id(fn(objc2_b0) { handler(objc2_b0.unwrap()) }).unwrap())
+pub fn xpc_activity_register(
+  identifier : String,
+  criteria : Object,
+  handler : (Object) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_activity_register", b"xpc_activity_register",
+  )
+  xpc_activity_register_raw(
+    identifier,
+    criteria,
+    @Objc2Runtime.block_id(fn(objc2_b0) { handler(objc2_b0.unwrap()) }).unwrap(),
+  )
 }
 
 ///|
 #borrow(identifier, criteria, handler)
-extern "C" fn objc2_ffi_xpc_activity_register(identifier : Bytes, criteria : Object, handler : @Objc2Runtime.Block) -> Unit = "objc2_xpc_activity_register"
+extern "C" fn objc2_ffi_xpc_activity_register(
+  identifier : Bytes,
+  criteria : Object,
+  handler : @Objc2Runtime.Block,
+) -> Unit = "objc2_xpc_activity_register"
 
+///|
 /// Raw form of `xpc_activity_register`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn xpc_activity_register_raw(identifier : String, criteria : Object, handler : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_activity_register_raw", b"xpc_activity_register")
-  objc2_ffi_xpc_activity_register(@Objc2Runtime.cstring(identifier), criteria, handler)
+pub fn xpc_activity_register_raw(
+  identifier : String,
+  criteria : Object,
+  handler : @Objc2Runtime.Block,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_activity_register_raw", b"xpc_activity_register",
+  )
+  objc2_ffi_xpc_activity_register(
+    @Objc2Runtime.cstring(identifier),
+    criteria,
+    handler,
+  )
 }
 
 ///|
 #borrow(activity)
-extern "C" fn objc2_ffi_xpc_activity_copy_criteria(activity : Object) -> NullableObject = "objc2_xpc_activity_copy_criteria"
+extern "C" fn objc2_ffi_xpc_activity_copy_criteria(
+  activity : Object,
+) -> NullableObject = "objc2_xpc_activity_copy_criteria"
 
+///|
 /// Returns an XPC dictionary describing the execution criteria of an activity.
 /// This will return NULL in cases where the activity has already completed, e.g.
 /// when checking in to an event that finished and was not rescheduled.
-pub fn xpc_activity_copy_criteria(activity : Object) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_activity_copy_criteria", b"xpc_activity_copy_criteria")
+pub fn xpc_activity_copy_criteria(
+  activity : Object,
+) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_activity_copy_criteria", b"xpc_activity_copy_criteria",
+  )
   @Foundation.NSObject::adopt(objc2_ffi_xpc_activity_copy_criteria(activity))
 }
 
 ///|
 /// Modifies the execution criteria of an activity.
 #borrow(activity, criteria)
-pub extern "C" fn xpc_activity_set_criteria(activity : Object, criteria : Object) -> Unit = "objc2_xpc_activity_set_criteria"
+pub extern "C" fn xpc_activity_set_criteria(
+  activity : Object,
+  criteria : Object,
+) -> Unit = "objc2_xpc_activity_set_criteria"
 
 ///|
 /// Returns the current state of an activity.
@@ -507,7 +590,10 @@ pub extern "C" fn xpc_activity_get_state(activity : Object) -> Int64 = "objc2_xp
 /// Returns true if the state was successfully updated; otherwise, returns
 /// false if the requested state transition is not valid.
 #borrow(activity)
-pub extern "C" fn xpc_activity_set_state(activity : Object, state : Int64) -> Bool = "objc2_xpc_activity_set_state"
+pub extern "C" fn xpc_activity_set_state(
+  activity : Object,
+  state : Int64,
+) -> Bool = "objc2_xpc_activity_set_state"
 
 ///|
 /// Test whether an activity should be deferred.
@@ -529,6 +615,7 @@ pub extern "C" fn xpc_activity_should_defer(activity : Object) -> Bool = "objc2_
 #borrow(identifier)
 extern "C" fn objc2_ffi_xpc_activity_unregister(identifier : Bytes) -> Unit = "objc2_xpc_activity_unregister"
 
+///|
 /// Unregisters an activity found by its identifier.
 ///
 /// A dynamically registered activity will be deleted in response to this call.
@@ -542,15 +629,23 @@ extern "C" fn objc2_ffi_xpc_activity_unregister(identifier : Bytes) -> Unit = "o
 /// Parameters:
 /// - `identifier`
 ///   The identifier of the activity to unregister.
-pub fn xpc_activity_unregister(identifier : String) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_activity_unregister", b"xpc_activity_unregister")
+pub fn xpc_activity_unregister(
+  identifier : String,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_activity_unregister", b"xpc_activity_unregister",
+  )
   objc2_ffi_xpc_activity_unregister(@Objc2Runtime.cstring(identifier))
 }
 
 ///|
 #borrow(entitlement, error_out)
-extern "C" fn objc2_ffi_xpc_peer_requirement_create_entitlement_exists(entitlement : Bytes, error_out : @Objc2Runtime.Ptr) -> NullableObject = "objc2_xpc_peer_requirement_create_entitlement_exists"
+extern "C" fn objc2_ffi_xpc_peer_requirement_create_entitlement_exists(
+  entitlement : Bytes,
+  error_out : @Objc2Runtime.Ptr,
+) -> NullableObject = "objc2_xpc_peer_requirement_create_entitlement_exists"
 
+///|
 /// Create a requirement that the peer has the specified entitlement
 ///
 /// Parameters:
@@ -571,16 +666,34 @@ extern "C" fn objc2_ffi_xpc_peer_requirement_create_entitlement_exists(entitleme
 /// invalid.
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_peer_requirement_create_entitlement_exists(entitlement : String, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_peer_requirement_create_entitlement_exists", b"xpc_peer_requirement_create_entitlement_exists")
-  @Objc2Runtime.require_os("xpc_peer_requirement_create_entitlement_exists", 260000, 260000, 260000, 260000, 260000, 260000)
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_peer_requirement_create_entitlement_exists(@Objc2Runtime.cstring(entitlement), error_out))
+pub fn xpc_peer_requirement_create_entitlement_exists(
+  entitlement : String,
+  error_out : @Objc2Runtime.Ptr,
+) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_peer_requirement_create_entitlement_exists", b"xpc_peer_requirement_create_entitlement_exists",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_peer_requirement_create_entitlement_exists", 260000, 260000, 260000, 260000,
+    260000, 260000,
+  )
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_peer_requirement_create_entitlement_exists(
+      @Objc2Runtime.cstring(entitlement),
+      error_out,
+    ),
+  )
 }
 
 ///|
 #borrow(entitlement, value, error_out)
-extern "C" fn objc2_ffi_xpc_peer_requirement_create_entitlement_matches_value(entitlement : Bytes, value : Object, error_out : @Objc2Runtime.Ptr) -> NullableObject = "objc2_xpc_peer_requirement_create_entitlement_matches_value"
+extern "C" fn objc2_ffi_xpc_peer_requirement_create_entitlement_matches_value(
+  entitlement : Bytes,
+  value : Object,
+  error_out : @Objc2Runtime.Ptr,
+) -> NullableObject = "objc2_xpc_peer_requirement_create_entitlement_matches_value"
 
+///|
 /// Create a requirement that the peer has the entitlement with matching value
 ///
 /// Parameters:
@@ -606,16 +719,35 @@ extern "C" fn objc2_ffi_xpc_peer_requirement_create_entitlement_matches_value(en
 /// invalid.
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_peer_requirement_create_entitlement_matches_value(entitlement : String, value : Object, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_peer_requirement_create_entitlement_matches_value", b"xpc_peer_requirement_create_entitlement_matches_value")
-  @Objc2Runtime.require_os("xpc_peer_requirement_create_entitlement_matches_value", 260000, 260000, 260000, 260000, 260000, 260000)
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_peer_requirement_create_entitlement_matches_value(@Objc2Runtime.cstring(entitlement), value, error_out))
+pub fn xpc_peer_requirement_create_entitlement_matches_value(
+  entitlement : String,
+  value : Object,
+  error_out : @Objc2Runtime.Ptr,
+) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_peer_requirement_create_entitlement_matches_value", b"xpc_peer_requirement_create_entitlement_matches_value",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_peer_requirement_create_entitlement_matches_value", 260000, 260000, 260000,
+    260000, 260000, 260000,
+  )
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_peer_requirement_create_entitlement_matches_value(
+      @Objc2Runtime.cstring(entitlement),
+      value,
+      error_out,
+    ),
+  )
 }
 
 ///|
 #borrow(signing_identifier, error_out)
-extern "C" fn objc2_ffi_xpc_peer_requirement_create_team_identity(signing_identifier : Bytes, error_out : @Objc2Runtime.Ptr) -> NullableObject = "objc2_xpc_peer_requirement_create_team_identity"
+extern "C" fn objc2_ffi_xpc_peer_requirement_create_team_identity(
+  signing_identifier : Bytes,
+  error_out : @Objc2Runtime.Ptr,
+) -> NullableObject = "objc2_xpc_peer_requirement_create_team_identity"
 
+///|
 /// Create a requirement that the peer has the specified identity and is signed
 /// with the same team identifier as the current process
 ///
@@ -642,16 +774,32 @@ extern "C" fn objc2_ffi_xpc_peer_requirement_create_team_identity(signing_identi
 /// only)
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_peer_requirement_create_team_identity(signing_identifier : Bytes, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_peer_requirement_create_team_identity", b"xpc_peer_requirement_create_team_identity")
-  @Objc2Runtime.require_os("xpc_peer_requirement_create_team_identity", 260000, 260000, 260000, 260000, 260000, 260000)
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_peer_requirement_create_team_identity(signing_identifier, error_out))
+pub fn xpc_peer_requirement_create_team_identity(
+  signing_identifier : Bytes,
+  error_out : @Objc2Runtime.Ptr,
+) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_peer_requirement_create_team_identity", b"xpc_peer_requirement_create_team_identity",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_peer_requirement_create_team_identity", 260000, 260000, 260000, 260000,
+    260000, 260000,
+  )
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_peer_requirement_create_team_identity(
+      signing_identifier, error_out,
+    ),
+  )
 }
 
 ///|
 #borrow(signing_identifier, error_out)
-extern "C" fn objc2_ffi_xpc_peer_requirement_create_platform_identity(signing_identifier : Bytes, error_out : @Objc2Runtime.Ptr) -> NullableObject = "objc2_xpc_peer_requirement_create_platform_identity"
+extern "C" fn objc2_ffi_xpc_peer_requirement_create_platform_identity(
+  signing_identifier : Bytes,
+  error_out : @Objc2Runtime.Ptr,
+) -> NullableObject = "objc2_xpc_peer_requirement_create_platform_identity"
 
+///|
 /// Create a requirement that the peer has the specified identity and is from
 /// platform binary.
 ///
@@ -675,16 +823,32 @@ extern "C" fn objc2_ffi_xpc_peer_requirement_create_platform_identity(signing_id
 /// invalid.
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_peer_requirement_create_platform_identity(signing_identifier : Bytes, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_peer_requirement_create_platform_identity", b"xpc_peer_requirement_create_platform_identity")
-  @Objc2Runtime.require_os("xpc_peer_requirement_create_platform_identity", 260000, 260000, 260000, 260000, 260000, 260000)
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_peer_requirement_create_platform_identity(signing_identifier, error_out))
+pub fn xpc_peer_requirement_create_platform_identity(
+  signing_identifier : Bytes,
+  error_out : @Objc2Runtime.Ptr,
+) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_peer_requirement_create_platform_identity", b"xpc_peer_requirement_create_platform_identity",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_peer_requirement_create_platform_identity", 260000, 260000, 260000, 260000,
+    260000, 260000,
+  )
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_peer_requirement_create_platform_identity(
+      signing_identifier, error_out,
+    ),
+  )
 }
 
 ///|
 #borrow(lwcr, error_out)
-extern "C" fn objc2_ffi_xpc_peer_requirement_create_lwcr(lwcr : Object, error_out : @Objc2Runtime.Ptr) -> NullableObject = "objc2_xpc_peer_requirement_create_lwcr"
+extern "C" fn objc2_ffi_xpc_peer_requirement_create_lwcr(
+  lwcr : Object,
+  error_out : @Objc2Runtime.Ptr,
+) -> NullableObject = "objc2_xpc_peer_requirement_create_lwcr"
 
+///|
 /// Create a requirement that the peer has the specified lightweight code requirement
 ///
 /// Parameters:
@@ -724,10 +888,19 @@ extern "C" fn objc2_ffi_xpc_peer_requirement_create_lwcr(lwcr : Object, error_ou
 /// ```
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_peer_requirement_create_lwcr(lwcr : Object, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_peer_requirement_create_lwcr", b"xpc_peer_requirement_create_lwcr")
-  @Objc2Runtime.require_os("xpc_peer_requirement_create_lwcr", 260000, 260000, 260000, 260000, 260000, 260000)
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_peer_requirement_create_lwcr(lwcr, error_out))
+pub fn xpc_peer_requirement_create_lwcr(
+  lwcr : Object,
+  error_out : @Objc2Runtime.Ptr,
+) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_peer_requirement_create_lwcr", b"xpc_peer_requirement_create_lwcr",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_peer_requirement_create_lwcr", 260000, 260000, 260000, 260000, 260000, 260000,
+  )
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_peer_requirement_create_lwcr(lwcr, error_out),
+  )
 }
 
 ///|
@@ -749,20 +922,39 @@ pub fn xpc_peer_requirement_create_lwcr(lwcr : Object, error_out : @Objc2Runtime
 /// if set, error_out will be set to an error describing the failure.
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_peer_requirement_match_received_message(peer_requirement : Object, message : Object, error_out : @Objc2Runtime.Ptr) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_peer_requirement_match_received_message", b"xpc_peer_requirement_match_received_message")
-  @Objc2Runtime.require_os("xpc_peer_requirement_match_received_message", 260000, 260000, 260000, 260000, 260000, 260000)
-  objc2_guarded_xpc_peer_requirement_match_received_message(peer_requirement, message, error_out)
+pub fn xpc_peer_requirement_match_received_message(
+  peer_requirement : Object,
+  message : Object,
+  error_out : @Objc2Runtime.Ptr,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_peer_requirement_match_received_message", b"xpc_peer_requirement_match_received_message",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_peer_requirement_match_received_message", 260000, 260000, 260000, 260000,
+    260000, 260000,
+  )
+  objc2_guarded_xpc_peer_requirement_match_received_message(
+    peer_requirement, message, error_out,
+  )
 }
 
 ///|
 #borrow(peer_requirement, message, error_out)
-extern "C" fn objc2_guarded_xpc_peer_requirement_match_received_message(peer_requirement : Object, message : Object, error_out : @Objc2Runtime.Ptr) -> Bool = "objc2_xpc_peer_requirement_match_received_message"
+extern "C" fn objc2_guarded_xpc_peer_requirement_match_received_message(
+  peer_requirement : Object,
+  message : Object,
+  error_out : @Objc2Runtime.Ptr,
+) -> Bool = "objc2_xpc_peer_requirement_match_received_message"
 
 ///|
 #borrow(name, targetq)
-extern "C" fn objc2_ffi_xpc_connection_create(name : Bytes, targetq : Object) -> NullableObject = "objc2_xpc_connection_create"
+extern "C" fn objc2_ffi_xpc_connection_create(
+  name : Bytes,
+  targetq : Object,
+) -> NullableObject = "objc2_xpc_connection_create"
 
+///|
 /// Creates a new connection object.
 ///
 /// Parameters:
@@ -795,14 +987,30 @@ extern "C" fn objc2_ffi_xpc_connection_create(name : Bytes, targetq : Object) ->
 /// events from the connection. Also like dispatch sources, connections must be
 /// activated and not suspended in order to be safely released. It is
 /// a programming error to release an inactive or suspended connection.
-pub fn xpc_connection_create(name : Bytes, targetq : @Dispatch.DispatchQueue?) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_connection_create(name, @Objc2Runtime.object_or_none(targetq.map(fn(x) { x.as_object() }))), "xpc_connection_create"))
+pub fn xpc_connection_create(
+  name : Bytes,
+  targetq : @Dispatch.DispatchQueue?,
+) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_connection_create(
+        name,
+        @Objc2Runtime.object_or_none(targetq.map(fn(x) { x.as_object() })),
+      ),
+      "xpc_connection_create",
+    ),
+  )
 }
 
 ///|
 #borrow(name, targetq)
-extern "C" fn objc2_ffi_xpc_connection_create_mach_service(name : Bytes, targetq : Object, flags : Int64) -> NullableObject = "objc2_xpc_connection_create_mach_service"
+extern "C" fn objc2_ffi_xpc_connection_create_mach_service(
+  name : Bytes,
+  targetq : Object,
+  flags : Int64,
+) -> NullableObject = "objc2_xpc_connection_create_mach_service"
 
+///|
 /// Creates a new connection object representing a Mach service.
 ///
 /// Parameters:
@@ -833,15 +1041,33 @@ extern "C" fn objc2_ffi_xpc_connection_create_mach_service(name : Bytes, targetq
 /// This method will succeed even if the named service does not exist. This is
 /// because the Mach namespace is not queried for the service name until the
 /// connection has been activated. See {@link xpc_connection_activate()}.
-pub fn xpc_connection_create_mach_service(name : String, targetq : @Dispatch.DispatchQueue?, flags : UInt64) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_connection_create_mach_service", b"xpc_connection_create_mach_service")
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_connection_create_mach_service(@Objc2Runtime.cstring(name), @Objc2Runtime.object_or_none(targetq.map(fn(x) { x.as_object() })), flags.reinterpret_as_int64()), "xpc_connection_create_mach_service"))
+pub fn xpc_connection_create_mach_service(
+  name : String,
+  targetq : @Dispatch.DispatchQueue?,
+  flags : UInt64,
+) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_connection_create_mach_service", b"xpc_connection_create_mach_service",
+  )
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_connection_create_mach_service(
+        @Objc2Runtime.cstring(name),
+        @Objc2Runtime.object_or_none(targetq.map(fn(x) { x.as_object() })),
+        flags.reinterpret_as_int64(),
+      ),
+      "xpc_connection_create_mach_service",
+    ),
+  )
 }
 
 ///|
 #borrow(endpoint)
-extern "C" fn objc2_ffi_xpc_connection_create_from_endpoint(endpoint : Object) -> NullableObject = "objc2_xpc_connection_create_from_endpoint"
+extern "C" fn objc2_ffi_xpc_connection_create_from_endpoint(
+  endpoint : Object,
+) -> NullableObject = "objc2_xpc_connection_create_from_endpoint"
 
+///|
 /// Creates a new connection from the given endpoint.
 ///
 /// Parameters:
@@ -857,14 +1083,25 @@ extern "C" fn objc2_ffi_xpc_connection_create_from_endpoint(endpoint : Object) -
 /// associated with a name (and therefore is not rediscoverable), this connection
 /// will receive XPC_ERROR_CONNECTION_INVALID if the listening side crashes,
 /// exits or cancels the listener connection.
-pub fn xpc_connection_create_from_endpoint(endpoint : Object) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_connection_create_from_endpoint(endpoint), "xpc_connection_create_from_endpoint"))
+pub fn xpc_connection_create_from_endpoint(
+  endpoint : Object,
+) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_connection_create_from_endpoint(endpoint),
+      "xpc_connection_create_from_endpoint",
+    ),
+  )
 }
 
 ///|
 #borrow(connection, targetq)
-extern "C" fn objc2_ffi_xpc_connection_set_target_queue(connection : Object, targetq : Object) -> Unit = "objc2_xpc_connection_set_target_queue"
+extern "C" fn objc2_ffi_xpc_connection_set_target_queue(
+  connection : Object,
+  targetq : Object,
+) -> Unit = "objc2_xpc_connection_set_target_queue"
 
+///|
 /// Sets the target queue of the given connection.
 ///
 /// Parameters:
@@ -896,8 +1133,14 @@ extern "C" fn objc2_ffi_xpc_connection_set_target_queue(connection : Object, tar
 /// concurrently with other blocks submitted to that queue, but it will never run
 /// concurrently with other invocations of itself for the same connection, as
 /// discussed previously.
-pub fn xpc_connection_set_target_queue(connection : Object, targetq : @Dispatch.DispatchQueue?) -> Unit {
-  objc2_ffi_xpc_connection_set_target_queue(connection, @Objc2Runtime.object_or_none(targetq.map(fn(x) { x.as_object() })))
+pub fn xpc_connection_set_target_queue(
+  connection : Object,
+  targetq : @Dispatch.DispatchQueue?,
+) -> Unit {
+  objc2_ffi_xpc_connection_set_target_queue(
+    connection,
+    @Objc2Runtime.object_or_none(targetq.map(fn(x) { x.as_object() })),
+  )
 }
 
 ///|
@@ -942,15 +1185,24 @@ pub fn xpc_connection_set_target_queue(connection : Object, targetq : @Dispatch.
 /// to accept the connection, you may simply call xpc_connection_cancel() on it
 /// and return. The runtime will dispose of it for you.
 /// …
-pub fn xpc_connection_set_event_handler(connection : Object, handler : (Object) -> Unit) -> Unit {
-  xpc_connection_set_event_handler_raw(connection, @Objc2Runtime.block_id(fn(objc2_b0) { handler(objc2_b0.unwrap()) }).unwrap())
+pub fn xpc_connection_set_event_handler(
+  connection : Object,
+  handler : (Object) -> Unit,
+) -> Unit {
+  xpc_connection_set_event_handler_raw(
+    connection,
+    @Objc2Runtime.block_id(fn(objc2_b0) { handler(objc2_b0.unwrap()) }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `xpc_connection_set_event_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(connection, handler)
-pub extern "C" fn xpc_connection_set_event_handler_raw(connection : Object, handler : @Objc2Runtime.Block) -> Unit = "objc2_xpc_connection_set_event_handler"
+pub extern "C" fn xpc_connection_set_event_handler_raw(
+  connection : Object,
+  handler : @Objc2Runtime.Block,
+) -> Unit = "objc2_xpc_connection_set_event_handler"
 
 ///|
 /// Activates the connection. Connections start in an inactive state, so you must
@@ -1046,7 +1298,10 @@ pub extern "C" fn xpc_connection_resume(connection : Object) -> Unit = "objc2_xp
 /// send a reply message, which upon receiving, will cause the client to close
 /// its transaction.
 #borrow(connection, message)
-pub extern "C" fn xpc_connection_send_message(connection : Object, message : Object) -> Unit = "objc2_xpc_connection_send_message"
+pub extern "C" fn xpc_connection_send_message(
+  connection : Object,
+  message : Object,
+) -> Unit = "objc2_xpc_connection_send_message"
 
 ///|
 /// Issues a barrier against the connection's message-send activity.
@@ -1090,15 +1345,24 @@ pub extern "C" fn xpc_connection_send_message(connection : Object, message : Obj
 ///
 /// It is important to note that a barrier block's execution order is not
 /// …
-pub fn xpc_connection_send_barrier(connection : Object, barrier : () -> Unit) -> Unit {
-  xpc_connection_send_barrier_raw(connection, @Objc2Runtime.block_void(barrier).unwrap())
+pub fn xpc_connection_send_barrier(
+  connection : Object,
+  barrier : () -> Unit,
+) -> Unit {
+  xpc_connection_send_barrier_raw(
+    connection,
+    @Objc2Runtime.block_void(barrier).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `xpc_connection_send_barrier`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(connection, barrier)
-pub extern "C" fn xpc_connection_send_barrier_raw(connection : Object, barrier : @Objc2Runtime.Block) -> Unit = "objc2_xpc_connection_send_barrier"
+pub extern "C" fn xpc_connection_send_barrier_raw(
+  connection : Object,
+  barrier : @Objc2Runtime.Block,
+) -> Unit = "objc2_xpc_connection_send_barrier"
 
 ///|
 /// Sends a message over the connection to the destination service and associates
@@ -1130,24 +1394,54 @@ pub extern "C" fn xpc_connection_send_barrier_raw(connection : Object, barrier :
 /// XPC does not guarantee that reply handlers will not run concurrently with
 /// the connection's event handler in the case that the reply queue and the
 /// connection's target queue are the same concurrent queue.
-pub fn xpc_connection_send_message_with_reply(connection : Object, message : Object, replyq : @Dispatch.DispatchQueue?, handler : (Object) -> Unit) -> Unit {
-  xpc_connection_send_message_with_reply_raw(connection, message, replyq, @Objc2Runtime.block_id(fn(objc2_b0) { handler(objc2_b0.unwrap()) }).unwrap())
+pub fn xpc_connection_send_message_with_reply(
+  connection : Object,
+  message : Object,
+  replyq : @Dispatch.DispatchQueue?,
+  handler : (Object) -> Unit,
+) -> Unit {
+  xpc_connection_send_message_with_reply_raw(
+    connection,
+    message,
+    replyq,
+    @Objc2Runtime.block_id(fn(objc2_b0) { handler(objc2_b0.unwrap()) }).unwrap(),
+  )
 }
 
 ///|
 #borrow(connection, message, replyq, handler)
-extern "C" fn objc2_ffi_xpc_connection_send_message_with_reply(connection : Object, message : Object, replyq : Object, handler : @Objc2Runtime.Block) -> Unit = "objc2_xpc_connection_send_message_with_reply"
+extern "C" fn objc2_ffi_xpc_connection_send_message_with_reply(
+  connection : Object,
+  message : Object,
+  replyq : Object,
+  handler : @Objc2Runtime.Block,
+) -> Unit = "objc2_xpc_connection_send_message_with_reply"
 
+///|
 /// Raw form of `xpc_connection_send_message_with_reply`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn xpc_connection_send_message_with_reply_raw(connection : Object, message : Object, replyq : @Dispatch.DispatchQueue?, handler : @Objc2Runtime.Block) -> Unit {
-  objc2_ffi_xpc_connection_send_message_with_reply(connection, message, @Objc2Runtime.object_or_none(replyq.map(fn(x) { x.as_object() })), handler)
+pub fn xpc_connection_send_message_with_reply_raw(
+  connection : Object,
+  message : Object,
+  replyq : @Dispatch.DispatchQueue?,
+  handler : @Objc2Runtime.Block,
+) -> Unit {
+  objc2_ffi_xpc_connection_send_message_with_reply(
+    connection,
+    message,
+    @Objc2Runtime.object_or_none(replyq.map(fn(x) { x.as_object() })),
+    handler,
+  )
 }
 
 ///|
 #borrow(connection, message)
-extern "C" fn objc2_ffi_xpc_connection_send_message_with_reply_sync(connection : Object, message : Object) -> NullableObject = "objc2_xpc_connection_send_message_with_reply_sync"
+extern "C" fn objc2_ffi_xpc_connection_send_message_with_reply_sync(
+  connection : Object,
+  message : Object,
+) -> NullableObject = "objc2_xpc_connection_send_message_with_reply_sync"
 
+///|
 /// Sends a message over the connection and blocks the caller until a reply is
 /// received.
 ///
@@ -1177,8 +1471,16 @@ extern "C" fn objc2_ffi_xpc_connection_send_message_with_reply_sync(connection :
 /// are using it to implement an API that can be called from the main thread, you
 /// may wish to consider allowing the API to take a queue and callback block so
 /// that results may be delivered asynchronously if possible.
-pub fn xpc_connection_send_message_with_reply_sync(connection : Object, message : Object) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_connection_send_message_with_reply_sync(connection, message), "xpc_connection_send_message_with_reply_sync"))
+pub fn xpc_connection_send_message_with_reply_sync(
+  connection : Object,
+  message : Object,
+) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_connection_send_message_with_reply_sync(connection, message),
+      "xpc_connection_send_message_with_reply_sync",
+    ),
+  )
 }
 
 ///|
@@ -1223,6 +1525,7 @@ pub extern "C" fn xpc_connection_get_name(connection : Object) -> Bytes = "objc2
 #borrow(connection)
 extern "C" fn objc2_ffi_xpc_connection_get_euid(connection : Object) -> Int32 = "objc2_xpc_connection_get_euid"
 
+///|
 /// Returns the EUID of the remote peer.
 ///
 /// Parameters:
@@ -1231,14 +1534,15 @@ extern "C" fn objc2_ffi_xpc_connection_get_euid(connection : Object) -> Int32 = 
 ///
 /// Returns:
 /// The EUID of the remote peer at the time the connection was made.
-pub fn xpc_connection_get_euid(connection : Object) -> UInt {
-  (objc2_ffi_xpc_connection_get_euid(connection)).reinterpret_as_uint()
+pub fn xpc_connection_get_euid(connection : Object) -> UInt32 {
+  objc2_ffi_xpc_connection_get_euid(connection).reinterpret_as_uint()
 }
 
 ///|
 #borrow(connection)
 extern "C" fn objc2_ffi_xpc_connection_get_egid(connection : Object) -> Int32 = "objc2_xpc_connection_get_egid"
 
+///|
 /// Returns the EGID of the remote peer.
 ///
 /// Parameters:
@@ -1247,8 +1551,8 @@ extern "C" fn objc2_ffi_xpc_connection_get_egid(connection : Object) -> Int32 = 
 ///
 /// Returns:
 /// The EGID of the remote peer at the time the connection was made.
-pub fn xpc_connection_get_egid(connection : Object) -> UInt {
-  (objc2_ffi_xpc_connection_get_egid(connection)).reinterpret_as_uint()
+pub fn xpc_connection_get_egid(connection : Object) -> UInt32 {
+  objc2_ffi_xpc_connection_get_egid(connection).reinterpret_as_uint()
 }
 
 ///|
@@ -1304,7 +1608,10 @@ pub extern "C" fn xpc_connection_get_asid(connection : Object) -> Int32 = "objc2
 /// associated with the object, you instead change the state of the context
 /// object itself.
 #borrow(connection, context)
-pub extern "C" fn xpc_connection_set_context(connection : Object, context : @Objc2Runtime.Ptr) -> Unit = "objc2_xpc_connection_set_context"
+pub extern "C" fn xpc_connection_set_context(
+  connection : Object,
+  context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_xpc_connection_set_context"
 
 ///|
 /// Returns the context associated with the connection.
@@ -1317,7 +1624,9 @@ pub extern "C" fn xpc_connection_set_context(connection : Object, context : @Obj
 /// The context associated with the connection. NULL if there has been no context
 /// associated with the object.
 #borrow(connection)
-pub extern "C" fn xpc_connection_get_context(connection : Object) -> @Objc2Runtime.Ptr = "objc2_xpc_connection_get_context"
+pub extern "C" fn xpc_connection_get_context(
+  connection : Object,
+) -> @Objc2Runtime.Ptr = "objc2_xpc_connection_get_context"
 
 ///|
 /// Sets the finalizer for the given connection.
@@ -1338,12 +1647,19 @@ pub extern "C" fn xpc_connection_get_context(connection : Object) -> @Objc2Runti
 ///
 /// xpc_connection_set_finalizer_f(object, free);
 #borrow(connection, finalizer)
-pub extern "C" fn xpc_connection_set_finalizer_f(connection : Object, finalizer : @Objc2Runtime.Ptr) -> Unit = "objc2_xpc_connection_set_finalizer_f"
+pub extern "C" fn xpc_connection_set_finalizer_f(
+  connection : Object,
+  finalizer : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_xpc_connection_set_finalizer_f"
 
 ///|
 #borrow(connection, requirement)
-extern "C" fn objc2_ffi_xpc_connection_set_peer_code_signing_requirement(connection : Object, requirement : Bytes) -> Int32 = "objc2_xpc_connection_set_peer_code_signing_requirement"
+extern "C" fn objc2_ffi_xpc_connection_set_peer_code_signing_requirement(
+  connection : Object,
+  requirement : Bytes,
+) -> Int32 = "objc2_xpc_connection_set_peer_code_signing_requirement"
 
+///|
 /// Requires that the connection peer satisfies a code signing requirement.
 ///
 /// Parameters:
@@ -1369,15 +1685,27 @@ extern "C" fn objc2_ffi_xpc_connection_set_peer_code_signing_requirement(connect
 /// This API is not supported on embedded platforms and will return ENOTSUP.
 ///
 /// https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements
-pub fn xpc_connection_set_peer_code_signing_requirement(connection : Object, requirement : String) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_connection_set_peer_code_signing_requirement", b"xpc_connection_set_peer_code_signing_requirement")
-  objc2_ffi_xpc_connection_set_peer_code_signing_requirement(connection, @Objc2Runtime.cstring(requirement))
+pub fn xpc_connection_set_peer_code_signing_requirement(
+  connection : Object,
+  requirement : String,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_connection_set_peer_code_signing_requirement", b"xpc_connection_set_peer_code_signing_requirement",
+  )
+  objc2_ffi_xpc_connection_set_peer_code_signing_requirement(
+    connection,
+    @Objc2Runtime.cstring(requirement),
+  )
 }
 
 ///|
 #borrow(connection, entitlement)
-extern "C" fn objc2_ffi_xpc_connection_set_peer_entitlement_exists_requirement(connection : Object, entitlement : Bytes) -> Int32 = "objc2_xpc_connection_set_peer_entitlement_exists_requirement"
+extern "C" fn objc2_ffi_xpc_connection_set_peer_entitlement_exists_requirement(
+  connection : Object,
+  entitlement : Bytes,
+) -> Int32 = "objc2_xpc_connection_set_peer_entitlement_exists_requirement"
 
+///|
 /// Requires that the connection peer has the specified entitlement.
 ///
 /// Parameters:
@@ -1403,16 +1731,32 @@ extern "C" fn objc2_ffi_xpc_connection_set_peer_entitlement_exists_requirement(c
 /// will be delivered instead of the reply.
 ///
 /// Since: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_connection_set_peer_entitlement_exists_requirement(connection : Object, entitlement : String) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_connection_set_peer_entitlement_exists_requirement", b"xpc_connection_set_peer_entitlement_exists_requirement")
-  @Objc2Runtime.require_os("xpc_connection_set_peer_entitlement_exists_requirement", 140400, 170400, 170400, 100400, 0, 170400)
-  objc2_ffi_xpc_connection_set_peer_entitlement_exists_requirement(connection, @Objc2Runtime.cstring(entitlement))
+pub fn xpc_connection_set_peer_entitlement_exists_requirement(
+  connection : Object,
+  entitlement : String,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_connection_set_peer_entitlement_exists_requirement", b"xpc_connection_set_peer_entitlement_exists_requirement",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_connection_set_peer_entitlement_exists_requirement", 140400, 170400, 170400,
+    100400, 0, 170400,
+  )
+  objc2_ffi_xpc_connection_set_peer_entitlement_exists_requirement(
+    connection,
+    @Objc2Runtime.cstring(entitlement),
+  )
 }
 
 ///|
 #borrow(connection, entitlement, value)
-extern "C" fn objc2_ffi_xpc_connection_set_peer_entitlement_matches_value_requirement(connection : Object, entitlement : Bytes, value : Object) -> Int32 = "objc2_xpc_connection_set_peer_entitlement_matches_value_requirement"
+extern "C" fn objc2_ffi_xpc_connection_set_peer_entitlement_matches_value_requirement(
+  connection : Object,
+  entitlement : Bytes,
+  value : Object,
+) -> Int32 = "objc2_xpc_connection_set_peer_entitlement_matches_value_requirement"
 
+///|
 /// Requires that the connection peer has the specified entitlement with the matching value.
 ///
 /// Parameters:
@@ -1444,10 +1788,23 @@ extern "C" fn objc2_ffi_xpc_connection_set_peer_entitlement_matches_value_requir
 /// will be delivered instead of the reply.
 ///
 /// Since: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_connection_set_peer_entitlement_matches_value_requirement(connection : Object, entitlement : String, value : Object) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_connection_set_peer_entitlement_matches_value_requirement", b"xpc_connection_set_peer_entitlement_matches_value_requirement")
-  @Objc2Runtime.require_os("xpc_connection_set_peer_entitlement_matches_value_requirement", 140400, 170400, 170400, 100400, 0, 170400)
-  objc2_ffi_xpc_connection_set_peer_entitlement_matches_value_requirement(connection, @Objc2Runtime.cstring(entitlement), value)
+pub fn xpc_connection_set_peer_entitlement_matches_value_requirement(
+  connection : Object,
+  entitlement : String,
+  value : Object,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_connection_set_peer_entitlement_matches_value_requirement", b"xpc_connection_set_peer_entitlement_matches_value_requirement",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_connection_set_peer_entitlement_matches_value_requirement", 140400, 170400,
+    170400, 100400, 0, 170400,
+  )
+  objc2_ffi_xpc_connection_set_peer_entitlement_matches_value_requirement(
+    connection,
+    @Objc2Runtime.cstring(entitlement),
+    value,
+  )
 }
 
 ///|
@@ -1481,15 +1838,28 @@ pub fn xpc_connection_set_peer_entitlement_matches_value_requirement(connection 
 /// will be delivered instead of the reply.
 ///
 /// Since: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_connection_set_peer_team_identity_requirement(connection : Object, signing_identifier : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_connection_set_peer_team_identity_requirement", b"xpc_connection_set_peer_team_identity_requirement")
-  @Objc2Runtime.require_os("xpc_connection_set_peer_team_identity_requirement", 140400, 170400, 170400, 100400, 0, 170400)
-  objc2_guarded_xpc_connection_set_peer_team_identity_requirement(connection, signing_identifier)
+pub fn xpc_connection_set_peer_team_identity_requirement(
+  connection : Object,
+  signing_identifier : Bytes,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_connection_set_peer_team_identity_requirement", b"xpc_connection_set_peer_team_identity_requirement",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_connection_set_peer_team_identity_requirement", 140400, 170400, 170400,
+    100400, 0, 170400,
+  )
+  objc2_guarded_xpc_connection_set_peer_team_identity_requirement(
+    connection, signing_identifier,
+  )
 }
 
 ///|
 #borrow(connection, signing_identifier)
-extern "C" fn objc2_guarded_xpc_connection_set_peer_team_identity_requirement(connection : Object, signing_identifier : Bytes) -> Int32 = "objc2_xpc_connection_set_peer_team_identity_requirement"
+extern "C" fn objc2_guarded_xpc_connection_set_peer_team_identity_requirement(
+  connection : Object,
+  signing_identifier : Bytes,
+) -> Int32 = "objc2_xpc_connection_set_peer_team_identity_requirement"
 
 ///|
 /// Requires that the connection peer has the specified identity and is signed by Apple.
@@ -1520,15 +1890,28 @@ extern "C" fn objc2_guarded_xpc_connection_set_peer_team_identity_requirement(co
 /// will be delivered instead of the reply.
 ///
 /// Since: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_connection_set_peer_platform_identity_requirement(connection : Object, signing_identifier : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_connection_set_peer_platform_identity_requirement", b"xpc_connection_set_peer_platform_identity_requirement")
-  @Objc2Runtime.require_os("xpc_connection_set_peer_platform_identity_requirement", 140400, 170400, 170400, 100400, 0, 170400)
-  objc2_guarded_xpc_connection_set_peer_platform_identity_requirement(connection, signing_identifier)
+pub fn xpc_connection_set_peer_platform_identity_requirement(
+  connection : Object,
+  signing_identifier : Bytes,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_connection_set_peer_platform_identity_requirement", b"xpc_connection_set_peer_platform_identity_requirement",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_connection_set_peer_platform_identity_requirement", 140400, 170400, 170400,
+    100400, 0, 170400,
+  )
+  objc2_guarded_xpc_connection_set_peer_platform_identity_requirement(
+    connection, signing_identifier,
+  )
 }
 
 ///|
 #borrow(connection, signing_identifier)
-extern "C" fn objc2_guarded_xpc_connection_set_peer_platform_identity_requirement(connection : Object, signing_identifier : Bytes) -> Int32 = "objc2_xpc_connection_set_peer_platform_identity_requirement"
+extern "C" fn objc2_guarded_xpc_connection_set_peer_platform_identity_requirement(
+  connection : Object,
+  signing_identifier : Bytes,
+) -> Int32 = "objc2_xpc_connection_set_peer_platform_identity_requirement"
 
 ///|
 /// Requires that the connection peer has the specified lightweight code requirement.
@@ -1572,15 +1955,28 @@ extern "C" fn objc2_guarded_xpc_connection_set_peer_platform_identity_requiremen
 /// will be delivered instead of the reply.
 ///
 /// Since: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_connection_set_peer_lightweight_code_requirement(connection : Object, lwcr : Object) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_connection_set_peer_lightweight_code_requirement", b"xpc_connection_set_peer_lightweight_code_requirement")
-  @Objc2Runtime.require_os("xpc_connection_set_peer_lightweight_code_requirement", 140400, 170400, 170400, 100400, 0, 170400)
-  objc2_guarded_xpc_connection_set_peer_lightweight_code_requirement(connection, lwcr)
+pub fn xpc_connection_set_peer_lightweight_code_requirement(
+  connection : Object,
+  lwcr : Object,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_connection_set_peer_lightweight_code_requirement", b"xpc_connection_set_peer_lightweight_code_requirement",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_connection_set_peer_lightweight_code_requirement", 140400, 170400, 170400,
+    100400, 0, 170400,
+  )
+  objc2_guarded_xpc_connection_set_peer_lightweight_code_requirement(
+    connection, lwcr,
+  )
 }
 
 ///|
 #borrow(connection, lwcr)
-extern "C" fn objc2_guarded_xpc_connection_set_peer_lightweight_code_requirement(connection : Object, lwcr : Object) -> Int32 = "objc2_xpc_connection_set_peer_lightweight_code_requirement"
+extern "C" fn objc2_guarded_xpc_connection_set_peer_lightweight_code_requirement(
+  connection : Object,
+  lwcr : Object,
+) -> Int32 = "objc2_xpc_connection_set_peer_lightweight_code_requirement"
 
 ///|
 /// Requires that the connection peer has the specified requirement.
@@ -1602,15 +1998,28 @@ extern "C" fn objc2_guarded_xpc_connection_set_peer_lightweight_code_requirement
 /// will be delivered instead of the reply.
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_connection_set_peer_requirement(connection : Object, peer_requirement : Object) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_connection_set_peer_requirement", b"xpc_connection_set_peer_requirement")
-  @Objc2Runtime.require_os("xpc_connection_set_peer_requirement", 260000, 260000, 260000, 260000, 260000, 260000)
-  objc2_guarded_xpc_connection_set_peer_requirement(connection, peer_requirement)
+pub fn xpc_connection_set_peer_requirement(
+  connection : Object,
+  peer_requirement : Object,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_connection_set_peer_requirement", b"xpc_connection_set_peer_requirement",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_connection_set_peer_requirement", 260000, 260000, 260000, 260000, 260000,
+    260000,
+  )
+  objc2_guarded_xpc_connection_set_peer_requirement(
+    connection, peer_requirement,
+  )
 }
 
 ///|
 #borrow(connection, peer_requirement)
-extern "C" fn objc2_guarded_xpc_connection_set_peer_requirement(connection : Object, peer_requirement : Object) -> Unit = "objc2_xpc_connection_set_peer_requirement"
+extern "C" fn objc2_guarded_xpc_connection_set_peer_requirement(
+  connection : Object,
+  peer_requirement : Object,
+) -> Unit = "objc2_xpc_connection_set_peer_requirement"
 
 ///|
 /// Returns a description of why the connection was invalidated.
@@ -1622,7 +2031,9 @@ extern "C" fn objc2_guarded_xpc_connection_set_peer_requirement(connection : Obj
 /// Returns:
 /// NULL if the connection has not been invalidated, otherwise a description for why the connection was invalidated.
 #borrow(connection)
-pub extern "C" fn xpc_connection_copy_invalidation_reason(connection : Object) -> Bytes = "objc2_xpc_connection_copy_invalidation_reason"
+pub extern "C" fn xpc_connection_copy_invalidation_reason(
+  connection : Object,
+) -> Bytes = "objc2_xpc_connection_copy_invalidation_reason"
 
 ///|
 /// Copy the string description of an error.
@@ -1667,8 +2078,14 @@ pub extern "C" fn xpc_session_copy_description(session : Object) -> Bytes = "obj
 
 ///|
 #borrow(name, target_queue, error_out)
-extern "C" fn objc2_ffi_xpc_session_create_xpc_service(name : Bytes, target_queue : Object, flags : Int64, error_out : @Objc2Runtime.Ptr) -> NullableObject = "objc2_xpc_session_create_xpc_service"
+extern "C" fn objc2_ffi_xpc_session_create_xpc_service(
+  name : Bytes,
+  target_queue : Object,
+  flags : Int64,
+  error_out : @Objc2Runtime.Ptr,
+) -> NullableObject = "objc2_xpc_session_create_xpc_service"
 
+///|
 /// Creates a new session object representing a connection to the named service.
 ///
 /// Parameters:
@@ -1697,15 +2114,35 @@ extern "C" fn objc2_ffi_xpc_session_create_xpc_service(name : Bytes, target_queu
 ///
 /// This will fail if the specified XPC service is either not found or is
 /// unavailable.
-pub fn xpc_session_create_xpc_service(name : String, target_queue : @Dispatch.DispatchQueue?, flags : XpcSessionCreateFlags, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_session_create_xpc_service", b"xpc_session_create_xpc_service")
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_session_create_xpc_service(@Objc2Runtime.cstring(name), @Objc2Runtime.object_or_none(target_queue.map(fn(x) { x.as_object() })), @Objc2Runtime.enum_to_i64(flags), error_out))
+pub fn xpc_session_create_xpc_service(
+  name : String,
+  target_queue : @Dispatch.DispatchQueue?,
+  flags : XpcSessionCreateFlags,
+  error_out : @Objc2Runtime.Ptr,
+) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_session_create_xpc_service", b"xpc_session_create_xpc_service",
+  )
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_session_create_xpc_service(
+      @Objc2Runtime.cstring(name),
+      @Objc2Runtime.object_or_none(target_queue.map(fn(x) { x.as_object() })),
+      @Objc2Runtime.enum_to_i64(flags),
+      error_out,
+    ),
+  )
 }
 
 ///|
 #borrow(mach_service, target_queue, error_out)
-extern "C" fn objc2_ffi_xpc_session_create_mach_service(mach_service : Bytes, target_queue : Object, flags : Int64, error_out : @Objc2Runtime.Ptr) -> NullableObject = "objc2_xpc_session_create_mach_service"
+extern "C" fn objc2_ffi_xpc_session_create_mach_service(
+  mach_service : Bytes,
+  target_queue : Object,
+  flags : Int64,
+  error_out : @Objc2Runtime.Ptr,
+) -> NullableObject = "objc2_xpc_session_create_mach_service"
 
+///|
 /// Creates a session with the service defined by the provided Mach service name.
 ///
 /// Parameters:
@@ -1736,9 +2173,23 @@ extern "C" fn objc2_ffi_xpc_session_create_mach_service(mach_service : Bytes, ta
 ///
 /// This will fail if the specified Mach service is either not found in the
 /// bootstrap or is otherwise unavailable.
-pub fn xpc_session_create_mach_service(mach_service : String, target_queue : @Dispatch.DispatchQueue?, flags : XpcSessionCreateFlags, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_session_create_mach_service", b"xpc_session_create_mach_service")
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_session_create_mach_service(@Objc2Runtime.cstring(mach_service), @Objc2Runtime.object_or_none(target_queue.map(fn(x) { x.as_object() })), @Objc2Runtime.enum_to_i64(flags), error_out))
+pub fn xpc_session_create_mach_service(
+  mach_service : String,
+  target_queue : @Dispatch.DispatchQueue?,
+  flags : XpcSessionCreateFlags,
+  error_out : @Objc2Runtime.Ptr,
+) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_session_create_mach_service", b"xpc_session_create_mach_service",
+  )
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_session_create_mach_service(
+      @Objc2Runtime.cstring(mach_service),
+      @Objc2Runtime.object_or_none(target_queue.map(fn(x) { x.as_object() })),
+      @Objc2Runtime.enum_to_i64(flags),
+      error_out,
+    ),
+  )
 }
 
 ///|
@@ -1754,15 +2205,24 @@ pub fn xpc_session_create_mach_service(mach_service : String, target_queue : @Di
 ///
 /// This can only be called on an inactive session. Calling this on a session
 /// with an existing event handler will replace it.
-pub fn xpc_session_set_incoming_message_handler(session : Object, handler : (Object) -> Unit) -> Unit {
-  xpc_session_set_incoming_message_handler_raw(session, @Objc2Runtime.block_id(fn(objc2_b0) { handler(objc2_b0.unwrap()) }).unwrap())
+pub fn xpc_session_set_incoming_message_handler(
+  session : Object,
+  handler : (Object) -> Unit,
+) -> Unit {
+  xpc_session_set_incoming_message_handler_raw(
+    session,
+    @Objc2Runtime.block_id(fn(objc2_b0) { handler(objc2_b0.unwrap()) }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `xpc_session_set_incoming_message_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(session, handler)
-pub extern "C" fn xpc_session_set_incoming_message_handler_raw(session : Object, handler : @Objc2Runtime.Block) -> Unit = "objc2_xpc_session_set_incoming_message_handler"
+pub extern "C" fn xpc_session_set_incoming_message_handler_raw(
+  session : Object,
+  handler : @Objc2Runtime.Block,
+) -> Unit = "objc2_xpc_session_set_incoming_message_handler"
 
 ///|
 /// Set the cancel handler for a session.
@@ -1777,20 +2237,33 @@ pub extern "C" fn xpc_session_set_incoming_message_handler_raw(session : Object,
 /// This can only be called on an inactive session. Calling this on a session
 /// with an existing cancel handler will replace the existing cancel handler with
 /// the one provided.
-pub fn xpc_session_set_cancel_handler(session : Object, cancel_handler : (Object) -> Unit) -> Unit {
-  xpc_session_set_cancel_handler_raw(session, @Objc2Runtime.block_id(fn(objc2_b0) { cancel_handler(objc2_b0.unwrap()) }).unwrap())
+pub fn xpc_session_set_cancel_handler(
+  session : Object,
+  cancel_handler : (Object) -> Unit,
+) -> Unit {
+  xpc_session_set_cancel_handler_raw(
+    session,
+    @Objc2Runtime.block_id(fn(objc2_b0) { cancel_handler(objc2_b0.unwrap()) }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `xpc_session_set_cancel_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(session, cancel_handler)
-pub extern "C" fn xpc_session_set_cancel_handler_raw(session : Object, cancel_handler : @Objc2Runtime.Block) -> Unit = "objc2_xpc_session_set_cancel_handler"
+pub extern "C" fn xpc_session_set_cancel_handler_raw(
+  session : Object,
+  cancel_handler : @Objc2Runtime.Block,
+) -> Unit = "objc2_xpc_session_set_cancel_handler"
 
 ///|
 #borrow(session, target_queue)
-extern "C" fn objc2_ffi_xpc_session_set_target_queue(session : Object, target_queue : Object) -> Unit = "objc2_xpc_session_set_target_queue"
+extern "C" fn objc2_ffi_xpc_session_set_target_queue(
+  session : Object,
+  target_queue : Object,
+) -> Unit = "objc2_xpc_session_set_target_queue"
 
+///|
 /// Set the target queue for a session.
 ///
 /// Parameters:
@@ -1806,8 +2279,14 @@ extern "C" fn objc2_ffi_xpc_session_set_target_queue(session : Object, target_qu
 /// This can only be called on an inactive session. Calling this on a session
 /// with an existing target queue will replace the existing target queue with
 /// the one provided.
-pub fn xpc_session_set_target_queue(session : Object, target_queue : @Dispatch.DispatchQueue?) -> Unit {
-  objc2_ffi_xpc_session_set_target_queue(session, @Objc2Runtime.object_or_none(target_queue.map(fn(x) { x.as_object() })))
+pub fn xpc_session_set_target_queue(
+  session : Object,
+  target_queue : @Dispatch.DispatchQueue?,
+) -> Unit {
+  objc2_ffi_xpc_session_set_target_queue(
+    session,
+    @Objc2Runtime.object_or_none(target_queue.map(fn(x) { x.as_object() })),
+  )
 }
 
 ///|
@@ -1830,7 +2309,10 @@ pub fn xpc_session_set_target_queue(session : Object, target_queue : @Dispatch.D
 ///
 /// If activation fails, the session is automatically cancelled.
 #borrow(session, error_out)
-pub extern "C" fn xpc_session_activate(session : Object, error_out : @Objc2Runtime.Ptr) -> Bool = "objc2_xpc_session_activate"
+pub extern "C" fn xpc_session_activate(
+  session : Object,
+  error_out : @Objc2Runtime.Ptr,
+) -> Bool = "objc2_xpc_session_activate"
 
 ///|
 /// Cancels the session. After this call, any messages that have not yet been
@@ -1850,8 +2332,12 @@ pub extern "C" fn xpc_session_cancel(session : Object) -> Unit = "objc2_xpc_sess
 
 ///|
 #borrow(session, message)
-extern "C" fn objc2_ffi_xpc_session_send_message(session : Object, message : Object) -> NullableObject = "objc2_xpc_session_send_message"
+extern "C" fn objc2_ffi_xpc_session_send_message(
+  session : Object,
+  message : Object,
+) -> NullableObject = "objc2_xpc_session_send_message"
 
+///|
 /// Sends a message over the session to the destination service.
 ///
 /// Parameters:
@@ -1875,14 +2361,24 @@ extern "C" fn objc2_ffi_xpc_session_send_message(session : Object, message : Obj
 /// If this is invoked on an inactive session, one created using the
 /// XPC_SESSION_CREATE_INACTIVE flag and hasn't yet been activated, the process
 /// will crash.
-pub fn xpc_session_send_message(session : Object, message : Object) -> @Foundation.NSObject? {
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_session_send_message(session, message))
+pub fn xpc_session_send_message(
+  session : Object,
+  message : Object,
+) -> @Foundation.NSObject? {
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_session_send_message(session, message),
+  )
 }
 
 ///|
 #borrow(session, message, error_out)
-extern "C" fn objc2_ffi_xpc_session_send_message_with_reply_sync(session : Object, message : Object, error_out : @Objc2Runtime.Ptr) -> NullableObject = "objc2_xpc_session_send_message_with_reply_sync"
+extern "C" fn objc2_ffi_xpc_session_send_message_with_reply_sync(
+  session : Object,
+  message : Object,
+  error_out : @Objc2Runtime.Ptr,
+) -> NullableObject = "objc2_xpc_session_send_message_with_reply_sync"
 
+///|
 /// Sends a message over the session to the destination service and blocks the
 /// caller until a reply is received.
 ///
@@ -1916,8 +2412,16 @@ extern "C" fn objc2_ffi_xpc_session_send_message_with_reply_sync(session : Objec
 /// are using it to implement an API that can be called from the main queue, you
 /// may wish to consider allowing the API to take a queue and callback block so
 /// that results may be delivered asynchronously if possible.
-pub fn xpc_session_send_message_with_reply_sync(session : Object, message : Object, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? {
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_session_send_message_with_reply_sync(session, message, error_out))
+pub fn xpc_session_send_message_with_reply_sync(
+  session : Object,
+  message : Object,
+  error_out : @Objc2Runtime.Ptr,
+) -> @Foundation.NSObject? {
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_session_send_message_with_reply_sync(
+      session, message, error_out,
+    ),
+  )
 }
 
 ///|
@@ -1944,20 +2448,36 @@ pub fn xpc_session_send_message_with_reply_sync(session : Object, message : Obje
 ///
 /// If this is invoked on a cancelled session, this will generate a simulated
 /// crash.
-pub fn xpc_session_send_message_with_reply_async(session : Object, message : Object, reply_handler : (Object?, Object?) -> Unit) -> Unit {
-  xpc_session_send_message_with_reply_async_raw(session, message, @Objc2Runtime.block_id_id(reply_handler).unwrap())
+pub fn xpc_session_send_message_with_reply_async(
+  session : Object,
+  message : Object,
+  reply_handler : (Object?, Object?) -> Unit,
+) -> Unit {
+  xpc_session_send_message_with_reply_async_raw(
+    session,
+    message,
+    @Objc2Runtime.block_id_id(reply_handler).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `xpc_session_send_message_with_reply_async`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(session, message, reply_handler)
-pub extern "C" fn xpc_session_send_message_with_reply_async_raw(session : Object, message : Object, reply_handler : @Objc2Runtime.Block) -> Unit = "objc2_xpc_session_send_message_with_reply_async"
+pub extern "C" fn xpc_session_send_message_with_reply_async_raw(
+  session : Object,
+  message : Object,
+  reply_handler : @Objc2Runtime.Block,
+) -> Unit = "objc2_xpc_session_send_message_with_reply_async"
 
 ///|
 #borrow(session, requirement)
-extern "C" fn objc2_ffi_xpc_session_set_peer_code_signing_requirement(session : Object, requirement : Bytes) -> Int32 = "objc2_xpc_session_set_peer_code_signing_requirement"
+extern "C" fn objc2_ffi_xpc_session_set_peer_code_signing_requirement(
+  session : Object,
+  requirement : Bytes,
+) -> Int32 = "objc2_xpc_session_set_peer_code_signing_requirement"
 
+///|
 /// Requires that the session peer satisfies a code signing requirement.
 ///
 /// Parameters:
@@ -1988,10 +2508,20 @@ extern "C" fn objc2_ffi_xpc_session_set_peer_code_signing_requirement(session : 
 /// https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements
 ///
 /// Since: macOS 14.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_session_set_peer_code_signing_requirement(session : Object, requirement : String) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_session_set_peer_code_signing_requirement", b"xpc_session_set_peer_code_signing_requirement")
-  @Objc2Runtime.require_os("xpc_session_set_peer_code_signing_requirement", 140400, 0, 0, 0, 0, 0)
-  objc2_ffi_xpc_session_set_peer_code_signing_requirement(session, @Objc2Runtime.cstring(requirement))
+pub fn xpc_session_set_peer_code_signing_requirement(
+  session : Object,
+  requirement : String,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_session_set_peer_code_signing_requirement", b"xpc_session_set_peer_code_signing_requirement",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_session_set_peer_code_signing_requirement", 140400, 0, 0, 0, 0, 0,
+  )
+  objc2_ffi_xpc_session_set_peer_code_signing_requirement(
+    session,
+    @Objc2Runtime.cstring(requirement),
+  )
 }
 
 ///|
@@ -2016,15 +2546,25 @@ pub fn xpc_session_set_peer_code_signing_requirement(session : Object, requireme
 /// rich error describing the peer code signing error.
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_session_set_peer_requirement(session : Object, requirement : Object) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_session_set_peer_requirement", b"xpc_session_set_peer_requirement")
-  @Objc2Runtime.require_os("xpc_session_set_peer_requirement", 260000, 260000, 260000, 260000, 260000, 260000)
+pub fn xpc_session_set_peer_requirement(
+  session : Object,
+  requirement : Object,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_session_set_peer_requirement", b"xpc_session_set_peer_requirement",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_session_set_peer_requirement", 260000, 260000, 260000, 260000, 260000, 260000,
+  )
   objc2_guarded_xpc_session_set_peer_requirement(session, requirement)
 }
 
 ///|
 #borrow(session, requirement)
-extern "C" fn objc2_guarded_xpc_session_set_peer_requirement(session : Object, requirement : Object) -> Unit = "objc2_xpc_session_set_peer_requirement"
+extern "C" fn objc2_guarded_xpc_session_set_peer_requirement(
+  session : Object,
+  requirement : Object,
+) -> Unit = "objc2_xpc_session_set_peer_requirement"
 
 ///|
 /// Copy the string description of the listener.
@@ -2082,20 +2622,57 @@ pub extern "C" fn xpc_listener_copy_description(listener : Object) -> Bytes = "o
 ///
 /// When the `incoming_session_handler` returns, the peer session will
 /// …
-pub fn xpc_listener_create(service : String, target_queue : @Dispatch.DispatchQueue?, flags : XpcListenerCreateFlags, incoming_session_handler : (Object) -> Unit, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+pub fn xpc_listener_create(
+  service : String,
+  target_queue : @Dispatch.DispatchQueue?,
+  flags : XpcListenerCreateFlags,
+  incoming_session_handler : (Object) -> Unit,
+  error_out : @Objc2Runtime.Ptr,
+) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("xpc_listener_create", b"xpc_listener_create")
-  xpc_listener_create_raw(service, target_queue, flags, @Objc2Runtime.block_id(fn(objc2_b0) { incoming_session_handler(objc2_b0.unwrap()) }).unwrap(), error_out)
+  xpc_listener_create_raw(
+    service,
+    target_queue,
+    flags,
+    @Objc2Runtime.block_id(fn(objc2_b0) {
+      incoming_session_handler(objc2_b0.unwrap())
+    }).unwrap(),
+    error_out,
+  )
 }
 
 ///|
 #borrow(service, target_queue, incoming_session_handler, error_out)
-extern "C" fn objc2_ffi_xpc_listener_create(service : Bytes, target_queue : Object, flags : Int64, incoming_session_handler : @Objc2Runtime.Block, error_out : @Objc2Runtime.Ptr) -> NullableObject = "objc2_xpc_listener_create"
+extern "C" fn objc2_ffi_xpc_listener_create(
+  service : Bytes,
+  target_queue : Object,
+  flags : Int64,
+  incoming_session_handler : @Objc2Runtime.Block,
+  error_out : @Objc2Runtime.Ptr,
+) -> NullableObject = "objc2_xpc_listener_create"
 
+///|
 /// Raw form of `xpc_listener_create`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn xpc_listener_create_raw(service : String, target_queue : @Dispatch.DispatchQueue?, flags : XpcListenerCreateFlags, incoming_session_handler : @Objc2Runtime.Block, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_listener_create_raw", b"xpc_listener_create")
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_listener_create(@Objc2Runtime.cstring(service), @Objc2Runtime.object_or_none(target_queue.map(fn(x) { x.as_object() })), @Objc2Runtime.enum_to_i64(flags), incoming_session_handler, error_out))
+pub fn xpc_listener_create_raw(
+  service : String,
+  target_queue : @Dispatch.DispatchQueue?,
+  flags : XpcListenerCreateFlags,
+  incoming_session_handler : @Objc2Runtime.Block,
+  error_out : @Objc2Runtime.Ptr,
+) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_listener_create_raw", b"xpc_listener_create",
+  )
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_listener_create(
+      @Objc2Runtime.cstring(service),
+      @Objc2Runtime.object_or_none(target_queue.map(fn(x) { x.as_object() })),
+      @Objc2Runtime.enum_to_i64(flags),
+      incoming_session_handler,
+      error_out,
+    ),
+  )
 }
 
 ///|
@@ -2116,7 +2693,10 @@ pub fn xpc_listener_create_raw(service : String, target_queue : @Dispatch.Dispat
 /// activated. Releasing the last reference on an inactive listener that was
 /// created with an xpc_listener_create() is undefined.
 #borrow(listener, error_out)
-pub extern "C" fn xpc_listener_activate(listener : Object, error_out : @Objc2Runtime.Ptr) -> Bool = "objc2_xpc_listener_activate"
+pub extern "C" fn xpc_listener_activate(
+  listener : Object,
+  error_out : @Objc2Runtime.Ptr,
+) -> Bool = "objc2_xpc_listener_activate"
 
 ///|
 /// Cancels a listener.
@@ -2136,8 +2716,12 @@ pub extern "C" fn xpc_listener_cancel(listener : Object) -> Unit = "objc2_xpc_li
 
 ///|
 #borrow(peer, reason)
-extern "C" fn objc2_ffi_xpc_listener_reject_peer(peer : Object, reason : Bytes) -> Unit = "objc2_xpc_listener_reject_peer"
+extern "C" fn objc2_ffi_xpc_listener_reject_peer(
+  peer : Object,
+  reason : Bytes,
+) -> Unit = "objc2_xpc_listener_reject_peer"
 
+///|
 /// Rejects the incoming peer session.
 ///
 /// Parameters:
@@ -2152,15 +2736,24 @@ extern "C" fn objc2_ffi_xpc_listener_reject_peer(peer : Object, reason : Bytes) 
 ///
 /// An incoming session that is not rejected will automatically be accepted
 /// after returning from the incoming peer handler.
-pub fn xpc_listener_reject_peer(peer : Object, reason : String) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_listener_reject_peer", b"xpc_listener_reject_peer")
+pub fn xpc_listener_reject_peer(
+  peer : Object,
+  reason : String,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_listener_reject_peer", b"xpc_listener_reject_peer",
+  )
   objc2_ffi_xpc_listener_reject_peer(peer, @Objc2Runtime.cstring(reason))
 }
 
 ///|
 #borrow(listener, requirement)
-extern "C" fn objc2_ffi_xpc_listener_set_peer_code_signing_requirement(listener : Object, requirement : Bytes) -> Int32 = "objc2_xpc_listener_set_peer_code_signing_requirement"
+extern "C" fn objc2_ffi_xpc_listener_set_peer_code_signing_requirement(
+  listener : Object,
+  requirement : Bytes,
+) -> Int32 = "objc2_xpc_listener_set_peer_code_signing_requirement"
 
+///|
 /// Requires that the listener peer satisfies a code signing requirement.
 ///
 /// Parameters:
@@ -2187,10 +2780,20 @@ extern "C" fn objc2_ffi_xpc_listener_set_peer_code_signing_requirement(listener 
 /// https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements
 ///
 /// Since: macOS 14.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_listener_set_peer_code_signing_requirement(listener : Object, requirement : String) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_listener_set_peer_code_signing_requirement", b"xpc_listener_set_peer_code_signing_requirement")
-  @Objc2Runtime.require_os("xpc_listener_set_peer_code_signing_requirement", 140400, 0, 0, 0, 0, 0)
-  objc2_ffi_xpc_listener_set_peer_code_signing_requirement(listener, @Objc2Runtime.cstring(requirement))
+pub fn xpc_listener_set_peer_code_signing_requirement(
+  listener : Object,
+  requirement : String,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_listener_set_peer_code_signing_requirement", b"xpc_listener_set_peer_code_signing_requirement",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_listener_set_peer_code_signing_requirement", 140400, 0, 0, 0, 0, 0,
+  )
+  objc2_ffi_xpc_listener_set_peer_code_signing_requirement(
+    listener,
+    @Objc2Runtime.cstring(requirement),
+  )
 }
 
 ///|
@@ -2213,20 +2816,31 @@ pub fn xpc_listener_set_peer_code_signing_requirement(listener : Object, require
 /// Peer sessions created from the listener do not inherit the requirement.
 ///
 /// Since: macOS 26.0, iOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn xpc_listener_set_peer_requirement(listener : Object, requirement : Object) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_listener_set_peer_requirement", b"xpc_listener_set_peer_requirement")
-  @Objc2Runtime.require_os("xpc_listener_set_peer_requirement", 260000, 260000, 0, 0, 260000, 260000)
+pub fn xpc_listener_set_peer_requirement(
+  listener : Object,
+  requirement : Object,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_listener_set_peer_requirement", b"xpc_listener_set_peer_requirement",
+  )
+  @Objc2Runtime.require_os(
+    "xpc_listener_set_peer_requirement", 260000, 260000, 0, 0, 260000, 260000,
+  )
   objc2_guarded_xpc_listener_set_peer_requirement(listener, requirement)
 }
 
 ///|
 #borrow(listener, requirement)
-extern "C" fn objc2_guarded_xpc_listener_set_peer_requirement(listener : Object, requirement : Object) -> Unit = "objc2_xpc_listener_set_peer_requirement"
+extern "C" fn objc2_guarded_xpc_listener_set_peer_requirement(
+  listener : Object,
+  requirement : Object,
+) -> Unit = "objc2_xpc_listener_set_peer_requirement"
 
 ///|
 #borrow(object)
 extern "C" fn objc2_ffi_xpc_retain(object : Object) -> NullableObject = "objc2_xpc_retain"
 
+///|
 /// Increments the reference count of an object.
 ///
 /// Parameters:
@@ -2239,7 +2853,9 @@ extern "C" fn objc2_ffi_xpc_retain(object : Object) -> NullableObject = "objc2_x
 /// Calls to xpc_retain() must be balanced with calls to xpc_release()
 /// to avoid leaking memory.
 pub fn xpc_retain(object : Object) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_retain(object), "xpc_retain"))
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(objc2_ffi_xpc_retain(object), "xpc_retain"),
+  )
 }
 
 ///|
@@ -2286,6 +2902,7 @@ pub extern "C" fn xpc_type_get_name(type_ : XpcType) -> Bytes = "objc2_xpc_type_
 #borrow(object)
 extern "C" fn objc2_ffi_xpc_copy(object : Object) -> NullableObject = "objc2_xpc_copy"
 
+///|
 /// Creates a copy of the object.
 ///
 /// Parameters:
@@ -2332,6 +2949,7 @@ pub extern "C" fn xpc_equal(object1 : Object, object2 : Object) -> Bool = "objc2
 #borrow(object)
 extern "C" fn objc2_ffi_xpc_hash(object : Object) -> Int64 = "objc2_xpc_hash"
 
+///|
 /// Calculates a hash value for the given object.
 ///
 /// Parameters:
@@ -2346,7 +2964,7 @@ extern "C" fn objc2_ffi_xpc_hash(object : Object) -> Int64 = "objc2_xpc_hash"
 /// object can change across releases and platforms and should not be
 /// assumed to be constant across all time and space or stored persistently.
 pub fn xpc_hash(object : Object) -> UInt64 {
-  (objc2_ffi_xpc_hash(object)).reinterpret_as_uint64()
+  objc2_ffi_xpc_hash(object).reinterpret_as_uint64()
 }
 
 ///|
@@ -2365,17 +2983,21 @@ pub extern "C" fn xpc_copy_description(object : Object) -> Bytes = "objc2_xpc_co
 ///|
 extern "C" fn objc2_ffi_xpc_null_create() -> NullableObject = "objc2_xpc_null_create"
 
+///|
 /// Creates an XPC object representing the null object.
 ///
 /// Returns:
 /// A new null object.
 pub fn xpc_null_create() -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_null_create(), "xpc_null_create"))
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(objc2_ffi_xpc_null_create(), "xpc_null_create"),
+  )
 }
 
 ///|
 extern "C" fn objc2_ffi_xpc_bool_create(value : Bool) -> NullableObject = "objc2_xpc_bool_create"
 
+///|
 /// Creates an XPC Boolean object.
 ///
 /// Parameters:
@@ -2385,7 +3007,12 @@ extern "C" fn objc2_ffi_xpc_bool_create(value : Bool) -> NullableObject = "objc2
 /// Returns:
 /// A new Boolean object.
 pub fn xpc_bool_create(value : Bool) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_bool_create(value), "xpc_bool_create"))
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_bool_create(value),
+      "xpc_bool_create",
+    ),
+  )
 }
 
 ///|
@@ -2404,6 +3031,7 @@ pub extern "C" fn xpc_bool_get_value(xbool : Object) -> Bool = "objc2_xpc_bool_g
 ///|
 extern "C" fn objc2_ffi_xpc_int64_create(value : Int64) -> NullableObject = "objc2_xpc_int64_create"
 
+///|
 /// Creates an XPC signed integer object.
 ///
 /// Parameters:
@@ -2413,7 +3041,12 @@ extern "C" fn objc2_ffi_xpc_int64_create(value : Int64) -> NullableObject = "obj
 /// Returns:
 /// A new signed integer object.
 pub fn xpc_int64_create(value : Int64) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_int64_create(value), "xpc_int64_create"))
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_int64_create(value),
+      "xpc_int64_create",
+    ),
+  )
 }
 
 ///|
@@ -2432,6 +3065,7 @@ pub extern "C" fn xpc_int64_get_value(xint : Object) -> Int64 = "objc2_xpc_int64
 ///|
 extern "C" fn objc2_ffi_xpc_uint64_create(value : Int64) -> NullableObject = "objc2_xpc_uint64_create"
 
+///|
 /// Creates an XPC unsigned integer object.
 ///
 /// Parameters:
@@ -2441,13 +3075,19 @@ extern "C" fn objc2_ffi_xpc_uint64_create(value : Int64) -> NullableObject = "ob
 /// Returns:
 /// A new unsigned integer object.
 pub fn xpc_uint64_create(value : UInt64) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_uint64_create(value.reinterpret_as_int64()), "xpc_uint64_create"))
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_uint64_create(value.reinterpret_as_int64()),
+      "xpc_uint64_create",
+    ),
+  )
 }
 
 ///|
 #borrow(xuint)
 extern "C" fn objc2_ffi_xpc_uint64_get_value(xuint : Object) -> Int64 = "objc2_xpc_uint64_get_value"
 
+///|
 /// Returns the underlying unsigned 64-bit integer value from an object.
 ///
 /// Parameters:
@@ -2458,12 +3098,13 @@ extern "C" fn objc2_ffi_xpc_uint64_get_value(xuint : Object) -> Int64 = "objc2_x
 /// The underlying unsigned integer value or 0 if the given object was not an XPC
 /// unsigned integer object.
 pub fn xpc_uint64_get_value(xuint : Object) -> UInt64 {
-  (objc2_ffi_xpc_uint64_get_value(xuint)).reinterpret_as_uint64()
+  objc2_ffi_xpc_uint64_get_value(xuint).reinterpret_as_uint64()
 }
 
 ///|
 extern "C" fn objc2_ffi_xpc_double_create(value : Double) -> NullableObject = "objc2_xpc_double_create"
 
+///|
 /// Creates an XPC double object.
 ///
 /// Parameters:
@@ -2473,7 +3114,12 @@ extern "C" fn objc2_ffi_xpc_double_create(value : Double) -> NullableObject = "o
 /// Returns:
 /// A new floating point object.
 pub fn xpc_double_create(value : Double) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_double_create(value), "xpc_double_create"))
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_double_create(value),
+      "xpc_double_create",
+    ),
+  )
 }
 
 ///|
@@ -2492,6 +3138,7 @@ pub extern "C" fn xpc_double_get_value(xdouble : Object) -> Double = "objc2_xpc_
 ///|
 extern "C" fn objc2_ffi_xpc_date_create(interval : Int64) -> NullableObject = "objc2_xpc_date_create"
 
+///|
 /// Creates an XPC date object.
 ///
 /// Parameters:
@@ -2504,18 +3151,29 @@ extern "C" fn objc2_ffi_xpc_date_create(interval : Int64) -> NullableObject = "o
 /// Returns:
 /// A new date object.
 pub fn xpc_date_create(interval : Int64) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_date_create(interval), "xpc_date_create"))
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_date_create(interval),
+      "xpc_date_create",
+    ),
+  )
 }
 
 ///|
 extern "C" fn objc2_ffi_xpc_date_create_from_current() -> NullableObject = "objc2_xpc_date_create_from_current"
 
+///|
 /// Creates an XPC date object representing the current date.
 ///
 /// Returns:
 /// A new date object representing the current date.
 pub fn xpc_date_create_from_current() -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_date_create_from_current(), "xpc_date_create_from_current"))
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_date_create_from_current(),
+      "xpc_date_create_from_current",
+    ),
+  )
 }
 
 ///|
@@ -2534,8 +3192,12 @@ pub extern "C" fn xpc_date_get_value(xdate : Object) -> Int64 = "objc2_xpc_date_
 
 ///|
 #borrow(bytes)
-extern "C" fn objc2_ffi_xpc_data_create(bytes : Bytes, length : Int64) -> NullableObject = "objc2_xpc_data_create"
+extern "C" fn objc2_ffi_xpc_data_create(
+  bytes : Bytes,
+  length : Int64,
+) -> NullableObject = "objc2_xpc_data_create"
 
+///|
 /// Creates an XPC object representing buffer of bytes.
 ///
 /// Parameters:
@@ -2553,13 +3215,21 @@ extern "C" fn objc2_ffi_xpc_data_create(bytes : Bytes, length : Int64) -> Nullab
 /// This method will copy the buffer given into internal storage. After calling
 /// this method, it is safe to dispose of the given buffer.
 pub fn xpc_data_create(bytes : Bytes, length : UInt64) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_data_create(bytes, length.reinterpret_as_int64()), "xpc_data_create"))
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_data_create(bytes, length.reinterpret_as_int64()),
+      "xpc_data_create",
+    ),
+  )
 }
 
 ///|
 #borrow(ddata)
-extern "C" fn objc2_ffi_xpc_data_create_with_dispatch_data(ddata : Object) -> NullableObject = "objc2_xpc_data_create_with_dispatch_data"
+extern "C" fn objc2_ffi_xpc_data_create_with_dispatch_data(
+  ddata : Object,
+) -> NullableObject = "objc2_xpc_data_create_with_dispatch_data"
 
+///|
 /// Creates an XPC object representing buffer of bytes described by the given GCD
 /// data object.
 ///
@@ -2574,14 +3244,22 @@ extern "C" fn objc2_ffi_xpc_data_create_with_dispatch_data(ddata : Object) -> Nu
 /// The object returned by this method will refer to the buffer returned by
 /// dispatch_data_create_map(). The point where XPC will make the call to
 /// dispatch_data_create_map() is undefined.
-pub fn xpc_data_create_with_dispatch_data(ddata : @Dispatch.DispatchData) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_data_create_with_dispatch_data(ddata.as_object()), "xpc_data_create_with_dispatch_data"))
+pub fn xpc_data_create_with_dispatch_data(
+  ddata : @Dispatch.DispatchData,
+) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_data_create_with_dispatch_data(ddata.as_object()),
+      "xpc_data_create_with_dispatch_data",
+    ),
+  )
 }
 
 ///|
 #borrow(xdata)
 extern "C" fn objc2_ffi_xpc_data_get_length(xdata : Object) -> Int64 = "objc2_xpc_data_get_length"
 
+///|
 /// Returns the length of the data encapsulated by an XPC data object.
 ///
 /// Parameters:
@@ -2592,7 +3270,7 @@ extern "C" fn objc2_ffi_xpc_data_get_length(xdata : Object) -> Int64 = "objc2_xp
 /// The length of the underlying boxed data or 0 if the given object was not an
 /// XPC data object.
 pub fn xpc_data_get_length(xdata : Object) -> UInt64 {
-  (objc2_ffi_xpc_data_get_length(xdata)).reinterpret_as_uint64()
+  objc2_ffi_xpc_data_get_length(xdata).reinterpret_as_uint64()
 }
 
 ///|
@@ -2610,8 +3288,14 @@ pub extern "C" fn xpc_data_get_bytes_ptr(xdata : Object) -> @Objc2Runtime.Ptr = 
 
 ///|
 #borrow(xdata, buffer)
-extern "C" fn objc2_ffi_xpc_data_get_bytes(xdata : Object, buffer : Bytes, off : Int64, length : Int64) -> Int64 = "objc2_xpc_data_get_bytes"
+extern "C" fn objc2_ffi_xpc_data_get_bytes(
+  xdata : Object,
+  buffer : Bytes,
+  off : Int64,
+  length : Int64,
+) -> Int64 = "objc2_xpc_data_get_bytes"
 
+///|
 /// Copies the bytes stored in a data object into the specified buffer.
 ///
 /// Parameters:
@@ -2632,14 +3316,25 @@ extern "C" fn objc2_ffi_xpc_data_get_bytes(xdata : Object, buffer : Bytes, off :
 /// Returns:
 /// The number of bytes that were copied into the buffer or 0 if the given object
 /// was not an XPC data object.
-pub fn xpc_data_get_bytes(xdata : Object, buffer : Bytes, off : UInt64, length : UInt64) -> UInt64 {
-  (objc2_ffi_xpc_data_get_bytes(xdata, buffer, off.reinterpret_as_int64(), length.reinterpret_as_int64())).reinterpret_as_uint64()
+pub fn xpc_data_get_bytes(
+  xdata : Object,
+  buffer : Bytes,
+  off : UInt64,
+  length : UInt64,
+) -> UInt64 {
+  objc2_ffi_xpc_data_get_bytes(
+    xdata,
+    buffer,
+    off.reinterpret_as_int64(),
+    length.reinterpret_as_int64(),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(string)
 extern "C" fn objc2_ffi_xpc_string_create(string : Bytes) -> NullableObject = "objc2_xpc_string_create"
 
+///|
 /// Creates an XPC object representing a NUL-terminated C-string.
 ///
 /// Parameters:
@@ -2649,13 +3344,22 @@ extern "C" fn objc2_ffi_xpc_string_create(string : Bytes) -> NullableObject = "o
 /// Returns:
 /// A new string object.
 pub fn xpc_string_create(string : String) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_string_create(@Objc2Runtime.cstring(string)), "xpc_string_create"))
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_string_create(@Objc2Runtime.cstring(string)),
+      "xpc_string_create",
+    ),
+  )
 }
 
 ///|
 #borrow(fmt, ap)
-extern "C" fn objc2_ffi_xpc_string_create_with_format_and_arguments(fmt : Bytes, ap : Bytes) -> NullableObject = "objc2_xpc_string_create_with_format_and_arguments"
+extern "C" fn objc2_ffi_xpc_string_create_with_format_and_arguments(
+  fmt : Bytes,
+  ap : Bytes,
+) -> NullableObject = "objc2_xpc_string_create_with_format_and_arguments"
 
+///|
 /// Creates an XPC object representing a C-string that is generated from the
 /// given format string and argument list pointer.
 ///
@@ -2670,14 +3374,26 @@ extern "C" fn objc2_ffi_xpc_string_create_with_format_and_arguments(fmt : Bytes,
 ///
 /// Returns:
 /// A new string object.
-pub fn xpc_string_create_with_format_and_arguments(fmt : String, ap : Bytes) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_string_create_with_format_and_arguments(@Objc2Runtime.cstring(fmt), ap), "xpc_string_create_with_format_and_arguments"))
+pub fn xpc_string_create_with_format_and_arguments(
+  fmt : String,
+  ap : Bytes,
+) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_string_create_with_format_and_arguments(
+        @Objc2Runtime.cstring(fmt),
+        ap,
+      ),
+      "xpc_string_create_with_format_and_arguments",
+    ),
+  )
 }
 
 ///|
 #borrow(xstring)
 extern "C" fn objc2_ffi_xpc_string_get_length(xstring : Object) -> Int64 = "objc2_xpc_string_get_length"
 
+///|
 /// Returns the length of the underlying string.
 ///
 /// Parameters:
@@ -2688,7 +3404,7 @@ extern "C" fn objc2_ffi_xpc_string_get_length(xstring : Object) -> Int64 = "objc
 /// The length of the underlying string, not including the NUL-terminator, or 0
 /// if the given object was not an XPC string object.
 pub fn xpc_string_get_length(xstring : Object) -> UInt64 {
-  (objc2_ffi_xpc_string_get_length(xstring)).reinterpret_as_uint64()
+  objc2_ffi_xpc_string_get_length(xstring).reinterpret_as_uint64()
 }
 
 ///|
@@ -2708,6 +3424,7 @@ pub extern "C" fn xpc_string_get_string_ptr(xstring : Object) -> Bytes = "objc2_
 #borrow(uuid)
 extern "C" fn objc2_ffi_xpc_uuid_create(uuid : Bytes) -> NullableObject = "objc2_xpc_uuid_create"
 
+///|
 /// Creates an XPC object representing a universally-unique identifier (UUID) as
 /// described by uuid(3).
 ///
@@ -2718,7 +3435,12 @@ extern "C" fn objc2_ffi_xpc_uuid_create(uuid : Bytes) -> NullableObject = "objc2
 /// Returns:
 /// A new UUID object.
 pub fn xpc_uuid_create(uuid : Bytes) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_uuid_create(uuid), "xpc_uuid_create"))
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_uuid_create(uuid),
+      "xpc_uuid_create",
+    ),
+  )
 }
 
 ///|
@@ -2738,6 +3460,7 @@ pub extern "C" fn xpc_uuid_get_bytes(xuuid : Object) -> @Objc2Runtime.Ptr = "obj
 ///|
 extern "C" fn objc2_ffi_xpc_fd_create(fd : Int32) -> NullableObject = "objc2_xpc_fd_create"
 
+///|
 /// Creates an XPC object representing a POSIX file descriptor.
 ///
 /// Parameters:
@@ -2788,8 +3511,12 @@ pub extern "C" fn xpc_fd_dup(xfd : Object) -> Int32 = "objc2_xpc_fd_dup"
 
 ///|
 #borrow(region)
-extern "C" fn objc2_ffi_xpc_shmem_create(region : @Objc2Runtime.Ptr, length : Int64) -> NullableObject = "objc2_xpc_shmem_create"
+extern "C" fn objc2_ffi_xpc_shmem_create(
+  region : @Objc2Runtime.Ptr,
+  length : Int64,
+) -> NullableObject = "objc2_xpc_shmem_create"
 
+///|
 /// Creates an XPC object representing the given shared memory region.
 ///
 /// Parameters:
@@ -2819,8 +3546,16 @@ extern "C" fn objc2_ffi_xpc_shmem_create(region : @Objc2Runtime.Ptr, length : In
 /// page ranges. For this reason, it is recommended that you delay all VM
 /// operations until the shared memory object has been created so that the VM
 /// system knows that the entire range is intended for sharing.
-pub fn xpc_shmem_create(region : @Objc2Runtime.Ptr, length : UInt64) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_shmem_create(region, length.reinterpret_as_int64()), "xpc_shmem_create"))
+pub fn xpc_shmem_create(
+  region : @Objc2Runtime.Ptr,
+  length : UInt64,
+) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_shmem_create(region, length.reinterpret_as_int64()),
+      "xpc_shmem_create",
+    ),
+  )
 }
 
 ///|
@@ -2850,8 +3585,12 @@ pub extern "C" fn xpc_shmem_map(xshmem : Object) -> @Objc2Runtime.Ptr = "objc2_x
 
 ///|
 #borrow(objects)
-extern "C" fn objc2_ffi_xpc_array_create(objects : @Objc2Runtime.Ptr, count : Int64) -> NullableObject = "objc2_xpc_array_create"
+extern "C" fn objc2_ffi_xpc_array_create(
+  objects : @Objc2Runtime.Ptr,
+  count : Int64,
+) -> NullableObject = "objc2_xpc_array_create"
 
+///|
 /// Creates an XPC object representing an array of XPC objects.
 ///
 /// This array must be contiguous and cannot contain any NULL values. If you
@@ -2872,13 +3611,22 @@ extern "C" fn objc2_ffi_xpc_array_create(objects : @Objc2Runtime.Ptr, count : In
 ///
 /// Returns:
 /// A new array object.
-pub fn xpc_array_create(objects : @Objc2Runtime.Ptr, count : UInt64) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_array_create(objects, count.reinterpret_as_int64()), "xpc_array_create"))
+pub fn xpc_array_create(
+  objects : @Objc2Runtime.Ptr,
+  count : UInt64,
+) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_array_create(objects, count.reinterpret_as_int64()),
+      "xpc_array_create",
+    ),
+  )
 }
 
 ///|
 extern "C" fn objc2_ffi_xpc_array_create_empty() -> NullableObject = "objc2_xpc_array_create_empty"
 
+///|
 /// Creates an XPC object representing an array of XPC objects.
 ///
 /// Returns:
@@ -2886,13 +3634,23 @@ extern "C" fn objc2_ffi_xpc_array_create_empty() -> NullableObject = "objc2_xpc_
 ///
 /// xpc_array_create
 pub fn xpc_array_create_empty() -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_array_create_empty(), "xpc_array_create_empty"))
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_array_create_empty(),
+      "xpc_array_create_empty",
+    ),
+  )
 }
 
 ///|
 #borrow(xarray, value)
-extern "C" fn objc2_ffi_xpc_array_set_value(xarray : Object, index : Int64, value : Object) -> Unit = "objc2_xpc_array_set_value"
+extern "C" fn objc2_ffi_xpc_array_set_value(
+  xarray : Object,
+  index : Int64,
+  value : Object,
+) -> Unit = "objc2_xpc_array_set_value"
 
+///|
 /// Inserts the specified object into the array at the specified index.
 ///
 /// Parameters:
@@ -2908,7 +3666,11 @@ extern "C" fn objc2_ffi_xpc_array_set_value(xarray : Object, index : Int64, valu
 ///   The object to insert. This value is retained by the array and cannot be
 ///   NULL. If there is already a value at the specified index, it is released,
 ///   and the new value is inserted in its place.
-pub fn xpc_array_set_value(xarray : Object, index : UInt64, value : Object) -> Unit {
+pub fn xpc_array_set_value(
+  xarray : Object,
+  index : UInt64,
+  value : Object,
+) -> Unit {
   objc2_ffi_xpc_array_set_value(xarray, index.reinterpret_as_int64(), value)
 }
 
@@ -2922,12 +3684,16 @@ pub fn xpc_array_set_value(xarray : Object, index : UInt64, value : Object) -> U
 /// - `value`
 ///   The object to append. This object is retained by the array.
 #borrow(xarray, value)
-pub extern "C" fn xpc_array_append_value(xarray : Object, value : Object) -> Unit = "objc2_xpc_array_append_value"
+pub extern "C" fn xpc_array_append_value(
+  xarray : Object,
+  value : Object,
+) -> Unit = "objc2_xpc_array_append_value"
 
 ///|
 #borrow(xarray)
 extern "C" fn objc2_ffi_xpc_array_get_count(xarray : Object) -> Int64 = "objc2_xpc_array_get_count"
 
+///|
 /// Returns the count of values currently in the array.
 ///
 /// Parameters:
@@ -2938,13 +3704,17 @@ extern "C" fn objc2_ffi_xpc_array_get_count(xarray : Object) -> Int64 = "objc2_x
 /// The count of values in the array or 0 if the given object was not an XPC
 /// array.
 pub fn xpc_array_get_count(xarray : Object) -> UInt64 {
-  (objc2_ffi_xpc_array_get_count(xarray)).reinterpret_as_uint64()
+  objc2_ffi_xpc_array_get_count(xarray).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_get_value(xarray : Object, index : Int64) -> NullableObject = "objc2_xpc_array_get_value"
+extern "C" fn objc2_ffi_xpc_array_get_value(
+  xarray : Object,
+  index : Int64,
+) -> NullableObject = "objc2_xpc_array_get_value"
 
+///|
 /// Returns the value at the specified index in the array.
 ///
 /// Parameters:
@@ -2961,25 +3731,49 @@ extern "C" fn objc2_ffi_xpc_array_get_value(xarray : Object, index : Int64) -> N
 ///
 /// This method does not grant the caller a reference to the underlying object,
 /// and thus the caller is not responsible for releasing the object.
-pub fn xpc_array_get_value(xarray : Object, index : UInt64) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_array_get_value(xarray, index.reinterpret_as_int64()), "xpc_array_get_value"))
+pub fn xpc_array_get_value(
+  xarray : Object,
+  index : UInt64,
+) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_array_get_value(xarray, index.reinterpret_as_int64()),
+      "xpc_array_get_value",
+    ),
+  )
 }
 
 ///|
-pub fn xpc_array_apply(xarray : Object, applier : (UInt64, Object) -> Bool) -> Bool {
-  xpc_array_apply_raw(xarray, objc2_blk_bool_of_u64_id(fn(objc2_b0, objc2_b1) { applier(objc2_b0.reinterpret_as_uint64(), objc2_b1.unwrap()) }).unwrap())
+pub fn xpc_array_apply(
+  xarray : Object,
+  applier : (UInt64, Object) -> Bool,
+) -> Bool {
+  xpc_array_apply_raw(
+    xarray,
+    objc2_blk_bool_of_u64_id(fn(objc2_b0, objc2_b1) {
+      applier(objc2_b0.reinterpret_as_uint64(), objc2_b1.unwrap())
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `xpc_array_apply`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(xarray, applier)
-pub extern "C" fn xpc_array_apply_raw(xarray : Object, applier : @Objc2Runtime.Block) -> Bool = "objc2_xpc_array_apply"
+pub extern "C" fn xpc_array_apply_raw(
+  xarray : Object,
+  applier : @Objc2Runtime.Block,
+) -> Bool = "objc2_xpc_array_apply"
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_set_bool(xarray : Object, index : Int64, value : Bool) -> Unit = "objc2_xpc_array_set_bool"
+extern "C" fn objc2_ffi_xpc_array_set_bool(
+  xarray : Object,
+  index : Int64,
+  value : Bool,
+) -> Unit = "objc2_xpc_array_set_bool"
 
+///|
 /// Inserts a <code>bool</code> (primitive) value into an array.
 ///
 /// Parameters:
@@ -2996,14 +3790,23 @@ extern "C" fn objc2_ffi_xpc_array_set_bool(xarray : Object, index : Int64, value
 ///   The <code>bool</code> value to insert. After calling this method, the XPC
 ///   object corresponding to the primitive value inserted may be safely retrieved
 ///   with {@link xpc_array_get_value()}.
-pub fn xpc_array_set_bool(xarray : Object, index : UInt64, value : Bool) -> Unit {
+pub fn xpc_array_set_bool(
+  xarray : Object,
+  index : UInt64,
+  value : Bool,
+) -> Unit {
   objc2_ffi_xpc_array_set_bool(xarray, index.reinterpret_as_int64(), value)
 }
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_set_int64(xarray : Object, index : Int64, value : Int64) -> Unit = "objc2_xpc_array_set_int64"
+extern "C" fn objc2_ffi_xpc_array_set_int64(
+  xarray : Object,
+  index : Int64,
+  value : Int64,
+) -> Unit = "objc2_xpc_array_set_int64"
 
+///|
 /// Inserts an <code>int64_t</code> (primitive) value into an array.
 ///
 /// Parameters:
@@ -3020,14 +3823,23 @@ extern "C" fn objc2_ffi_xpc_array_set_int64(xarray : Object, index : Int64, valu
 ///   The <code>int64_t</code> value to insert. After calling this method, the XPC
 ///   object corresponding to the primitive value inserted may be safely retrieved
 ///   with {@link xpc_array_get_value()}.
-pub fn xpc_array_set_int64(xarray : Object, index : UInt64, value : Int64) -> Unit {
+pub fn xpc_array_set_int64(
+  xarray : Object,
+  index : UInt64,
+  value : Int64,
+) -> Unit {
   objc2_ffi_xpc_array_set_int64(xarray, index.reinterpret_as_int64(), value)
 }
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_set_uint64(xarray : Object, index : Int64, value : Int64) -> Unit = "objc2_xpc_array_set_uint64"
+extern "C" fn objc2_ffi_xpc_array_set_uint64(
+  xarray : Object,
+  index : Int64,
+  value : Int64,
+) -> Unit = "objc2_xpc_array_set_uint64"
 
+///|
 /// Inserts a <code>uint64_t</code> (primitive) value into an array.
 ///
 /// Parameters:
@@ -3044,14 +3856,27 @@ extern "C" fn objc2_ffi_xpc_array_set_uint64(xarray : Object, index : Int64, val
 ///   The <code>uint64_t</code> value to insert. After calling this method, the XPC
 ///   object corresponding to the primitive value inserted may be safely retrieved
 ///   with {@link xpc_array_get_value()}.
-pub fn xpc_array_set_uint64(xarray : Object, index : UInt64, value : UInt64) -> Unit {
-  objc2_ffi_xpc_array_set_uint64(xarray, index.reinterpret_as_int64(), value.reinterpret_as_int64())
+pub fn xpc_array_set_uint64(
+  xarray : Object,
+  index : UInt64,
+  value : UInt64,
+) -> Unit {
+  objc2_ffi_xpc_array_set_uint64(
+    xarray,
+    index.reinterpret_as_int64(),
+    value.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_set_double(xarray : Object, index : Int64, value : Double) -> Unit = "objc2_xpc_array_set_double"
+extern "C" fn objc2_ffi_xpc_array_set_double(
+  xarray : Object,
+  index : Int64,
+  value : Double,
+) -> Unit = "objc2_xpc_array_set_double"
 
+///|
 /// Inserts a <code>double</code> (primitive) value into an array.
 ///
 /// Parameters:
@@ -3068,14 +3893,23 @@ extern "C" fn objc2_ffi_xpc_array_set_double(xarray : Object, index : Int64, val
 ///   The <code>double</code> value to insert. After calling this method, the XPC
 ///   object corresponding to the primitive value inserted may be safely retrieved
 ///   with {@link xpc_array_get_value()}.
-pub fn xpc_array_set_double(xarray : Object, index : UInt64, value : Double) -> Unit {
+pub fn xpc_array_set_double(
+  xarray : Object,
+  index : UInt64,
+  value : Double,
+) -> Unit {
   objc2_ffi_xpc_array_set_double(xarray, index.reinterpret_as_int64(), value)
 }
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_set_date(xarray : Object, index : Int64, value : Int64) -> Unit = "objc2_xpc_array_set_date"
+extern "C" fn objc2_ffi_xpc_array_set_date(
+  xarray : Object,
+  index : Int64,
+  value : Int64,
+) -> Unit = "objc2_xpc_array_set_date"
 
+///|
 /// Inserts a date value into an array.
 ///
 /// Parameters:
@@ -3094,14 +3928,24 @@ extern "C" fn objc2_ffi_xpc_array_set_date(xarray : Object, index : Int64, value
 ///   are thus unaware of local time or leap seconds. After calling this method,
 ///   the XPC object corresponding to the primitive value inserted may be safely
 ///   retrieved with {@link xpc_array_get_value()}.
-pub fn xpc_array_set_date(xarray : Object, index : UInt64, value : Int64) -> Unit {
+pub fn xpc_array_set_date(
+  xarray : Object,
+  index : UInt64,
+  value : Int64,
+) -> Unit {
   objc2_ffi_xpc_array_set_date(xarray, index.reinterpret_as_int64(), value)
 }
 
 ///|
 #borrow(xarray, bytes)
-extern "C" fn objc2_ffi_xpc_array_set_data(xarray : Object, index : Int64, bytes : Bytes, length : Int64) -> Unit = "objc2_xpc_array_set_data"
+extern "C" fn objc2_ffi_xpc_array_set_data(
+  xarray : Object,
+  index : Int64,
+  bytes : Bytes,
+  length : Int64,
+) -> Unit = "objc2_xpc_array_set_data"
 
+///|
 /// Inserts a raw data value into an array.
 ///
 /// Parameters:
@@ -3121,14 +3965,29 @@ extern "C" fn objc2_ffi_xpc_array_set_data(xarray : Object, index : Int64, bytes
 ///
 /// - `length`
 ///   The length of the data.
-pub fn xpc_array_set_data(xarray : Object, index : UInt64, bytes : Bytes, length : UInt64) -> Unit {
-  objc2_ffi_xpc_array_set_data(xarray, index.reinterpret_as_int64(), bytes, length.reinterpret_as_int64())
+pub fn xpc_array_set_data(
+  xarray : Object,
+  index : UInt64,
+  bytes : Bytes,
+  length : UInt64,
+) -> Unit {
+  objc2_ffi_xpc_array_set_data(
+    xarray,
+    index.reinterpret_as_int64(),
+    bytes,
+    length.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(xarray, string)
-extern "C" fn objc2_ffi_xpc_array_set_string(xarray : Object, index : Int64, string : Bytes) -> Unit = "objc2_xpc_array_set_string"
+extern "C" fn objc2_ffi_xpc_array_set_string(
+  xarray : Object,
+  index : Int64,
+  string : Bytes,
+) -> Unit = "objc2_xpc_array_set_string"
 
+///|
 /// Inserts a C string into an array.
 ///
 /// Parameters:
@@ -3145,14 +4004,27 @@ extern "C" fn objc2_ffi_xpc_array_set_string(xarray : Object, index : Int64, str
 ///   The C string to insert. After calling this method, the XPC object
 ///   corresponding to the primitive value inserted may be safely retrieved with
 ///   {@link xpc_array_get_value()}.
-pub fn xpc_array_set_string(xarray : Object, index : UInt64, string : String) -> Unit {
-  objc2_ffi_xpc_array_set_string(xarray, index.reinterpret_as_int64(), @Objc2Runtime.cstring(string))
+pub fn xpc_array_set_string(
+  xarray : Object,
+  index : UInt64,
+  string : String,
+) -> Unit {
+  objc2_ffi_xpc_array_set_string(
+    xarray,
+    index.reinterpret_as_int64(),
+    @Objc2Runtime.cstring(string),
+  )
 }
 
 ///|
 #borrow(xarray, uuid)
-extern "C" fn objc2_ffi_xpc_array_set_uuid(xarray : Object, index : Int64, uuid : Bytes) -> Unit = "objc2_xpc_array_set_uuid"
+extern "C" fn objc2_ffi_xpc_array_set_uuid(
+  xarray : Object,
+  index : Int64,
+  uuid : Bytes,
+) -> Unit = "objc2_xpc_array_set_uuid"
 
+///|
 /// Inserts a <code>uuid_t</code> (primitive) value into an array.
 ///
 /// Parameters:
@@ -3169,14 +4041,23 @@ extern "C" fn objc2_ffi_xpc_array_set_uuid(xarray : Object, index : Int64, uuid 
 ///   The UUID primitive to insert. After calling this method, the XPC object
 ///   corresponding to the primitive value inserted may be safely retrieved with
 ///   {@link xpc_array_get_value()}.
-pub fn xpc_array_set_uuid(xarray : Object, index : UInt64, uuid : Bytes) -> Unit {
+pub fn xpc_array_set_uuid(
+  xarray : Object,
+  index : UInt64,
+  uuid : Bytes,
+) -> Unit {
   objc2_ffi_xpc_array_set_uuid(xarray, index.reinterpret_as_int64(), uuid)
 }
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_set_fd(xarray : Object, index : Int64, fd : Int32) -> Unit = "objc2_xpc_array_set_fd"
+extern "C" fn objc2_ffi_xpc_array_set_fd(
+  xarray : Object,
+  index : Int64,
+  fd : Int32,
+) -> Unit = "objc2_xpc_array_set_fd"
 
+///|
 /// Inserts a file descriptor into an array.
 ///
 /// Parameters:
@@ -3199,8 +4080,13 @@ pub fn xpc_array_set_fd(xarray : Object, index : UInt64, fd : Int32) -> Unit {
 
 ///|
 #borrow(xarray, connection)
-extern "C" fn objc2_ffi_xpc_array_set_connection(xarray : Object, index : Int64, connection : Object) -> Unit = "objc2_xpc_array_set_connection"
+extern "C" fn objc2_ffi_xpc_array_set_connection(
+  xarray : Object,
+  index : Int64,
+  connection : Object,
+) -> Unit = "objc2_xpc_array_set_connection"
 
+///|
 /// Inserts a connection into an array.
 ///
 /// Parameters:
@@ -3217,14 +4103,26 @@ extern "C" fn objc2_ffi_xpc_array_set_connection(xarray : Object, index : Int64,
 ///   The connection to insert. After calling this method, the XPC object
 ///   corresponding to the primitive value inserted may be safely retrieved with
 ///   {@link xpc_array_get_value()}. The connection is NOT retained by the array.
-pub fn xpc_array_set_connection(xarray : Object, index : UInt64, connection : Object) -> Unit {
-  objc2_ffi_xpc_array_set_connection(xarray, index.reinterpret_as_int64(), connection)
+pub fn xpc_array_set_connection(
+  xarray : Object,
+  index : UInt64,
+  connection : Object,
+) -> Unit {
+  objc2_ffi_xpc_array_set_connection(
+    xarray,
+    index.reinterpret_as_int64(),
+    connection,
+  )
 }
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_get_bool(xarray : Object, index : Int64) -> Bool = "objc2_xpc_array_get_bool"
+extern "C" fn objc2_ffi_xpc_array_get_bool(
+  xarray : Object,
+  index : Int64,
+) -> Bool = "objc2_xpc_array_get_bool"
 
+///|
 /// Gets a <code>bool</code> primitive value from an array directly.
 ///
 /// Parameters:
@@ -3245,8 +4143,12 @@ pub fn xpc_array_get_bool(xarray : Object, index : UInt64) -> Bool {
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_get_int64(xarray : Object, index : Int64) -> Int64 = "objc2_xpc_array_get_int64"
+extern "C" fn objc2_ffi_xpc_array_get_int64(
+  xarray : Object,
+  index : Int64,
+) -> Int64 = "objc2_xpc_array_get_int64"
 
+///|
 /// Gets an <code>int64_t</code> primitive value from an array directly.
 ///
 /// Parameters:
@@ -3267,8 +4169,12 @@ pub fn xpc_array_get_int64(xarray : Object, index : UInt64) -> Int64 {
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_get_uint64(xarray : Object, index : Int64) -> Int64 = "objc2_xpc_array_get_uint64"
+extern "C" fn objc2_ffi_xpc_array_get_uint64(
+  xarray : Object,
+  index : Int64,
+) -> Int64 = "objc2_xpc_array_get_uint64"
 
+///|
 /// Gets a <code>uint64_t</code> primitive value from an array directly.
 ///
 /// Parameters:
@@ -3284,13 +4190,17 @@ extern "C" fn objc2_ffi_xpc_array_get_uint64(xarray : Object, index : Int64) -> 
 /// The underlying <code>uint64_t</code> value at the specified index. 0 if the
 /// value at the specified index is not an unsigned integer value.
 pub fn xpc_array_get_uint64(xarray : Object, index : UInt64) -> UInt64 {
-  (objc2_ffi_xpc_array_get_uint64(xarray, index.reinterpret_as_int64())).reinterpret_as_uint64()
+  objc2_ffi_xpc_array_get_uint64(xarray, index.reinterpret_as_int64()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_get_double(xarray : Object, index : Int64) -> Double = "objc2_xpc_array_get_double"
+extern "C" fn objc2_ffi_xpc_array_get_double(
+  xarray : Object,
+  index : Int64,
+) -> Double = "objc2_xpc_array_get_double"
 
+///|
 /// Gets a <code>double</code> primitive value from an array directly.
 ///
 /// Parameters:
@@ -3311,8 +4221,12 @@ pub fn xpc_array_get_double(xarray : Object, index : UInt64) -> Double {
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_get_date(xarray : Object, index : Int64) -> Int64 = "objc2_xpc_array_get_date"
+extern "C" fn objc2_ffi_xpc_array_get_date(
+  xarray : Object,
+  index : Int64,
+) -> Int64 = "objc2_xpc_array_get_date"
 
+///|
 /// Gets a date interval from an array directly.
 ///
 /// Parameters:
@@ -3335,8 +4249,13 @@ pub fn xpc_array_get_date(xarray : Object, index : UInt64) -> Int64 {
 
 ///|
 #borrow(xarray, length)
-extern "C" fn objc2_ffi_xpc_array_get_data(xarray : Object, index : Int64, length : Bytes) -> @Objc2Runtime.Ptr = "objc2_xpc_array_get_data"
+extern "C" fn objc2_ffi_xpc_array_get_data(
+  xarray : Object,
+  index : Int64,
+  length : Bytes,
+) -> @Objc2Runtime.Ptr = "objc2_xpc_array_get_data"
 
+///|
 /// Gets a pointer to the raw bytes of a data object from an array directly.
 ///
 /// Parameters:
@@ -3355,16 +4274,28 @@ extern "C" fn objc2_ffi_xpc_array_get_data(xarray : Object, index : Int64, lengt
 /// Returns:
 /// The underlying bytes at the specified index. NULL if the value at the
 /// specified index is not a data value.
-pub fn xpc_array_get_data(xarray : Object, index : UInt64, length : Ref[UInt64]?) -> @Objc2Runtime.Ptr {
+pub fn xpc_array_get_data(
+  xarray : Object,
+  index : UInt64,
+  length : Ref[UInt64]?,
+) -> @Objc2Runtime.Ptr {
   let objc2_length_buf = @Objc2Runtime.ref_opt_u64_buf(length)
   defer @Objc2Runtime.ref_opt_u64_back(objc2_length_buf, length)
-  objc2_ffi_xpc_array_get_data(xarray, index.reinterpret_as_int64(), objc2_length_buf)
+  objc2_ffi_xpc_array_get_data(
+    xarray,
+    index.reinterpret_as_int64(),
+    objc2_length_buf,
+  )
 }
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_get_string(xarray : Object, index : Int64) -> Bytes = "objc2_xpc_array_get_string"
+extern "C" fn objc2_ffi_xpc_array_get_string(
+  xarray : Object,
+  index : Int64,
+) -> Bytes = "objc2_xpc_array_get_string"
 
+///|
 /// Gets a C string value from an array directly.
 ///
 /// Parameters:
@@ -3385,8 +4316,12 @@ pub fn xpc_array_get_string(xarray : Object, index : UInt64) -> Bytes {
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_get_uuid(xarray : Object, index : Int64) -> @Objc2Runtime.Ptr = "objc2_xpc_array_get_uuid"
+extern "C" fn objc2_ffi_xpc_array_get_uuid(
+  xarray : Object,
+  index : Int64,
+) -> @Objc2Runtime.Ptr = "objc2_xpc_array_get_uuid"
 
+///|
 /// Gets a <code>uuid_t</code> value from an array directly.
 ///
 /// Parameters:
@@ -3408,8 +4343,12 @@ pub fn xpc_array_get_uuid(xarray : Object, index : UInt64) -> @Objc2Runtime.Ptr 
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_dup_fd(xarray : Object, index : Int64) -> Int32 = "objc2_xpc_array_dup_fd"
+extern "C" fn objc2_ffi_xpc_array_dup_fd(
+  xarray : Object,
+  index : Int64,
+) -> Int32 = "objc2_xpc_array_dup_fd"
 
+///|
 /// Gets a file descriptor from an array directly.
 ///
 /// Parameters:
@@ -3431,8 +4370,12 @@ pub fn xpc_array_dup_fd(xarray : Object, index : UInt64) -> Int32 {
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_create_connection(xarray : Object, index : Int64) -> NullableObject = "objc2_xpc_array_create_connection"
+extern "C" fn objc2_ffi_xpc_array_create_connection(
+  xarray : Object,
+  index : Int64,
+) -> NullableObject = "objc2_xpc_array_create_connection"
 
+///|
 /// Creates a connection object from an array directly.
 ///
 /// Parameters:
@@ -3452,14 +4395,23 @@ extern "C" fn objc2_ffi_xpc_array_create_connection(xarray : Object, index : Int
 /// different connection. See {@link xpc_connection_create_from_endpoint()} for
 /// discussion as to the responsibilities when dealing with the returned
 /// connection.
-pub fn xpc_array_create_connection(xarray : Object, index : UInt64) -> @Foundation.NSObject? {
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_array_create_connection(xarray, index.reinterpret_as_int64()))
+pub fn xpc_array_create_connection(
+  xarray : Object,
+  index : UInt64,
+) -> @Foundation.NSObject? {
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_array_create_connection(xarray, index.reinterpret_as_int64()),
+  )
 }
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_get_dictionary(xarray : Object, index : Int64) -> NullableObject = "objc2_xpc_array_get_dictionary"
+extern "C" fn objc2_ffi_xpc_array_get_dictionary(
+  xarray : Object,
+  index : Int64,
+) -> NullableObject = "objc2_xpc_array_get_dictionary"
 
+///|
 /// Returns the dictionary at the specified index in the array.
 ///
 /// Parameters:
@@ -3477,14 +4429,23 @@ extern "C" fn objc2_ffi_xpc_array_get_dictionary(xarray : Object, index : Int64)
 ///
 /// This method does not grant the caller a reference to the underlying object,
 /// and thus the caller is not responsible for releasing the object.
-pub fn xpc_array_get_dictionary(xarray : Object, index : UInt64) -> @Foundation.NSObject? {
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_array_get_dictionary(xarray, index.reinterpret_as_int64()))
+pub fn xpc_array_get_dictionary(
+  xarray : Object,
+  index : UInt64,
+) -> @Foundation.NSObject? {
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_array_get_dictionary(xarray, index.reinterpret_as_int64()),
+  )
 }
 
 ///|
 #borrow(xarray)
-extern "C" fn objc2_ffi_xpc_array_get_array(xarray : Object, index : Int64) -> NullableObject = "objc2_xpc_array_get_array"
+extern "C" fn objc2_ffi_xpc_array_get_array(
+  xarray : Object,
+  index : Int64,
+) -> NullableObject = "objc2_xpc_array_get_array"
 
+///|
 /// Returns the array at the specified index in the array.
 ///
 /// Parameters:
@@ -3502,14 +4463,24 @@ extern "C" fn objc2_ffi_xpc_array_get_array(xarray : Object, index : Int64) -> N
 ///
 /// This method does not grant the caller a reference to the underlying object,
 /// and thus the caller is not responsible for releasing the object.
-pub fn xpc_array_get_array(xarray : Object, index : UInt64) -> @Foundation.NSObject? {
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_array_get_array(xarray, index.reinterpret_as_int64()))
+pub fn xpc_array_get_array(
+  xarray : Object,
+  index : UInt64,
+) -> @Foundation.NSObject? {
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_array_get_array(xarray, index.reinterpret_as_int64()),
+  )
 }
 
 ///|
 #borrow(keys, values)
-extern "C" fn objc2_ffi_xpc_dictionary_create(keys : @Objc2Runtime.Ptr, values : @Objc2Runtime.Ptr, count : Int64) -> NullableObject = "objc2_xpc_dictionary_create"
+extern "C" fn objc2_ffi_xpc_dictionary_create(
+  keys : @Objc2Runtime.Ptr,
+  values : @Objc2Runtime.Ptr,
+  count : Int64,
+) -> NullableObject = "objc2_xpc_dictionary_create"
 
+///|
 /// Creates an XPC object representing a dictionary of XPC objects keyed to
 /// C-strings.
 ///
@@ -3536,13 +4507,27 @@ extern "C" fn objc2_ffi_xpc_dictionary_create(keys : @Objc2Runtime.Ptr, values :
 ///
 /// Returns:
 /// The new dictionary object.
-pub fn xpc_dictionary_create(keys : @Objc2Runtime.Ptr, values : @Objc2Runtime.Ptr, count : UInt64) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_dictionary_create(keys, values, count.reinterpret_as_int64()), "xpc_dictionary_create"))
+pub fn xpc_dictionary_create(
+  keys : @Objc2Runtime.Ptr,
+  values : @Objc2Runtime.Ptr,
+  count : UInt64,
+) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_dictionary_create(
+        keys,
+        values,
+        count.reinterpret_as_int64(),
+      ),
+      "xpc_dictionary_create",
+    ),
+  )
 }
 
 ///|
 extern "C" fn objc2_ffi_xpc_dictionary_create_empty() -> NullableObject = "objc2_xpc_dictionary_create_empty"
 
+///|
 /// Creates an XPC object representing a dictionary of XPC objects keyed to
 /// C-strings.
 ///
@@ -3551,13 +4536,21 @@ extern "C" fn objc2_ffi_xpc_dictionary_create_empty() -> NullableObject = "objc2
 ///
 /// xpc_dictionary_create
 pub fn xpc_dictionary_create_empty() -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_xpc_dictionary_create_empty(), "xpc_dictionary_create_empty"))
+  @Foundation.NSObject::from_object(
+    @Objc2Runtime.nonnull_object(
+      objc2_ffi_xpc_dictionary_create_empty(),
+      "xpc_dictionary_create_empty",
+    ),
+  )
 }
 
 ///|
 #borrow(original)
-extern "C" fn objc2_ffi_xpc_dictionary_create_reply(original : Object) -> NullableObject = "objc2_xpc_dictionary_create_reply"
+extern "C" fn objc2_ffi_xpc_dictionary_create_reply(
+  original : Object,
+) -> NullableObject = "objc2_xpc_dictionary_create_reply"
 
+///|
 /// Creates a dictionary that is in reply to the given dictionary.
 ///
 /// Parameters:
@@ -3579,8 +4572,13 @@ pub fn xpc_dictionary_create_reply(original : Object) -> @Foundation.NSObject? {
 
 ///|
 #borrow(xdict, key, value)
-extern "C" fn objc2_ffi_xpc_dictionary_set_value(xdict : Object, key : Bytes, value : Object) -> Unit = "objc2_xpc_dictionary_set_value"
+extern "C" fn objc2_ffi_xpc_dictionary_set_value(
+  xdict : Object,
+  key : Bytes,
+  value : Object,
+) -> Unit = "objc2_xpc_dictionary_set_value"
 
+///|
 /// Sets the value for the specified key to the specified object.
 ///
 /// Parameters:
@@ -3595,14 +4593,26 @@ extern "C" fn objc2_ffi_xpc_dictionary_set_value(xdict : Object, key : Bytes, va
 ///   already exists a value for the specified key, the old value is released
 ///   and overwritten by the new value. This parameter may be NULL, in which case
 ///   the value corresponding to the specified key is deleted if present.
-pub fn xpc_dictionary_set_value(xdict : Object, key : String, value : Object?) -> Unit {
-  objc2_ffi_xpc_dictionary_set_value(xdict, @Objc2Runtime.cstring(key), @Objc2Runtime.object_or_none(value))
+pub fn xpc_dictionary_set_value(
+  xdict : Object,
+  key : String,
+  value : Object?,
+) -> Unit {
+  objc2_ffi_xpc_dictionary_set_value(
+    xdict,
+    @Objc2Runtime.cstring(key),
+    @Objc2Runtime.object_or_none(value),
+  )
 }
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_get_value(xdict : Object, key : Bytes) -> NullableObject = "objc2_xpc_dictionary_get_value"
+extern "C" fn objc2_ffi_xpc_dictionary_get_value(
+  xdict : Object,
+  key : Bytes,
+) -> NullableObject = "objc2_xpc_dictionary_get_value"
 
+///|
 /// Returns the value for the specified key.
 ///
 /// Parameters:
@@ -3619,14 +4629,20 @@ extern "C" fn objc2_ffi_xpc_dictionary_get_value(xdict : Object, key : Bytes) ->
 ///
 /// This method does not grant the caller a reference to the underlying object,
 /// and thus the caller is not responsible for releasing the object.
-pub fn xpc_dictionary_get_value(xdict : Object, key : String) -> @Foundation.NSObject? {
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_dictionary_get_value(xdict, @Objc2Runtime.cstring(key)))
+pub fn xpc_dictionary_get_value(
+  xdict : Object,
+  key : String,
+) -> @Foundation.NSObject? {
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_dictionary_get_value(xdict, @Objc2Runtime.cstring(key)),
+  )
 }
 
 ///|
 #borrow(xdict)
 extern "C" fn objc2_ffi_xpc_dictionary_get_count(xdict : Object) -> Int64 = "objc2_xpc_dictionary_get_count"
 
+///|
 /// Returns the number of values stored in the dictionary.
 ///
 /// Parameters:
@@ -3639,24 +4655,38 @@ extern "C" fn objc2_ffi_xpc_dictionary_get_count(xdict : Object) -> Int64 = "obj
 /// value will increment the count. Calling xpc_dictionary_set_value() with a
 /// NULL value will decrement the count.
 pub fn xpc_dictionary_get_count(xdict : Object) -> UInt64 {
-  (objc2_ffi_xpc_dictionary_get_count(xdict)).reinterpret_as_uint64()
+  objc2_ffi_xpc_dictionary_get_count(xdict).reinterpret_as_uint64()
 }
 
 ///|
-pub fn xpc_dictionary_apply(xdict : Object, applier : (Bytes, Object) -> Bool) -> Bool {
-  xpc_dictionary_apply_raw(xdict, objc2_blk_bool_of_cstr_id(fn(objc2_b0, objc2_b1) { applier(objc2_b0, objc2_b1.unwrap()) }).unwrap())
+pub fn xpc_dictionary_apply(
+  xdict : Object,
+  applier : (Bytes, Object) -> Bool,
+) -> Bool {
+  xpc_dictionary_apply_raw(
+    xdict,
+    objc2_blk_bool_of_cstr_id(fn(objc2_b0, objc2_b1) {
+      applier(objc2_b0, objc2_b1.unwrap())
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `xpc_dictionary_apply`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(xdict, applier)
-pub extern "C" fn xpc_dictionary_apply_raw(xdict : Object, applier : @Objc2Runtime.Block) -> Bool = "objc2_xpc_dictionary_apply"
+pub extern "C" fn xpc_dictionary_apply_raw(
+  xdict : Object,
+  applier : @Objc2Runtime.Block,
+) -> Bool = "objc2_xpc_dictionary_apply"
 
 ///|
 #borrow(xdict)
-extern "C" fn objc2_ffi_xpc_dictionary_get_remote_connection(xdict : Object) -> NullableObject = "objc2_xpc_dictionary_get_remote_connection"
+extern "C" fn objc2_ffi_xpc_dictionary_get_remote_connection(
+  xdict : Object,
+) -> NullableObject = "objc2_xpc_dictionary_get_remote_connection"
 
+///|
 /// Returns the connection from which the dictionary was received.
 ///
 /// Parameters:
@@ -3668,14 +4698,23 @@ extern "C" fn objc2_ffi_xpc_dictionary_get_remote_connection(xdict : Object) -> 
 /// created through xpc_dictionary_create_reply(), a connection object over which
 /// a reply message can be sent is returned. For any other dictionary, NULL is
 /// returned.
-pub fn xpc_dictionary_get_remote_connection(xdict : Object) -> @Foundation.NSObject? {
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_dictionary_get_remote_connection(xdict))
+pub fn xpc_dictionary_get_remote_connection(
+  xdict : Object,
+) -> @Foundation.NSObject? {
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_dictionary_get_remote_connection(xdict),
+  )
 }
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_set_bool(xdict : Object, key : Bytes, value : Bool) -> Unit = "objc2_xpc_dictionary_set_bool"
+extern "C" fn objc2_ffi_xpc_dictionary_set_bool(
+  xdict : Object,
+  key : Bytes,
+  value : Bool,
+) -> Unit = "objc2_xpc_dictionary_set_bool"
 
+///|
 /// Inserts a <code>bool</code> (primitive) value into a dictionary.
 ///
 /// Parameters:
@@ -3689,14 +4728,23 @@ extern "C" fn objc2_ffi_xpc_dictionary_set_bool(xdict : Object, key : Bytes, val
 ///   The <code>bool</code> value to insert. After calling this method, the XPC
 ///   object corresponding to the primitive value inserted may be safely retrieved
 ///   with {@link xpc_dictionary_get_value()}.
-pub fn xpc_dictionary_set_bool(xdict : Object, key : String, value : Bool) -> Unit {
+pub fn xpc_dictionary_set_bool(
+  xdict : Object,
+  key : String,
+  value : Bool,
+) -> Unit {
   objc2_ffi_xpc_dictionary_set_bool(xdict, @Objc2Runtime.cstring(key), value)
 }
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_set_int64(xdict : Object, key : Bytes, value : Int64) -> Unit = "objc2_xpc_dictionary_set_int64"
+extern "C" fn objc2_ffi_xpc_dictionary_set_int64(
+  xdict : Object,
+  key : Bytes,
+  value : Int64,
+) -> Unit = "objc2_xpc_dictionary_set_int64"
 
+///|
 /// Inserts an <code>int64_t</code> (primitive) value into a dictionary.
 ///
 /// Parameters:
@@ -3710,14 +4758,23 @@ extern "C" fn objc2_ffi_xpc_dictionary_set_int64(xdict : Object, key : Bytes, va
 ///   The <code>int64_t</code> value to insert. After calling this method, the XPC
 ///   object corresponding to the primitive value inserted may be safely retrieved
 ///   with {@link xpc_dictionary_get_value()}.
-pub fn xpc_dictionary_set_int64(xdict : Object, key : String, value : Int64) -> Unit {
+pub fn xpc_dictionary_set_int64(
+  xdict : Object,
+  key : String,
+  value : Int64,
+) -> Unit {
   objc2_ffi_xpc_dictionary_set_int64(xdict, @Objc2Runtime.cstring(key), value)
 }
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_set_uint64(xdict : Object, key : Bytes, value : Int64) -> Unit = "objc2_xpc_dictionary_set_uint64"
+extern "C" fn objc2_ffi_xpc_dictionary_set_uint64(
+  xdict : Object,
+  key : Bytes,
+  value : Int64,
+) -> Unit = "objc2_xpc_dictionary_set_uint64"
 
+///|
 /// Inserts a <code>uint64_t</code> (primitive) value into a dictionary.
 ///
 /// Parameters:
@@ -3731,14 +4788,27 @@ extern "C" fn objc2_ffi_xpc_dictionary_set_uint64(xdict : Object, key : Bytes, v
 ///   The <code>uint64_t</code> value to insert. After calling this method, the XPC
 ///   object corresponding to the primitive value inserted may be safely retrieved
 ///   with {@link xpc_dictionary_get_value()}.
-pub fn xpc_dictionary_set_uint64(xdict : Object, key : String, value : UInt64) -> Unit {
-  objc2_ffi_xpc_dictionary_set_uint64(xdict, @Objc2Runtime.cstring(key), value.reinterpret_as_int64())
+pub fn xpc_dictionary_set_uint64(
+  xdict : Object,
+  key : String,
+  value : UInt64,
+) -> Unit {
+  objc2_ffi_xpc_dictionary_set_uint64(
+    xdict,
+    @Objc2Runtime.cstring(key),
+    value.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_set_double(xdict : Object, key : Bytes, value : Double) -> Unit = "objc2_xpc_dictionary_set_double"
+extern "C" fn objc2_ffi_xpc_dictionary_set_double(
+  xdict : Object,
+  key : Bytes,
+  value : Double,
+) -> Unit = "objc2_xpc_dictionary_set_double"
 
+///|
 /// Inserts a <code>double</code> (primitive) value into a dictionary.
 ///
 /// Parameters:
@@ -3752,14 +4822,23 @@ extern "C" fn objc2_ffi_xpc_dictionary_set_double(xdict : Object, key : Bytes, v
 ///   The <code>double</code> value to insert. After calling this method, the XPC
 ///   object corresponding to the primitive value inserted may be safely retrieved
 ///   with {@link xpc_dictionary_get_value()}.
-pub fn xpc_dictionary_set_double(xdict : Object, key : String, value : Double) -> Unit {
+pub fn xpc_dictionary_set_double(
+  xdict : Object,
+  key : String,
+  value : Double,
+) -> Unit {
   objc2_ffi_xpc_dictionary_set_double(xdict, @Objc2Runtime.cstring(key), value)
 }
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_set_date(xdict : Object, key : Bytes, value : Int64) -> Unit = "objc2_xpc_dictionary_set_date"
+extern "C" fn objc2_ffi_xpc_dictionary_set_date(
+  xdict : Object,
+  key : Bytes,
+  value : Int64,
+) -> Unit = "objc2_xpc_dictionary_set_date"
 
+///|
 /// Inserts a date value into a dictionary.
 ///
 /// Parameters:
@@ -3775,14 +4854,24 @@ extern "C" fn objc2_ffi_xpc_dictionary_set_date(xdict : Object, key : Bytes, val
 ///   are thus unaware of local time or leap seconds. After calling this method,
 ///   the XPC object corresponding to the primitive value inserted may be safely
 ///   retrieved with {@link xpc_dictionary_get_value()}.
-pub fn xpc_dictionary_set_date(xdict : Object, key : String, value : Int64) -> Unit {
+pub fn xpc_dictionary_set_date(
+  xdict : Object,
+  key : String,
+  value : Int64,
+) -> Unit {
   objc2_ffi_xpc_dictionary_set_date(xdict, @Objc2Runtime.cstring(key), value)
 }
 
 ///|
 #borrow(xdict, key, bytes)
-extern "C" fn objc2_ffi_xpc_dictionary_set_data(xdict : Object, key : Bytes, bytes : Bytes, length : Int64) -> Unit = "objc2_xpc_dictionary_set_data"
+extern "C" fn objc2_ffi_xpc_dictionary_set_data(
+  xdict : Object,
+  key : Bytes,
+  bytes : Bytes,
+  length : Int64,
+) -> Unit = "objc2_xpc_dictionary_set_data"
 
+///|
 /// Inserts a raw data value into a dictionary.
 ///
 /// Parameters:
@@ -3799,14 +4888,29 @@ extern "C" fn objc2_ffi_xpc_dictionary_set_data(xdict : Object, key : Bytes, byt
 ///
 /// - `length`
 ///   The length of the data.
-pub fn xpc_dictionary_set_data(xdict : Object, key : String, bytes : Bytes, length : UInt64) -> Unit {
-  objc2_ffi_xpc_dictionary_set_data(xdict, @Objc2Runtime.cstring(key), bytes, length.reinterpret_as_int64())
+pub fn xpc_dictionary_set_data(
+  xdict : Object,
+  key : String,
+  bytes : Bytes,
+  length : UInt64,
+) -> Unit {
+  objc2_ffi_xpc_dictionary_set_data(
+    xdict,
+    @Objc2Runtime.cstring(key),
+    bytes,
+    length.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(xdict, key, string)
-extern "C" fn objc2_ffi_xpc_dictionary_set_string(xdict : Object, key : Bytes, string : Bytes) -> Unit = "objc2_xpc_dictionary_set_string"
+extern "C" fn objc2_ffi_xpc_dictionary_set_string(
+  xdict : Object,
+  key : Bytes,
+  string : Bytes,
+) -> Unit = "objc2_xpc_dictionary_set_string"
 
+///|
 /// Inserts a C string value into a dictionary.
 ///
 /// Parameters:
@@ -3820,14 +4924,27 @@ extern "C" fn objc2_ffi_xpc_dictionary_set_string(xdict : Object, key : Bytes, s
 ///   The C string to insert. After calling this method, the XPC object
 ///   corresponding to the primitive value inserted may be safely retrieved with
 ///   {@link xpc_dictionary_get_value()}.
-pub fn xpc_dictionary_set_string(xdict : Object, key : String, string : String) -> Unit {
-  objc2_ffi_xpc_dictionary_set_string(xdict, @Objc2Runtime.cstring(key), @Objc2Runtime.cstring(string))
+pub fn xpc_dictionary_set_string(
+  xdict : Object,
+  key : String,
+  string : String,
+) -> Unit {
+  objc2_ffi_xpc_dictionary_set_string(
+    xdict,
+    @Objc2Runtime.cstring(key),
+    @Objc2Runtime.cstring(string),
+  )
 }
 
 ///|
 #borrow(xdict, key, uuid)
-extern "C" fn objc2_ffi_xpc_dictionary_set_uuid(xdict : Object, key : Bytes, uuid : Bytes) -> Unit = "objc2_xpc_dictionary_set_uuid"
+extern "C" fn objc2_ffi_xpc_dictionary_set_uuid(
+  xdict : Object,
+  key : Bytes,
+  uuid : Bytes,
+) -> Unit = "objc2_xpc_dictionary_set_uuid"
 
+///|
 /// Inserts a UUID (primitive) value into a dictionary.
 ///
 /// Parameters:
@@ -3841,14 +4958,23 @@ extern "C" fn objc2_ffi_xpc_dictionary_set_uuid(xdict : Object, key : Bytes, uui
 ///   The <code>uuid_t</code> value to insert. After calling this method, the XPC
 ///   object corresponding to the primitive value inserted may be safely retrieved
 ///   with {@link xpc_dictionary_get_value()}.
-pub fn xpc_dictionary_set_uuid(xdict : Object, key : String, uuid : Bytes) -> Unit {
+pub fn xpc_dictionary_set_uuid(
+  xdict : Object,
+  key : String,
+  uuid : Bytes,
+) -> Unit {
   objc2_ffi_xpc_dictionary_set_uuid(xdict, @Objc2Runtime.cstring(key), uuid)
 }
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_set_fd(xdict : Object, key : Bytes, fd : Int32) -> Unit = "objc2_xpc_dictionary_set_fd"
+extern "C" fn objc2_ffi_xpc_dictionary_set_fd(
+  xdict : Object,
+  key : Bytes,
+  fd : Int32,
+) -> Unit = "objc2_xpc_dictionary_set_fd"
 
+///|
 /// Inserts a file descriptor into a dictionary.
 ///
 /// Parameters:
@@ -3868,8 +4994,13 @@ pub fn xpc_dictionary_set_fd(xdict : Object, key : String, fd : Int32) -> Unit {
 
 ///|
 #borrow(xdict, key, connection)
-extern "C" fn objc2_ffi_xpc_dictionary_set_connection(xdict : Object, key : Bytes, connection : Object) -> Unit = "objc2_xpc_dictionary_set_connection"
+extern "C" fn objc2_ffi_xpc_dictionary_set_connection(
+  xdict : Object,
+  key : Bytes,
+  connection : Object,
+) -> Unit = "objc2_xpc_dictionary_set_connection"
 
+///|
 /// Inserts a connection into a dictionary.
 ///
 /// Parameters:
@@ -3884,14 +5015,27 @@ extern "C" fn objc2_ffi_xpc_dictionary_set_connection(xdict : Object, key : Byte
 ///   corresponding to the primitive value inserted may be safely retrieved
 ///   with {@link xpc_dictionary_get_value()}. The connection is NOT retained by
 ///   the dictionary.
-pub fn xpc_dictionary_set_connection(xdict : Object, key : String, connection : Object) -> Unit {
-  objc2_ffi_xpc_dictionary_set_connection(xdict, @Objc2Runtime.cstring(key), connection)
+pub fn xpc_dictionary_set_connection(
+  xdict : Object,
+  key : String,
+  connection : Object,
+) -> Unit {
+  objc2_ffi_xpc_dictionary_set_connection(
+    xdict,
+    @Objc2Runtime.cstring(key),
+    connection,
+  )
 }
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_set_mach_send(xdict : Object, key : Bytes, p : Int32) -> Unit = "objc2_xpc_dictionary_set_mach_send"
+extern "C" fn objc2_ffi_xpc_dictionary_set_mach_send(
+  xdict : Object,
+  key : Bytes,
+  p : Int32,
+) -> Unit = "objc2_xpc_dictionary_set_mach_send"
 
+///|
 /// Inserts a send right into a dictionary.
 ///
 /// Parameters:
@@ -3907,14 +5051,26 @@ extern "C" fn objc2_ffi_xpc_dictionary_set_mach_send(xdict : Object, key : Bytes
 ///   with {@link xpc_dictionary_copy_mach_send()}.
 ///
 /// The XPC runtime sends the port with disposition `MACH_MSG_TYPE_COPY_SEND`
-pub fn xpc_dictionary_set_mach_send(xdict : Object, key : String, p : UInt) -> Unit {
-  objc2_ffi_xpc_dictionary_set_mach_send(xdict, @Objc2Runtime.cstring(key), p.reinterpret_as_int())
+pub fn xpc_dictionary_set_mach_send(
+  xdict : Object,
+  key : String,
+  p : UInt32,
+) -> Unit {
+  objc2_ffi_xpc_dictionary_set_mach_send(
+    xdict,
+    @Objc2Runtime.cstring(key),
+    p.reinterpret_as_int(),
+  )
 }
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_get_bool(xdict : Object, key : Bytes) -> Bool = "objc2_xpc_dictionary_get_bool"
+extern "C" fn objc2_ffi_xpc_dictionary_get_bool(
+  xdict : Object,
+  key : Bytes,
+) -> Bool = "objc2_xpc_dictionary_get_bool"
 
+///|
 /// Gets a <code>bool</code> primitive value from a dictionary directly.
 ///
 /// Parameters:
@@ -3934,8 +5090,12 @@ pub fn xpc_dictionary_get_bool(xdict : Object, key : String) -> Bool {
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_get_int64(xdict : Object, key : Bytes) -> Int64 = "objc2_xpc_dictionary_get_int64"
+extern "C" fn objc2_ffi_xpc_dictionary_get_int64(
+  xdict : Object,
+  key : Bytes,
+) -> Int64 = "objc2_xpc_dictionary_get_int64"
 
+///|
 /// Gets an <code>int64_t</code> primitive value from a dictionary directly.
 ///
 /// Parameters:
@@ -3955,8 +5115,12 @@ pub fn xpc_dictionary_get_int64(xdict : Object, key : String) -> Int64 {
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_get_uint64(xdict : Object, key : Bytes) -> Int64 = "objc2_xpc_dictionary_get_uint64"
+extern "C" fn objc2_ffi_xpc_dictionary_get_uint64(
+  xdict : Object,
+  key : Bytes,
+) -> Int64 = "objc2_xpc_dictionary_get_uint64"
 
+///|
 /// Gets a <code>uint64_t</code> primitive value from a dictionary directly.
 ///
 /// Parameters:
@@ -3971,13 +5135,17 @@ extern "C" fn objc2_ffi_xpc_dictionary_get_uint64(xdict : Object, key : Bytes) -
 /// value for the specified key is not an unsigned integer value or if there is
 /// no value for the specified key.
 pub fn xpc_dictionary_get_uint64(xdict : Object, key : String) -> UInt64 {
-  (objc2_ffi_xpc_dictionary_get_uint64(xdict, @Objc2Runtime.cstring(key))).reinterpret_as_uint64()
+  objc2_ffi_xpc_dictionary_get_uint64(xdict, @Objc2Runtime.cstring(key)).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_get_double(xdict : Object, key : Bytes) -> Double = "objc2_xpc_dictionary_get_double"
+extern "C" fn objc2_ffi_xpc_dictionary_get_double(
+  xdict : Object,
+  key : Bytes,
+) -> Double = "objc2_xpc_dictionary_get_double"
 
+///|
 /// Gets a <code>double</code> primitive value from a dictionary directly.
 ///
 /// Parameters:
@@ -3997,8 +5165,12 @@ pub fn xpc_dictionary_get_double(xdict : Object, key : String) -> Double {
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_get_date(xdict : Object, key : Bytes) -> Int64 = "objc2_xpc_dictionary_get_date"
+extern "C" fn objc2_ffi_xpc_dictionary_get_date(
+  xdict : Object,
+  key : Bytes,
+) -> Int64 = "objc2_xpc_dictionary_get_date"
 
+///|
 /// Gets a date value from a dictionary directly.
 ///
 /// Parameters:
@@ -4019,8 +5191,13 @@ pub fn xpc_dictionary_get_date(xdict : Object, key : String) -> Int64 {
 
 ///|
 #borrow(xdict, key, length)
-extern "C" fn objc2_ffi_xpc_dictionary_get_data(xdict : Object, key : Bytes, length : Bytes) -> @Objc2Runtime.Ptr = "objc2_xpc_dictionary_get_data"
+extern "C" fn objc2_ffi_xpc_dictionary_get_data(
+  xdict : Object,
+  key : Bytes,
+  length : Bytes,
+) -> @Objc2Runtime.Ptr = "objc2_xpc_dictionary_get_data"
 
+///|
 /// Gets a raw data value from a dictionary directly.
 ///
 /// Parameters:
@@ -4038,7 +5215,11 @@ extern "C" fn objc2_ffi_xpc_dictionary_get_data(xdict : Object, key : Bytes, len
 /// The underlying raw data for the specified key. NULL if the value for the
 /// specified key is not a data value or if there is no value for the specified
 /// key.
-pub fn xpc_dictionary_get_data(xdict : Object, key : Bytes, length : Ref[UInt64]?) -> @Objc2Runtime.Ptr {
+pub fn xpc_dictionary_get_data(
+  xdict : Object,
+  key : Bytes,
+  length : Ref[UInt64]?,
+) -> @Objc2Runtime.Ptr {
   let objc2_length_buf = @Objc2Runtime.ref_opt_u64_buf(length)
   defer @Objc2Runtime.ref_opt_u64_back(objc2_length_buf, length)
   objc2_ffi_xpc_dictionary_get_data(xdict, key, objc2_length_buf)
@@ -4046,8 +5227,12 @@ pub fn xpc_dictionary_get_data(xdict : Object, key : Bytes, length : Ref[UInt64]
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_get_string(xdict : Object, key : Bytes) -> Bytes = "objc2_xpc_dictionary_get_string"
+extern "C" fn objc2_ffi_xpc_dictionary_get_string(
+  xdict : Object,
+  key : Bytes,
+) -> Bytes = "objc2_xpc_dictionary_get_string"
 
+///|
 /// Gets a C string value from a dictionary directly.
 ///
 /// Parameters:
@@ -4067,8 +5252,12 @@ pub fn xpc_dictionary_get_string(xdict : Object, key : String) -> Bytes {
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_get_uuid(xdict : Object, key : Bytes) -> @Objc2Runtime.Ptr = "objc2_xpc_dictionary_get_uuid"
+extern "C" fn objc2_ffi_xpc_dictionary_get_uuid(
+  xdict : Object,
+  key : Bytes,
+) -> @Objc2Runtime.Ptr = "objc2_xpc_dictionary_get_uuid"
 
+///|
 /// Gets a uuid value from a dictionary directly.
 ///
 /// Parameters:
@@ -4082,14 +5271,21 @@ extern "C" fn objc2_ffi_xpc_dictionary_get_uuid(xdict : Object, key : Bytes) -> 
 /// The underlying <code>uuid_t</code> value for the specified key. NULL if the
 /// value at the specified index is not a UUID value. The returned pointer may be
 /// safely passed to the uuid(3) APIs.
-pub fn xpc_dictionary_get_uuid(xdict : Object, key : String) -> @Objc2Runtime.Ptr {
+pub fn xpc_dictionary_get_uuid(
+  xdict : Object,
+  key : String,
+) -> @Objc2Runtime.Ptr {
   objc2_ffi_xpc_dictionary_get_uuid(xdict, @Objc2Runtime.cstring(key))
 }
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_dup_fd(xdict : Object, key : Bytes) -> Int32 = "objc2_xpc_dictionary_dup_fd"
+extern "C" fn objc2_ffi_xpc_dictionary_dup_fd(
+  xdict : Object,
+  key : Bytes,
+) -> Int32 = "objc2_xpc_dictionary_dup_fd"
 
+///|
 /// Creates a file descriptor from a dictionary directly.
 ///
 /// Parameters:
@@ -4110,8 +5306,12 @@ pub fn xpc_dictionary_dup_fd(xdict : Object, key : String) -> Int32 {
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_create_connection(xdict : Object, key : Bytes) -> NullableObject = "objc2_xpc_dictionary_create_connection"
+extern "C" fn objc2_ffi_xpc_dictionary_create_connection(
+  xdict : Object,
+  key : Bytes,
+) -> NullableObject = "objc2_xpc_dictionary_create_connection"
 
+///|
 /// Creates a connection from a dictionary directly.
 ///
 /// Parameters:
@@ -4129,14 +5329,26 @@ extern "C" fn objc2_ffi_xpc_dictionary_create_connection(xdict : Object, key : B
 /// same key in the same dictionary will yield a different connection. See
 /// {@link xpc_connection_create_from_endpoint()} for discussion as to the
 /// responsibilities when dealing with the returned connection.
-pub fn xpc_dictionary_create_connection(xdict : Object, key : String) -> @Foundation.NSObject? {
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_dictionary_create_connection(xdict, @Objc2Runtime.cstring(key)))
+pub fn xpc_dictionary_create_connection(
+  xdict : Object,
+  key : String,
+) -> @Foundation.NSObject? {
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_dictionary_create_connection(
+      xdict,
+      @Objc2Runtime.cstring(key),
+    ),
+  )
 }
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_get_dictionary(xdict : Object, key : Bytes) -> NullableObject = "objc2_xpc_dictionary_get_dictionary"
+extern "C" fn objc2_ffi_xpc_dictionary_get_dictionary(
+  xdict : Object,
+  key : Bytes,
+) -> NullableObject = "objc2_xpc_dictionary_get_dictionary"
 
+///|
 /// Returns the dictionary value for the specified key.
 ///
 /// Parameters:
@@ -4153,14 +5365,23 @@ extern "C" fn objc2_ffi_xpc_dictionary_get_dictionary(xdict : Object, key : Byte
 ///
 /// This method does not grant the caller a reference to the underlying object,
 /// and thus the caller is not responsible for releasing the object.
-pub fn xpc_dictionary_get_dictionary(xdict : Object, key : String) -> @Foundation.NSObject? {
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_dictionary_get_dictionary(xdict, @Objc2Runtime.cstring(key)))
+pub fn xpc_dictionary_get_dictionary(
+  xdict : Object,
+  key : String,
+) -> @Foundation.NSObject? {
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_dictionary_get_dictionary(xdict, @Objc2Runtime.cstring(key)),
+  )
 }
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_get_array(xdict : Object, key : Bytes) -> NullableObject = "objc2_xpc_dictionary_get_array"
+extern "C" fn objc2_ffi_xpc_dictionary_get_array(
+  xdict : Object,
+  key : Bytes,
+) -> NullableObject = "objc2_xpc_dictionary_get_array"
 
+///|
 /// Returns the array value for the specified key.
 ///
 /// Parameters:
@@ -4177,14 +5398,23 @@ extern "C" fn objc2_ffi_xpc_dictionary_get_array(xdict : Object, key : Bytes) ->
 ///
 /// This method does not grant the caller a reference to the underlying object,
 /// and thus the caller is not responsible for releasing the object.
-pub fn xpc_dictionary_get_array(xdict : Object, key : String) -> @Foundation.NSObject? {
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_dictionary_get_array(xdict, @Objc2Runtime.cstring(key)))
+pub fn xpc_dictionary_get_array(
+  xdict : Object,
+  key : String,
+) -> @Foundation.NSObject? {
+  @Foundation.NSObject::adopt(
+    objc2_ffi_xpc_dictionary_get_array(xdict, @Objc2Runtime.cstring(key)),
+  )
 }
 
 ///|
 #borrow(xdict, key)
-extern "C" fn objc2_ffi_xpc_dictionary_copy_mach_send(xdict : Object, key : Bytes) -> Int32 = "objc2_xpc_dictionary_copy_mach_send"
+extern "C" fn objc2_ffi_xpc_dictionary_copy_mach_send(
+  xdict : Object,
+  key : Bytes,
+) -> Int32 = "objc2_xpc_dictionary_copy_mach_send"
 
+///|
 /// Returns a send right to the mach port.
 ///
 /// Parameters:
@@ -4202,8 +5432,8 @@ extern "C" fn objc2_ffi_xpc_dictionary_copy_mach_send(xdict : Object, key : Byte
 ///
 /// The XPC runtime will copy the send right using `mach_port_mod_refs`
 /// before returning the port
-pub fn xpc_dictionary_copy_mach_send(xdict : Object, key : String) -> UInt {
-  (objc2_ffi_xpc_dictionary_copy_mach_send(xdict, @Objc2Runtime.cstring(key))).reinterpret_as_uint()
+pub fn xpc_dictionary_copy_mach_send(xdict : Object, key : String) -> UInt32 {
+  objc2_ffi_xpc_dictionary_copy_mach_send(xdict, @Objc2Runtime.cstring(key)).reinterpret_as_uint()
 }
 
 ///|
@@ -4265,46 +5495,109 @@ pub extern "C" fn xpc_transaction_begin() -> Unit = "objc2_xpc_transaction_begin
 pub extern "C" fn xpc_transaction_end() -> Unit = "objc2_xpc_transaction_end"
 
 ///|
-pub fn xpc_set_event_stream_handler(stream : String, targetq : @Dispatch.DispatchQueue?, handler : (Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_set_event_stream_handler", b"xpc_set_event_stream_handler")
-  xpc_set_event_stream_handler_raw(stream, targetq, @Objc2Runtime.block_id(fn(objc2_b0) { handler(objc2_b0.unwrap()) }).unwrap())
+pub fn xpc_set_event_stream_handler(
+  stream : String,
+  targetq : @Dispatch.DispatchQueue?,
+  handler : (Object) -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_set_event_stream_handler", b"xpc_set_event_stream_handler",
+  )
+  xpc_set_event_stream_handler_raw(
+    stream,
+    targetq,
+    @Objc2Runtime.block_id(fn(objc2_b0) { handler(objc2_b0.unwrap()) }).unwrap(),
+  )
 }
 
 ///|
 #borrow(stream, targetq, handler)
-extern "C" fn objc2_ffi_xpc_set_event_stream_handler(stream : Bytes, targetq : Object, handler : @Objc2Runtime.Block) -> Unit = "objc2_xpc_set_event_stream_handler"
+extern "C" fn objc2_ffi_xpc_set_event_stream_handler(
+  stream : Bytes,
+  targetq : Object,
+  handler : @Objc2Runtime.Block,
+) -> Unit = "objc2_xpc_set_event_stream_handler"
 
+///|
 /// Raw form of `xpc_set_event_stream_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn xpc_set_event_stream_handler_raw(stream : String, targetq : @Dispatch.DispatchQueue?, handler : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("xpc_set_event_stream_handler_raw", b"xpc_set_event_stream_handler")
-  objc2_ffi_xpc_set_event_stream_handler(@Objc2Runtime.cstring(stream), @Objc2Runtime.object_or_none(targetq.map(fn(x) { x.as_object() })), handler)
+pub fn xpc_set_event_stream_handler_raw(
+  stream : String,
+  targetq : @Dispatch.DispatchQueue?,
+  handler : @Objc2Runtime.Block,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_set_event_stream_handler_raw", b"xpc_set_event_stream_handler",
+  )
+  objc2_ffi_xpc_set_event_stream_handler(
+    @Objc2Runtime.cstring(stream),
+    @Objc2Runtime.object_or_none(targetq.map(fn(x) { x.as_object() })),
+    handler,
+  )
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_bool_of_u64_id_ffi(
-  invoke : FuncRef[(((Int64, @Objc2Runtime.Object?) -> Bool), Int64, @Objc2Runtime.NullableObject) -> Int],
+  invoke : FuncRef[
+    (
+      (Int64, @Objc2Runtime.Object?) -> Bool,
+      Int64,
+      @Objc2Runtime.NullableObject,
+    ) -> Int32,
+  ],
   closure : (Int64, @Objc2Runtime.Object?) -> Bool,
 ) -> @Objc2Runtime.NullableObject = "objc2_xpc_blk_bool_of_u64_id"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_bool_of_u64_id(f : (Int64, @Objc2Runtime.Object?) -> Bool) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(objc2_blk_bool_of_u64_id_ffi(fn(g, x0, x1) { if g(x0, @Objc2Runtime.adopt_object(x1)) { 1 } else { 0 } }, f))
+fn objc2_blk_bool_of_u64_id(
+  f : (Int64, @Objc2Runtime.Object?) -> Bool,
+) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(
+    objc2_blk_bool_of_u64_id_ffi(
+      fn(g, x0, x1) {
+        if g(x0, @Objc2Runtime.adopt_object(x1)) {
+          1
+        } else {
+          0
+        }
+      },
+      f,
+    ),
+  )
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_bool_of_cstr_id_ffi(
-  invoke : FuncRef[(((Bytes, @Objc2Runtime.Object?) -> Bool), Bytes, @Objc2Runtime.NullableObject) -> Int],
+  invoke : FuncRef[
+    (
+      (Bytes, @Objc2Runtime.Object?) -> Bool,
+      Bytes,
+      @Objc2Runtime.NullableObject,
+    ) -> Int32,
+  ],
   closure : (Bytes, @Objc2Runtime.Object?) -> Bool,
 ) -> @Objc2Runtime.NullableObject = "objc2_xpc_blk_bool_of_cstr_id"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_bool_of_cstr_id(f : (Bytes, @Objc2Runtime.Object?) -> Bool) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(objc2_blk_bool_of_cstr_id_ffi(fn(g, x0, x1) { if g(x0, @Objc2Runtime.adopt_object(x1)) { 1 } else { 0 } }, f))
+fn objc2_blk_bool_of_cstr_id(
+  f : (Bytes, @Objc2Runtime.Object?) -> Bool,
+) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(
+    objc2_blk_bool_of_cstr_id_ffi(
+      fn(g, x0, x1) {
+        if g(x0, @Objc2Runtime.adopt_object(x1)) {
+          1
+        } else {
+          0
+        }
+      },
+      f,
+    ),
+  )
 }
 
 ///|
@@ -4340,37 +5633,49 @@ pub fn xpc_activity_unregister_available() -> Bool {
 ///|
 /// Whether `xpc_peer_requirement_create_entitlement_exists` is available on the running OS.
 pub fn xpc_peer_requirement_create_entitlement_exists_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"xpc_peer_requirement_create_entitlement_exists")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(
+    b"xpc_peer_requirement_create_entitlement_exists",
+  )
 }
 
 ///|
 /// Whether `xpc_peer_requirement_create_entitlement_matches_value` is available on the running OS.
 pub fn xpc_peer_requirement_create_entitlement_matches_value_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"xpc_peer_requirement_create_entitlement_matches_value")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(
+    b"xpc_peer_requirement_create_entitlement_matches_value",
+  )
 }
 
 ///|
 /// Whether `xpc_peer_requirement_create_team_identity` is available on the running OS.
 pub fn xpc_peer_requirement_create_team_identity_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"xpc_peer_requirement_create_team_identity")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(b"xpc_peer_requirement_create_team_identity")
 }
 
 ///|
 /// Whether `xpc_peer_requirement_create_platform_identity` is available on the running OS.
 pub fn xpc_peer_requirement_create_platform_identity_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"xpc_peer_requirement_create_platform_identity")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(
+    b"xpc_peer_requirement_create_platform_identity",
+  )
 }
 
 ///|
 /// Whether `xpc_peer_requirement_create_lwcr` is available on the running OS.
 pub fn xpc_peer_requirement_create_lwcr_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"xpc_peer_requirement_create_lwcr")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(b"xpc_peer_requirement_create_lwcr")
 }
 
 ///|
 /// Whether `xpc_peer_requirement_match_received_message` is available on the running OS.
 pub fn xpc_peer_requirement_match_received_message_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"xpc_peer_requirement_match_received_message")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(b"xpc_peer_requirement_match_received_message")
 }
 
 ///|
@@ -4382,43 +5687,61 @@ pub fn xpc_connection_create_mach_service_available() -> Bool {
 ///|
 /// Whether `xpc_connection_set_peer_code_signing_requirement` is available on the running OS.
 pub fn xpc_connection_set_peer_code_signing_requirement_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"xpc_connection_set_peer_code_signing_requirement")
+  @Objc2Runtime.symbol_available(
+    b"xpc_connection_set_peer_code_signing_requirement",
+  )
 }
 
 ///|
 /// Whether `xpc_connection_set_peer_entitlement_exists_requirement` is available on the running OS.
 pub fn xpc_connection_set_peer_entitlement_exists_requirement_available() -> Bool {
-  @Objc2Runtime.os_available(140400, 170400, 170400, 100400, 0, 170400) && @Objc2Runtime.symbol_available(b"xpc_connection_set_peer_entitlement_exists_requirement")
+  @Objc2Runtime.os_available(140400, 170400, 170400, 100400, 0, 170400) &&
+  @Objc2Runtime.symbol_available(
+    b"xpc_connection_set_peer_entitlement_exists_requirement",
+  )
 }
 
 ///|
 /// Whether `xpc_connection_set_peer_entitlement_matches_value_requirement` is available on the running OS.
 pub fn xpc_connection_set_peer_entitlement_matches_value_requirement_available() -> Bool {
-  @Objc2Runtime.os_available(140400, 170400, 170400, 100400, 0, 170400) && @Objc2Runtime.symbol_available(b"xpc_connection_set_peer_entitlement_matches_value_requirement")
+  @Objc2Runtime.os_available(140400, 170400, 170400, 100400, 0, 170400) &&
+  @Objc2Runtime.symbol_available(
+    b"xpc_connection_set_peer_entitlement_matches_value_requirement",
+  )
 }
 
 ///|
 /// Whether `xpc_connection_set_peer_team_identity_requirement` is available on the running OS.
 pub fn xpc_connection_set_peer_team_identity_requirement_available() -> Bool {
-  @Objc2Runtime.os_available(140400, 170400, 170400, 100400, 0, 170400) && @Objc2Runtime.symbol_available(b"xpc_connection_set_peer_team_identity_requirement")
+  @Objc2Runtime.os_available(140400, 170400, 170400, 100400, 0, 170400) &&
+  @Objc2Runtime.symbol_available(
+    b"xpc_connection_set_peer_team_identity_requirement",
+  )
 }
 
 ///|
 /// Whether `xpc_connection_set_peer_platform_identity_requirement` is available on the running OS.
 pub fn xpc_connection_set_peer_platform_identity_requirement_available() -> Bool {
-  @Objc2Runtime.os_available(140400, 170400, 170400, 100400, 0, 170400) && @Objc2Runtime.symbol_available(b"xpc_connection_set_peer_platform_identity_requirement")
+  @Objc2Runtime.os_available(140400, 170400, 170400, 100400, 0, 170400) &&
+  @Objc2Runtime.symbol_available(
+    b"xpc_connection_set_peer_platform_identity_requirement",
+  )
 }
 
 ///|
 /// Whether `xpc_connection_set_peer_lightweight_code_requirement` is available on the running OS.
 pub fn xpc_connection_set_peer_lightweight_code_requirement_available() -> Bool {
-  @Objc2Runtime.os_available(140400, 170400, 170400, 100400, 0, 170400) && @Objc2Runtime.symbol_available(b"xpc_connection_set_peer_lightweight_code_requirement")
+  @Objc2Runtime.os_available(140400, 170400, 170400, 100400, 0, 170400) &&
+  @Objc2Runtime.symbol_available(
+    b"xpc_connection_set_peer_lightweight_code_requirement",
+  )
 }
 
 ///|
 /// Whether `xpc_connection_set_peer_requirement` is available on the running OS.
 pub fn xpc_connection_set_peer_requirement_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"xpc_connection_set_peer_requirement")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(b"xpc_connection_set_peer_requirement")
 }
 
 ///|
@@ -4436,13 +5759,17 @@ pub fn xpc_session_create_mach_service_available() -> Bool {
 ///|
 /// Whether `xpc_session_set_peer_code_signing_requirement` is available on the running OS.
 pub fn xpc_session_set_peer_code_signing_requirement_available() -> Bool {
-  @Objc2Runtime.os_available(140400, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"xpc_session_set_peer_code_signing_requirement")
+  @Objc2Runtime.os_available(140400, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(
+    b"xpc_session_set_peer_code_signing_requirement",
+  )
 }
 
 ///|
 /// Whether `xpc_session_set_peer_requirement` is available on the running OS.
 pub fn xpc_session_set_peer_requirement_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"xpc_session_set_peer_requirement")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(b"xpc_session_set_peer_requirement")
 }
 
 ///|
@@ -4466,13 +5793,17 @@ pub fn xpc_listener_reject_peer_available() -> Bool {
 ///|
 /// Whether `xpc_listener_set_peer_code_signing_requirement` is available on the running OS.
 pub fn xpc_listener_set_peer_code_signing_requirement_available() -> Bool {
-  @Objc2Runtime.os_available(140400, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"xpc_listener_set_peer_code_signing_requirement")
+  @Objc2Runtime.os_available(140400, 0, 0, 0, 0, 0) &&
+  @Objc2Runtime.symbol_available(
+    b"xpc_listener_set_peer_code_signing_requirement",
+  )
 }
 
 ///|
 /// Whether `xpc_listener_set_peer_requirement` is available on the running OS.
 pub fn xpc_listener_set_peer_requirement_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 0, 0, 260000, 260000) && @Objc2Runtime.symbol_available(b"xpc_listener_set_peer_requirement")
+  @Objc2Runtime.os_available(260000, 260000, 0, 0, 260000, 260000) &&
+  @Objc2Runtime.symbol_available(b"xpc_listener_set_peer_requirement")
 }
 
 ///|

@@ -2,60 +2,65 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskmountoptiondefault
-pub let kDADiskMountOptionDefault : UInt = 0U
+pub let kDADiskMountOptionDefault : UInt32 = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskmountoptionwhole
-pub let kDADiskMountOptionWhole : UInt = 1U
+pub let kDADiskMountOptionWhole : UInt32 = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskmountoptionnofollow
-pub let kDADiskMountOptionNoFollow : UInt = 2U
+pub let kDADiskMountOptionNoFollow : UInt32 = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskrenameoptiondefault
-pub let kDADiskRenameOptionDefault : UInt = 0U
+pub let kDADiskRenameOptionDefault : UInt32 = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskunmountoptiondefault
-pub let kDADiskUnmountOptionDefault : UInt = 0U
+pub let kDADiskUnmountOptionDefault : UInt32 = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskunmountoptionforce
-pub let kDADiskUnmountOptionForce : UInt = 524288U
+pub let kDADiskUnmountOptionForce : UInt32 = 524288U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskunmountoptionwhole
-pub let kDADiskUnmountOptionWhole : UInt = 1U
+pub let kDADiskUnmountOptionWhole : UInt32 = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskejectoptiondefault
-pub let kDADiskEjectOptionDefault : UInt = 0U
+pub let kDADiskEjectOptionDefault : UInt32 = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskclaimoptiondefault
-pub let kDADiskClaimOptionDefault : UInt = 0U
+pub let kDADiskClaimOptionDefault : UInt32 = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskoptiondefault
-pub let kDADiskOptionDefault : UInt = 0U
+pub let kDADiskOptionDefault : UInt32 = 0U
 
 ///|
 extern "C" fn objc2_ffi_da_session_get_type_id() -> Int64 = "objc2_DASessionGetTypeID"
 
+///|
 /// Returns the type identifier of all DASession instances.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dasessiongettypeid()
 pub fn da_session_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("da_session_get_type_id", b"DASessionGetTypeID")
-  (objc2_ffi_da_session_get_type_id()).reinterpret_as_uint64()
+  objc2_ffi_da_session_get_type_id().reinterpret_as_uint64()
 }
 
 ///|
 #borrow(allocator)
-extern "C" fn objc2_ffi_da_session_create(allocator : @CoreFoundation.CFAllocator) -> DASession = "objc2_DASessionCreate"
+extern "C" fn objc2_ffi_da_session_create(
+  allocator : @CoreFoundation.CFAllocator,
+) -> DASession = "objc2_DASessionCreate"
 
+///|
 /// Creates a new session.
 ///
 /// Returns: A reference to a new DASession.
@@ -64,18 +69,26 @@ extern "C" fn objc2_ffi_da_session_create(allocator : @CoreFoundation.CFAllocato
 /// caller also implicitly retains the object and is responsible for releasing it.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dasessioncreate(_:)
-pub fn da_session_create(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[DASession]? raise @Objc2Runtime.CocoaError {
+pub fn da_session_create(
+  allocator? : @CoreFoundation.CFAllocator,
+) -> @Objc2Runtime.CFRetained[DASession]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("da_session_create", b"DASessionCreate")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_da_session_create(objc2_allocator_raw))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_da_session_create(objc2_allocator_raw),
+  )
 }
 
 ///|
 #borrow(session, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_da_session_schedule_with_run_loop(session : DASession, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Unit = "objc2_DASessionScheduleWithRunLoop"
+extern "C" fn objc2_cfp_da_session_schedule_with_run_loop(
+  session : DASession,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : @CoreFoundation.CFString,
+) -> Unit = "objc2_DASessionScheduleWithRunLoop"
 
 ///|
 /// Schedules the session on a run loop.
@@ -86,14 +99,22 @@ extern "C" fn objc2_cfp_da_session_schedule_with_run_loop(session : DASession, r
 /// - `runLoopMode`: The run loop mode in which the session should be scheduled.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dasessionschedulewithrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] da_session_schedule_with_run_loop(session : DASession, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] da_session_schedule_with_run_loop(
+  session : DASession,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : S,
+) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   objc2_cfp_da_session_schedule_with_run_loop(session, run_loop, run_loop_mode)
 }
 
 ///|
 #borrow(session, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_da_session_unschedule_from_run_loop(session : DASession, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Unit = "objc2_DASessionUnscheduleFromRunLoop"
+extern "C" fn objc2_cfp_da_session_unschedule_from_run_loop(
+  session : DASession,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : @CoreFoundation.CFString,
+) -> Unit = "objc2_DASessionUnscheduleFromRunLoop"
 
 ///|
 /// Unschedules the session from a run loop.
@@ -104,15 +125,25 @@ extern "C" fn objc2_cfp_da_session_unschedule_from_run_loop(session : DASession,
 /// - `runLoopMode`: The run loop mode in which the session is scheduled.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dasessionunschedulefromrunloop(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] da_session_unschedule_from_run_loop(session : DASession, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] da_session_unschedule_from_run_loop(
+  session : DASession,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : S,
+) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_da_session_unschedule_from_run_loop(session, run_loop, run_loop_mode)
+  objc2_cfp_da_session_unschedule_from_run_loop(
+    session, run_loop, run_loop_mode,
+  )
 }
 
 ///|
 #borrow(session, queue)
-extern "C" fn objc2_ffi_da_session_set_dispatch_queue(session : DASession, queue : Object) -> Unit = "objc2_DASessionSetDispatchQueue"
+extern "C" fn objc2_ffi_da_session_set_dispatch_queue(
+  session : DASession,
+  queue : Object,
+) -> Unit = "objc2_DASessionSetDispatchQueue"
 
+///|
 /// Schedules the session on a dispatch queue.
 ///
 /// Parameters:
@@ -120,71 +151,117 @@ extern "C" fn objc2_ffi_da_session_set_dispatch_queue(session : DASession, queue
 /// - `queue`: The dispatch queue on which the session should be scheduled.  Pass NULL to unschedule.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dasessionsetdispatchqueue(_:_:)
-pub fn da_session_set_dispatch_queue(session : DASession, queue : @Dispatch.DispatchQueue?) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_session_set_dispatch_queue", b"DASessionSetDispatchQueue")
-  objc2_ffi_da_session_set_dispatch_queue(session, @Objc2Runtime.object_or_none(queue.map(fn(x) { x.as_object() })))
+pub fn da_session_set_dispatch_queue(
+  session : DASession,
+  queue : @Dispatch.DispatchQueue?,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_session_set_dispatch_queue", b"DASessionSetDispatchQueue",
+  )
+  objc2_ffi_da_session_set_dispatch_queue(
+    session,
+    @Objc2Runtime.object_or_none(queue.map(fn(x) { x.as_object() })),
+  )
 }
 
 ///|
 extern "C" fn objc2_ffi_da_approval_session_get_type_id() -> Int64 = "objc2_DAApprovalSessionGetTypeID"
 
+///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/daapprovalsessiongettypeid
 pub fn da_approval_session_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_approval_session_get_type_id", b"DAApprovalSessionGetTypeID")
-  (objc2_ffi_da_approval_session_get_type_id()).reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol(
+    "da_approval_session_get_type_id", b"DAApprovalSessionGetTypeID",
+  )
+  objc2_ffi_da_approval_session_get_type_id().reinterpret_as_uint64()
 }
 
 ///|
 #borrow(allocator)
-extern "C" fn objc2_ffi_da_approval_session_create(allocator : @CoreFoundation.CFAllocator) -> DAApprovalSession = "objc2_DAApprovalSessionCreate"
+extern "C" fn objc2_ffi_da_approval_session_create(
+  allocator : @CoreFoundation.CFAllocator,
+) -> DAApprovalSession = "objc2_DAApprovalSessionCreate"
 
+///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/daapprovalsessioncreate
-pub fn da_approval_session_create(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[DAApprovalSession]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_approval_session_create", b"DAApprovalSessionCreate")
+pub fn da_approval_session_create(
+  allocator? : @CoreFoundation.CFAllocator,
+) -> @Objc2Runtime.CFRetained[DAApprovalSession]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_approval_session_create", b"DAApprovalSessionCreate",
+  )
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_da_approval_session_create(objc2_allocator_raw))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_da_approval_session_create(objc2_allocator_raw),
+  )
 }
 
 ///|
 #borrow(session, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_da_approval_session_schedule_with_run_loop(session : DAApprovalSession, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Unit = "objc2_DAApprovalSessionScheduleWithRunLoop"
+extern "C" fn objc2_cfp_da_approval_session_schedule_with_run_loop(
+  session : DAApprovalSession,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : @CoreFoundation.CFString,
+) -> Unit = "objc2_DAApprovalSessionScheduleWithRunLoop"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/daapprovalsessionschedulewithrunloop
-pub fn[S : @CoreFoundation.AsCFString] da_approval_session_schedule_with_run_loop(session : DAApprovalSession, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] da_approval_session_schedule_with_run_loop(
+  session : DAApprovalSession,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : S,
+) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_da_approval_session_schedule_with_run_loop(session, run_loop, run_loop_mode)
+  objc2_cfp_da_approval_session_schedule_with_run_loop(
+    session, run_loop, run_loop_mode,
+  )
 }
 
 ///|
 #borrow(session, run_loop, run_loop_mode)
-extern "C" fn objc2_cfp_da_approval_session_unschedule_from_run_loop(session : DAApprovalSession, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : @CoreFoundation.CFString) -> Unit = "objc2_DAApprovalSessionUnscheduleFromRunLoop"
+extern "C" fn objc2_cfp_da_approval_session_unschedule_from_run_loop(
+  session : DAApprovalSession,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : @CoreFoundation.CFString,
+) -> Unit = "objc2_DAApprovalSessionUnscheduleFromRunLoop"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/daapprovalsessionunschedulefromrunloop
-pub fn[S : @CoreFoundation.AsCFString] da_approval_session_unschedule_from_run_loop(session : DAApprovalSession, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] da_approval_session_unschedule_from_run_loop(
+  session : DAApprovalSession,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : S,
+) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
-  objc2_cfp_da_approval_session_unschedule_from_run_loop(session, run_loop, run_loop_mode)
+  objc2_cfp_da_approval_session_unschedule_from_run_loop(
+    session, run_loop, run_loop_mode,
+  )
 }
 
 ///|
 extern "C" fn objc2_ffi_da_disk_get_type_id() -> Int64 = "objc2_DADiskGetTypeID"
 
+///|
 /// Returns the type identifier of all DADisk instances.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskgettypeid()
 pub fn da_disk_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("da_disk_get_type_id", b"DADiskGetTypeID")
-  (objc2_ffi_da_disk_get_type_id()).reinterpret_as_uint64()
+  objc2_ffi_da_disk_get_type_id().reinterpret_as_uint64()
 }
 
 ///|
 #borrow(allocator, session, name)
-extern "C" fn objc2_ffi_da_disk_create_from_bsd_name(allocator : @CoreFoundation.CFAllocator, session : DASession, name : Bytes) -> DADisk = "objc2_DADiskCreateFromBSDName"
+extern "C" fn objc2_ffi_da_disk_create_from_bsd_name(
+  allocator : @CoreFoundation.CFAllocator,
+  session : DASession,
+  name : Bytes,
+) -> DADisk = "objc2_DADiskCreateFromBSDName"
 
+///|
 /// Creates a new disk object.
 ///
 /// Parameters:
@@ -199,19 +276,36 @@ extern "C" fn objc2_ffi_da_disk_create_from_bsd_name(allocator : @CoreFoundation
 /// with CFRelease().
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskcreatefrombsdname(_:_:_:)
-pub fn da_disk_create_from_bsd_name(allocator? : @CoreFoundation.CFAllocator, session : DASession, name : String) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_disk_create_from_bsd_name", b"DADiskCreateFromBSDName")
+pub fn da_disk_create_from_bsd_name(
+  allocator? : @CoreFoundation.CFAllocator,
+  session : DASession,
+  name : String,
+) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_disk_create_from_bsd_name", b"DADiskCreateFromBSDName",
+  )
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_da_disk_create_from_bsd_name(objc2_allocator_raw, session, @Objc2Runtime.cstring(name)))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_da_disk_create_from_bsd_name(
+      objc2_allocator_raw,
+      session,
+      @Objc2Runtime.cstring(name),
+    ),
+  )
 }
 
 ///|
 #borrow(allocator, session, path)
-extern "C" fn objc2_ffi_da_disk_create_from_volume_path(allocator : @CoreFoundation.CFAllocator, session : DASession, path : @CoreFoundation.CFURL) -> DADisk = "objc2_DADiskCreateFromVolumePath"
+extern "C" fn objc2_ffi_da_disk_create_from_volume_path(
+  allocator : @CoreFoundation.CFAllocator,
+  session : DASession,
+  path : @CoreFoundation.CFURL,
+) -> DADisk = "objc2_DADiskCreateFromVolumePath"
 
+///|
 /// Creates a new disk object.
 ///
 /// Parameters:
@@ -226,13 +320,23 @@ extern "C" fn objc2_ffi_da_disk_create_from_volume_path(allocator : @CoreFoundat
 /// with CFRelease().
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskcreatefromvolumepath(_:_:_:)
-pub fn da_disk_create_from_volume_path(allocator? : @CoreFoundation.CFAllocator, session : DASession, path : @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_disk_create_from_volume_path", b"DADiskCreateFromVolumePath")
+pub fn da_disk_create_from_volume_path(
+  allocator? : @CoreFoundation.CFAllocator,
+  session : DASession,
+  path : @CoreFoundation.CFURL,
+) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_disk_create_from_volume_path", b"DADiskCreateFromVolumePath",
+  )
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_da_disk_create_from_volume_path(objc2_allocator_raw, session, path))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_da_disk_create_from_volume_path(
+      objc2_allocator_raw, session, path,
+    ),
+  )
 }
 
 ///|
@@ -251,8 +355,11 @@ pub extern "C" fn da_disk_get_bsd_name(disk : DADisk) -> Bytes = "objc2_DADiskGe
 
 ///|
 #borrow(disk)
-extern "C" fn objc2_ffi_da_disk_copy_description(disk : DADisk) -> @CoreFoundation.CFDictionary = "objc2_DADiskCopyDescription"
+extern "C" fn objc2_ffi_da_disk_copy_description(
+  disk : DADisk,
+) -> @CoreFoundation.CFDictionary = "objc2_DADiskCopyDescription"
 
+///|
 /// Obtains the Disk Arbitration description of the specified disk.
 ///
 /// Parameters:
@@ -270,8 +377,12 @@ extern "C" fn objc2_ffi_da_disk_copy_description(disk : DADisk) -> @CoreFoundati
 /// with CFRelease().
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskcopydescription(_:)
-pub fn da_disk_copy_description(disk : DADisk) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_disk_copy_description", b"DADiskCopyDescription")
+pub fn da_disk_copy_description(
+  disk : DADisk,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_disk_copy_description", b"DADiskCopyDescription",
+  )
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_da_disk_copy_description(disk))
 }
 
@@ -279,6 +390,7 @@ pub fn da_disk_copy_description(disk : DADisk) -> @Objc2Runtime.CFRetained[@Core
 #borrow(disk)
 extern "C" fn objc2_ffi_da_disk_copy_whole_disk(disk : DADisk) -> DADisk = "objc2_DADiskCopyWholeDisk"
 
+///|
 /// Obtain the associated whole disk object for the specified disk.
 ///
 /// Parameters:
@@ -291,15 +403,24 @@ extern "C" fn objc2_ffi_da_disk_copy_whole_disk(disk : DADisk) -> DADisk = "objc
 /// with CFRelease().
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskcopywholedisk(_:)
-pub fn da_disk_copy_whole_disk(disk : DADisk) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_disk_copy_whole_disk", b"DADiskCopyWholeDisk")
+pub fn da_disk_copy_whole_disk(
+  disk : DADisk,
+) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_disk_copy_whole_disk", b"DADiskCopyWholeDisk",
+  )
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_da_disk_copy_whole_disk(disk))
 }
 
 ///|
 #borrow(allocator, string)
-extern "C" fn objc2_ffi_da_dissenter_create(allocator : @CoreFoundation.CFAllocator, status : Int32, string : @CoreFoundation.CFString) -> DADissenter = "objc2_DADissenterCreate"
+extern "C" fn objc2_ffi_da_dissenter_create(
+  allocator : @CoreFoundation.CFAllocator,
+  status : Int32,
+  string : @CoreFoundation.CFString,
+) -> DADissenter = "objc2_DADissenterCreate"
 
+///|
 /// Creates a new dissenter object.
 ///
 /// Parameters:
@@ -310,7 +431,11 @@ extern "C" fn objc2_ffi_da_dissenter_create(allocator : @CoreFoundation.CFAlloca
 /// Returns: A reference to a new DADissenter.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadissentercreate(_:_:_:)
-pub fn da_dissenter_create(allocator? : @CoreFoundation.CFAllocator, status : Int32, string : @CoreFoundation.CFString?) -> DADissenter raise @Objc2Runtime.CocoaError {
+pub fn da_dissenter_create(
+  allocator? : @CoreFoundation.CFAllocator,
+  status : Int32,
+  string : @CoreFoundation.CFString?,
+) -> DADissenter raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("da_dissenter_create", b"DADissenterCreate")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
@@ -337,8 +462,11 @@ pub extern "C" fn da_dissenter_get_status(dissenter : DADissenter) -> Int32 = "o
 
 ///|
 #borrow(dissenter)
-extern "C" fn objc2_ffi_da_dissenter_get_status_string(dissenter : DADissenter) -> @CoreFoundation.CFString = "objc2_DADissenterGetStatusString"
+extern "C" fn objc2_ffi_da_dissenter_get_status_string(
+  dissenter : DADissenter,
+) -> @CoreFoundation.CFString = "objc2_DADissenterGetStatusString"
 
+///|
 /// Obtains the return code string.
 ///
 /// Parameters:
@@ -347,8 +475,12 @@ extern "C" fn objc2_ffi_da_dissenter_get_status_string(dissenter : DADissenter) 
 /// Returns: The return code string.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadissentergetstatusstring(_:)
-pub fn da_dissenter_get_status_string(dissenter : DADissenter) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_dissenter_get_status_string", b"DADissenterGetStatusString")
+pub fn da_dissenter_get_status_string(
+  dissenter : DADissenter,
+) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_dissenter_get_status_string", b"DADissenterGetStatusString",
+  )
   let objc2_r = objc2_ffi_da_dissenter_get_status_string(dissenter)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -359,8 +491,14 @@ pub fn da_dissenter_get_status_string(dissenter : DADissenter) -> @CoreFoundatio
 
 ///|
 #borrow(session, match_, callback, context)
-extern "C" fn objc2_ffi_da_register_disk_appeared_callback(session : DASession, match_ : @CoreFoundation.CFDictionary, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit = "objc2_DARegisterDiskAppearedCallback"
+extern "C" fn objc2_ffi_da_register_disk_appeared_callback(
+  session : DASession,
+  match_ : @CoreFoundation.CFDictionary,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_DARegisterDiskAppearedCallback"
 
+///|
 /// Registers a callback function to be called whenever a disk has appeared.
 ///
 /// Parameters:
@@ -370,19 +508,35 @@ extern "C" fn objc2_ffi_da_register_disk_appeared_callback(session : DASession, 
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/daregisterdiskappearedcallback(_:_:_:_:)
-pub fn da_register_disk_appeared_callback(session : DASession, match_ : @CoreFoundation.CFDictionary?, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_register_disk_appeared_callback", b"DARegisterDiskAppearedCallback")
+pub fn da_register_disk_appeared_callback(
+  session : DASession,
+  match_ : @CoreFoundation.CFDictionary?,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_register_disk_appeared_callback", b"DARegisterDiskAppearedCallback",
+  )
   let objc2_match__raw = match match_ {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_da_register_disk_appeared_callback(session, objc2_match__raw, callback, context)
+  objc2_ffi_da_register_disk_appeared_callback(
+    session, objc2_match__raw, callback, context,
+  )
 }
 
 ///|
 #borrow(session, match_, watch, callback, context)
-extern "C" fn objc2_ffi_da_register_disk_description_changed_callback(session : DASession, match_ : @CoreFoundation.CFDictionary, watch : @CoreFoundation.CFArray, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit = "objc2_DARegisterDiskDescriptionChangedCallback"
+extern "C" fn objc2_ffi_da_register_disk_description_changed_callback(
+  session : DASession,
+  match_ : @CoreFoundation.CFDictionary,
+  watch : @CoreFoundation.CFArray,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_DARegisterDiskDescriptionChangedCallback"
 
+///|
 /// Registers a callback function to be called whenever a disk description has changed.
 ///
 /// Parameters:
@@ -393,8 +547,16 @@ extern "C" fn objc2_ffi_da_register_disk_description_changed_callback(session : 
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/daregisterdiskdescriptionchangedcallback(_:_:_:_:_:)
-pub fn da_register_disk_description_changed_callback(session : DASession, match_ : @CoreFoundation.CFDictionary?, watch : @CoreFoundation.CFArray?, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_register_disk_description_changed_callback", b"DARegisterDiskDescriptionChangedCallback")
+pub fn da_register_disk_description_changed_callback(
+  session : DASession,
+  match_ : @CoreFoundation.CFDictionary?,
+  watch : @CoreFoundation.CFArray?,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_register_disk_description_changed_callback", b"DARegisterDiskDescriptionChangedCallback",
+  )
   let objc2_match__raw = match match_ {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
@@ -403,13 +565,21 @@ pub fn da_register_disk_description_changed_callback(session : DASession, match_
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
-  objc2_ffi_da_register_disk_description_changed_callback(session, objc2_match__raw, objc2_watch_raw, callback, context)
+  objc2_ffi_da_register_disk_description_changed_callback(
+    session, objc2_match__raw, objc2_watch_raw, callback, context,
+  )
 }
 
 ///|
 #borrow(session, match_, callback, context)
-extern "C" fn objc2_ffi_da_register_disk_disappeared_callback(session : DASession, match_ : @CoreFoundation.CFDictionary, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit = "objc2_DARegisterDiskDisappearedCallback"
+extern "C" fn objc2_ffi_da_register_disk_disappeared_callback(
+  session : DASession,
+  match_ : @CoreFoundation.CFDictionary,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_DARegisterDiskDisappearedCallback"
 
+///|
 /// Registers a callback function to be called whenever a disk has disappeared.
 ///
 /// Parameters:
@@ -419,19 +589,35 @@ extern "C" fn objc2_ffi_da_register_disk_disappeared_callback(session : DASessio
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/daregisterdiskdisappearedcallback(_:_:_:_:)
-pub fn da_register_disk_disappeared_callback(session : DASession, match_ : @CoreFoundation.CFDictionary?, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_register_disk_disappeared_callback", b"DARegisterDiskDisappearedCallback")
+pub fn da_register_disk_disappeared_callback(
+  session : DASession,
+  match_ : @CoreFoundation.CFDictionary?,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_register_disk_disappeared_callback", b"DARegisterDiskDisappearedCallback",
+  )
   let objc2_match__raw = match match_ {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_da_register_disk_disappeared_callback(session, objc2_match__raw, callback, context)
+  objc2_ffi_da_register_disk_disappeared_callback(
+    session, objc2_match__raw, callback, context,
+  )
 }
 
 ///|
 #borrow(disk, path, callback, context)
-extern "C" fn objc2_ffi_da_disk_mount(disk : DADisk, path : @CoreFoundation.CFURL, options : Int32, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit = "objc2_DADiskMount"
+extern "C" fn objc2_ffi_da_disk_mount(
+  disk : DADisk,
+  path : @CoreFoundation.CFURL,
+  options : Int32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_DADiskMount"
 
+///|
 /// Mounts the volume at the specified disk object.
 ///
 /// Parameters:
@@ -442,19 +628,39 @@ extern "C" fn objc2_ffi_da_disk_mount(disk : DADisk, path : @CoreFoundation.CFUR
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskmount(_:_:_:_:_:)
-pub fn da_disk_mount(disk : DADisk, path : @CoreFoundation.CFURL?, options : UInt, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn da_disk_mount(
+  disk : DADisk,
+  path : @CoreFoundation.CFURL?,
+  options : UInt32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("da_disk_mount", b"DADiskMount")
   let objc2_path_raw = match path {
     Some(v) => v
     None => @CoreFoundation.null_cfurl()
   }
-  objc2_ffi_da_disk_mount(disk, objc2_path_raw, options.reinterpret_as_int(), callback, context)
+  objc2_ffi_da_disk_mount(
+    disk,
+    objc2_path_raw,
+    options.reinterpret_as_int(),
+    callback,
+    context,
+  )
 }
 
 ///|
 #borrow(disk, path, callback, context, arguments)
-extern "C" fn objc2_ffi_da_disk_mount_with_arguments(disk : DADisk, path : @CoreFoundation.CFURL, options : Int32, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr, arguments : @CoreFoundation.CFString) -> Unit = "objc2_DADiskMountWithArguments"
+extern "C" fn objc2_ffi_da_disk_mount_with_arguments(
+  disk : DADisk,
+  path : @CoreFoundation.CFURL,
+  options : Int32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+  arguments : @CoreFoundation.CFString,
+) -> Unit = "objc2_DADiskMountWithArguments"
 
+///|
 /// Mounts the volume at the specified disk object, with the specified mount options.
 ///
 /// Parameters:
@@ -466,8 +672,17 @@ extern "C" fn objc2_ffi_da_disk_mount_with_arguments(disk : DADisk, path : @Core
 /// - `arguments`: The null-terminated list of mount options to pass to /sbin/mount -o.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskmountwitharguments(_:_:_:_:_:_:)
-pub fn da_disk_mount_with_arguments(disk : DADisk, path : @CoreFoundation.CFURL?, options : UInt, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr, arguments : @CoreFoundation.CFString?) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_disk_mount_with_arguments", b"DADiskMountWithArguments")
+pub fn da_disk_mount_with_arguments(
+  disk : DADisk,
+  path : @CoreFoundation.CFURL?,
+  options : UInt32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+  arguments : @CoreFoundation.CFString?,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_disk_mount_with_arguments", b"DADiskMountWithArguments",
+  )
   let objc2_path_raw = match path {
     Some(v) => v
     None => @CoreFoundation.null_cfurl()
@@ -476,13 +691,26 @@ pub fn da_disk_mount_with_arguments(disk : DADisk, path : @CoreFoundation.CFURL?
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  objc2_ffi_da_disk_mount_with_arguments(disk, objc2_path_raw, options.reinterpret_as_int(), callback, context, objc2_arguments_raw)
+  objc2_ffi_da_disk_mount_with_arguments(
+    disk,
+    objc2_path_raw,
+    options.reinterpret_as_int(),
+    callback,
+    context,
+    objc2_arguments_raw,
+  )
 }
 
 ///|
 #borrow(session, match_, callback, context)
-extern "C" fn objc2_ffi_da_register_disk_mount_approval_callback(session : DASession, match_ : @CoreFoundation.CFDictionary, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit = "objc2_DARegisterDiskMountApprovalCallback"
+extern "C" fn objc2_ffi_da_register_disk_mount_approval_callback(
+  session : DASession,
+  match_ : @CoreFoundation.CFDictionary,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_DARegisterDiskMountApprovalCallback"
 
+///|
 /// Registers a callback function to be called whenever a volume is to be mounted.
 ///
 /// Parameters:
@@ -492,19 +720,35 @@ extern "C" fn objc2_ffi_da_register_disk_mount_approval_callback(session : DASes
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/daregisterdiskmountapprovalcallback(_:_:_:_:)
-pub fn da_register_disk_mount_approval_callback(session : DASession, match_ : @CoreFoundation.CFDictionary?, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_register_disk_mount_approval_callback", b"DARegisterDiskMountApprovalCallback")
+pub fn da_register_disk_mount_approval_callback(
+  session : DASession,
+  match_ : @CoreFoundation.CFDictionary?,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_register_disk_mount_approval_callback", b"DARegisterDiskMountApprovalCallback",
+  )
   let objc2_match__raw = match match_ {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_da_register_disk_mount_approval_callback(session, objc2_match__raw, callback, context)
+  objc2_ffi_da_register_disk_mount_approval_callback(
+    session, objc2_match__raw, callback, context,
+  )
 }
 
 ///|
 #borrow(disk, name, callback, context)
-extern "C" fn objc2_ffi_da_disk_rename(disk : DADisk, name : @CoreFoundation.CFString, options : Int32, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit = "objc2_DADiskRename"
+extern "C" fn objc2_ffi_da_disk_rename(
+  disk : DADisk,
+  name : @CoreFoundation.CFString,
+  options : Int32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_DADiskRename"
 
+///|
 /// Renames the volume at the specified disk object.
 ///
 /// Parameters:
@@ -514,16 +758,34 @@ extern "C" fn objc2_ffi_da_disk_rename(disk : DADisk, name : @CoreFoundation.CFS
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskrename(_:_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] da_disk_rename(disk : DADisk, name : S, options : UInt, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] da_disk_rename(
+  disk : DADisk,
+  name : S,
+  options : UInt32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
   @Objc2Runtime.require_symbol("da_disk_rename", b"DADiskRename")
-  objc2_ffi_da_disk_rename(disk, name, options.reinterpret_as_int(), callback, context)
+  objc2_ffi_da_disk_rename(
+    disk,
+    name,
+    options.reinterpret_as_int(),
+    callback,
+    context,
+  )
 }
 
 ///|
 #borrow(disk, callback, context)
-extern "C" fn objc2_ffi_da_disk_unmount(disk : DADisk, options : Int32, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit = "objc2_DADiskUnmount"
+extern "C" fn objc2_ffi_da_disk_unmount(
+  disk : DADisk,
+  options : Int32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_DADiskUnmount"
 
+///|
 /// Unmounts the volume at the specified disk object.
 ///
 /// Parameters:
@@ -533,15 +795,31 @@ extern "C" fn objc2_ffi_da_disk_unmount(disk : DADisk, options : Int32, callback
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskunmount(_:_:_:_:)
-pub fn da_disk_unmount(disk : DADisk, options : UInt, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn da_disk_unmount(
+  disk : DADisk,
+  options : UInt32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("da_disk_unmount", b"DADiskUnmount")
-  objc2_ffi_da_disk_unmount(disk, options.reinterpret_as_int(), callback, context)
+  objc2_ffi_da_disk_unmount(
+    disk,
+    options.reinterpret_as_int(),
+    callback,
+    context,
+  )
 }
 
 ///|
 #borrow(session, match_, callback, context)
-extern "C" fn objc2_ffi_da_register_disk_unmount_approval_callback(session : DASession, match_ : @CoreFoundation.CFDictionary, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit = "objc2_DARegisterDiskUnmountApprovalCallback"
+extern "C" fn objc2_ffi_da_register_disk_unmount_approval_callback(
+  session : DASession,
+  match_ : @CoreFoundation.CFDictionary,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_DARegisterDiskUnmountApprovalCallback"
 
+///|
 /// Registers a callback function to be called whenever a volume is to be unmounted.
 ///
 /// Parameters:
@@ -551,19 +829,34 @@ extern "C" fn objc2_ffi_da_register_disk_unmount_approval_callback(session : DAS
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/daregisterdiskunmountapprovalcallback(_:_:_:_:)
-pub fn da_register_disk_unmount_approval_callback(session : DASession, match_ : @CoreFoundation.CFDictionary?, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_register_disk_unmount_approval_callback", b"DARegisterDiskUnmountApprovalCallback")
+pub fn da_register_disk_unmount_approval_callback(
+  session : DASession,
+  match_ : @CoreFoundation.CFDictionary?,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_register_disk_unmount_approval_callback", b"DARegisterDiskUnmountApprovalCallback",
+  )
   let objc2_match__raw = match match_ {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_da_register_disk_unmount_approval_callback(session, objc2_match__raw, callback, context)
+  objc2_ffi_da_register_disk_unmount_approval_callback(
+    session, objc2_match__raw, callback, context,
+  )
 }
 
 ///|
 #borrow(disk, callback, context)
-extern "C" fn objc2_ffi_da_disk_eject(disk : DADisk, options : Int32, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit = "objc2_DADiskEject"
+extern "C" fn objc2_ffi_da_disk_eject(
+  disk : DADisk,
+  options : Int32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_DADiskEject"
 
+///|
 /// Ejects the specified disk object.
 ///
 /// Parameters:
@@ -573,15 +866,26 @@ extern "C" fn objc2_ffi_da_disk_eject(disk : DADisk, options : Int32, callback :
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskeject(_:_:_:_:)
-pub fn da_disk_eject(disk : DADisk, options : UInt, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn da_disk_eject(
+  disk : DADisk,
+  options : UInt32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("da_disk_eject", b"DADiskEject")
   objc2_ffi_da_disk_eject(disk, options.reinterpret_as_int(), callback, context)
 }
 
 ///|
 #borrow(session, match_, callback, context)
-extern "C" fn objc2_ffi_da_register_disk_eject_approval_callback(session : DASession, match_ : @CoreFoundation.CFDictionary, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit = "objc2_DARegisterDiskEjectApprovalCallback"
+extern "C" fn objc2_ffi_da_register_disk_eject_approval_callback(
+  session : DASession,
+  match_ : @CoreFoundation.CFDictionary,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_DARegisterDiskEjectApprovalCallback"
 
+///|
 /// Registers a callback function to be called whenever a volume is to be ejected.
 ///
 /// Parameters:
@@ -591,19 +895,36 @@ extern "C" fn objc2_ffi_da_register_disk_eject_approval_callback(session : DASes
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/daregisterdiskejectapprovalcallback(_:_:_:_:)
-pub fn da_register_disk_eject_approval_callback(session : DASession, match_ : @CoreFoundation.CFDictionary?, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_register_disk_eject_approval_callback", b"DARegisterDiskEjectApprovalCallback")
+pub fn da_register_disk_eject_approval_callback(
+  session : DASession,
+  match_ : @CoreFoundation.CFDictionary?,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_register_disk_eject_approval_callback", b"DARegisterDiskEjectApprovalCallback",
+  )
   let objc2_match__raw = match match_ {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_da_register_disk_eject_approval_callback(session, objc2_match__raw, callback, context)
+  objc2_ffi_da_register_disk_eject_approval_callback(
+    session, objc2_match__raw, callback, context,
+  )
 }
 
 ///|
 #borrow(disk, release, release_context, callback, callback_context)
-extern "C" fn objc2_ffi_da_disk_claim(disk : DADisk, options : Int32, release : @Objc2Runtime.Ptr, release_context : @Objc2Runtime.Ptr, callback : @Objc2Runtime.Ptr, callback_context : @Objc2Runtime.Ptr) -> Unit = "objc2_DADiskClaim"
+extern "C" fn objc2_ffi_da_disk_claim(
+  disk : DADisk,
+  options : Int32,
+  release : @Objc2Runtime.Ptr,
+  release_context : @Objc2Runtime.Ptr,
+  callback : @Objc2Runtime.Ptr,
+  callback_context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_DADiskClaim"
 
+///|
 /// Claims the specified disk object for exclusive use.
 ///
 /// Parameters:
@@ -615,9 +936,23 @@ extern "C" fn objc2_ffi_da_disk_claim(disk : DADisk, options : Int32, release : 
 /// - `callbackContext`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskclaim(_:_:_:_:_:_:)
-pub fn da_disk_claim(disk : DADisk, options : UInt, release : @Objc2Runtime.Ptr, release_context : @Objc2Runtime.Ptr, callback : @Objc2Runtime.Ptr, callback_context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn da_disk_claim(
+  disk : DADisk,
+  options : UInt32,
+  release : @Objc2Runtime.Ptr,
+  release_context : @Objc2Runtime.Ptr,
+  callback : @Objc2Runtime.Ptr,
+  callback_context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("da_disk_claim", b"DADiskClaim")
-  objc2_ffi_da_disk_claim(disk, options.reinterpret_as_int(), release, release_context, callback, callback_context)
+  objc2_ffi_da_disk_claim(
+    disk,
+    options.reinterpret_as_int(),
+    release,
+    release_context,
+    callback,
+    callback_context,
+  )
 }
 
 ///|
@@ -644,8 +979,15 @@ pub extern "C" fn da_disk_unclaim(disk : DADisk) -> Unit = "objc2_DADiskUnclaim"
 
 ///|
 #borrow(session, match_, callback, context)
-extern "C" fn objc2_ffi_da_register_disk_peek_callback(session : DASession, match_ : @CoreFoundation.CFDictionary, order : Int64, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit = "objc2_DARegisterDiskPeekCallback"
+extern "C" fn objc2_ffi_da_register_disk_peek_callback(
+  session : DASession,
+  match_ : @CoreFoundation.CFDictionary,
+  order : Int64,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_DARegisterDiskPeekCallback"
 
+///|
 /// Registers a callback function to be called whenever a disk has been probed.
 ///
 /// Parameters:
@@ -656,19 +998,30 @@ extern "C" fn objc2_ffi_da_register_disk_peek_callback(session : DASession, matc
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/daregisterdiskpeekcallback(_:_:_:_:_:)
-pub fn da_register_disk_peek_callback(session : DASession, match_ : @CoreFoundation.CFDictionary?, order : Int64, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("da_register_disk_peek_callback", b"DARegisterDiskPeekCallback")
+pub fn da_register_disk_peek_callback(
+  session : DASession,
+  match_ : @CoreFoundation.CFDictionary?,
+  order : Int64,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "da_register_disk_peek_callback", b"DARegisterDiskPeekCallback",
+  )
   let objc2_match__raw = match match_ {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_da_register_disk_peek_callback(session, objc2_match__raw, order, callback, context)
+  objc2_ffi_da_register_disk_peek_callback(
+    session, objc2_match__raw, order, callback, context,
+  )
 }
 
 ///|
 #borrow(disk)
 extern "C" fn objc2_ffi_da_disk_get_options(disk : DADisk) -> Int32 = "objc2_DADiskGetOptions"
 
+///|
 /// Obtains the options for the specified disk.
 ///
 /// Parameters:
@@ -677,15 +1030,22 @@ extern "C" fn objc2_ffi_da_disk_get_options(disk : DADisk) -> Int32 = "objc2_DAD
 /// Returns: The options.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskgetoptions(_:)
-pub fn da_disk_get_options(disk : DADisk) -> UInt raise @Objc2Runtime.CocoaError {
+pub fn da_disk_get_options(
+  disk : DADisk,
+) -> UInt32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("da_disk_get_options", b"DADiskGetOptions")
-  (objc2_ffi_da_disk_get_options(disk)).reinterpret_as_uint()
+  objc2_ffi_da_disk_get_options(disk).reinterpret_as_uint()
 }
 
 ///|
 #borrow(disk)
-extern "C" fn objc2_ffi_da_disk_set_options(disk : DADisk, options : Int32, value : Bool) -> Int32 = "objc2_DADiskSetOptions"
+extern "C" fn objc2_ffi_da_disk_set_options(
+  disk : DADisk,
+  options : Int32,
+  value : Bool,
+) -> Int32 = "objc2_DADiskSetOptions"
 
+///|
 /// Sets the options for the specified disk.
 ///
 /// Parameters:
@@ -696,7 +1056,11 @@ extern "C" fn objc2_ffi_da_disk_set_options(disk : DADisk, options : Int32, valu
 /// Returns: A result code.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadisksetoptions(_:_:_:)
-pub fn da_disk_set_options(disk : DADisk, options : UInt, value : Bool) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn da_disk_set_options(
+  disk : DADisk,
+  options : UInt32,
+  value : Bool,
+) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("da_disk_set_options", b"DADiskSetOptions")
   objc2_ffi_da_disk_set_options(disk, options.reinterpret_as_int(), value)
 }
@@ -711,251 +1075,419 @@ pub fn da_disk_set_options(disk : DADisk, options : UInt, value : Bool) -> Int32
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/daunregistercallback(_:_:_:)
 #borrow(session, callback, context)
-pub extern "C" fn da_unregister_callback(session : DASession, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit = "objc2_DAUnregisterCallback"
+pub extern "C" fn da_unregister_callback(
+  session : DASession,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_DAUnregisterCallback"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/daunregisterapprovalcallback
 #borrow(session, callback, context)
-pub extern "C" fn da_unregister_approval_callback(session : DASession, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit = "objc2_DAUnregisterApprovalCallback"
+pub extern "C" fn da_unregister_approval_callback(
+  session : DASession,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_DAUnregisterApprovalCallback"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionvolumekindkey
 pub fn k_da_disk_description_volume_kind_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionVolumeKindKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionVolumeKindKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionvolumemountablekey
 pub fn k_da_disk_description_volume_mountable_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionVolumeMountableKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionVolumeMountableKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionvolumenamekey
 pub fn k_da_disk_description_volume_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionVolumeNameKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionVolumeNameKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionvolumenetworkkey
 pub fn k_da_disk_description_volume_network_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionVolumeNetworkKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionVolumeNetworkKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionvolumepathkey
 pub fn k_da_disk_description_volume_path_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionVolumePathKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionVolumePathKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionvolumetypekey
 pub fn k_da_disk_description_volume_type_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionVolumeTypeKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionVolumeTypeKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionvolumeuuidkey
 pub fn k_da_disk_description_volume_uuid_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionVolumeUUIDKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionVolumeUUIDKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediablocksizekey
 pub fn k_da_disk_description_media_block_size_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaBlockSizeKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaBlockSizeKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediabsdmajorkey
 pub fn k_da_disk_description_media_bsd_major_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaBSDMajorKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaBSDMajorKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediabsdminorkey
 pub fn k_da_disk_description_media_bsd_minor_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaBSDMinorKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaBSDMinorKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediabsdnamekey
 pub fn k_da_disk_description_media_bsd_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaBSDNameKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaBSDNameKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediabsdunitkey
 pub fn k_da_disk_description_media_bsd_unit_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaBSDUnitKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaBSDUnitKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediacontentkey
 pub fn k_da_disk_description_media_content_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaContentKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaContentKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediaejectablekey
 pub fn k_da_disk_description_media_ejectable_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaEjectableKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaEjectableKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediaiconkey
 pub fn k_da_disk_description_media_icon_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaIconKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaIconKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediakindkey
 pub fn k_da_disk_description_media_kind_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaKindKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaKindKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmedialeafkey
 pub fn k_da_disk_description_media_leaf_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaLeafKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaLeafKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmedianamekey
 pub fn k_da_disk_description_media_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaNameKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaNameKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediapathkey
 pub fn k_da_disk_description_media_path_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaPathKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaPathKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediaremovablekey
 pub fn k_da_disk_description_media_removable_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaRemovableKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaRemovableKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediasizekey
 pub fn k_da_disk_description_media_size_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaSizeKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaSizeKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediatypekey
 pub fn k_da_disk_description_media_type_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaTypeKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaTypeKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediauuidkey
 pub fn k_da_disk_description_media_uuid_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaUUIDKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaUUIDKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediawholekey
 pub fn k_da_disk_description_media_whole_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaWholeKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaWholeKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediawritablekey
 pub fn k_da_disk_description_media_writable_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaWritableKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaWritableKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediaencryptedkey
 pub fn k_da_disk_description_media_encrypted_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaEncryptedKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaEncryptedKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmediaencryptiondetailkey
 pub fn k_da_disk_description_media_encryption_detail_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaEncryptionDetailKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMediaEncryptionDetailKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptiondeviceguidkey
 pub fn k_da_disk_description_device_guid_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceGUIDKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceGUIDKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptiondeviceinternalkey
 pub fn k_da_disk_description_device_internal_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceInternalKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceInternalKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptiondevicemodelkey
 pub fn k_da_disk_description_device_model_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceModelKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceModelKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptiondevicepathkey
 pub fn k_da_disk_description_device_path_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionDevicePathKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionDevicePathKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptiondeviceprotocolkey
 pub fn k_da_disk_description_device_protocol_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceProtocolKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceProtocolKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptiondevicerevisionkey
 pub fn k_da_disk_description_device_revision_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceRevisionKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceRevisionKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptiondeviceunitkey
 pub fn k_da_disk_description_device_unit_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceUnitKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceUnitKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptiondevicevendorkey
 pub fn k_da_disk_description_device_vendor_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceVendorKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceVendorKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptiondevicetdmlockedkey
 pub fn k_da_disk_description_device_tdm_locked_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceTDMLockedKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionDeviceTDMLockedKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionbusnamekey
 pub fn k_da_disk_description_bus_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionBusNameKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionBusNameKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionbuspathkey
 pub fn k_da_disk_description_bus_path_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionBusPathKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionBusPathKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionfskitprefix
 pub fn k_da_disk_description_fs_kit_prefix() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionFSKitPrefix").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionFSKitPrefix").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionrepairrunningkey
 pub fn k_da_disk_description_repair_running_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionRepairRunningKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionRepairRunningKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -964,7 +1496,11 @@ pub fn k_da_disk_description_repair_running_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmatchmediaunformatted
 pub fn k_da_disk_description_match_media_unformatted() -> @CoreFoundation.CFDictionary? {
-  @CoreFoundation.adopt_cfdictionary(@CoreFoundation.CFDictionary::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMatchMediaUnformatted").as_ptr()))
+  @CoreFoundation.adopt_cfdictionary(
+    @CoreFoundation.CFDictionary::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMatchMediaUnformatted").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -973,7 +1509,11 @@ pub fn k_da_disk_description_match_media_unformatted() -> @CoreFoundation.CFDict
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmatchmediawhole
 pub fn k_da_disk_description_match_media_whole() -> @CoreFoundation.CFDictionary? {
-  @CoreFoundation.adopt_cfdictionary(@CoreFoundation.CFDictionary::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMatchMediaWhole").as_ptr()))
+  @CoreFoundation.adopt_cfdictionary(
+    @CoreFoundation.CFDictionary::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMatchMediaWhole").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -982,7 +1522,11 @@ pub fn k_da_disk_description_match_media_whole() -> @CoreFoundation.CFDictionary
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmatchvolumemountable
 pub fn k_da_disk_description_match_volume_mountable() -> @CoreFoundation.CFDictionary? {
-  @CoreFoundation.adopt_cfdictionary(@CoreFoundation.CFDictionary::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMatchVolumeMountable").as_ptr()))
+  @CoreFoundation.adopt_cfdictionary(
+    @CoreFoundation.CFDictionary::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMatchVolumeMountable").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -991,7 +1535,11 @@ pub fn k_da_disk_description_match_volume_mountable() -> @CoreFoundation.CFDicti
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionmatchvolumeunrecognized
 pub fn k_da_disk_description_match_volume_unrecognized() -> @CoreFoundation.CFDictionary? {
-  @CoreFoundation.adopt_cfdictionary(@CoreFoundation.CFDictionary::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionMatchVolumeUnrecognized").as_ptr()))
+  @CoreFoundation.adopt_cfdictionary(
+    @CoreFoundation.CFDictionary::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionMatchVolumeUnrecognized").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -1000,7 +1548,11 @@ pub fn k_da_disk_description_match_volume_unrecognized() -> @CoreFoundation.CFDi
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionwatchvolumename
 pub fn k_da_disk_description_watch_volume_name() -> @CoreFoundation.CFArray? {
-  @CoreFoundation.adopt_cfarray(@CoreFoundation.CFArray::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionWatchVolumeName").as_ptr()))
+  @CoreFoundation.adopt_cfarray(
+    @CoreFoundation.CFArray::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionWatchVolumeName").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -1009,19 +1561,31 @@ pub fn k_da_disk_description_watch_volume_name() -> @CoreFoundation.CFArray? {
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/kdadiskdescriptionwatchvolumepath
 pub fn k_da_disk_description_watch_volume_path() -> @CoreFoundation.CFArray? {
-  @CoreFoundation.adopt_cfarray(@CoreFoundation.CFArray::from_ptr(@Objc2Runtime.symbol_cf(b"kDADiskDescriptionWatchVolumePath").as_ptr()))
+  @CoreFoundation.adopt_cfarray(
+    @CoreFoundation.CFArray::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kDADiskDescriptionWatchVolumePath").as_ptr(),
+    ),
+  )
 }
 
 ///|
 /// Method form of `da_session_schedule_with_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] DASession::schedule_with_run_loop(self : DASession, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] DASession::schedule_with_run_loop(
+  self : DASession,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : S,
+) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   da_session_schedule_with_run_loop(self, run_loop, run_loop_mode)
 }
 
 ///|
 /// Method form of `da_session_unschedule_from_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] DASession::unschedule_from_run_loop(self : DASession, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] DASession::unschedule_from_run_loop(
+  self : DASession,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : S,
+) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   da_session_unschedule_from_run_loop(self, run_loop, run_loop_mode)
 }
@@ -1035,20 +1599,31 @@ pub fn[S : @CoreFoundation.AsCFString] DASession::unschedule_from_run_loop(self 
 /// - `queue`: The dispatch queue on which the session should be scheduled.  Pass NULL to unschedule.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dasessionsetdispatchqueue(_:_:)
-pub fn DASession::set_dispatch_queue(self : DASession, queue : @Dispatch.DispatchQueue?) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn DASession::set_dispatch_queue(
+  self : DASession,
+  queue : @Dispatch.DispatchQueue?,
+) -> Unit raise @Objc2Runtime.CocoaError {
   da_session_set_dispatch_queue(self, queue)
 }
 
 ///|
 /// Method form of `da_approval_session_schedule_with_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] DAApprovalSession::schedule_with_run_loop(self : DAApprovalSession, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] DAApprovalSession::schedule_with_run_loop(
+  self : DAApprovalSession,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : S,
+) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   da_approval_session_schedule_with_run_loop(self, run_loop, run_loop_mode)
 }
 
 ///|
 /// Method form of `da_approval_session_unschedule_from_run_loop`.
-pub fn[S : @CoreFoundation.AsCFString] DAApprovalSession::unschedule_from_run_loop(self : DAApprovalSession, run_loop : @CoreFoundation.CFRunLoop, run_loop_mode : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] DAApprovalSession::unschedule_from_run_loop(
+  self : DAApprovalSession,
+  run_loop : @CoreFoundation.CFRunLoop,
+  run_loop_mode : S,
+) -> Unit {
   let run_loop_mode = run_loop_mode.as_cfstring()
   da_approval_session_unschedule_from_run_loop(self, run_loop, run_loop_mode)
 }
@@ -1078,7 +1653,9 @@ pub fn DADisk::bsd_name(self : DADisk) -> Bytes {
 /// with CFRelease().
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskcopydescription(_:)
-pub fn DADisk::copy_description(self : DADisk) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn DADisk::copy_description(
+  self : DADisk,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   da_disk_copy_description(self)
 }
 
@@ -1096,7 +1673,9 @@ pub fn DADisk::copy_description(self : DADisk) -> @Objc2Runtime.CFRetained[@Core
 /// with CFRelease().
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskcopywholedisk(_:)
-pub fn DADisk::copy_whole_disk(self : DADisk) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError {
+pub fn DADisk::copy_whole_disk(
+  self : DADisk,
+) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError {
   da_disk_copy_whole_disk(self)
 }
 
@@ -1116,7 +1695,9 @@ pub fn DADissenter::status(self : DADissenter) -> Int32 {
 /// Returns: The return code string.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadissentergetstatusstring(_:)
-pub fn DADissenter::status_string(self : DADissenter) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
+pub fn DADissenter::status_string(
+  self : DADissenter,
+) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError {
   da_dissenter_get_status_string(self)
 }
 
@@ -1132,7 +1713,13 @@ pub fn DADissenter::status_string(self : DADissenter) -> @CoreFoundation.CFStrin
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskmount(_:_:_:_:_:)
-pub fn DADisk::mount(self : DADisk, path : @CoreFoundation.CFURL?, options : UInt, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn DADisk::mount(
+  self : DADisk,
+  path : @CoreFoundation.CFURL?,
+  options : UInt32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
   da_disk_mount(self, path, options, callback, context)
 }
 
@@ -1149,8 +1736,17 @@ pub fn DADisk::mount(self : DADisk, path : @CoreFoundation.CFURL?, options : UIn
 /// - `arguments`: The null-terminated list of mount options to pass to /sbin/mount -o.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskmountwitharguments(_:_:_:_:_:_:)
-pub fn DADisk::mount_with_arguments(self : DADisk, path : @CoreFoundation.CFURL?, options : UInt, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr, arguments : @CoreFoundation.CFString?) -> Unit raise @Objc2Runtime.CocoaError {
-  da_disk_mount_with_arguments(self, path, options, callback, context, arguments)
+pub fn DADisk::mount_with_arguments(
+  self : DADisk,
+  path : @CoreFoundation.CFURL?,
+  options : UInt32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+  arguments : @CoreFoundation.CFString?,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  da_disk_mount_with_arguments(
+    self, path, options, callback, context, arguments,
+  )
 }
 
 ///|
@@ -1164,7 +1760,13 @@ pub fn DADisk::mount_with_arguments(self : DADisk, path : @CoreFoundation.CFURL?
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskrename(_:_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] DADisk::rename(self : DADisk, name : S, options : UInt, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] DADisk::rename(
+  self : DADisk,
+  name : S,
+  options : UInt32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
   da_disk_rename(self, name, options, callback, context)
 }
@@ -1180,7 +1782,12 @@ pub fn[S : @CoreFoundation.AsCFString] DADisk::rename(self : DADisk, name : S, o
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskunmount(_:_:_:_:)
-pub fn DADisk::unmount(self : DADisk, options : UInt, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn DADisk::unmount(
+  self : DADisk,
+  options : UInt32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
   da_disk_unmount(self, options, callback, context)
 }
 
@@ -1195,7 +1802,12 @@ pub fn DADisk::unmount(self : DADisk, options : UInt, callback : @Objc2Runtime.P
 /// - `context`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskeject(_:_:_:_:)
-pub fn DADisk::eject(self : DADisk, options : UInt, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn DADisk::eject(
+  self : DADisk,
+  options : UInt32,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
   da_disk_eject(self, options, callback, context)
 }
 
@@ -1212,8 +1824,17 @@ pub fn DADisk::eject(self : DADisk, options : UInt, callback : @Objc2Runtime.Ptr
 /// - `callbackContext`: The user-defined context parameter to pass to the callback function.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskclaim(_:_:_:_:_:_:)
-pub fn DADisk::claim(self : DADisk, options : UInt, release : @Objc2Runtime.Ptr, release_context : @Objc2Runtime.Ptr, callback : @Objc2Runtime.Ptr, callback_context : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
-  da_disk_claim(self, options, release, release_context, callback, callback_context)
+pub fn DADisk::claim(
+  self : DADisk,
+  options : UInt32,
+  release : @Objc2Runtime.Ptr,
+  release_context : @Objc2Runtime.Ptr,
+  callback : @Objc2Runtime.Ptr,
+  callback_context : @Objc2Runtime.Ptr,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  da_disk_claim(
+    self, options, release, release_context, callback, callback_context,
+  )
 }
 
 ///|
@@ -1238,7 +1859,7 @@ pub fn DADisk::unclaim(self : DADisk) -> Unit {
 /// Returns: The options.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskgetoptions(_:)
-pub fn DADisk::options(self : DADisk) -> UInt raise @Objc2Runtime.CocoaError {
+pub fn DADisk::options(self : DADisk) -> UInt32 raise @Objc2Runtime.CocoaError {
   da_disk_get_options(self)
 }
 
@@ -1254,7 +1875,11 @@ pub fn DADisk::options(self : DADisk) -> UInt raise @Objc2Runtime.CocoaError {
 /// Returns: A result code.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadisksetoptions(_:_:_:)
-pub fn DADisk::set_options(self : DADisk, options : UInt, value : Bool) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn DADisk::set_options(
+  self : DADisk,
+  options : UInt32,
+  value : Bool,
+) -> Int32 raise @Objc2Runtime.CocoaError {
   da_disk_set_options(self, options, value)
 }
 

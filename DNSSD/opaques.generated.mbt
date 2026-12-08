@@ -3,7 +3,10 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(
+  a : @Objc2Runtime.Ptr,
+  b : @Objc2Runtime.Ptr,
+) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -44,7 +47,7 @@ pub fn DNSRecord::from_ptr(p : @Objc2Runtime.Ptr) -> DNSRecord {
 }
 
 ///|
-pub impl Eq for DNSRecord with equal(self, other) {
+pub impl Eq for DNSRecord with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -90,7 +93,7 @@ pub fn DNSService::from_ptr(p : @Objc2Runtime.Ptr) -> DNSService {
 }
 
 ///|
-pub impl Eq for DNSService with equal(self, other) {
+pub impl Eq for DNSService with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -106,10 +109,14 @@ pub extern "C" fn null_dnsserviceattribute() -> DNSServiceAttribute = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_dnsserviceattribute_is_null(p : DNSServiceAttribute) -> Bool = "objc2_is_null"
+extern "C" fn objc2_dnsserviceattribute_is_null(
+  p : DNSServiceAttribute,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_dnsserviceattribute(p : DNSServiceAttribute) -> DNSServiceAttribute? {
+pub fn adopt_dnsserviceattribute(
+  p : DNSServiceAttribute,
+) -> DNSServiceAttribute? {
   if objc2_dnsserviceattribute_is_null(p) {
     None
   } else {
@@ -119,27 +126,34 @@ pub fn adopt_dnsserviceattribute(p : DNSServiceAttribute) -> DNSServiceAttribute
 
 ///|
 #borrow(p)
-extern "C" fn objc2_dnsserviceattribute_to_ptr(p : DNSServiceAttribute) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_dnsserviceattribute_to_ptr(
+  p : DNSServiceAttribute,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_dnsserviceattribute_from_ptr(p : @Objc2Runtime.Ptr) -> DNSServiceAttribute = "objc2_assume_object"
+extern "C" fn objc2_dnsserviceattribute_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> DNSServiceAttribute = "objc2_assume_object"
 
 ///|
-pub fn DNSServiceAttribute::as_ptr(self : DNSServiceAttribute) -> @Objc2Runtime.Ptr {
+pub fn DNSServiceAttribute::as_ptr(
+  self : DNSServiceAttribute,
+) -> @Objc2Runtime.Ptr {
   objc2_dnsserviceattribute_to_ptr(self)
 }
 
 ///|
-pub fn DNSServiceAttribute::from_ptr(p : @Objc2Runtime.Ptr) -> DNSServiceAttribute {
+pub fn DNSServiceAttribute::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> DNSServiceAttribute {
   objc2_dnsserviceattribute_from_ptr(p)
 }
 
 ///|
-pub impl Eq for DNSServiceAttribute with equal(self, other) {
+pub impl Eq for DNSServiceAttribute with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend DNSServiceAttribute with Eq::{equal, not_equal}
-

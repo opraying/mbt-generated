@@ -2,6 +2,7 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 /// A JSContext is a JavaScript execution environment. All
 ///  JavaScript execution takes place within a context, and all JavaScript values
 ///  are tied to a context.
@@ -9,18 +10,22 @@
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext
 pub struct JSContext(Object)
 
+///|
 pub fn JSContext::from_object(obj : Object) -> JSContext {
   JSContext(obj)
 }
 
+///|
 pub fn JSContext::as_object(self : JSContext) -> Object {
   self.0
 }
 
+///|
 pub fn JSContext::as_nsobject(self : JSContext) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn JSContext::adopt(p : NullableObject) -> JSContext? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -28,57 +33,73 @@ pub fn JSContext::adopt(p : NullableObject) -> JSContext? {
   }
 }
 
+///|
 pub fn JSContext::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"JSContext"))
 }
 
+///|
 pub fn[S : @Objc2Runtime.ObjCObject] JSContext::cast(x : S) -> JSContext? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for JSContext with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for JSContext with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for JSContext with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for JSContext with fn from_object(obj) {
   JSContext::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for JSContext with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for JSContext with fn static_class() {
   JSContext::static_class()
 }
 
+///|
 pub extend JSContext with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for JSContext with equal(self, other) {
+///|
+pub impl Eq for JSContext with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend JSContext with Eq::{equal, not_equal}
 
-pub impl Hash for JSContext with hash_combine(self, hasher) {
+///|
+pub impl Hash for JSContext with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend JSContext with Hash::{hash_combine}
 
-pub impl Show for JSContext with output(self, logger) {
+///|
+pub impl Show for JSContext with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend JSContext with Show::{output, to_string}
 
+///|
 pub(open) trait IsJSContext {
-  as_jscontext(Self) -> JSContext
+  fn as_jscontext(Self) -> JSContext
 }
 
-pub impl IsJSContext for JSContext with as_jscontext(self) {
+///|
+pub impl IsJSContext for JSContext with fn as_jscontext(self) {
   self
 }
 
+///|
 pub extend JSContext with IsJSContext::{as_jscontext}
 
-pub impl @Foundation.IsNSObject for JSContext with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for JSContext with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -96,18 +117,22 @@ pub impl @Foundation.IsNSObject for JSContext with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue
 pub struct JSValue(Object)
 
+///|
 pub fn JSValue::from_object(obj : Object) -> JSValue {
   JSValue(obj)
 }
 
+///|
 pub fn JSValue::as_object(self : JSValue) -> Object {
   self.0
 }
 
+///|
 pub fn JSValue::as_nsobject(self : JSValue) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn JSValue::adopt(p : NullableObject) -> JSValue? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -115,57 +140,73 @@ pub fn JSValue::adopt(p : NullableObject) -> JSValue? {
   }
 }
 
+///|
 pub fn JSValue::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"JSValue"))
 }
 
+///|
 pub fn[S : @Objc2Runtime.ObjCObject] JSValue::cast(x : S) -> JSValue? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for JSValue with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for JSValue with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for JSValue with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for JSValue with fn from_object(obj) {
   JSValue::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for JSValue with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for JSValue with fn static_class() {
   JSValue::static_class()
 }
 
+///|
 pub extend JSValue with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for JSValue with equal(self, other) {
+///|
+pub impl Eq for JSValue with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend JSValue with Eq::{equal, not_equal}
 
-pub impl Hash for JSValue with hash_combine(self, hasher) {
+///|
+pub impl Hash for JSValue with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend JSValue with Hash::{hash_combine}
 
-pub impl Show for JSValue with output(self, logger) {
+///|
+pub impl Show for JSValue with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend JSValue with Show::{output}
 
+///|
 pub(open) trait IsJSValue {
-  as_jsvalue(Self) -> JSValue
+  fn as_jsvalue(Self) -> JSValue
 }
 
-pub impl IsJSValue for JSValue with as_jsvalue(self) {
+///|
+pub impl IsJSValue for JSValue with fn as_jsvalue(self) {
   self
 }
 
+///|
 pub extend JSValue with IsJSValue::{as_jsvalue}
 
-pub impl @Foundation.IsNSObject for JSValue with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for JSValue with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -185,18 +226,24 @@ pub impl @Foundation.IsNSObject for JSValue with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsmanagedvalue
 pub struct JSManagedValue(Object)
 
+///|
 pub fn JSManagedValue::from_object(obj : Object) -> JSManagedValue {
   JSManagedValue(obj)
 }
 
+///|
 pub fn JSManagedValue::as_object(self : JSManagedValue) -> Object {
   self.0
 }
 
-pub fn JSManagedValue::as_nsobject(self : JSManagedValue) -> @Foundation.NSObject {
+///|
+pub fn JSManagedValue::as_nsobject(
+  self : JSManagedValue,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn JSManagedValue::adopt(p : NullableObject) -> JSManagedValue? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -204,57 +251,75 @@ pub fn JSManagedValue::adopt(p : NullableObject) -> JSManagedValue? {
   }
 }
 
+///|
 pub fn JSManagedValue::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"JSManagedValue"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] JSManagedValue::cast(x : S) -> JSManagedValue? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] JSManagedValue::cast(
+  x : S,
+) -> JSManagedValue? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for JSManagedValue with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for JSManagedValue with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for JSManagedValue with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for JSManagedValue with fn from_object(obj) {
   JSManagedValue::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for JSManagedValue with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for JSManagedValue with fn static_class() {
   JSManagedValue::static_class()
 }
 
+///|
 pub extend JSManagedValue with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for JSManagedValue with equal(self, other) {
+///|
+pub impl Eq for JSManagedValue with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend JSManagedValue with Eq::{equal, not_equal}
 
-pub impl Hash for JSManagedValue with hash_combine(self, hasher) {
+///|
+pub impl Hash for JSManagedValue with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend JSManagedValue with Hash::{hash_combine}
 
-pub impl Show for JSManagedValue with output(self, logger) {
+///|
+pub impl Show for JSManagedValue with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend JSManagedValue with Show::{output, to_string}
 
+///|
 pub(open) trait IsJSManagedValue {
-  as_jsmanagedvalue(Self) -> JSManagedValue
+  fn as_jsmanagedvalue(Self) -> JSManagedValue
 }
 
-pub impl IsJSManagedValue for JSManagedValue with as_jsmanagedvalue(self) {
+///|
+pub impl IsJSManagedValue for JSManagedValue with fn as_jsmanagedvalue(self) {
   self
 }
 
+///|
 pub extend JSManagedValue with IsJSManagedValue::{as_jsmanagedvalue}
 
-pub impl @Foundation.IsNSObject for JSManagedValue with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for JSManagedValue with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -272,18 +337,24 @@ pub impl @Foundation.IsNSObject for JSManagedValue with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvirtualmachine
 pub struct JSVirtualMachine(Object)
 
+///|
 pub fn JSVirtualMachine::from_object(obj : Object) -> JSVirtualMachine {
   JSVirtualMachine(obj)
 }
 
+///|
 pub fn JSVirtualMachine::as_object(self : JSVirtualMachine) -> Object {
   self.0
 }
 
-pub fn JSVirtualMachine::as_nsobject(self : JSVirtualMachine) -> @Foundation.NSObject {
+///|
+pub fn JSVirtualMachine::as_nsobject(
+  self : JSVirtualMachine,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn JSVirtualMachine::adopt(p : NullableObject) -> JSVirtualMachine? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -291,57 +362,77 @@ pub fn JSVirtualMachine::adopt(p : NullableObject) -> JSVirtualMachine? {
   }
 }
 
+///|
 pub fn JSVirtualMachine::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"JSVirtualMachine"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] JSVirtualMachine::cast(x : S) -> JSVirtualMachine? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] JSVirtualMachine::cast(
+  x : S,
+) -> JSVirtualMachine? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for JSVirtualMachine with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for JSVirtualMachine with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for JSVirtualMachine with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for JSVirtualMachine with fn from_object(obj) {
   JSVirtualMachine::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for JSVirtualMachine with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for JSVirtualMachine with fn static_class() {
   JSVirtualMachine::static_class()
 }
 
+///|
 pub extend JSVirtualMachine with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for JSVirtualMachine with equal(self, other) {
+///|
+pub impl Eq for JSVirtualMachine with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend JSVirtualMachine with Eq::{equal, not_equal}
 
-pub impl Hash for JSVirtualMachine with hash_combine(self, hasher) {
+///|
+pub impl Hash for JSVirtualMachine with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend JSVirtualMachine with Hash::{hash_combine}
 
-pub impl Show for JSVirtualMachine with output(self, logger) {
+///|
+pub impl Show for JSVirtualMachine with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend JSVirtualMachine with Show::{output, to_string}
 
+///|
 pub(open) trait IsJSVirtualMachine {
-  as_jsvirtualmachine(Self) -> JSVirtualMachine
+  fn as_jsvirtualmachine(Self) -> JSVirtualMachine
 }
 
-pub impl IsJSVirtualMachine for JSVirtualMachine with as_jsvirtualmachine(self) {
+///|
+pub impl IsJSVirtualMachine for JSVirtualMachine with fn as_jsvirtualmachine(
+  self,
+) {
   self
 }
 
+///|
 pub extend JSVirtualMachine with IsJSVirtualMachine::{as_jsvirtualmachine}
 
-pub impl @Foundation.IsNSObject for JSVirtualMachine with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for JSVirtualMachine with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -354,7 +445,16 @@ pub impl @Foundation.IsNSObject for JSVirtualMachine with as_nsobject(self) {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/init()
 pub fn JSContext::init(self : JSContext) -> JSContext {
-  JSContext::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "JSContext::init"))
+  JSContext::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "JSContext::init",
+    ),
+  )
 }
 
 ///|
@@ -366,8 +466,21 @@ pub fn JSContext::init(self : JSContext) -> JSContext {
 /// Returns: The new context.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/init(virtualmachine:)
-pub fn JSContext::init_with_virtual_machine(self : JSContext, virtual_machine : JSVirtualMachine) -> JSContext {
-  JSContext::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithVirtualMachine:"), virtual_machine.as_object(), @Objc2Runtime.Init), "JSContext::initWithVirtualMachine:"))
+pub fn JSContext::init_with_virtual_machine(
+  self : JSContext,
+  virtual_machine : JSVirtualMachine,
+) -> JSContext {
+  JSContext::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithVirtualMachine:"),
+        virtual_machine.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "JSContext::initWithVirtualMachine:",
+    ),
+  )
 }
 
 ///|
@@ -381,9 +494,18 @@ pub fn JSContext::init_with_virtual_machine(self : JSContext, virtual_machine : 
 /// Returns: The last value generated by the script.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/evaluatescript(_:)
-pub fn[S : @Foundation.ToNSString] JSContext::evaluate_script(self : JSContext, script : S) -> JSValue? {
+pub fn[S : @Foundation.ToNSString] JSContext::evaluate_script(
+  self : JSContext,
+  script : S,
+) -> JSValue? {
   let script = script.to_nsstring()
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"evaluateScript:"), script.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"evaluateScript:"),
+      script.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -399,9 +521,20 @@ pub fn[S : @Foundation.ToNSString] JSContext::evaluate_script(self : JSContext, 
 /// Returns: The last value generated by the script.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/evaluatescript(_:withsourceurl:)
-pub fn[S : @Foundation.ToNSString] JSContext::evaluate_script_with_source_url(self : JSContext, script : S, source_url : @Foundation.NSURL) -> JSValue? {
+pub fn[S : @Foundation.ToNSString] JSContext::evaluate_script_with_source_url(
+  self : JSContext,
+  script : S,
+  source_url : @Foundation.NSURL,
+) -> JSValue? {
   let script = script.to_nsstring()
-  match @Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"evaluateScript:withSourceURL:"), script.as_object(), source_url.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"evaluateScript:withSourceURL:"),
+      script.as_object(),
+      source_url.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -420,7 +553,12 @@ pub fn[S : @Foundation.ToNSString] JSContext::evaluate_script_with_source_url(se
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/current()
 pub fn JSContext::current_context() -> JSContext? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"currentContext"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"JSContext"),
+      @Objc2Runtime.sel_register(b"currentContext"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSContext::from_object(o))
   }
@@ -437,7 +575,12 @@ pub fn JSContext::current_context() -> JSContext? {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/currentcallee()
 pub fn JSContext::current_callee() -> JSValue? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"currentCallee"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"JSContext"),
+      @Objc2Runtime.sel_register(b"currentCallee"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -454,7 +597,12 @@ pub fn JSContext::current_callee() -> JSValue? {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/currentthis()
 pub fn JSContext::current_this() -> JSValue? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"currentThis"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"JSContext"),
+      @Objc2Runtime.sel_register(b"currentThis"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -472,7 +620,12 @@ pub fn JSContext::current_this() -> JSValue? {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/currentarguments()
 pub fn JSContext::current_arguments() -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"currentArguments"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"JSContext"),
+      @Objc2Runtime.sel_register(b"currentArguments"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -489,7 +642,12 @@ pub fn JSContext::current_arguments() -> @Foundation.NSArray? {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/globalobject
 pub fn JSContext::global_object(self : JSContext) -> JSValue? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"globalObject"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"globalObject"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -510,7 +668,12 @@ pub fn JSContext::global_object(self : JSContext) -> JSValue? {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/exception
 pub fn JSContext::exception(self : JSContext) -> JSValue? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"exception"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"exception"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -531,7 +694,11 @@ pub fn JSContext::exception(self : JSContext) -> JSValue? {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/exception
 pub fn JSContext::set_exception(self : JSContext, value : JSValue) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setException:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setException:"),
+    value.as_object(),
+  )
 }
 
 ///|
@@ -545,7 +712,10 @@ pub fn JSContext::set_exception(self : JSContext, value : JSValue) -> Unit {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/exceptionhandler
 pub fn JSContext::exception_handler(self : JSContext) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.msg_send_block(self.as_object(), @Objc2Runtime.sel_register(b"exceptionHandler"))
+  @Objc2Runtime.msg_send_block(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"exceptionHandler"),
+  )
 }
 
 ///|
@@ -558,15 +728,33 @@ pub fn JSContext::exception_handler(self : JSContext) -> @Objc2Runtime.Block? {
 ///  within a callback from JavaScript to be silently caught.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/exceptionhandler
-pub fn JSContext::set_exception_handler(self : JSContext, value : (JSContext?, JSValue?) -> Unit) -> Unit {
-  JSContext::set_exception_handler_raw(self, @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) { value(objc2_b0.map(fn(o) { JSContext::from_object(o) }), objc2_b1.map(fn(o) { JSValue::from_object(o) })) }).unwrap())
+pub fn JSContext::set_exception_handler(
+  self : JSContext,
+  value : (JSContext?, JSValue?) -> Unit,
+) -> Unit {
+  JSContext::set_exception_handler_raw(
+    self,
+    @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) {
+      value(
+        objc2_b0.map(fn(o) { JSContext::from_object(o) }),
+        objc2_b1.map(fn(o) { JSValue::from_object(o) }),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `set_exception_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn JSContext::set_exception_handler_raw(self : JSContext, value : @Objc2Runtime.Block) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setExceptionHandler:"), @Objc2Runtime.block_as_object(value))
+pub fn JSContext::set_exception_handler_raw(
+  self : JSContext,
+  value : @Objc2Runtime.Block,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setExceptionHandler:"),
+    @Objc2Runtime.block_as_object(value),
+  )
 }
 
 ///|
@@ -574,7 +762,12 @@ pub fn JSContext::set_exception_handler_raw(self : JSContext, value : @Objc2Runt
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/virtualmachine
 pub fn JSContext::virtual_machine(self : JSContext) -> JSVirtualMachine? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"virtualMachine"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"virtualMachine"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSVirtualMachine::from_object(o))
   }
@@ -585,16 +778,27 @@ pub fn JSContext::virtual_machine(self : JSContext) -> JSVirtualMachine? {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/name
 pub fn JSContext::name(self : JSContext) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"name"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"name"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
 /// Name of the JSContext. Exposed when inspecting the context.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/name
-pub fn[S : @Foundation.ToNSString] JSContext::set_name(self : JSContext, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] JSContext::set_name(
+  self : JSContext,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setName:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setName:"),
+    value.as_object(),
+  )
 }
 
 ///|
@@ -602,7 +806,10 @@ pub fn[S : @Foundation.ToNSString] JSContext::set_name(self : JSContext, value :
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/isinspectable
 pub fn JSContext::is_inspectable(self : JSContext) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isInspectable"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isInspectable"),
+  )
 }
 
 ///|
@@ -610,7 +817,11 @@ pub fn JSContext::is_inspectable(self : JSContext) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/isinspectable
 pub fn JSContext::set_inspectable(self : JSContext, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setInspectable:"), value)
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setInspectable:"),
+    value,
+  )
 }
 
 ///|
@@ -619,8 +830,17 @@ pub fn JSContext::set_inspectable(self : JSContext, value : Bool) -> Unit {
 /// Returns: The JSValue for the global object's property.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/objectforkeyedsubscript(_:)
-pub fn JSContext::object_for_keyed_subscript(self : JSContext, key : @Foundation.NSObject) -> JSValue? {
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"objectForKeyedSubscript:"), key.as_object(), @Objc2Runtime.Other) {
+pub fn JSContext::object_for_keyed_subscript(
+  self : JSContext,
+  key : @Foundation.NSObject,
+) -> JSValue? {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"objectForKeyedSubscript:"),
+      key.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -630,28 +850,45 @@ pub fn JSContext::object_for_keyed_subscript(self : JSContext, key : @Foundation
 /// Set a particular property on the global object.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/setobject(_:forkeyedsubscript:)
-pub fn JSContext::set_object(self : JSContext, object : @Foundation.NSObject, for_keyed_subscript~ : @Foundation.NSObject) -> Unit {
+pub fn JSContext::set_object(
+  self : JSContext,
+  object : @Foundation.NSObject,
+  for_keyed_subscript~ : @Foundation.NSObject,
+) -> Unit {
   let key = for_keyed_subscript
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"setObject:forKeyedSubscript:"), object.as_object(), key.as_object())
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setObject:forKeyedSubscript:"),
+    object.as_object(),
+    key.as_object(),
+  )
 }
 
 ///|
 #borrow(js_global_context_ref)
-extern "C" fn jscontext_contextWithJSGlobalContextRef_(js_global_context_ref : JSGlobalContext) -> NullableObject = "objc2_JSContext_contextWithJSGlobalContextRef_"
+extern "C" fn jscontext_contextWithJSGlobalContextRef_(
+  js_global_context_ref : JSGlobalContext,
+) -> NullableObject = "objc2_JSContext_contextWithJSGlobalContextRef_"
 
+///|
 /// Create a JSContext, wrapping its C API counterpart.
 ///
 /// Returns: The JSContext equivalent of the provided JSGlobalContextRef.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontext/init(jsglobalcontextref:)-1hstm
-pub fn JSContext::context_with_js_global_context_ref(js_global_context_ref : JSGlobalContext) -> JSContext? {
-  JSContext::adopt(jscontext_contextWithJSGlobalContextRef_(js_global_context_ref))
+pub fn JSContext::context_with_js_global_context_ref(
+  js_global_context_ref : JSGlobalContext,
+) -> JSContext? {
+  JSContext::adopt(
+    jscontext_contextWithJSGlobalContextRef_(js_global_context_ref),
+  )
 }
 
 ///|
 #borrow(obj)
 extern "C" fn jscontext_JSGlobalContextRef(obj : Object) -> JSGlobalContext = "objc2_JSContext_JSGlobalContextRef"
 
+///|
 /// Get the C API counterpart wrapped by a JSContext.
 ///
 /// Returns: The C API equivalent of this JSContext.
@@ -664,43 +901,83 @@ pub fn JSContext::js_global_context_ref(self : JSContext) -> JSGlobalContext {
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn JSContext::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn JSContext::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn JSContext::new() -> JSContext {
-  JSContext::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "JSContext::new"))
+  JSContext::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"JSContext"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "JSContext::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn JSContext::alloc() -> JSContext {
-  JSContext::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "JSContext::alloc"))
+  JSContext::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"JSContext"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "JSContext::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn JSContext::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn JSContext::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn JSContext::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn JSContext::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"JSContext"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -709,145 +986,246 @@ pub fn JSContext::instance_method_signature_for_selector(a_selector : Sel) -> @F
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn JSContext::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn JSContext::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn JSContext::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn JSContext::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn JSContext::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn JSContext::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn JSContext::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"JSContext"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn JSContext::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"JSContext"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn JSContext::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn JSContext::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn JSContext::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn JSContext::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn JSContext::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn JSContext::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn JSContext::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn JSContext::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] JSContext::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] JSContext::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "JSContext::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"JSContext"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "JSContext::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] JSContext::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] JSContext::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] JSContext::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] JSContext::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn JSContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "JSContext::classFallbacksForKeyedArchiver"))
-  }
+pub fn JSContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"JSContext"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "JSContext::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn JSContext::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"JSContext"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"JSContext"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `JSContext::alloc()` then `JSContext::init_with_virtual_machine`.
-pub fn JSContext::new_with_virtual_machine(virtual_machine : JSVirtualMachine) -> JSContext {
+pub fn JSContext::new_with_virtual_machine(
+  virtual_machine : JSVirtualMachine,
+) -> JSContext {
   JSContext::init_with_virtual_machine(JSContext::alloc(), virtual_machine)
 }
 
@@ -856,7 +1234,12 @@ pub fn JSContext::new_with_virtual_machine(virtual_machine : JSVirtualMachine) -
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/context
 pub fn JSValue::context(self : JSValue) -> JSContext? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"context"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"context"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSContext::from_object(o))
   }
@@ -875,9 +1258,19 @@ pub fn JSValue::context(self : JSValue) -> JSContext? {
 /// Returns: The new JSValue.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(object:in:)
-pub fn JSValue::value_with_object(value : @Foundation.NSObject, in_context~ : JSContext) -> JSValue? {
+pub fn JSValue::value_with_object(
+  value : @Foundation.NSObject,
+  in_context~ : JSContext,
+) -> JSValue? {
   let context = in_context
-  match @Objc2Runtime.msg_send_id_id_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithObject:inContext:"), value.as_object(), context.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithObject:inContext:"),
+      value.as_object(),
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -885,8 +1278,12 @@ pub fn JSValue::value_with_object(value : @Foundation.NSObject, in_context~ : JS
 
 ///|
 #borrow(context)
-extern "C" fn jsvalue_valueWithBool_inContext_(value : Bool, context : Object) -> NullableObject = "objc2_JSValue_valueWithBool_inContext_"
+extern "C" fn jsvalue_valueWithBool_inContext_(
+  value : Bool,
+  context : Object,
+) -> NullableObject = "objc2_JSValue_valueWithBool_inContext_"
 
+///|
 /// Create a JavaScript value from a BOOL primitive.
 ///
 /// Parameters:
@@ -895,15 +1292,22 @@ extern "C" fn jsvalue_valueWithBool_inContext_(value : Bool, context : Object) -
 /// Returns: The new JSValue representing the equivalent boolean value.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(bool:in:)
-pub fn JSValue::value_with_bool(value : Bool, in_context~ : JSContext) -> JSValue? {
+pub fn JSValue::value_with_bool(
+  value : Bool,
+  in_context~ : JSContext,
+) -> JSValue? {
   let context = in_context
   JSValue::adopt(jsvalue_valueWithBool_inContext_(value, context.as_object()))
 }
 
 ///|
 #borrow(context)
-extern "C" fn jsvalue_valueWithDouble_inContext_(value : Double, context : Object) -> NullableObject = "objc2_JSValue_valueWithDouble_inContext_"
+extern "C" fn jsvalue_valueWithDouble_inContext_(
+  value : Double,
+  context : Object,
+) -> NullableObject = "objc2_JSValue_valueWithDouble_inContext_"
 
+///|
 /// Create a JavaScript value from a double primitive.
 ///
 /// Parameters:
@@ -912,7 +1316,10 @@ extern "C" fn jsvalue_valueWithDouble_inContext_(value : Double, context : Objec
 /// Returns: The new JSValue representing the equivalent boolean value.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(double:in:)
-pub fn JSValue::value_with_double(value : Double, in_context~ : JSContext) -> JSValue? {
+pub fn JSValue::value_with_double(
+  value : Double,
+  in_context~ : JSContext,
+) -> JSValue? {
   let context = in_context
   JSValue::adopt(jsvalue_valueWithDouble_inContext_(value, context.as_object()))
 }
@@ -926,9 +1333,19 @@ pub fn JSValue::value_with_double(value : Double, in_context~ : JSContext) -> JS
 /// Returns: The new JSValue representing the equivalent boolean value.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(int32:in:)
-pub fn JSValue::value_with_int32(value : Int32, in_context~ : JSContext) -> JSValue? {
+pub fn JSValue::value_with_int32(
+  value : Int32,
+  in_context~ : JSContext,
+) -> JSValue? {
   let context = in_context
-  match @Objc2Runtime.msg_send_id_i32_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithInt32:inContext:"), value, context.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_i32_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithInt32:inContext:"),
+      value,
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -943,9 +1360,19 @@ pub fn JSValue::value_with_int32(value : Int32, in_context~ : JSContext) -> JSVa
 /// Returns: The new JSValue representing the equivalent boolean value.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(uint32:in:)
-pub fn JSValue::value_with_u_int32(value : UInt, in_context~ : JSContext) -> JSValue? {
+pub fn JSValue::value_with_u_int32(
+  value : UInt32,
+  in_context~ : JSContext,
+) -> JSValue? {
   let context = in_context
-  match @Objc2Runtime.msg_send_id_i32_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithUInt32:inContext:"), value.reinterpret_as_int(), context.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_i32_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithUInt32:inContext:"),
+      value.reinterpret_as_int(),
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -960,8 +1387,16 @@ pub fn JSValue::value_with_u_int32(value : UInt, in_context~ : JSContext) -> JSV
 /// Returns: The new JavaScript object.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(newobjectin:)
-pub fn JSValue::value_with_new_object_in_context(context : JSContext) -> JSValue? {
-  match @Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithNewObjectInContext:"), context.as_object(), @Objc2Runtime.Other) {
+pub fn JSValue::value_with_new_object_in_context(
+  context : JSContext,
+) -> JSValue? {
+  match
+    @Objc2Runtime.msg_send_id_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithNewObjectInContext:"),
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -976,8 +1411,16 @@ pub fn JSValue::value_with_new_object_in_context(context : JSContext) -> JSValue
 /// Returns: The new JavaScript array.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(newarrayin:)
-pub fn JSValue::value_with_new_array_in_context(context : JSContext) -> JSValue? {
-  match @Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithNewArrayInContext:"), context.as_object(), @Objc2Runtime.Other) {
+pub fn JSValue::value_with_new_array_in_context(
+  context : JSContext,
+) -> JSValue? {
+  match
+    @Objc2Runtime.msg_send_id_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithNewArrayInContext:"),
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -994,11 +1437,25 @@ pub fn JSValue::value_with_new_array_in_context(context : JSContext) -> JSValue?
 /// Returns: The new JavaScript regular expression object.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(newregularexpressionfrompattern:flags:in:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] JSValue::value_with_new_regular_expression_from_pattern(pattern : S, flags~ : S2, in_context~ : JSContext) -> JSValue? {
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] JSValue::value_with_new_regular_expression_from_pattern(
+  pattern : S,
+  flags~ : S2,
+  in_context~ : JSContext,
+) -> JSValue? {
   let pattern = pattern.to_nsstring()
   let flags = flags.to_nsstring()
   let context = in_context
-  match @Objc2Runtime.msg_send_id_id_id_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithNewRegularExpressionFromPattern:flags:inContext:"), pattern.as_object(), flags.as_object(), context.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id_id_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(
+        b"valueWithNewRegularExpressionFromPattern:flags:inContext:",
+      ),
+      pattern.as_object(),
+      flags.as_object(),
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1014,10 +1471,20 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] JSValue::value_w
 /// Returns: The new JavaScript error object.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(newerrorfrommessage:in:)
-pub fn[S : @Foundation.ToNSString] JSValue::value_with_new_error_from_message(message : S, in_context~ : JSContext) -> JSValue? {
+pub fn[S : @Foundation.ToNSString] JSValue::value_with_new_error_from_message(
+  message : S,
+  in_context~ : JSContext,
+) -> JSValue? {
   let message = message.to_nsstring()
   let context = in_context
-  match @Objc2Runtime.msg_send_id_id_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithNewErrorFromMessage:inContext:"), message.as_object(), context.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithNewErrorFromMessage:inContext:"),
+      message.as_object(),
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1035,17 +1502,38 @@ pub fn[S : @Foundation.ToNSString] JSValue::value_with_new_error_from_message(me
 /// This method is equivalent to calling the Promise constructor in JavaScript. the resolve and reject callbacks each normally take a single value, which they forward to all relevent pending reactions. While inside the executor callback context will act as if it were in any other callback, except calleeFunction will be <code>nil</code>. This also means means the new promise object may be accessed via <code>[context thisValue]</code>.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(newpromisein:fromexecutor:)
-pub fn JSValue::value_with_new_promise_in_context(context : JSContext, from_executor~ : (JSValue?, JSValue?) -> Unit) -> JSValue? {
+pub fn JSValue::value_with_new_promise_in_context(
+  context : JSContext,
+  from_executor~ : (JSValue?, JSValue?) -> Unit,
+) -> JSValue? {
   let callback = from_executor
-  JSValue::value_with_new_promise_in_context_raw(context, from_executor=@Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) { callback(objc2_b0.map(fn(o) { JSValue::from_object(o) }), objc2_b1.map(fn(o) { JSValue::from_object(o) })) }).unwrap())
+  JSValue::value_with_new_promise_in_context_raw(
+    context,
+    from_executor=@Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) {
+      callback(
+        objc2_b0.map(fn(o) { JSValue::from_object(o) }),
+        objc2_b1.map(fn(o) { JSValue::from_object(o) }),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `value_with_new_promise_in_context_from_executor`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn JSValue::value_with_new_promise_in_context_raw(context : JSContext, from_executor~ : @Objc2Runtime.Block) -> JSValue? {
+pub fn JSValue::value_with_new_promise_in_context_raw(
+  context : JSContext,
+  from_executor~ : @Objc2Runtime.Block,
+) -> JSValue? {
   let callback = from_executor
-  match @Objc2Runtime.msg_send_id_id_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithNewPromiseInContext:fromExecutor:"), context.as_object(), @Objc2Runtime.block_as_object(callback), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithNewPromiseInContext:fromExecutor:"),
+      context.as_object(),
+      @Objc2Runtime.block_as_object(callback),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1063,9 +1551,21 @@ pub fn JSValue::value_with_new_promise_in_context_raw(context : JSContext, from_
 /// This method is equivalent to calling <code>[JSValue valueWithNewPromiseFromExecutor:^(JSValue *resolve, JSValue *reject) { [resolve callWithArguments:@[result]]; } inContext:context]</code>
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(newpromiseresolvedwithresult:in:)
-pub fn JSValue::value_with_new_promise_resolved_with_result(result : @Foundation.NSObject, in_context~ : JSContext) -> JSValue? {
+pub fn JSValue::value_with_new_promise_resolved_with_result(
+  result : @Foundation.NSObject,
+  in_context~ : JSContext,
+) -> JSValue? {
   let context = in_context
-  match @Objc2Runtime.msg_send_id_id_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithNewPromiseResolvedWithResult:inContext:"), result.as_object(), context.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(
+        b"valueWithNewPromiseResolvedWithResult:inContext:",
+      ),
+      result.as_object(),
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1083,9 +1583,21 @@ pub fn JSValue::value_with_new_promise_resolved_with_result(result : @Foundation
 /// This method is equivalent to calling <code>[JSValue valueWithNewPromiseFromExecutor:^(JSValue *resolve, JSValue *reject) { [reject callWithArguments:@[reason]]; } inContext:context]</code>
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(newpromiserejectedwithreason:in:)
-pub fn JSValue::value_with_new_promise_rejected_with_reason(reason : @Foundation.NSObject, in_context~ : JSContext) -> JSValue? {
+pub fn JSValue::value_with_new_promise_rejected_with_reason(
+  reason : @Foundation.NSObject,
+  in_context~ : JSContext,
+) -> JSValue? {
   let context = in_context
-  match @Objc2Runtime.msg_send_id_id_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithNewPromiseRejectedWithReason:inContext:"), reason.as_object(), context.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(
+        b"valueWithNewPromiseRejectedWithReason:inContext:",
+      ),
+      reason.as_object(),
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1101,10 +1613,22 @@ pub fn JSValue::value_with_new_promise_rejected_with_reason(reason : @Foundation
 /// Returns: The JSValue representing a unique JavaScript value with type symbol.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(newsymbolfromdescription:in:)
-pub fn[S : @Foundation.ToNSString] JSValue::value_with_new_symbol_from_description(description : S, in_context~ : JSContext) -> JSValue? {
+pub fn[S : @Foundation.ToNSString] JSValue::value_with_new_symbol_from_description(
+  description : S,
+  in_context~ : JSContext,
+) -> JSValue? {
   let description = description.to_nsstring()
   let context = in_context
-  match @Objc2Runtime.msg_send_id_id_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithNewSymbolFromDescription:inContext:"), description.as_object(), context.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(
+        b"valueWithNewSymbolFromDescription:inContext:",
+      ),
+      description.as_object(),
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1124,11 +1648,24 @@ pub fn[S : @Foundation.ToNSString] JSValue::value_with_new_symbol_from_descripti
 /// Since: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(newbigintfrom:in:)-1f0xs
-pub fn[S : @Foundation.ToNSString] JSValue::value_with_new_big_int_from_string(string : S, in_context~ : JSContext) -> JSValue? raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] JSValue::value_with_new_big_int_from_string(
+  string : S,
+  in_context~ : JSContext,
+) -> JSValue? raise @Objc2Runtime.CocoaError {
   let string = string.to_nsstring()
   let context = in_context
-  @Objc2Runtime.require_os("JSValue::value_with_new_big_int_from_string_in_context", 150000, 180000, 0, 110000, 20000, 180000)
-  match @Objc2Runtime.msg_send_id_id_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithNewBigIntFromString:inContext:"), string.as_object(), context.as_object(), @Objc2Runtime.Other) {
+  @Objc2Runtime.require_os(
+    "JSValue::value_with_new_big_int_from_string_in_context", 150000, 180000, 0,
+    110000, 20000, 180000,
+  )
+  match
+    @Objc2Runtime.msg_send_id_id_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithNewBigIntFromString:inContext:"),
+      string.as_object(),
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1146,10 +1683,23 @@ pub fn[S : @Foundation.ToNSString] JSValue::value_with_new_big_int_from_string(s
 /// Since: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(newbigintfrom:in:)-8l9iv
-pub fn JSValue::value_with_new_big_int_from_int64(int64 : Int64, in_context~ : JSContext) -> JSValue? raise @Objc2Runtime.CocoaError {
+pub fn JSValue::value_with_new_big_int_from_int64(
+  int64 : Int64,
+  in_context~ : JSContext,
+) -> JSValue? raise @Objc2Runtime.CocoaError {
   let context = in_context
-  @Objc2Runtime.require_os("JSValue::value_with_new_big_int_from_int64_in_context", 150000, 180000, 0, 110000, 20000, 180000)
-  match @Objc2Runtime.msg_send_id_i64_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithNewBigIntFromInt64:inContext:"), int64, context.as_object(), @Objc2Runtime.Other) {
+  @Objc2Runtime.require_os(
+    "JSValue::value_with_new_big_int_from_int64_in_context", 150000, 180000, 0, 110000,
+    20000, 180000,
+  )
+  match
+    @Objc2Runtime.msg_send_id_i64_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithNewBigIntFromInt64:inContext:"),
+      int64,
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1167,10 +1717,23 @@ pub fn JSValue::value_with_new_big_int_from_int64(int64 : Int64, in_context~ : J
 /// Since: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(newbigintfrom:in:)-7worq
-pub fn JSValue::value_with_new_big_int_from_u_int64(uint64 : UInt64, in_context~ : JSContext) -> JSValue? raise @Objc2Runtime.CocoaError {
+pub fn JSValue::value_with_new_big_int_from_u_int64(
+  uint64 : UInt64,
+  in_context~ : JSContext,
+) -> JSValue? raise @Objc2Runtime.CocoaError {
   let context = in_context
-  @Objc2Runtime.require_os("JSValue::value_with_new_big_int_from_u_int64_in_context", 150000, 180000, 0, 110000, 20000, 180000)
-  match @Objc2Runtime.msg_send_id_i64_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithNewBigIntFromUInt64:inContext:"), uint64.reinterpret_as_int64(), context.as_object(), @Objc2Runtime.Other) {
+  @Objc2Runtime.require_os(
+    "JSValue::value_with_new_big_int_from_u_int64_in_context", 150000, 180000, 0,
+    110000, 20000, 180000,
+  )
+  match
+    @Objc2Runtime.msg_send_id_i64_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithNewBigIntFromUInt64:inContext:"),
+      uint64.reinterpret_as_int64(),
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1178,8 +1741,12 @@ pub fn JSValue::value_with_new_big_int_from_u_int64(uint64 : UInt64, in_context~
 
 ///|
 #borrow(context)
-extern "C" fn jsvalue_valueWithNewBigIntFromDouble_inContext_(value : Double, context : Object) -> NullableObject = "objc2_JSValue_valueWithNewBigIntFromDouble_inContext_"
+extern "C" fn jsvalue_valueWithNewBigIntFromDouble_inContext_(
+  value : Double,
+  context : Object,
+) -> NullableObject = "objc2_JSValue_valueWithNewBigIntFromDouble_inContext_"
 
+///|
 /// Create a new BigInt value from a double.
 ///
 /// Parameters:
@@ -1193,10 +1760,18 @@ extern "C" fn jsvalue_valueWithNewBigIntFromDouble_inContext_(value : Double, co
 /// Since: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(newbigintfrom:in:)-r38z
-pub fn JSValue::value_with_new_big_int_from_double(value : Double, in_context~ : JSContext) -> JSValue? raise @Objc2Runtime.CocoaError {
+pub fn JSValue::value_with_new_big_int_from_double(
+  value : Double,
+  in_context~ : JSContext,
+) -> JSValue? raise @Objc2Runtime.CocoaError {
   let context = in_context
-  @Objc2Runtime.require_os("JSValue::value_with_new_big_int_from_double_in_context", 150000, 180000, 0, 110000, 20000, 180000)
-  JSValue::adopt(jsvalue_valueWithNewBigIntFromDouble_inContext_(value, context.as_object()))
+  @Objc2Runtime.require_os(
+    "JSValue::value_with_new_big_int_from_double_in_context", 150000, 180000, 0,
+    110000, 20000, 180000,
+  )
+  JSValue::adopt(
+    jsvalue_valueWithNewBigIntFromDouble_inContext_(value, context.as_object()),
+  )
 }
 
 ///|
@@ -1209,7 +1784,13 @@ pub fn JSValue::value_with_new_big_int_from_double(value : Double, in_context~ :
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(nullin:)
 pub fn JSValue::value_with_null_in_context(context : JSContext) -> JSValue? {
-  match @Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithNullInContext:"), context.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithNullInContext:"),
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1224,8 +1805,16 @@ pub fn JSValue::value_with_null_in_context(context : JSContext) -> JSValue? {
 /// Returns: The JSValue representing the JavaScript value <code>undefined</code>.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(undefinedin:)
-pub fn JSValue::value_with_undefined_in_context(context : JSContext) -> JSValue? {
-  match @Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithUndefinedInContext:"), context.as_object(), @Objc2Runtime.Other) {
+pub fn JSValue::value_with_undefined_in_context(
+  context : JSContext,
+) -> JSValue? {
+  match
+    @Objc2Runtime.msg_send_id_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithUndefinedInContext:"),
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1276,7 +1865,12 @@ pub fn JSValue::value_with_undefined_in_context(context : JSContext) -> JSValue?
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/toobject()
 pub fn JSValue::to_object(self : JSValue) -> @Foundation.NSObject? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"toObject"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"toObject"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSObject::from_object(o))
   }
@@ -1291,8 +1885,17 @@ pub fn JSValue::to_object(self : JSValue) -> @Foundation.NSObject? {
 /// Returns: An Objective-C object of the specified Class or <code>nil</code>.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/toobjectof(_:)
-pub fn JSValue::to_object_of_class(self : JSValue, expected_class : Class) -> @Foundation.NSObject? {
-  match @Objc2Runtime.msg_send_id_cls(self.as_object(), @Objc2Runtime.sel_register(b"toObjectOfClass:"), expected_class, @Objc2Runtime.Other) {
+pub fn JSValue::to_object_of_class(
+  self : JSValue,
+  expected_class : Class,
+) -> @Foundation.NSObject? {
+  match
+    @Objc2Runtime.msg_send_id_cls(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"toObjectOfClass:"),
+      expected_class,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSObject::from_object(o))
   }
@@ -1308,7 +1911,10 @@ pub fn JSValue::to_object_of_class(self : JSValue, expected_class : Class) -> @F
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/tobool()
 pub fn JSValue::to_bool(self : JSValue) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"toBool"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"toBool"),
+  )
 }
 
 ///|
@@ -1320,7 +1926,10 @@ pub fn JSValue::to_bool(self : JSValue) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/todouble()
 pub fn JSValue::to_double(self : JSValue) -> Double {
-  @Objc2Runtime.msg_send_f64(self.as_object(), @Objc2Runtime.sel_register(b"toDouble"))
+  @Objc2Runtime.msg_send_f64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"toDouble"),
+  )
 }
 
 ///|
@@ -1332,7 +1941,10 @@ pub fn JSValue::to_double(self : JSValue) -> Double {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/toint32()
 pub fn JSValue::to_int32(self : JSValue) -> Int32 {
-  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"toInt32"))
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"toInt32"),
+  )
 }
 
 ///|
@@ -1343,8 +1955,11 @@ pub fn JSValue::to_int32(self : JSValue) -> Int32 {
 /// Returns: The <code>uint32_t</code> result of the conversion.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/touint32()
-pub fn JSValue::to_u_int32(self : JSValue) -> UInt {
-  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"toUInt32"))).reinterpret_as_uint()
+pub fn JSValue::to_u_int32(self : JSValue) -> UInt32 {
+  @Objc2Runtime.msg_send_i32(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"toUInt32"),
+  ).reinterpret_as_uint()
 }
 
 ///|
@@ -1355,9 +1970,16 @@ pub fn JSValue::to_u_int32(self : JSValue) -> UInt {
 /// Since: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/toint64()
-pub fn JSValue::to_int64(self : JSValue) -> Int64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("JSValue::to_int64", 150000, 180000, 0, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"toInt64"))
+pub fn JSValue::to_int64(
+  self : JSValue,
+) -> Int64 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "JSValue::to_int64", 150000, 180000, 0, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"toInt64"),
+  )
 }
 
 ///|
@@ -1368,9 +1990,16 @@ pub fn JSValue::to_int64(self : JSValue) -> Int64 raise @Objc2Runtime.CocoaError
 /// Since: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/touint64()
-pub fn JSValue::to_u_int64(self : JSValue) -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("JSValue::to_u_int64", 150000, 180000, 0, 110000, 20000, 180000)
-  (@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"toUInt64"))).reinterpret_as_uint64()
+pub fn JSValue::to_u_int64(
+  self : JSValue,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "JSValue::to_u_int64", 150000, 180000, 0, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"toUInt64"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -1383,7 +2012,12 @@ pub fn JSValue::to_u_int64(self : JSValue) -> UInt64 raise @Objc2Runtime.CocoaEr
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/tonumber()
 pub fn JSValue::to_number(self : JSValue) -> @Foundation.NSNumber? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"toNumber"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"toNumber"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSNumber::from_object(o))
   }
@@ -1399,7 +2033,11 @@ pub fn JSValue::to_number(self : JSValue) -> @Foundation.NSNumber? {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/tostring()
 pub fn JSValue::to_string(self : JSValue) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"toString"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"toString"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
@@ -1412,7 +2050,12 @@ pub fn JSValue::to_string(self : JSValue) -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/todate()
 pub fn JSValue::to_date(self : JSValue) -> @Foundation.NSDate? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"toDate"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"toDate"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSDate::from_object(o))
   }
@@ -1433,7 +2076,12 @@ pub fn JSValue::to_date(self : JSValue) -> @Foundation.NSDate? {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/toarray()
 pub fn JSValue::to_array(self : JSValue) -> @Foundation.NSArray? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"toArray"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"toArray"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSArray::from_object(o))
   }
@@ -1452,7 +2100,12 @@ pub fn JSValue::to_array(self : JSValue) -> @Foundation.NSArray? {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/todictionary()
 pub fn JSValue::to_dictionary(self : JSValue) -> @Foundation.NSDictionary? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"toDictionary"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"toDictionary"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSDictionary::from_object(o))
   }
@@ -1463,7 +2116,10 @@ pub fn JSValue::to_dictionary(self : JSValue) -> @Foundation.NSDictionary? {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/isundefined
 pub fn JSValue::is_undefined(self : JSValue) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isUndefined"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isUndefined"),
+  )
 }
 
 ///|
@@ -1471,7 +2127,10 @@ pub fn JSValue::is_undefined(self : JSValue) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/isnull
 pub fn JSValue::is_null(self : JSValue) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isNull"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isNull"),
+  )
 }
 
 ///|
@@ -1479,7 +2138,10 @@ pub fn JSValue::is_null(self : JSValue) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/isboolean
 pub fn JSValue::is_boolean(self : JSValue) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isBoolean"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isBoolean"),
+  )
 }
 
 ///|
@@ -1491,7 +2153,10 @@ pub fn JSValue::is_boolean(self : JSValue) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/isnumber
 pub fn JSValue::is_number(self : JSValue) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isNumber"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isNumber"),
+  )
 }
 
 ///|
@@ -1499,7 +2164,10 @@ pub fn JSValue::is_number(self : JSValue) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/isstring
 pub fn JSValue::is_string(self : JSValue) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isString"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isString"),
+  )
 }
 
 ///|
@@ -1507,7 +2175,10 @@ pub fn JSValue::is_string(self : JSValue) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/isobject
 pub fn JSValue::is_object(self : JSValue) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isObject"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isObject"),
+  )
 }
 
 ///|
@@ -1515,7 +2186,10 @@ pub fn JSValue::is_object(self : JSValue) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/isarray
 pub fn JSValue::is_array(self : JSValue) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isArray"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isArray"),
+  )
 }
 
 ///|
@@ -1523,7 +2197,10 @@ pub fn JSValue::is_array(self : JSValue) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/isdate
 pub fn JSValue::is_date(self : JSValue) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isDate"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isDate"),
+  )
 }
 
 ///|
@@ -1531,7 +2208,10 @@ pub fn JSValue::is_date(self : JSValue) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/issymbol
 pub fn JSValue::is_symbol(self : JSValue) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isSymbol"))
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isSymbol"),
+  )
 }
 
 ///|
@@ -1540,9 +2220,16 @@ pub fn JSValue::is_symbol(self : JSValue) -> Bool {
 /// Since: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/isbigint
-pub fn JSValue::is_big_int(self : JSValue) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("JSValue::is_big_int", 150000, 180000, 0, 110000, 20000, 180000)
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isBigInt"))
+pub fn JSValue::is_big_int(
+  self : JSValue,
+) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "JSValue::is_big_int", 150000, 180000, 0, 110000, 20000, 180000,
+  )
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isBigInt"),
+  )
 }
 
 ///|
@@ -1553,24 +2240,45 @@ pub fn JSValue::is_big_int(self : JSValue) -> Bool raise @Objc2Runtime.CocoaErro
 ///  the aforementioned rules.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/isinstance(of:)
-pub fn JSValue::is_instance_of(self : JSValue, value : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id(self.as_object(), @Objc2Runtime.sel_register(b"isInstanceOf:"), value.as_object())
+pub fn JSValue::is_instance_of(
+  self : JSValue,
+  value : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isInstanceOf:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Compare two JSValues using JavaScript's <code>===</code> operator.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/isequal(to:)
-pub fn JSValue::is_equal_to_object(self : JSValue, value : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id(self.as_object(), @Objc2Runtime.sel_register(b"isEqualToObject:"), value.as_object())
+pub fn JSValue::is_equal_to_object(
+  self : JSValue,
+  value : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isEqualToObject:"),
+    value.as_object(),
+  )
 }
 
 ///|
 /// Compare two JSValues using JavaScript's <code>==</code> operator.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/isequalwithtypecoercion(to:)
-pub fn JSValue::is_equal_with_type_coercion_to_object(self : JSValue, value : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id(self.as_object(), @Objc2Runtime.sel_register(b"isEqualWithTypeCoercionToObject:"), value.as_object())
+pub fn JSValue::is_equal_with_type_coercion_to_object(
+  self : JSValue,
+  value : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"isEqualWithTypeCoercionToObject:"),
+    value.as_object(),
+  )
 }
 
 ///|
@@ -1584,9 +2292,21 @@ pub fn JSValue::is_equal_with_type_coercion_to_object(self : JSValue, value : @F
 /// Since: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/compare(_:)-5w184
-pub fn JSValue::compare_js_value(self : JSValue, other : JSValue) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("JSValue::compare_js_value", 150000, 180000, 0, 110000, 20000, 180000)
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32_id(self.as_object(), @Objc2Runtime.sel_register(b"compareJSValue:"), other.as_object())) : JSRelationCondition)
+pub fn JSValue::compare_js_value(
+  self : JSValue,
+  other : JSValue,
+) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "JSValue::compare_js_value", 150000, 180000, 0, 110000, 20000, 180000,
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"compareJSValue:"),
+        other.as_object(),
+      ),
+    ) : JSRelationCondition)
 }
 
 ///|
@@ -1600,9 +2320,21 @@ pub fn JSValue::compare_js_value(self : JSValue, other : JSValue) -> JSRelationC
 /// Since: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/compare(_:)-9d4zq
-pub fn JSValue::compare_int64(self : JSValue, other : Int64) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("JSValue::compare_int64", 150000, 180000, 0, 110000, 20000, 180000)
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32_i64(self.as_object(), @Objc2Runtime.sel_register(b"compareInt64:"), other)) : JSRelationCondition)
+pub fn JSValue::compare_int64(
+  self : JSValue,
+  other : Int64,
+) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "JSValue::compare_int64", 150000, 180000, 0, 110000, 20000, 180000,
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32_i64(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"compareInt64:"),
+        other,
+      ),
+    ) : JSRelationCondition)
 }
 
 ///|
@@ -1616,15 +2348,28 @@ pub fn JSValue::compare_int64(self : JSValue, other : Int64) -> JSRelationCondit
 /// Since: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/compare(_:)-64n3k
-pub fn JSValue::compare_u_int64(self : JSValue, other : UInt64) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("JSValue::compare_u_int64", 150000, 180000, 0, 110000, 20000, 180000)
-  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32_i64(self.as_object(), @Objc2Runtime.sel_register(b"compareUInt64:"), other.reinterpret_as_int64())) : JSRelationCondition)
+pub fn JSValue::compare_u_int64(
+  self : JSValue,
+  other : UInt64,
+) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "JSValue::compare_u_int64", 150000, 180000, 0, 110000, 20000, 180000,
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      @Objc2Runtime.msg_send_i32_i64(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"compareUInt64:"),
+        other.reinterpret_as_int64(),
+      ),
+    ) : JSRelationCondition)
 }
 
 ///|
 #borrow(obj)
 extern "C" fn jsvalue_compareDouble_(obj : Object, other : Double) -> Int32 = "objc2_JSValue_compareDouble_"
 
+///|
 /// Compare a JSValue with a double.
 /// The double to compare with.
 ///
@@ -1635,9 +2380,16 @@ extern "C" fn jsvalue_compareDouble_(obj : Object, other : Double) -> Int32 = "o
 /// Since: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/compare(_:)-35b2t
-pub fn JSValue::compare_double(self : JSValue, other : Double) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os("JSValue::compare_double", 150000, 180000, 0, 110000, 20000, 180000)
-  (@Objc2Runtime.enum_from_i32(jsvalue_compareDouble_(self.as_object(), other)) : JSRelationCondition)
+pub fn JSValue::compare_double(
+  self : JSValue,
+  other : Double,
+) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os(
+    "JSValue::compare_double", 150000, 180000, 0, 110000, 20000, 180000,
+  )
+  (
+    @Objc2Runtime.enum_from_i32(jsvalue_compareDouble_(self.as_object(), other)) :
+    JSRelationCondition)
 }
 
 ///|
@@ -1654,8 +2406,17 @@ pub fn JSValue::compare_double(self : JSValue, other : Double) -> JSRelationCond
 /// Returns: The return value of the function call.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/call(witharguments:)
-pub fn JSValue::call_with_arguments(self : JSValue, arguments : @Foundation.NSArray) -> JSValue? {
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"callWithArguments:"), arguments.as_object(), @Objc2Runtime.Other) {
+pub fn JSValue::call_with_arguments(
+  self : JSValue,
+  arguments : @Foundation.NSArray,
+) -> JSValue? {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"callWithArguments:"),
+      arguments.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1672,8 +2433,17 @@ pub fn JSValue::call_with_arguments(self : JSValue, arguments : @Foundation.NSAr
 /// Returns: The return value of the constructor call.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/construct(witharguments:)
-pub fn JSValue::construct_with_arguments(self : JSValue, arguments : @Foundation.NSArray) -> JSValue? {
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"constructWithArguments:"), arguments.as_object(), @Objc2Runtime.Other) {
+pub fn JSValue::construct_with_arguments(
+  self : JSValue,
+  arguments : @Foundation.NSArray,
+) -> JSValue? {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"constructWithArguments:"),
+      arguments.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1693,10 +2463,21 @@ pub fn JSValue::construct_with_arguments(self : JSValue, arguments : @Foundation
 /// Returns: The return value of the method call.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/invokemethod(_:witharguments:)
-pub fn[S : @Foundation.ToNSString] JSValue::invoke_method(self : JSValue, method_ : S, with_arguments~ : @Foundation.NSArray) -> JSValue? {
+pub fn[S : @Foundation.ToNSString] JSValue::invoke_method(
+  self : JSValue,
+  method_ : S,
+  with_arguments~ : @Foundation.NSArray,
+) -> JSValue? {
   let method_ = method_.to_nsstring()
   let arguments = with_arguments
-  match @Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"invokeMethod:withArguments:"), method_.as_object(), arguments.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"invokeMethod:withArguments:"),
+      method_.as_object(),
+      arguments.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1709,9 +2490,20 @@ pub fn[S : @Foundation.ToNSString] JSValue::invoke_method(self : JSValue, method
 ///  named <code>x</code> and <code>y</code>, with values from the CGPoint.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(point:in:)
-pub fn JSValue::value_with_point(point : @CoreFoundation.CGPoint, in_context~ : JSContext) -> JSValue? {
+pub fn JSValue::value_with_point(
+  point : @CoreFoundation.CGPoint,
+  in_context~ : JSContext,
+) -> JSValue? {
   let context = in_context
-  match @Objc2Runtime.msg_send_id_d2_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithPoint:inContext:"), point.x, point.y, context.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_d2_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithPoint:inContext:"),
+      point.x,
+      point.y,
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1724,9 +2516,20 @@ pub fn JSValue::value_with_point(point : @CoreFoundation.CGPoint, in_context~ : 
 ///  named <code>location</code> and <code>length</code>, with values from the NSRange.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(range:in:)
-pub fn JSValue::value_with_range(range : @Foundation.NSRange, in_context~ : JSContext) -> JSValue? {
+pub fn JSValue::value_with_range(
+  range : @Foundation.NSRange,
+  in_context~ : JSContext,
+) -> JSValue? {
   let context = in_context
-  match @Objc2Runtime.msg_send_id_q2_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithRange:inContext:"), range.location.reinterpret_as_int64(), range.length.reinterpret_as_int64(), context.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_q2_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithRange:inContext:"),
+      range.location.reinterpret_as_int64(),
+      range.length.reinterpret_as_int64(),
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1739,9 +2542,22 @@ pub fn JSValue::value_with_range(range : @Foundation.NSRange, in_context~ : JSCo
 ///  named <code>x</code>, <code>y</code>, <code>width</code>, and <code>height</code>, with values from the CGRect.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(rect:in:)
-pub fn JSValue::value_with_rect(rect : @CoreFoundation.CGRect, in_context~ : JSContext) -> JSValue? {
+pub fn JSValue::value_with_rect(
+  rect : @CoreFoundation.CGRect,
+  in_context~ : JSContext,
+) -> JSValue? {
   let context = in_context
-  match @Objc2Runtime.msg_send_id_d4_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithRect:inContext:"), rect.origin.x, rect.origin.y, rect.size.width, rect.size.height, context.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_d4_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithRect:inContext:"),
+      rect.origin.x,
+      rect.origin.y,
+      rect.size.width,
+      rect.size.height,
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1754,9 +2570,20 @@ pub fn JSValue::value_with_rect(rect : @CoreFoundation.CGRect, in_context~ : JSC
 ///  named <code>width</code> and <code>height</code>, with values from the CGSize.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(size:in:)
-pub fn JSValue::value_with_size(size : @CoreFoundation.CGSize, in_context~ : JSContext) -> JSValue? {
+pub fn JSValue::value_with_size(
+  size : @CoreFoundation.CGSize,
+  in_context~ : JSContext,
+) -> JSValue? {
   let context = in_context
-  match @Objc2Runtime.msg_send_id_d2_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"valueWithSize:inContext:"), size.width, size.height, context.as_object(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_d2_id_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"valueWithSize:inContext:"),
+      size.width,
+      size.height,
+      context.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1772,8 +2599,11 @@ pub fn JSValue::value_with_size(size : @CoreFoundation.CGSize, in_context~ : JSC
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/topoint()
 pub fn JSValue::to_point(self : JSValue) -> @CoreFoundation.CGPoint {
-  let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_d2_tuple(self.as_object(), @Objc2Runtime.sel_register(b"toPoint"))
-  ({ x: objc2_v0, y: objc2_v1 } : @CoreFoundation.CGPoint)
+  let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_d2_tuple(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"toPoint"),
+  )
+  ({ x: objc2_v0, y: objc2_v1, } : @CoreFoundation.CGPoint)
 }
 
 ///|
@@ -1786,8 +2616,15 @@ pub fn JSValue::to_point(self : JSValue) -> @CoreFoundation.CGPoint {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/torange()
 pub fn JSValue::to_range(self : JSValue) -> @Foundation.NSRange {
-  let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_q2_tuple(self.as_object(), @Objc2Runtime.sel_register(b"toRange"))
-  ({ location: (objc2_v0).reinterpret_as_uint64(), length: (objc2_v1).reinterpret_as_uint64() } : @Foundation.NSRange)
+  let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_q2_tuple(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"toRange"),
+  )
+  (
+    {
+      location: objc2_v0.reinterpret_as_uint64(),
+      length: objc2_v1.reinterpret_as_uint64(),
+    } : @Foundation.NSRange)
 }
 
 ///|
@@ -1800,8 +2637,15 @@ pub fn JSValue::to_range(self : JSValue) -> @Foundation.NSRange {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/torect()
 pub fn JSValue::to_rect(self : JSValue) -> @CoreFoundation.CGRect {
-  let (objc2_v0, objc2_v1, objc2_v2, objc2_v3) = @Objc2Runtime.msg_send_d4_tuple(self.as_object(), @Objc2Runtime.sel_register(b"toRect"))
-  ({ origin: { x: objc2_v0, y: objc2_v1 }, size: { width: objc2_v2, height: objc2_v3 } } : @CoreFoundation.CGRect)
+  let (objc2_v0, objc2_v1, objc2_v2, objc2_v3) = @Objc2Runtime.msg_send_d4_tuple(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"toRect"),
+  )
+  (
+    {
+      origin: { x: objc2_v0, y: objc2_v1, },
+      size: { width: objc2_v2, height: objc2_v3, },
+    } : @CoreFoundation.CGRect)
 }
 
 ///|
@@ -1814,8 +2658,11 @@ pub fn JSValue::to_rect(self : JSValue) -> @CoreFoundation.CGRect {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/tosize()
 pub fn JSValue::to_size(self : JSValue) -> @CoreFoundation.CGSize {
-  let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_d2_tuple(self.as_object(), @Objc2Runtime.sel_register(b"toSize"))
-  ({ width: objc2_v0, height: objc2_v1 } : @CoreFoundation.CGSize)
+  let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_d2_tuple(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"toSize"),
+  )
+  ({ width: objc2_v0, height: objc2_v1, } : @CoreFoundation.CGSize)
 }
 
 ///|
@@ -1827,8 +2674,17 @@ pub fn JSValue::to_size(self : JSValue) -> @CoreFoundation.CGSize {
 /// Corresponds to the JavaScript operation <code>object[property]</code>. Starting with macOS 10.15 and iOS 13, 'property' can be any 'id' and will be converted to a JSValue using the conversion rules of <code>valueWithObject:inContext:</code>. Prior to macOS 10.15 and iOS 13, 'property' was expected to be an NSString *.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/forproperty(_:)
-pub fn JSValue::value_for_property(self : JSValue, property : @Foundation.NSObject) -> JSValue? {
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"valueForProperty:"), property.as_object(), @Objc2Runtime.Other) {
+pub fn JSValue::value_for_property(
+  self : JSValue,
+  property : @Foundation.NSObject,
+) -> JSValue? {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"valueForProperty:"),
+      property.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1840,8 +2696,17 @@ pub fn JSValue::value_for_property(self : JSValue, property : @Foundation.NSObje
 /// Corresponds to the JavaScript operation <code>object[property] = value</code>. Starting with macOS 10.15 and iOS 13, 'property' can be any 'id' and will be converted to a JSValue using the conversion rules of <code>valueWithObject:inContext:</code>. Prior to macOS 10.15 and iOS 13, 'property' was expected to be an NSString *.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/setvalue(_:forproperty:)
-pub fn JSValue::set_value_for_property(self : JSValue, value : @Foundation.NSObject, property : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"setValue:forProperty:"), value.as_object(), property.as_object())
+pub fn JSValue::set_value_for_property(
+  self : JSValue,
+  value : @Foundation.NSObject,
+  property : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setValue:forProperty:"),
+    value.as_object(),
+    property.as_object(),
+  )
 }
 
 ///|
@@ -1852,8 +2717,15 @@ pub fn JSValue::set_value_for_property(self : JSValue, value : @Foundation.NSObj
 /// Corresponds to the JavaScript operation <code>delete object[property]</code>. Starting with macOS 10.15 and iOS 13, 'property' can be any 'id' and will be converted to a JSValue using the conversion rules of <code>valueWithObject:inContext:</code>. Prior to macOS 10.15 and iOS 13, 'property' was expected to be an NSString *.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/deleteproperty(_:)
-pub fn JSValue::delete_property(self : JSValue, property : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id(self.as_object(), @Objc2Runtime.sel_register(b"deleteProperty:"), property.as_object())
+pub fn JSValue::delete_property(
+  self : JSValue,
+  property : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"deleteProperty:"),
+    property.as_object(),
+  )
 }
 
 ///|
@@ -1866,8 +2738,15 @@ pub fn JSValue::delete_property(self : JSValue, property : @Foundation.NSObject)
 /// Corresponds to the JavaScript operation <code>property in object</code>. Starting with macOS 10.15 and iOS 13, 'property' can be any 'id' and will be converted to a JSValue using the conversion rules of <code>valueWithObject:inContext:</code>. Prior to macOS 10.15 and iOS 13, 'property' was expected to be an NSString *.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/hasproperty(_:)
-pub fn JSValue::has_property(self : JSValue, property : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id(self.as_object(), @Objc2Runtime.sel_register(b"hasProperty:"), property.as_object())
+pub fn JSValue::has_property(
+  self : JSValue,
+  property : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"hasProperty:"),
+    property.as_object(),
+  )
 }
 
 ///|
@@ -1877,8 +2756,17 @@ pub fn JSValue::has_property(self : JSValue, property : @Foundation.NSObject) ->
 /// This method operates in accordance with the Object.defineProperty method in the JavaScript language. Starting with macOS 10.15 and iOS 13, 'property' can be any 'id' and will be converted to a JSValue using the conversion rules of <code>valueWithObject:inContext:</code>. Prior to macOS 10.15 and iOS 13, 'property' was expected to be an NSString *.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/defineproperty(_:descriptor:)
-pub fn JSValue::define_property(self : JSValue, property : @Foundation.NSObject, descriptor~ : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"defineProperty:descriptor:"), property.as_object(), descriptor.as_object())
+pub fn JSValue::define_property(
+  self : JSValue,
+  property : @Foundation.NSObject,
+  descriptor~ : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"defineProperty:descriptor:"),
+    property.as_object(),
+    descriptor.as_object(),
+  )
 }
 
 ///|
@@ -1889,7 +2777,13 @@ pub fn JSValue::define_property(self : JSValue, property : @Foundation.NSObject,
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/atindex(_:)
 pub fn JSValue::value_at_index(self : JSValue, index : UInt64) -> JSValue? {
-  match @Objc2Runtime.msg_send_id_u64(self.as_object(), @Objc2Runtime.sel_register(b"valueAtIndex:"), index.reinterpret_as_int64(), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_u64(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"valueAtIndex:"),
+      index.reinterpret_as_int64(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1902,14 +2796,32 @@ pub fn JSValue::value_at_index(self : JSValue, index : UInt64) -> JSValue? {
 /// UINT_MAX - 1 will not affect the length of the array.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/setvalue(_:at:)
-pub fn JSValue::set_value_at_index(self : JSValue, value : @Foundation.NSObject, index : UInt64) -> Unit {
-  @Objc2Runtime.msg_send_void_id_i64(self.as_object(), @Objc2Runtime.sel_register(b"setValue:atIndex:"), value.as_object(), index.reinterpret_as_int64())
+pub fn JSValue::set_value_at_index(
+  self : JSValue,
+  value : @Foundation.NSObject,
+  index : UInt64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setValue:atIndex:"),
+    value.as_object(),
+    index.reinterpret_as_int64(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/objectforkeyedsubscript(_:)
-pub fn JSValue::object_for_keyed_subscript(self : JSValue, key : @Foundation.NSObject) -> JSValue? {
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"objectForKeyedSubscript:"), key.as_object(), @Objc2Runtime.Other) {
+pub fn JSValue::object_for_keyed_subscript(
+  self : JSValue,
+  key : @Foundation.NSObject,
+) -> JSValue? {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"objectForKeyedSubscript:"),
+      key.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1917,8 +2829,17 @@ pub fn JSValue::object_for_keyed_subscript(self : JSValue, key : @Foundation.NSO
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/objectatindexedsubscript(_:)
-pub fn JSValue::object_at_indexed_subscript(self : JSValue, index : UInt64) -> JSValue? {
-  match @Objc2Runtime.msg_send_id_u64(self.as_object(), @Objc2Runtime.sel_register(b"objectAtIndexedSubscript:"), index.reinterpret_as_int64(), @Objc2Runtime.Other) {
+pub fn JSValue::object_at_indexed_subscript(
+  self : JSValue,
+  index : UInt64,
+) -> JSValue? {
+  match
+    @Objc2Runtime.msg_send_id_u64(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"objectAtIndexedSubscript:"),
+      index.reinterpret_as_int64(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -1926,34 +2847,62 @@ pub fn JSValue::object_at_indexed_subscript(self : JSValue, index : UInt64) -> J
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/setobject(_:forkeyedsubscript:)
-pub fn JSValue::set_object_for_keyed_subscript(self : JSValue, object : @Foundation.NSObject, key : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"setObject:forKeyedSubscript:"), object.as_object(), key.as_object())
+pub fn JSValue::set_object_for_keyed_subscript(
+  self : JSValue,
+  object : @Foundation.NSObject,
+  key : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setObject:forKeyedSubscript:"),
+    object.as_object(),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/setobject(_:atindexedsubscript:)
-pub fn JSValue::set_object_at_indexed_subscript(self : JSValue, object : @Foundation.NSObject, index : UInt64) -> Unit {
-  @Objc2Runtime.msg_send_void_id_i64(self.as_object(), @Objc2Runtime.sel_register(b"setObject:atIndexedSubscript:"), object.as_object(), index.reinterpret_as_int64())
+pub fn JSValue::set_object_at_indexed_subscript(
+  self : JSValue,
+  object : @Foundation.NSObject,
+  index : UInt64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setObject:atIndexedSubscript:"),
+    object.as_object(),
+    index.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(value, context)
-extern "C" fn jsvalue_valueWithJSValueRef_inContext_(value : JSValueRef, context : Object) -> NullableObject = "objc2_JSValue_valueWithJSValueRef_inContext_"
+extern "C" fn jsvalue_valueWithJSValueRef_inContext_(
+  value : JSValueRef,
+  context : Object,
+) -> NullableObject = "objc2_JSValue_valueWithJSValueRef_inContext_"
 
+///|
 /// Creates a JSValue, wrapping its C API counterpart.
 ///
 /// Returns: The Objective-C API equivalent of the specified JSValueRef.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalue/init(jsvalueref:in:)
-pub fn JSValue::value_with_js_value_ref(value : JSValueRef, in_context~ : JSContext) -> JSValue? {
+pub fn JSValue::value_with_js_value_ref(
+  value : JSValueRef,
+  in_context~ : JSContext,
+) -> JSValue? {
   let context = in_context
-  JSValue::adopt(jsvalue_valueWithJSValueRef_inContext_(value, context.as_object()))
+  JSValue::adopt(
+    jsvalue_valueWithJSValueRef_inContext_(value, context.as_object()),
+  )
 }
 
 ///|
 #borrow(obj)
 extern "C" fn jsvalue_JSValueRef(obj : Object) -> JSValueRef = "objc2_JSValue_JSValueRef"
 
+///|
 /// Returns the C API counterpart wrapped by a JSContext.
 ///
 /// Returns: The C API equivalent of this JSValue.
@@ -1966,49 +2915,98 @@ pub fn JSValue::js_value_ref(self : JSValue) -> JSValueRef {
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn JSValue::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn JSValue::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn JSValue::init(self : JSValue) -> JSValue {
-  JSValue::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "JSValue::init"))
+  JSValue::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "JSValue::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn JSValue::new() -> JSValue {
-  JSValue::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "JSValue::new"))
+  JSValue::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"JSValue"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "JSValue::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn JSValue::alloc() -> JSValue {
-  JSValue::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "JSValue::alloc"))
+  JSValue::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"JSValue"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "JSValue::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn JSValue::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn JSValue::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn JSValue::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn JSValue::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2017,139 +3015,237 @@ pub fn JSValue::instance_method_signature_for_selector(a_selector : Sel) -> @Fou
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn JSValue::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn JSValue::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn JSValue::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn JSValue::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn JSValue::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn JSValue::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn JSValue::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn JSValue::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"JSValue"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn JSValue::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn JSValue::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn JSValue::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn JSValue::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn JSValue::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn JSValue::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn JSValue::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn JSValue::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] JSValue::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] JSValue::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "JSValue::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"JSValue"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "JSValue::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] JSValue::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] JSValue::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] JSValue::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] JSValue::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn JSValue::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "JSValue::classFallbacksForKeyedArchiver"))
-  }
+pub fn JSValue::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"JSValue"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "JSValue::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn JSValue::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"JSValue"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"JSValue"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
@@ -2158,8 +3254,16 @@ pub fn JSValue::class_for_keyed_unarchiver() -> Class {
 /// Returns: The new JSManagedValue.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsmanagedvalue/managedvaluewithvalue:
-pub fn JSManagedValue::managed_value_with_value(value : JSValue) -> JSManagedValue? {
-  match @Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"managedValueWithValue:"), value.as_object(), @Objc2Runtime.Other) {
+pub fn JSManagedValue::managed_value_with_value(
+  value : JSValue,
+) -> JSManagedValue? {
+  match
+    @Objc2Runtime.msg_send_id_id_class(
+      @Objc2Runtime.class_get(b"JSManagedValue"),
+      @Objc2Runtime.sel_register(b"managedValueWithValue:"),
+      value.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSManagedValue::from_object(o))
   }
@@ -2167,8 +3271,18 @@ pub fn JSManagedValue::managed_value_with_value(value : JSValue) -> JSManagedVal
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsmanagedvalue/init(value:andowner:)
-pub fn JSManagedValue::managed_value_with_value_and_owner(value : JSValue, owner : @Foundation.NSObject) -> JSManagedValue? {
-  match @Objc2Runtime.msg_send_id_id_id_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"managedValueWithValue:andOwner:"), value.as_object(), owner.as_object(), @Objc2Runtime.Other) {
+pub fn JSManagedValue::managed_value_with_value_and_owner(
+  value : JSValue,
+  owner : @Foundation.NSObject,
+) -> JSManagedValue? {
+  match
+    @Objc2Runtime.msg_send_id_id_id_class(
+      @Objc2Runtime.class_get(b"JSManagedValue"),
+      @Objc2Runtime.sel_register(b"managedValueWithValue:andOwner:"),
+      value.as_object(),
+      owner.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSManagedValue::from_object(o))
   }
@@ -2180,8 +3294,21 @@ pub fn JSManagedValue::managed_value_with_value_and_owner(value : JSValue, owner
 /// Returns: The new JSManagedValue.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsmanagedvalue/init(value:)
-pub fn JSManagedValue::init_with_value(self : JSManagedValue, value : JSValue) -> JSManagedValue {
-  JSManagedValue::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithValue:"), value.as_object(), @Objc2Runtime.Init), "JSManagedValue::initWithValue:"))
+pub fn JSManagedValue::init_with_value(
+  self : JSManagedValue,
+  value : JSValue,
+) -> JSManagedValue {
+  JSManagedValue::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithValue:"),
+        value.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "JSManagedValue::initWithValue:",
+    ),
+  )
 }
 
 ///|
@@ -2192,7 +3319,12 @@ pub fn JSManagedValue::init_with_value(self : JSManagedValue, value : JSValue) -
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsmanagedvalue/value
 pub fn JSManagedValue::value(self : JSManagedValue) -> JSValue? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"value"), @Objc2Runtime.Other) {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"value"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(JSValue::from_object(o))
   }
@@ -2201,49 +3333,100 @@ pub fn JSManagedValue::value(self : JSManagedValue) -> JSValue? {
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn JSManagedValue::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn JSManagedValue::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn JSManagedValue::init(self : JSManagedValue) -> JSManagedValue {
-  JSManagedValue::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "JSManagedValue::init"))
+  JSManagedValue::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "JSManagedValue::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn JSManagedValue::new() -> JSManagedValue {
-  JSManagedValue::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "JSManagedValue::new"))
+  JSManagedValue::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"JSManagedValue"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "JSManagedValue::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn JSManagedValue::alloc() -> JSManagedValue {
-  JSManagedValue::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "JSManagedValue::alloc"))
+  JSManagedValue::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"JSManagedValue"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "JSManagedValue::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn JSManagedValue::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn JSManagedValue::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn JSManagedValue::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn JSManagedValue::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn JSManagedValue::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"JSManagedValue"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2252,142 +3435,241 @@ pub fn JSManagedValue::instance_method_signature_for_selector(a_selector : Sel) 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn JSManagedValue::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn JSManagedValue::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn JSManagedValue::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn JSManagedValue::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn JSManagedValue::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn JSManagedValue::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn JSManagedValue::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"JSManagedValue"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn JSManagedValue::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"JSManagedValue"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn JSManagedValue::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn JSManagedValue::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn JSManagedValue::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn JSManagedValue::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn JSManagedValue::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn JSManagedValue::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn JSManagedValue::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn JSManagedValue::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] JSManagedValue::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] JSManagedValue::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "JSManagedValue::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"JSManagedValue"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "JSManagedValue::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] JSManagedValue::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] JSManagedValue::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] JSManagedValue::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] JSManagedValue::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn JSManagedValue::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "JSManagedValue::classFallbacksForKeyedArchiver"))
-  }
+pub fn JSManagedValue::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"JSManagedValue"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "JSManagedValue::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn JSManagedValue::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"JSManagedValue"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"JSManagedValue"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `JSManagedValue::alloc()` then `JSManagedValue::init_with_value`.
 pub fn JSManagedValue::new_with_value(value : JSValue) -> JSManagedValue {
@@ -2401,7 +3683,16 @@ pub fn JSManagedValue::new_with_value(value : JSValue) -> JSManagedValue {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvirtualmachine/init()
 pub fn JSVirtualMachine::init(self : JSVirtualMachine) -> JSVirtualMachine {
-  JSVirtualMachine::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "JSVirtualMachine::init"))
+  JSVirtualMachine::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "JSVirtualMachine::init",
+    ),
+  )
 }
 
 ///|
@@ -2425,9 +3716,18 @@ pub fn JSVirtualMachine::init(self : JSVirtualMachine) -> JSVirtualMachine {
 /// - `owner`: The object that owns the pointed to object.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvirtualmachine/addmanagedreference(_:withowner:)
-pub fn JSVirtualMachine::add_managed_reference(self : JSVirtualMachine, object : @Foundation.NSObject, with_owner~ : @Foundation.NSObject) -> Unit {
+pub fn JSVirtualMachine::add_managed_reference(
+  self : JSVirtualMachine,
+  object : @Foundation.NSObject,
+  with_owner~ : @Foundation.NSObject,
+) -> Unit {
   let owner = with_owner
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"addManagedReference:withOwner:"), object.as_object(), owner.as_object())
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"addManagedReference:withOwner:"),
+    object.as_object(),
+    owner.as_object(),
+  )
 }
 
 ///|
@@ -2441,51 +3741,104 @@ pub fn JSVirtualMachine::add_managed_reference(self : JSVirtualMachine, object :
 /// - `owner`: The former owner.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvirtualmachine/removemanagedreference(_:withowner:)
-pub fn JSVirtualMachine::remove_managed_reference(self : JSVirtualMachine, object : @Foundation.NSObject, with_owner~ : @Foundation.NSObject) -> Unit {
+pub fn JSVirtualMachine::remove_managed_reference(
+  self : JSVirtualMachine,
+  object : @Foundation.NSObject,
+  with_owner~ : @Foundation.NSObject,
+) -> Unit {
   let owner = with_owner
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"removeManagedReference:withOwner:"), object.as_object(), owner.as_object())
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"removeManagedReference:withOwner:"),
+    object.as_object(),
+    owner.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn JSVirtualMachine::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn JSVirtualMachine::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn JSVirtualMachine::new() -> JSVirtualMachine {
-  JSVirtualMachine::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "JSVirtualMachine::new"))
+  JSVirtualMachine::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"JSVirtualMachine"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "JSVirtualMachine::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn JSVirtualMachine::alloc() -> JSVirtualMachine {
-  JSVirtualMachine::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "JSVirtualMachine::alloc"))
+  JSVirtualMachine::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"JSVirtualMachine"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "JSVirtualMachine::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn JSVirtualMachine::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn JSVirtualMachine::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn JSVirtualMachine::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn JSVirtualMachine::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn JSVirtualMachine::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn JSVirtualMachine::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"JSVirtualMachine"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2494,235 +3847,366 @@ pub fn JSVirtualMachine::instance_method_signature_for_selector(a_selector : Sel
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn JSVirtualMachine::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn JSVirtualMachine::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn JSVirtualMachine::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn JSVirtualMachine::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn JSVirtualMachine::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn JSVirtualMachine::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn JSVirtualMachine::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"JSVirtualMachine"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn JSVirtualMachine::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"JSVirtualMachine"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn JSVirtualMachine::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn JSVirtualMachine::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn JSVirtualMachine::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn JSVirtualMachine::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn JSVirtualMachine::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn JSVirtualMachine::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn JSVirtualMachine::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn JSVirtualMachine::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] JSVirtualMachine::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] JSVirtualMachine::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "JSVirtualMachine::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"JSVirtualMachine"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "JSVirtualMachine::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] JSVirtualMachine::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] JSVirtualMachine::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] JSVirtualMachine::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] JSVirtualMachine::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn JSVirtualMachine::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "JSVirtualMachine::classFallbacksForKeyedArchiver"))
-  }
+pub fn JSVirtualMachine::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"JSVirtualMachine"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "JSVirtualMachine::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn JSVirtualMachine::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"JSVirtualMachine"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"JSVirtualMachine"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// C enum `JSType`. Cases are `JSType::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct JSType(UInt)
+pub(all) struct JSType(UInt32)
 
+///|
 pub extend JSType with Eq::{equal, not_equal}
 
+///|
 pub extend JSType with Hash::{hash, hash_combine}
 
+///|
 pub extend JSType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend JSType with @debug.Debug::{to_repr}
 
-pub impl Show for JSType with output(self, logger) {
+///|
+pub impl Show for JSType with fn output(self, logger) {
   logger.write_string("JSType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend JSType with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for JSType with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for JSType with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for JSType with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for JSType with fn from_raw(raw) {
   JSType(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend JSType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `JSTypedArrayType`. Cases are `JSTypedArrayType::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct JSTypedArrayType(UInt)
+pub(all) struct JSTypedArrayType(UInt32)
 
+///|
 pub extend JSTypedArrayType with Eq::{equal, not_equal}
 
+///|
 pub extend JSTypedArrayType with Hash::{hash, hash_combine}
 
+///|
 pub extend JSTypedArrayType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend JSTypedArrayType with @debug.Debug::{to_repr}
 
-pub impl Show for JSTypedArrayType with output(self, logger) {
+///|
+pub impl Show for JSTypedArrayType with fn output(self, logger) {
   logger.write_string("JSTypedArrayType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend JSTypedArrayType with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for JSTypedArrayType with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for JSTypedArrayType with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for JSTypedArrayType with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for JSTypedArrayType with fn from_raw(raw) {
   JSTypedArrayType(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend JSTypedArrayType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `JSRelationCondition`. Cases are `JSRelationCondition::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct JSRelationCondition(UInt)
+pub(all) struct JSRelationCondition(UInt32)
 
+///|
 pub extend JSRelationCondition with Eq::{equal, not_equal}
 
+///|
 pub extend JSRelationCondition with Hash::{hash, hash_combine}
 
-pub extend JSRelationCondition with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend JSRelationCondition with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend JSRelationCondition with @debug.Debug::{to_repr}
 
-pub impl Show for JSRelationCondition with output(self, logger) {
+///|
+pub impl Show for JSRelationCondition with fn output(self, logger) {
   logger.write_string("JSRelationCondition(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend JSRelationCondition with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for JSRelationCondition with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for JSRelationCondition with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for JSRelationCondition with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for JSRelationCondition with fn from_raw(raw) {
   JSRelationCondition(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend JSRelationCondition with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -2735,8 +4219,9 @@ pub fn JSType::undefined() -> JSType {
   JSType(kJSTypeUndefined)
 }
 
+///|
 /// Raw value of `JSType::undefined()` (usable as a `match` pattern on `.0`).
-pub let kJSTypeUndefined : UInt = 0U
+pub let kJSTypeUndefined : UInt32 = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypenull
@@ -2744,8 +4229,9 @@ pub fn JSType::null() -> JSType {
   JSType(kJSTypeNull)
 }
 
+///|
 /// Raw value of `JSType::null()` (usable as a `match` pattern on `.0`).
-pub let kJSTypeNull : UInt = 1U
+pub let kJSTypeNull : UInt32 = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypeboolean
@@ -2753,8 +4239,9 @@ pub fn JSType::boolean() -> JSType {
   JSType(kJSTypeBoolean)
 }
 
+///|
 /// Raw value of `JSType::boolean()` (usable as a `match` pattern on `.0`).
-pub let kJSTypeBoolean : UInt = 2U
+pub let kJSTypeBoolean : UInt32 = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypenumber
@@ -2762,8 +4249,9 @@ pub fn JSType::number() -> JSType {
   JSType(kJSTypeNumber)
 }
 
+///|
 /// Raw value of `JSType::number()` (usable as a `match` pattern on `.0`).
-pub let kJSTypeNumber : UInt = 3U
+pub let kJSTypeNumber : UInt32 = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypestring
@@ -2771,8 +4259,9 @@ pub fn JSType::string() -> JSType {
   JSType(kJSTypeString)
 }
 
+///|
 /// Raw value of `JSType::string()` (usable as a `match` pattern on `.0`).
-pub let kJSTypeString : UInt = 4U
+pub let kJSTypeString : UInt32 = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypeobject
@@ -2780,8 +4269,9 @@ pub fn JSType::object() -> JSType {
   JSType(kJSTypeObject)
 }
 
+///|
 /// Raw value of `JSType::object()` (usable as a `match` pattern on `.0`).
-pub let kJSTypeObject : UInt = 5U
+pub let kJSTypeObject : UInt32 = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypesymbol
@@ -2789,8 +4279,9 @@ pub fn JSType::symbol() -> JSType {
   JSType(kJSTypeSymbol)
 }
 
+///|
 /// Raw value of `JSType::symbol()` (usable as a `match` pattern on `.0`).
-pub let kJSTypeSymbol : UInt = 6U
+pub let kJSTypeSymbol : UInt32 = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypebigint
@@ -2798,8 +4289,9 @@ pub fn JSType::big_int() -> JSType {
   JSType(kJSTypeBigInt)
 }
 
+///|
 /// Raw value of `JSType::big_int()` (usable as a `match` pattern on `.0`).
-pub let kJSTypeBigInt : UInt = 7U
+pub let kJSTypeBigInt : UInt32 = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypedarraytypeint8array
@@ -2807,8 +4299,9 @@ pub fn JSTypedArrayType::int8_array() -> JSTypedArrayType {
   JSTypedArrayType(kJSTypedArrayTypeInt8Array)
 }
 
+///|
 /// Raw value of `JSTypedArrayType::int8_array()` (usable as a `match` pattern on `.0`).
-pub let kJSTypedArrayTypeInt8Array : UInt = 0U
+pub let kJSTypedArrayTypeInt8Array : UInt32 = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypedarraytypeint16array
@@ -2816,8 +4309,9 @@ pub fn JSTypedArrayType::int16_array() -> JSTypedArrayType {
   JSTypedArrayType(kJSTypedArrayTypeInt16Array)
 }
 
+///|
 /// Raw value of `JSTypedArrayType::int16_array()` (usable as a `match` pattern on `.0`).
-pub let kJSTypedArrayTypeInt16Array : UInt = 1U
+pub let kJSTypedArrayTypeInt16Array : UInt32 = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypedarraytypeint32array
@@ -2825,8 +4319,9 @@ pub fn JSTypedArrayType::int32_array() -> JSTypedArrayType {
   JSTypedArrayType(kJSTypedArrayTypeInt32Array)
 }
 
+///|
 /// Raw value of `JSTypedArrayType::int32_array()` (usable as a `match` pattern on `.0`).
-pub let kJSTypedArrayTypeInt32Array : UInt = 2U
+pub let kJSTypedArrayTypeInt32Array : UInt32 = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypedarraytypeuint8array
@@ -2834,8 +4329,9 @@ pub fn JSTypedArrayType::uint8_array() -> JSTypedArrayType {
   JSTypedArrayType(kJSTypedArrayTypeUint8Array)
 }
 
+///|
 /// Raw value of `JSTypedArrayType::uint8_array()` (usable as a `match` pattern on `.0`).
-pub let kJSTypedArrayTypeUint8Array : UInt = 3U
+pub let kJSTypedArrayTypeUint8Array : UInt32 = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypedarraytypeuint8clampedarray
@@ -2843,8 +4339,9 @@ pub fn JSTypedArrayType::uint8_clamped_array() -> JSTypedArrayType {
   JSTypedArrayType(kJSTypedArrayTypeUint8ClampedArray)
 }
 
+///|
 /// Raw value of `JSTypedArrayType::uint8_clamped_array()` (usable as a `match` pattern on `.0`).
-pub let kJSTypedArrayTypeUint8ClampedArray : UInt = 4U
+pub let kJSTypedArrayTypeUint8ClampedArray : UInt32 = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypedarraytypeuint16array
@@ -2852,8 +4349,9 @@ pub fn JSTypedArrayType::uint16_array() -> JSTypedArrayType {
   JSTypedArrayType(kJSTypedArrayTypeUint16Array)
 }
 
+///|
 /// Raw value of `JSTypedArrayType::uint16_array()` (usable as a `match` pattern on `.0`).
-pub let kJSTypedArrayTypeUint16Array : UInt = 5U
+pub let kJSTypedArrayTypeUint16Array : UInt32 = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypedarraytypeuint32array
@@ -2861,8 +4359,9 @@ pub fn JSTypedArrayType::uint32_array() -> JSTypedArrayType {
   JSTypedArrayType(kJSTypedArrayTypeUint32Array)
 }
 
+///|
 /// Raw value of `JSTypedArrayType::uint32_array()` (usable as a `match` pattern on `.0`).
-pub let kJSTypedArrayTypeUint32Array : UInt = 6U
+pub let kJSTypedArrayTypeUint32Array : UInt32 = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypedarraytypefloat32array
@@ -2870,8 +4369,9 @@ pub fn JSTypedArrayType::float32_array() -> JSTypedArrayType {
   JSTypedArrayType(kJSTypedArrayTypeFloat32Array)
 }
 
+///|
 /// Raw value of `JSTypedArrayType::float32_array()` (usable as a `match` pattern on `.0`).
-pub let kJSTypedArrayTypeFloat32Array : UInt = 7U
+pub let kJSTypedArrayTypeFloat32Array : UInt32 = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypedarraytypefloat64array
@@ -2879,8 +4379,9 @@ pub fn JSTypedArrayType::float64_array() -> JSTypedArrayType {
   JSTypedArrayType(kJSTypedArrayTypeFloat64Array)
 }
 
+///|
 /// Raw value of `JSTypedArrayType::float64_array()` (usable as a `match` pattern on `.0`).
-pub let kJSTypedArrayTypeFloat64Array : UInt = 8U
+pub let kJSTypedArrayTypeFloat64Array : UInt32 = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypedarraytypearraybuffer
@@ -2888,8 +4389,9 @@ pub fn JSTypedArrayType::array_buffer() -> JSTypedArrayType {
   JSTypedArrayType(kJSTypedArrayTypeArrayBuffer)
 }
 
+///|
 /// Raw value of `JSTypedArrayType::array_buffer()` (usable as a `match` pattern on `.0`).
-pub let kJSTypedArrayTypeArrayBuffer : UInt = 9U
+pub let kJSTypedArrayTypeArrayBuffer : UInt32 = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypedarraytypenone
@@ -2897,8 +4399,9 @@ pub fn JSTypedArrayType::none() -> JSTypedArrayType {
   JSTypedArrayType(kJSTypedArrayTypeNone)
 }
 
+///|
 /// Raw value of `JSTypedArrayType::none()` (usable as a `match` pattern on `.0`).
-pub let kJSTypedArrayTypeNone : UInt = 10U
+pub let kJSTypedArrayTypeNone : UInt32 = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypedarraytypebigint64array
@@ -2906,8 +4409,9 @@ pub fn JSTypedArrayType::big_int64_array() -> JSTypedArrayType {
   JSTypedArrayType(kJSTypedArrayTypeBigInt64Array)
 }
 
+///|
 /// Raw value of `JSTypedArrayType::big_int64_array()` (usable as a `match` pattern on `.0`).
-pub let kJSTypedArrayTypeBigInt64Array : UInt = 11U
+pub let kJSTypedArrayTypeBigInt64Array : UInt32 = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/kjstypedarraytypebiguint64array
@@ -2915,8 +4419,9 @@ pub fn JSTypedArrayType::big_uint64_array() -> JSTypedArrayType {
   JSTypedArrayType(kJSTypedArrayTypeBigUint64Array)
 }
 
+///|
 /// Raw value of `JSTypedArrayType::big_uint64_array()` (usable as a `match` pattern on `.0`).
-pub let kJSTypedArrayTypeBigUint64Array : UInt = 12U
+pub let kJSTypedArrayTypeBigUint64Array : UInt32 = 12U
 
 ///|
 /// A constant identifying the type of JavaScript relation condition.
@@ -2926,8 +4431,9 @@ pub fn JSRelationCondition::undefined() -> JSRelationCondition {
   JSRelationCondition(kJSRelationConditionUndefined)
 }
 
+///|
 /// Raw value of `JSRelationCondition::undefined()` (usable as a `match` pattern on `.0`).
-pub let kJSRelationConditionUndefined : UInt = 0U
+pub let kJSRelationConditionUndefined : UInt32 = 0U
 
 ///|
 /// A constant identifying the type of JavaScript relation condition.
@@ -2937,8 +4443,9 @@ pub fn JSRelationCondition::equal_2() -> JSRelationCondition {
   JSRelationCondition(kJSRelationConditionEqual)
 }
 
+///|
 /// Raw value of `JSRelationCondition::equal_2()` (usable as a `match` pattern on `.0`).
-pub let kJSRelationConditionEqual : UInt = 1U
+pub let kJSRelationConditionEqual : UInt32 = 1U
 
 ///|
 /// A constant identifying the type of JavaScript relation condition.
@@ -2948,8 +4455,9 @@ pub fn JSRelationCondition::greater_than() -> JSRelationCondition {
   JSRelationCondition(kJSRelationConditionGreaterThan)
 }
 
+///|
 /// Raw value of `JSRelationCondition::greater_than()` (usable as a `match` pattern on `.0`).
-pub let kJSRelationConditionGreaterThan : UInt = 2U
+pub let kJSRelationConditionGreaterThan : UInt32 = 2U
 
 ///|
 /// A constant identifying the type of JavaScript relation condition.
@@ -2959,26 +4467,27 @@ pub fn JSRelationCondition::less_than() -> JSRelationCondition {
   JSRelationCondition(kJSRelationConditionLessThan)
 }
 
+///|
 /// Raw value of `JSRelationCondition::less_than()` (usable as a `match` pattern on `.0`).
-pub let kJSRelationConditionLessThan : UInt = 3U
+pub let kJSRelationConditionLessThan : UInt32 = 3U
 
 ///|
-pub let kJSPropertyAttributeNone : UInt = 0U
+pub let kJSPropertyAttributeNone : UInt32 = 0U
 
 ///|
-pub let kJSPropertyAttributeReadOnly : UInt = 2U
+pub let kJSPropertyAttributeReadOnly : UInt32 = 2U
 
 ///|
-pub let kJSPropertyAttributeDontEnum : UInt = 4U
+pub let kJSPropertyAttributeDontEnum : UInt32 = 4U
 
 ///|
-pub let kJSPropertyAttributeDontDelete : UInt = 8U
+pub let kJSPropertyAttributeDontDelete : UInt32 = 8U
 
 ///|
-pub let kJSClassAttributeNone : UInt = 0U
+pub let kJSClassAttributeNone : UInt32 = 0U
 
 ///|
-pub let kJSClassAttributeNoAutomaticPrototype : UInt = 2U
+pub let kJSClassAttributeNoAutomaticPrototype : UInt32 = 2U
 
 ///|
 /// Evaluates a string of JavaScript.
@@ -2995,7 +4504,13 @@ pub let kJSClassAttributeNoAutomaticPrototype : UInt = 2U
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsevaluatescript(_:_:_:_:_:_:)
 #borrow(ctx, script, this_object, source_url)
-pub extern "C" fn js_evaluate_script(ctx : JSContextRef, script : JSString, this_object : JSObject, source_url : JSString, starting_line_number : Int32) -> JSValueRef = "objc2_JSEvaluateScript"
+pub extern "C" fn js_evaluate_script(
+  ctx : JSContextRef,
+  script : JSString,
+  this_object : JSObject,
+  source_url : JSString,
+  starting_line_number : Int32,
+) -> JSValueRef = "objc2_JSEvaluateScript"
 
 ///|
 /// Checks for syntax errors in a string of JavaScript.
@@ -3011,7 +4526,12 @@ pub extern "C" fn js_evaluate_script(ctx : JSContextRef, script : JSString, this
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscheckscriptsyntax(_:_:_:_:_:)
 #borrow(ctx, script, source_url)
-pub extern "C" fn js_check_script_syntax(ctx : JSContextRef, script : JSString, source_url : JSString, starting_line_number : Int32) -> Bool = "objc2_JSCheckScriptSyntax"
+pub extern "C" fn js_check_script_syntax(
+  ctx : JSContextRef,
+  script : JSString,
+  source_url : JSString,
+  starting_line_number : Int32,
+) -> Bool = "objc2_JSCheckScriptSyntax"
 
 ///|
 /// Performs a JavaScript garbage collection.
@@ -3034,8 +4554,12 @@ pub extern "C" fn js_garbage_collect(ctx : JSContextRef) -> Unit = "JSGarbageCol
 
 ///|
 #borrow(ctx, value)
-extern "C" fn objc2_ffi_js_value_get_type(ctx : JSContextRef, value : JSValueRef) -> Int32 = "JSValueGetType"
+extern "C" fn objc2_ffi_js_value_get_type(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Int32 = "JSValueGetType"
 
+///|
 /// Returns a JavaScript value's type.
 ///
 /// Parameters:
@@ -3060,7 +4584,10 @@ pub fn js_value_get_type(ctx : JSContextRef, value : JSValueRef) -> JSType {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueisundefined(_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_is_undefined(ctx : JSContextRef, value : JSValueRef) -> Bool = "JSValueIsUndefined"
+pub extern "C" fn js_value_is_undefined(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Bool = "JSValueIsUndefined"
 
 ///|
 /// Tests whether a JavaScript value's type is the null type.
@@ -3073,7 +4600,10 @@ pub extern "C" fn js_value_is_undefined(ctx : JSContextRef, value : JSValueRef) 
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueisnull(_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_is_null(ctx : JSContextRef, value : JSValueRef) -> Bool = "JSValueIsNull"
+pub extern "C" fn js_value_is_null(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Bool = "JSValueIsNull"
 
 ///|
 /// Tests whether a JavaScript value's type is the boolean type.
@@ -3086,7 +4616,10 @@ pub extern "C" fn js_value_is_null(ctx : JSContextRef, value : JSValueRef) -> Bo
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueisboolean(_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_is_boolean(ctx : JSContextRef, value : JSValueRef) -> Bool = "JSValueIsBoolean"
+pub extern "C" fn js_value_is_boolean(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Bool = "JSValueIsBoolean"
 
 ///|
 /// Tests whether a JavaScript value's type is the number type.
@@ -3099,7 +4632,10 @@ pub extern "C" fn js_value_is_boolean(ctx : JSContextRef, value : JSValueRef) ->
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueisnumber(_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_is_number(ctx : JSContextRef, value : JSValueRef) -> Bool = "JSValueIsNumber"
+pub extern "C" fn js_value_is_number(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Bool = "JSValueIsNumber"
 
 ///|
 /// Tests whether a JavaScript value's type is the string type.
@@ -3112,7 +4648,10 @@ pub extern "C" fn js_value_is_number(ctx : JSContextRef, value : JSValueRef) -> 
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueisstring(_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_is_string(ctx : JSContextRef, value : JSValueRef) -> Bool = "JSValueIsString"
+pub extern "C" fn js_value_is_string(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Bool = "JSValueIsString"
 
 ///|
 /// Tests whether a JavaScript value's type is the symbol type.
@@ -3125,7 +4664,10 @@ pub extern "C" fn js_value_is_string(ctx : JSContextRef, value : JSValueRef) -> 
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueissymbol(_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_is_symbol(ctx : JSContextRef, value : JSValueRef) -> Bool = "JSValueIsSymbol"
+pub extern "C" fn js_value_is_symbol(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Bool = "JSValueIsSymbol"
 
 ///|
 /// Tests whether a JavaScript value's type is the BigInt type.
@@ -3139,15 +4681,23 @@ pub extern "C" fn js_value_is_symbol(ctx : JSContextRef, value : JSValueRef) -> 
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueisbigint(_:_:)
-pub fn js_value_is_big_int(ctx : JSContextRef, value : JSValueRef) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn js_value_is_big_int(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("js_value_is_big_int", b"JSValueIsBigInt")
-  @Objc2Runtime.require_os("js_value_is_big_int", 150000, 180000, 180000, 110000, 20000, 180000)
+  @Objc2Runtime.require_os(
+    "js_value_is_big_int", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
   objc2_guarded_js_value_is_big_int(ctx, value)
 }
 
 ///|
 #borrow(ctx, value)
-extern "C" fn objc2_guarded_js_value_is_big_int(ctx : JSContextRef, value : JSValueRef) -> Bool = "objc2_JSValueIsBigInt"
+extern "C" fn objc2_guarded_js_value_is_big_int(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Bool = "objc2_JSValueIsBigInt"
 
 ///|
 /// Tests whether a JavaScript value's type is the object type.
@@ -3160,7 +4710,10 @@ extern "C" fn objc2_guarded_js_value_is_big_int(ctx : JSContextRef, value : JSVa
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueisobject(_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_is_object(ctx : JSContextRef, value : JSValueRef) -> Bool = "JSValueIsObject"
+pub extern "C" fn js_value_is_object(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Bool = "JSValueIsObject"
 
 ///|
 /// Tests whether a JavaScript value is an object with a given class in its class chain.
@@ -3174,7 +4727,11 @@ pub extern "C" fn js_value_is_object(ctx : JSContextRef, value : JSValueRef) -> 
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueisobjectofclass(_:_:_:)
 #borrow(ctx, value, js_class)
-pub extern "C" fn js_value_is_object_of_class(ctx : JSContextRef, value : JSValueRef, js_class : JSClass) -> Bool = "JSValueIsObjectOfClass"
+pub extern "C" fn js_value_is_object_of_class(
+  ctx : JSContextRef,
+  value : JSValueRef,
+  js_class : JSClass,
+) -> Bool = "JSValueIsObjectOfClass"
 
 ///|
 /// Tests whether a JavaScript value is an array.
@@ -3187,7 +4744,10 @@ pub extern "C" fn js_value_is_object_of_class(ctx : JSContextRef, value : JSValu
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueisarray(_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_is_array(ctx : JSContextRef, value : JSValueRef) -> Bool = "JSValueIsArray"
+pub extern "C" fn js_value_is_array(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Bool = "JSValueIsArray"
 
 ///|
 /// Tests whether a JavaScript value is a date.
@@ -3200,12 +4760,19 @@ pub extern "C" fn js_value_is_array(ctx : JSContextRef, value : JSValueRef) -> B
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueisdate(_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_is_date(ctx : JSContextRef, value : JSValueRef) -> Bool = "JSValueIsDate"
+pub extern "C" fn js_value_is_date(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Bool = "JSValueIsDate"
 
 ///|
 #borrow(ctx, value)
-extern "C" fn objc2_ffi_js_value_get_typed_array_type(ctx : JSContextRef, value : JSValueRef) -> Int32 = "objc2_JSValueGetTypedArrayType"
+extern "C" fn objc2_ffi_js_value_get_typed_array_type(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Int32 = "objc2_JSValueGetTypedArrayType"
 
+///|
 /// Returns a JavaScript value's Typed Array type.
 ///
 /// Parameters:
@@ -3216,8 +4783,14 @@ extern "C" fn objc2_ffi_js_value_get_typed_array_type(ctx : JSContextRef, value 
 /// Returns: A value of type JSTypedArrayType that identifies value's Typed Array type, or kJSTypedArrayTypeNone if the value is not a Typed Array object.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluegettypedarraytype(_:_:_:)
-pub fn js_value_get_typed_array_type(ctx : JSContextRef, value : JSValueRef) -> JSTypedArrayType {
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_js_value_get_typed_array_type(ctx, value)) : JSTypedArrayType)
+pub fn js_value_get_typed_array_type(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> JSTypedArrayType {
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_js_value_get_typed_array_type(ctx, value),
+    ) : JSTypedArrayType)
 }
 
 ///|
@@ -3233,7 +4806,11 @@ pub fn js_value_get_typed_array_type(ctx : JSContextRef, value : JSValueRef) -> 
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueisequal(_:_:_:_:)
 #borrow(ctx, a, b)
-pub extern "C" fn js_value_is_equal(ctx : JSContextRef, a : JSValueRef, b : JSValueRef) -> Bool = "objc2_JSValueIsEqual"
+pub extern "C" fn js_value_is_equal(
+  ctx : JSContextRef,
+  a : JSValueRef,
+  b : JSValueRef,
+) -> Bool = "objc2_JSValueIsEqual"
 
 ///|
 /// Tests whether two JavaScript values are strict equal, as compared by the JS === operator.
@@ -3247,7 +4824,11 @@ pub extern "C" fn js_value_is_equal(ctx : JSContextRef, a : JSValueRef, b : JSVa
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueisstrictequal(_:_:_:)
 #borrow(ctx, a, b)
-pub extern "C" fn js_value_is_strict_equal(ctx : JSContextRef, a : JSValueRef, b : JSValueRef) -> Bool = "JSValueIsStrictEqual"
+pub extern "C" fn js_value_is_strict_equal(
+  ctx : JSContextRef,
+  a : JSValueRef,
+  b : JSValueRef,
+) -> Bool = "JSValueIsStrictEqual"
 
 ///|
 /// Tests whether a JavaScript value is an object constructed by a given constructor, as compared by the JS instanceof operator.
@@ -3262,12 +4843,21 @@ pub extern "C" fn js_value_is_strict_equal(ctx : JSContextRef, a : JSValueRef, b
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueisinstanceofconstructor(_:_:_:_:)
 #borrow(ctx, value, constructor_)
-pub extern "C" fn js_value_is_instance_of_constructor(ctx : JSContextRef, value : JSValueRef, constructor_ : JSObject) -> Bool = "objc2_JSValueIsInstanceOfConstructor"
+pub extern "C" fn js_value_is_instance_of_constructor(
+  ctx : JSContextRef,
+  value : JSValueRef,
+  constructor_ : JSObject,
+) -> Bool = "objc2_JSValueIsInstanceOfConstructor"
 
 ///|
 #borrow(ctx, left, right)
-extern "C" fn objc2_ffi_js_value_compare(ctx : JSContextRef, left : JSValueRef, right : JSValueRef) -> Int32 = "objc2_JSValueCompare"
+extern "C" fn objc2_ffi_js_value_compare(
+  ctx : JSContextRef,
+  left : JSValueRef,
+  right : JSValueRef,
+) -> Int32 = "objc2_JSValueCompare"
 
+///|
 /// Compares two JSValues.
 ///
 /// Parameters:
@@ -3283,16 +4873,29 @@ extern "C" fn objc2_ffi_js_value_compare(ctx : JSContextRef, left : JSValueRef, 
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluecompare(_:_:_:_:)
-pub fn js_value_compare(ctx : JSContextRef, left : JSValueRef, right : JSValueRef) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
+pub fn js_value_compare(
+  ctx : JSContextRef,
+  left : JSValueRef,
+  right : JSValueRef,
+) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("js_value_compare", b"JSValueCompare")
-  @Objc2Runtime.require_os("js_value_compare", 150000, 180000, 180000, 110000, 20000, 180000)
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_js_value_compare(ctx, left, right)) : JSRelationCondition)
+  @Objc2Runtime.require_os(
+    "js_value_compare", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  (
+    @Objc2Runtime.enum_from_i32(objc2_ffi_js_value_compare(ctx, left, right)) :
+    JSRelationCondition)
 }
 
 ///|
 #borrow(ctx, left)
-extern "C" fn objc2_ffi_js_value_compare_int64(ctx : JSContextRef, left : JSValueRef, right : Int64) -> Int32 = "objc2_JSValueCompareInt64"
+extern "C" fn objc2_ffi_js_value_compare_int64(
+  ctx : JSContextRef,
+  left : JSValueRef,
+  right : Int64,
+) -> Int32 = "objc2_JSValueCompareInt64"
 
+///|
 /// Compares a JSValue with a signed 64-bit integer.
 ///
 /// Parameters:
@@ -3308,16 +4911,30 @@ extern "C" fn objc2_ffi_js_value_compare_int64(ctx : JSContextRef, left : JSValu
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluecompareint64(_:_:_:_:)
-pub fn js_value_compare_int64(ctx : JSContextRef, left : JSValueRef, right : Int64) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
+pub fn js_value_compare_int64(
+  ctx : JSContextRef,
+  left : JSValueRef,
+  right : Int64,
+) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("js_value_compare_int64", b"JSValueCompareInt64")
-  @Objc2Runtime.require_os("js_value_compare_int64", 150000, 180000, 180000, 110000, 20000, 180000)
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_js_value_compare_int64(ctx, left, right)) : JSRelationCondition)
+  @Objc2Runtime.require_os(
+    "js_value_compare_int64", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_js_value_compare_int64(ctx, left, right),
+    ) : JSRelationCondition)
 }
 
 ///|
 #borrow(ctx, left)
-extern "C" fn objc2_ffi_js_value_compare_u_int64(ctx : JSContextRef, left : JSValueRef, right : Int64) -> Int32 = "objc2_JSValueCompareUInt64"
+extern "C" fn objc2_ffi_js_value_compare_u_int64(
+  ctx : JSContextRef,
+  left : JSValueRef,
+  right : Int64,
+) -> Int32 = "objc2_JSValueCompareUInt64"
 
+///|
 /// Compares a JSValue with an unsigned 64-bit integer.
 ///
 /// Parameters:
@@ -3333,16 +4950,36 @@ extern "C" fn objc2_ffi_js_value_compare_u_int64(ctx : JSContextRef, left : JSVa
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluecompareuint64(_:_:_:_:)
-pub fn js_value_compare_u_int64(ctx : JSContextRef, left : JSValueRef, right : UInt64) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("js_value_compare_u_int64", b"JSValueCompareUInt64")
-  @Objc2Runtime.require_os("js_value_compare_u_int64", 150000, 180000, 180000, 110000, 20000, 180000)
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_js_value_compare_u_int64(ctx, left, right.reinterpret_as_int64())) : JSRelationCondition)
+pub fn js_value_compare_u_int64(
+  ctx : JSContextRef,
+  left : JSValueRef,
+  right : UInt64,
+) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "js_value_compare_u_int64", b"JSValueCompareUInt64",
+  )
+  @Objc2Runtime.require_os(
+    "js_value_compare_u_int64", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_js_value_compare_u_int64(
+        ctx,
+        left,
+        right.reinterpret_as_int64(),
+      ),
+    ) : JSRelationCondition)
 }
 
 ///|
 #borrow(ctx, left)
-extern "C" fn objc2_ffi_js_value_compare_double(ctx : JSContextRef, left : JSValueRef, right : Double) -> Int32 = "objc2_JSValueCompareDouble"
+extern "C" fn objc2_ffi_js_value_compare_double(
+  ctx : JSContextRef,
+  left : JSValueRef,
+  right : Double,
+) -> Int32 = "objc2_JSValueCompareDouble"
 
+///|
 /// Compares a JSValue with a double.
 ///
 /// Parameters:
@@ -3358,10 +4995,21 @@ extern "C" fn objc2_ffi_js_value_compare_double(ctx : JSContextRef, left : JSVal
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluecomparedouble(_:_:_:_:)
-pub fn js_value_compare_double(ctx : JSContextRef, left : JSValueRef, right : Double) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("js_value_compare_double", b"JSValueCompareDouble")
-  @Objc2Runtime.require_os("js_value_compare_double", 150000, 180000, 180000, 110000, 20000, 180000)
-  (@Objc2Runtime.enum_from_i32(objc2_ffi_js_value_compare_double(ctx, left, right)) : JSRelationCondition)
+pub fn js_value_compare_double(
+  ctx : JSContextRef,
+  left : JSValueRef,
+  right : Double,
+) -> JSRelationCondition raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "js_value_compare_double", b"JSValueCompareDouble",
+  )
+  @Objc2Runtime.require_os(
+    "js_value_compare_double", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  (
+    @Objc2Runtime.enum_from_i32(
+      objc2_ffi_js_value_compare_double(ctx, left, right),
+    ) : JSRelationCondition)
 }
 
 ///|
@@ -3399,7 +5047,10 @@ pub extern "C" fn js_value_make_null(ctx : JSContextRef) -> JSValueRef = "JSValu
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluemakeboolean(_:_:)
 #borrow(ctx)
-pub extern "C" fn js_value_make_boolean(ctx : JSContextRef, boolean : Bool) -> JSValueRef = "JSValueMakeBoolean"
+pub extern "C" fn js_value_make_boolean(
+  ctx : JSContextRef,
+  boolean : Bool,
+) -> JSValueRef = "JSValueMakeBoolean"
 
 ///|
 /// Creates a JavaScript value of the number type.
@@ -3412,7 +5063,10 @@ pub extern "C" fn js_value_make_boolean(ctx : JSContextRef, boolean : Bool) -> J
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluemakenumber(_:_:)
 #borrow(ctx)
-pub extern "C" fn js_value_make_number(ctx : JSContextRef, number : Double) -> JSValueRef = "JSValueMakeNumber"
+pub extern "C" fn js_value_make_number(
+  ctx : JSContextRef,
+  number : Double,
+) -> JSValueRef = "JSValueMakeNumber"
 
 ///|
 /// Creates a JavaScript value of the string type.
@@ -3426,7 +5080,10 @@ pub extern "C" fn js_value_make_number(ctx : JSContextRef, number : Double) -> J
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluemakestring(_:_:)
 #borrow(ctx, string)
-pub extern "C" fn js_value_make_string(ctx : JSContextRef, string : JSString) -> JSValueRef = "JSValueMakeString"
+pub extern "C" fn js_value_make_string(
+  ctx : JSContextRef,
+  string : JSString,
+) -> JSValueRef = "JSValueMakeString"
 
 ///|
 /// Creates a JavaScript value of the symbol type.
@@ -3439,7 +5096,10 @@ pub extern "C" fn js_value_make_string(ctx : JSContextRef, string : JSString) ->
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluemakesymbol(_:_:)
 #borrow(ctx, description)
-pub extern "C" fn js_value_make_symbol(ctx : JSContextRef, description : JSString) -> JSValueRef = "JSValueMakeSymbol"
+pub extern "C" fn js_value_make_symbol(
+  ctx : JSContextRef,
+  description : JSString,
+) -> JSValueRef = "JSValueMakeSymbol"
 
 ///|
 /// Creates a JavaScript BigInt with a double.
@@ -3456,15 +5116,25 @@ pub extern "C" fn js_value_make_symbol(ctx : JSContextRef, description : JSStrin
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsbigintcreatewithdouble(_:_:_:)
-pub fn js_big_int_create_with_double(ctx : JSContextRef, value : Double) -> JSValueRef raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("js_big_int_create_with_double", b"JSBigIntCreateWithDouble")
-  @Objc2Runtime.require_os("js_big_int_create_with_double", 150000, 180000, 180000, 110000, 20000, 180000)
+pub fn js_big_int_create_with_double(
+  ctx : JSContextRef,
+  value : Double,
+) -> JSValueRef raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "js_big_int_create_with_double", b"JSBigIntCreateWithDouble",
+  )
+  @Objc2Runtime.require_os(
+    "js_big_int_create_with_double", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
   objc2_guarded_js_big_int_create_with_double(ctx, value)
 }
 
 ///|
 #borrow(ctx)
-extern "C" fn objc2_guarded_js_big_int_create_with_double(ctx : JSContextRef, value : Double) -> JSValueRef = "objc2_JSBigIntCreateWithDouble"
+extern "C" fn objc2_guarded_js_big_int_create_with_double(
+  ctx : JSContextRef,
+  value : Double,
+) -> JSValueRef = "objc2_JSBigIntCreateWithDouble"
 
 ///|
 /// Creates a JavaScript BigInt with a 64-bit signed integer.
@@ -3479,20 +5149,34 @@ extern "C" fn objc2_guarded_js_big_int_create_with_double(ctx : JSContextRef, va
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsbigintcreatewithint64(_:_:_:)
-pub fn js_big_int_create_with_int64(ctx : JSContextRef, integer : Int64) -> JSValueRef raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("js_big_int_create_with_int64", b"JSBigIntCreateWithInt64")
-  @Objc2Runtime.require_os("js_big_int_create_with_int64", 150000, 180000, 180000, 110000, 20000, 180000)
+pub fn js_big_int_create_with_int64(
+  ctx : JSContextRef,
+  integer : Int64,
+) -> JSValueRef raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "js_big_int_create_with_int64", b"JSBigIntCreateWithInt64",
+  )
+  @Objc2Runtime.require_os(
+    "js_big_int_create_with_int64", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
   objc2_guarded_js_big_int_create_with_int64(ctx, integer)
 }
 
 ///|
 #borrow(ctx)
-extern "C" fn objc2_guarded_js_big_int_create_with_int64(ctx : JSContextRef, integer : Int64) -> JSValueRef = "objc2_JSBigIntCreateWithInt64"
+extern "C" fn objc2_guarded_js_big_int_create_with_int64(
+  ctx : JSContextRef,
+  integer : Int64,
+) -> JSValueRef = "objc2_JSBigIntCreateWithInt64"
 
 ///|
 #borrow(ctx)
-extern "C" fn objc2_ffi_js_big_int_create_with_u_int64(ctx : JSContextRef, integer : Int64) -> JSValueRef = "objc2_JSBigIntCreateWithUInt64"
+extern "C" fn objc2_ffi_js_big_int_create_with_u_int64(
+  ctx : JSContextRef,
+  integer : Int64,
+) -> JSValueRef = "objc2_JSBigIntCreateWithUInt64"
 
+///|
 /// Creates a JavaScript BigInt with a 64-bit unsigned integer.
 ///
 /// Parameters:
@@ -3505,9 +5189,16 @@ extern "C" fn objc2_ffi_js_big_int_create_with_u_int64(ctx : JSContextRef, integ
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsbigintcreatewithuint64(_:_:_:)
-pub fn js_big_int_create_with_u_int64(ctx : JSContextRef, integer : UInt64) -> JSValueRef raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("js_big_int_create_with_u_int64", b"JSBigIntCreateWithUInt64")
-  @Objc2Runtime.require_os("js_big_int_create_with_u_int64", 150000, 180000, 180000, 110000, 20000, 180000)
+pub fn js_big_int_create_with_u_int64(
+  ctx : JSContextRef,
+  integer : UInt64,
+) -> JSValueRef raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "js_big_int_create_with_u_int64", b"JSBigIntCreateWithUInt64",
+  )
+  @Objc2Runtime.require_os(
+    "js_big_int_create_with_u_int64", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
   objc2_ffi_js_big_int_create_with_u_int64(ctx, integer.reinterpret_as_int64())
 }
 
@@ -3526,15 +5217,25 @@ pub fn js_big_int_create_with_u_int64(ctx : JSContextRef, integer : UInt64) -> J
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsbigintcreatewithstring(_:_:_:)
-pub fn js_big_int_create_with_string(ctx : JSContextRef, string : JSString) -> JSValueRef raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("js_big_int_create_with_string", b"JSBigIntCreateWithString")
-  @Objc2Runtime.require_os("js_big_int_create_with_string", 150000, 180000, 180000, 110000, 20000, 180000)
+pub fn js_big_int_create_with_string(
+  ctx : JSContextRef,
+  string : JSString,
+) -> JSValueRef raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "js_big_int_create_with_string", b"JSBigIntCreateWithString",
+  )
+  @Objc2Runtime.require_os(
+    "js_big_int_create_with_string", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
   objc2_guarded_js_big_int_create_with_string(ctx, string)
 }
 
 ///|
 #borrow(ctx, string)
-extern "C" fn objc2_guarded_js_big_int_create_with_string(ctx : JSContextRef, string : JSString) -> JSValueRef = "objc2_JSBigIntCreateWithString"
+extern "C" fn objc2_guarded_js_big_int_create_with_string(
+  ctx : JSContextRef,
+  string : JSString,
+) -> JSValueRef = "objc2_JSBigIntCreateWithString"
 
 ///|
 /// Creates a JavaScript value from a JSON formatted string.
@@ -3547,12 +5248,20 @@ extern "C" fn objc2_guarded_js_big_int_create_with_string(ctx : JSContextRef, st
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluemakefromjsonstring(_:_:)
 #borrow(ctx, string)
-pub extern "C" fn js_value_make_from_json_string(ctx : JSContextRef, string : JSString) -> JSValueRef = "JSValueMakeFromJSONString"
+pub extern "C" fn js_value_make_from_json_string(
+  ctx : JSContextRef,
+  string : JSString,
+) -> JSValueRef = "JSValueMakeFromJSONString"
 
 ///|
 #borrow(ctx, value)
-extern "C" fn objc2_ffi_js_value_create_json_string(ctx : JSContextRef, value : JSValueRef, indent : Int32) -> JSString = "objc2_JSValueCreateJSONString"
+extern "C" fn objc2_ffi_js_value_create_json_string(
+  ctx : JSContextRef,
+  value : JSValueRef,
+  indent : Int32,
+) -> JSString = "objc2_JSValueCreateJSONString"
 
+///|
 /// Creates a JavaScript string containing the JSON serialized representation of a JS value.
 ///
 /// Parameters:
@@ -3564,7 +5273,11 @@ extern "C" fn objc2_ffi_js_value_create_json_string(ctx : JSContextRef, value : 
 /// Returns: A JSString with the result of serialization, or NULL if an exception is thrown.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluecreatejsonstring(_:_:_:_:)
-pub fn js_value_create_json_string(ctx : JSContextRef, value : JSValueRef, indent : UInt) -> JSString {
+pub fn js_value_create_json_string(
+  ctx : JSContextRef,
+  value : JSValueRef,
+  indent : UInt32,
+) -> JSString {
   objc2_ffi_js_value_create_json_string(ctx, value, indent.reinterpret_as_int())
 }
 
@@ -3579,7 +5292,10 @@ pub fn js_value_create_json_string(ctx : JSContextRef, value : JSValueRef, inden
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluetoboolean(_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_to_boolean(ctx : JSContextRef, value : JSValueRef) -> Bool = "JSValueToBoolean"
+pub extern "C" fn js_value_to_boolean(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Bool = "JSValueToBoolean"
 
 ///|
 /// Converts a JavaScript value to number and returns the resulting number.
@@ -3595,7 +5311,10 @@ pub extern "C" fn js_value_to_boolean(ctx : JSContextRef, value : JSValueRef) ->
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluetonumber(_:_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_to_number(ctx : JSContextRef, value : JSValueRef) -> Double = "objc2_JSValueToNumber"
+pub extern "C" fn js_value_to_number(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Double = "objc2_JSValueToNumber"
 
 ///|
 /// Converts a JSValue to a singed 32-bit integer and returns the resulting integer.
@@ -3612,20 +5331,32 @@ pub extern "C" fn js_value_to_number(ctx : JSContextRef, value : JSValueRef) -> 
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluetoint32(_:_:_:)
-pub fn js_value_to_int32(ctx : JSContextRef, value : JSValueRef) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn js_value_to_int32(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("js_value_to_int32", b"JSValueToInt32")
-  @Objc2Runtime.require_os("js_value_to_int32", 150000, 180000, 180000, 110000, 20000, 180000)
+  @Objc2Runtime.require_os(
+    "js_value_to_int32", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
   objc2_guarded_js_value_to_int32(ctx, value)
 }
 
 ///|
 #borrow(ctx, value)
-extern "C" fn objc2_guarded_js_value_to_int32(ctx : JSContextRef, value : JSValueRef) -> Int32 = "objc2_JSValueToInt32"
+extern "C" fn objc2_guarded_js_value_to_int32(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Int32 = "objc2_JSValueToInt32"
 
 ///|
 #borrow(ctx, value)
-extern "C" fn objc2_ffi_js_value_to_u_int32(ctx : JSContextRef, value : JSValueRef) -> Int32 = "objc2_JSValueToUInt32"
+extern "C" fn objc2_ffi_js_value_to_u_int32(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Int32 = "objc2_JSValueToUInt32"
 
+///|
 /// Converts a JSValue to an unsigned 32-bit integer and returns the resulting integer.
 ///
 /// Parameters:
@@ -3640,10 +5371,15 @@ extern "C" fn objc2_ffi_js_value_to_u_int32(ctx : JSContextRef, value : JSValueR
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluetouint32(_:_:_:)
-pub fn js_value_to_u_int32(ctx : JSContextRef, value : JSValueRef) -> UInt raise @Objc2Runtime.CocoaError {
+pub fn js_value_to_u_int32(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> UInt32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("js_value_to_u_int32", b"JSValueToUInt32")
-  @Objc2Runtime.require_os("js_value_to_u_int32", 150000, 180000, 180000, 110000, 20000, 180000)
-  (objc2_ffi_js_value_to_u_int32(ctx, value)).reinterpret_as_uint()
+  @Objc2Runtime.require_os(
+    "js_value_to_u_int32", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  objc2_ffi_js_value_to_u_int32(ctx, value).reinterpret_as_uint()
 }
 
 ///|
@@ -3661,20 +5397,32 @@ pub fn js_value_to_u_int32(ctx : JSContextRef, value : JSValueRef) -> UInt raise
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluetoint64(_:_:_:)
-pub fn js_value_to_int64(ctx : JSContextRef, value : JSValueRef) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn js_value_to_int64(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Int64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("js_value_to_int64", b"JSValueToInt64")
-  @Objc2Runtime.require_os("js_value_to_int64", 150000, 180000, 180000, 110000, 20000, 180000)
+  @Objc2Runtime.require_os(
+    "js_value_to_int64", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
   objc2_guarded_js_value_to_int64(ctx, value)
 }
 
 ///|
 #borrow(ctx, value)
-extern "C" fn objc2_guarded_js_value_to_int64(ctx : JSContextRef, value : JSValueRef) -> Int64 = "objc2_JSValueToInt64"
+extern "C" fn objc2_guarded_js_value_to_int64(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Int64 = "objc2_JSValueToInt64"
 
 ///|
 #borrow(ctx, value)
-extern "C" fn objc2_ffi_js_value_to_u_int64(ctx : JSContextRef, value : JSValueRef) -> Int64 = "objc2_JSValueToUInt64"
+extern "C" fn objc2_ffi_js_value_to_u_int64(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Int64 = "objc2_JSValueToUInt64"
 
+///|
 /// Converts a JSValue to an unsigned 64-bit integer and returns the resulting integer.
 ///
 /// Parameters:
@@ -3689,10 +5437,15 @@ extern "C" fn objc2_ffi_js_value_to_u_int64(ctx : JSContextRef, value : JSValueR
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluetouint64(_:_:_:)
-pub fn js_value_to_u_int64(ctx : JSContextRef, value : JSValueRef) -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn js_value_to_u_int64(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("js_value_to_u_int64", b"JSValueToUInt64")
-  @Objc2Runtime.require_os("js_value_to_u_int64", 150000, 180000, 180000, 110000, 20000, 180000)
-  (objc2_ffi_js_value_to_u_int64(ctx, value)).reinterpret_as_uint64()
+  @Objc2Runtime.require_os(
+    "js_value_to_u_int64", 150000, 180000, 180000, 110000, 20000, 180000,
+  )
+  objc2_ffi_js_value_to_u_int64(ctx, value).reinterpret_as_uint64()
 }
 
 ///|
@@ -3707,7 +5460,10 @@ pub fn js_value_to_u_int64(ctx : JSContextRef, value : JSValueRef) -> UInt64 rai
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluetostringcopy(_:_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_to_string_copy(ctx : JSContextRef, value : JSValueRef) -> JSString = "objc2_JSValueToStringCopy"
+pub extern "C" fn js_value_to_string_copy(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> JSString = "objc2_JSValueToStringCopy"
 
 ///|
 /// Converts a JavaScript value to object and returns the resulting object.
@@ -3721,7 +5477,10 @@ pub extern "C" fn js_value_to_string_copy(ctx : JSContextRef, value : JSValueRef
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvaluetoobject(_:_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_to_object(ctx : JSContextRef, value : JSValueRef) -> JSObject = "objc2_JSValueToObject"
+pub extern "C" fn js_value_to_object(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> JSObject = "objc2_JSValueToObject"
 
 ///|
 /// Protects a JavaScript value from garbage collection.
@@ -3736,7 +5495,10 @@ pub extern "C" fn js_value_to_object(ctx : JSContextRef, value : JSValueRef) -> 
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueprotect(_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_protect(ctx : JSContextRef, value : JSValueRef) -> Unit = "JSValueProtect"
+pub extern "C" fn js_value_protect(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Unit = "JSValueProtect"
 
 ///|
 /// Unprotects a JavaScript value from garbage collection.
@@ -3750,7 +5512,10 @@ pub extern "C" fn js_value_protect(ctx : JSContextRef, value : JSValueRef) -> Un
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsvalueunprotect(_:_:)
 #borrow(ctx, value)
-pub extern "C" fn js_value_unprotect(ctx : JSContextRef, value : JSValueRef) -> Unit = "JSValueUnprotect"
+pub extern "C" fn js_value_unprotect(
+  ctx : JSContextRef,
+  value : JSValueRef,
+) -> Unit = "JSValueUnprotect"
 
 ///|
 /// Creates a JavaScript class suitable for use with JSObjectMake.
@@ -3802,7 +5567,11 @@ pub extern "C" fn js_class_release(js_class : JSClass) -> Unit = "JSClassRelease
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectmake(_:_:_:)
 #borrow(ctx, js_class, data)
-pub extern "C" fn js_object_make(ctx : JSContextRef, js_class : JSClass, data : Bytes) -> JSObject = "objc2_JSObjectMake"
+pub extern "C" fn js_object_make(
+  ctx : JSContextRef,
+  js_class : JSClass,
+  data : Bytes,
+) -> JSObject = "objc2_JSObjectMake"
 
 ///|
 /// Convenience method for creating a JavaScript function with a given callback as its implementation.
@@ -3816,7 +5585,11 @@ pub extern "C" fn js_object_make(ctx : JSContextRef, js_class : JSClass, data : 
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectmakefunctionwithcallback(_:_:_:)
 #borrow(ctx, name, call_as_function)
-pub extern "C" fn js_object_make_function_with_callback(ctx : JSContextRef, name : JSString, call_as_function : @Objc2Runtime.Ptr) -> JSObject = "JSObjectMakeFunctionWithCallback"
+pub extern "C" fn js_object_make_function_with_callback(
+  ctx : JSContextRef,
+  name : JSString,
+  call_as_function : @Objc2Runtime.Ptr,
+) -> JSObject = "JSObjectMakeFunctionWithCallback"
 
 ///|
 /// Convenience method for creating a JavaScript constructor.
@@ -3832,12 +5605,21 @@ pub extern "C" fn js_object_make_function_with_callback(ctx : JSContextRef, name
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectmakeconstructor(_:_:_:)
 #borrow(ctx, js_class, call_as_constructor)
-pub extern "C" fn js_object_make_constructor(ctx : JSContextRef, js_class : JSClass, call_as_constructor : @Objc2Runtime.Ptr) -> JSObject = "JSObjectMakeConstructor"
+pub extern "C" fn js_object_make_constructor(
+  ctx : JSContextRef,
+  js_class : JSClass,
+  call_as_constructor : @Objc2Runtime.Ptr,
+) -> JSObject = "JSObjectMakeConstructor"
 
 ///|
 #borrow(ctx, arguments)
-extern "C" fn objc2_ffi_js_object_make_array(ctx : JSContextRef, argument_count : Int64, arguments : CFType) -> JSObject = "objc2_JSObjectMakeArray"
+extern "C" fn objc2_ffi_js_object_make_array(
+  ctx : JSContextRef,
+  argument_count : Int64,
+  arguments : CFType,
+) -> JSObject = "objc2_JSObjectMakeArray"
 
+///|
 /// Creates a JavaScript Array object.
 ///
 /// Parameters:
@@ -3852,15 +5634,28 @@ extern "C" fn objc2_ffi_js_object_make_array(ctx : JSContextRef, argument_count 
 /// is supplied, this function returns an array with one element.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectmakearray(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] js_object_make_array(ctx : JSContextRef, argument_count : UInt64, arguments : S) -> JSObject {
+pub fn[S : @Objc2Runtime.IsCFType] js_object_make_array(
+  ctx : JSContextRef,
+  argument_count : UInt64,
+  arguments : S,
+) -> JSObject {
   let arguments = arguments.as_cftype()
-  objc2_ffi_js_object_make_array(ctx, argument_count.reinterpret_as_int64(), arguments)
+  objc2_ffi_js_object_make_array(
+    ctx,
+    argument_count.reinterpret_as_int64(),
+    arguments,
+  )
 }
 
 ///|
 #borrow(ctx, arguments)
-extern "C" fn objc2_ffi_js_object_make_date(ctx : JSContextRef, argument_count : Int64, arguments : CFType) -> JSObject = "objc2_JSObjectMakeDate"
+extern "C" fn objc2_ffi_js_object_make_date(
+  ctx : JSContextRef,
+  argument_count : Int64,
+  arguments : CFType,
+) -> JSObject = "objc2_JSObjectMakeDate"
 
+///|
 /// Creates a JavaScript Date object, as if by invoking the built-in Date constructor.
 ///
 /// Parameters:
@@ -3872,15 +5667,28 @@ extern "C" fn objc2_ffi_js_object_make_date(ctx : JSContextRef, argument_count :
 /// Returns: A JSObject that is a Date.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectmakedate(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] js_object_make_date(ctx : JSContextRef, argument_count : UInt64, arguments : S) -> JSObject {
+pub fn[S : @Objc2Runtime.IsCFType] js_object_make_date(
+  ctx : JSContextRef,
+  argument_count : UInt64,
+  arguments : S,
+) -> JSObject {
   let arguments = arguments.as_cftype()
-  objc2_ffi_js_object_make_date(ctx, argument_count.reinterpret_as_int64(), arguments)
+  objc2_ffi_js_object_make_date(
+    ctx,
+    argument_count.reinterpret_as_int64(),
+    arguments,
+  )
 }
 
 ///|
 #borrow(ctx, arguments)
-extern "C" fn objc2_ffi_js_object_make_error(ctx : JSContextRef, argument_count : Int64, arguments : CFType) -> JSObject = "objc2_JSObjectMakeError"
+extern "C" fn objc2_ffi_js_object_make_error(
+  ctx : JSContextRef,
+  argument_count : Int64,
+  arguments : CFType,
+) -> JSObject = "objc2_JSObjectMakeError"
 
+///|
 /// Creates a JavaScript Error object, as if by invoking the built-in Error constructor.
 ///
 /// Parameters:
@@ -3892,15 +5700,28 @@ extern "C" fn objc2_ffi_js_object_make_error(ctx : JSContextRef, argument_count 
 /// Returns: A JSObject that is an Error.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectmakeerror(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] js_object_make_error(ctx : JSContextRef, argument_count : UInt64, arguments : S) -> JSObject {
+pub fn[S : @Objc2Runtime.IsCFType] js_object_make_error(
+  ctx : JSContextRef,
+  argument_count : UInt64,
+  arguments : S,
+) -> JSObject {
   let arguments = arguments.as_cftype()
-  objc2_ffi_js_object_make_error(ctx, argument_count.reinterpret_as_int64(), arguments)
+  objc2_ffi_js_object_make_error(
+    ctx,
+    argument_count.reinterpret_as_int64(),
+    arguments,
+  )
 }
 
 ///|
 #borrow(ctx, arguments)
-extern "C" fn objc2_ffi_js_object_make_reg_exp(ctx : JSContextRef, argument_count : Int64, arguments : CFType) -> JSObject = "objc2_JSObjectMakeRegExp"
+extern "C" fn objc2_ffi_js_object_make_reg_exp(
+  ctx : JSContextRef,
+  argument_count : Int64,
+  arguments : CFType,
+) -> JSObject = "objc2_JSObjectMakeRegExp"
 
+///|
 /// Creates a JavaScript RegExp object, as if by invoking the built-in RegExp constructor.
 ///
 /// Parameters:
@@ -3912,19 +5733,36 @@ extern "C" fn objc2_ffi_js_object_make_reg_exp(ctx : JSContextRef, argument_coun
 /// Returns: A JSObject that is a RegExp.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectmakeregexp(_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] js_object_make_reg_exp(ctx : JSContextRef, argument_count : UInt64, arguments : S) -> JSObject {
+pub fn[S : @Objc2Runtime.IsCFType] js_object_make_reg_exp(
+  ctx : JSContextRef,
+  argument_count : UInt64,
+  arguments : S,
+) -> JSObject {
   let arguments = arguments.as_cftype()
-  objc2_ffi_js_object_make_reg_exp(ctx, argument_count.reinterpret_as_int64(), arguments)
+  objc2_ffi_js_object_make_reg_exp(
+    ctx,
+    argument_count.reinterpret_as_int64(),
+    arguments,
+  )
 }
 
 ///|
 #borrow(ctx)
-extern "C" fn objc2_multi_js_object_make_deferred_promise(ctx : JSContextRef) -> JSObject = "objc2_JSObjectMakeDeferredPromise"
+extern "C" fn objc2_multi_js_object_make_deferred_promise(
+  ctx : JSContextRef,
+) -> JSObject = "objc2_JSObjectMakeDeferredPromise"
 
-extern "C" fn objc2_lane_js_object_make_deferred_promise_1(idx : Int) -> JSObject = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_js_object_make_deferred_promise_1(
+  idx : Int32,
+) -> JSObject = "objc2_lane_ptr"
 
-extern "C" fn objc2_lane_js_object_make_deferred_promise_2(idx : Int) -> JSObject = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_js_object_make_deferred_promise_2(
+  idx : Int32,
+) -> JSObject = "objc2_lane_ptr"
 
+///|
 /// Creates a JavaScript promise object by invoking the provided executor.
 ///
 /// Parameters:
@@ -3936,15 +5774,30 @@ extern "C" fn objc2_lane_js_object_make_deferred_promise_2(idx : Int) -> JSObjec
 /// Returns: A JSObject that is a promise or NULL if an exception occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectmakedeferredpromise(_:_:_:_:)
-pub fn js_object_make_deferred_promise(ctx : JSContextRef) -> (JSObject, JSObject, JSObject) {
+pub fn js_object_make_deferred_promise(
+  ctx : JSContextRef,
+) -> (JSObject, JSObject, JSObject) {
   let r0 = objc2_multi_js_object_make_deferred_promise(ctx)
-  (r0, objc2_lane_js_object_make_deferred_promise_1(1), objc2_lane_js_object_make_deferred_promise_2(2))
+  (
+    r0,
+    objc2_lane_js_object_make_deferred_promise_1(1),
+    objc2_lane_js_object_make_deferred_promise_2(2),
+  )
 }
 
 ///|
 #borrow(ctx, name, parameter_names, body, source_url)
-extern "C" fn objc2_ffi_js_object_make_function(ctx : JSContextRef, name : JSString, parameter_count : Int32, parameter_names : CFType, body : JSString, source_url : JSString, starting_line_number : Int32) -> JSObject = "objc2_JSObjectMakeFunction"
+extern "C" fn objc2_ffi_js_object_make_function(
+  ctx : JSContextRef,
+  name : JSString,
+  parameter_count : Int32,
+  parameter_names : CFType,
+  body : JSString,
+  source_url : JSString,
+  starting_line_number : Int32,
+) -> JSObject = "objc2_JSObjectMakeFunction"
 
+///|
 /// Creates a function with a given script as its body.
 ///
 /// Parameters:
@@ -3962,9 +5815,25 @@ extern "C" fn objc2_ffi_js_object_make_function(ctx : JSContextRef, name : JSStr
 /// Use this method when you want to execute a script repeatedly, to avoid the cost of re-parsing the script before each execution.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectmakefunction(_:_:_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] js_object_make_function(ctx : JSContextRef, name : JSString, parameter_count : UInt, parameter_names : S, body : JSString, source_url : JSString, starting_line_number : Int32) -> JSObject {
+pub fn[S : @Objc2Runtime.IsCFType] js_object_make_function(
+  ctx : JSContextRef,
+  name : JSString,
+  parameter_count : UInt32,
+  parameter_names : S,
+  body : JSString,
+  source_url : JSString,
+  starting_line_number : Int32,
+) -> JSObject {
   let parameter_names = parameter_names.as_cftype()
-  objc2_ffi_js_object_make_function(ctx, name, parameter_count.reinterpret_as_int(), parameter_names, body, source_url, starting_line_number)
+  objc2_ffi_js_object_make_function(
+    ctx,
+    name,
+    parameter_count.reinterpret_as_int(),
+    parameter_names,
+    body,
+    source_url,
+    starting_line_number,
+  )
 }
 
 ///|
@@ -3978,7 +5847,10 @@ pub fn[S : @Objc2Runtime.IsCFType] js_object_make_function(ctx : JSContextRef, n
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectgetprototype(_:_:)
 #borrow(ctx, object)
-pub extern "C" fn js_object_get_prototype(ctx : JSContextRef, object : JSObject) -> JSValueRef = "JSObjectGetPrototype"
+pub extern "C" fn js_object_get_prototype(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> JSValueRef = "JSObjectGetPrototype"
 
 ///|
 /// Sets an object's prototype.
@@ -3990,7 +5862,11 @@ pub extern "C" fn js_object_get_prototype(ctx : JSContextRef, object : JSObject)
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectsetprototype(_:_:_:)
 #borrow(ctx, object, value)
-pub extern "C" fn js_object_set_prototype(ctx : JSContextRef, object : JSObject, value : JSValueRef) -> Unit = "JSObjectSetPrototype"
+pub extern "C" fn js_object_set_prototype(
+  ctx : JSContextRef,
+  object : JSObject,
+  value : JSValueRef,
+) -> Unit = "JSObjectSetPrototype"
 
 ///|
 /// Tests whether an object has a given property.
@@ -4003,7 +5879,11 @@ pub extern "C" fn js_object_set_prototype(ctx : JSContextRef, object : JSObject,
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjecthasproperty(_:_:_:)
 #borrow(ctx, object, property_name)
-pub extern "C" fn js_object_has_property(ctx : JSContextRef, object : JSObject, property_name : JSString) -> Bool = "JSObjectHasProperty"
+pub extern "C" fn js_object_has_property(
+  ctx : JSContextRef,
+  object : JSObject,
+  property_name : JSString,
+) -> Bool = "JSObjectHasProperty"
 
 ///|
 /// Gets a property from an object.
@@ -4018,12 +5898,23 @@ pub extern "C" fn js_object_has_property(ctx : JSContextRef, object : JSObject, 
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectgetproperty(_:_:_:_:)
 #borrow(ctx, object, property_name)
-pub extern "C" fn js_object_get_property(ctx : JSContextRef, object : JSObject, property_name : JSString) -> JSValueRef = "objc2_JSObjectGetProperty"
+pub extern "C" fn js_object_get_property(
+  ctx : JSContextRef,
+  object : JSObject,
+  property_name : JSString,
+) -> JSValueRef = "objc2_JSObjectGetProperty"
 
 ///|
 #borrow(ctx, object, property_name, value)
-extern "C" fn objc2_ffi_js_object_set_property(ctx : JSContextRef, object : JSObject, property_name : JSString, value : JSValueRef, attributes : Int32) -> Unit = "objc2_JSObjectSetProperty"
+extern "C" fn objc2_ffi_js_object_set_property(
+  ctx : JSContextRef,
+  object : JSObject,
+  property_name : JSString,
+  value : JSValueRef,
+  attributes : Int32,
+) -> Unit = "objc2_JSObjectSetProperty"
 
+///|
 /// Sets a property on an object.
 ///
 /// Parameters:
@@ -4035,8 +5926,20 @@ extern "C" fn objc2_ffi_js_object_set_property(ctx : JSContextRef, object : JSOb
 /// - `exception`: A pointer to a JSValueRef in which to store an exception, if any. Pass NULL if you do not care to store an exception.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectsetproperty(_:_:_:_:_:_:)
-pub fn js_object_set_property(ctx : JSContextRef, object : JSObject, property_name : JSString, value : JSValueRef, attributes : UInt) -> Unit {
-  objc2_ffi_js_object_set_property(ctx, object, property_name, value, attributes.reinterpret_as_int())
+pub fn js_object_set_property(
+  ctx : JSContextRef,
+  object : JSObject,
+  property_name : JSString,
+  value : JSValueRef,
+  attributes : UInt32,
+) -> Unit {
+  objc2_ffi_js_object_set_property(
+    ctx,
+    object,
+    property_name,
+    value,
+    attributes.reinterpret_as_int(),
+  )
 }
 
 ///|
@@ -4052,7 +5955,11 @@ pub fn js_object_set_property(ctx : JSContextRef, object : JSObject, property_na
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectdeleteproperty(_:_:_:_:)
 #borrow(ctx, object, property_name)
-pub extern "C" fn js_object_delete_property(ctx : JSContextRef, object : JSObject, property_name : JSString) -> Bool = "objc2_JSObjectDeleteProperty"
+pub extern "C" fn js_object_delete_property(
+  ctx : JSContextRef,
+  object : JSObject,
+  property_name : JSString,
+) -> Bool = "objc2_JSObjectDeleteProperty"
 
 ///|
 /// Tests whether an object has a given property using a JSValueRef as the property key.
@@ -4068,7 +5975,11 @@ pub extern "C" fn js_object_delete_property(ctx : JSContextRef, object : JSObjec
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjecthaspropertyforkey(_:_:_:_:)
 #borrow(ctx, object, property_key)
-pub extern "C" fn js_object_has_property_for_key(ctx : JSContextRef, object : JSObject, property_key : JSValueRef) -> Bool = "objc2_JSObjectHasPropertyForKey"
+pub extern "C" fn js_object_has_property_for_key(
+  ctx : JSContextRef,
+  object : JSObject,
+  property_key : JSValueRef,
+) -> Bool = "objc2_JSObjectHasPropertyForKey"
 
 ///|
 /// Gets a property from an object using a JSValueRef as the property key.
@@ -4085,12 +5996,23 @@ pub extern "C" fn js_object_has_property_for_key(ctx : JSContextRef, object : JS
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectgetpropertyforkey(_:_:_:_:)
 #borrow(ctx, object, property_key)
-pub extern "C" fn js_object_get_property_for_key(ctx : JSContextRef, object : JSObject, property_key : JSValueRef) -> JSValueRef = "objc2_JSObjectGetPropertyForKey"
+pub extern "C" fn js_object_get_property_for_key(
+  ctx : JSContextRef,
+  object : JSObject,
+  property_key : JSValueRef,
+) -> JSValueRef = "objc2_JSObjectGetPropertyForKey"
 
 ///|
 #borrow(ctx, object, property_key, value)
-extern "C" fn objc2_ffi_js_object_set_property_for_key(ctx : JSContextRef, object : JSObject, property_key : JSValueRef, value : JSValueRef, attributes : Int32) -> Unit = "objc2_JSObjectSetPropertyForKey"
+extern "C" fn objc2_ffi_js_object_set_property_for_key(
+  ctx : JSContextRef,
+  object : JSObject,
+  property_key : JSValueRef,
+  value : JSValueRef,
+  attributes : Int32,
+) -> Unit = "objc2_JSObjectSetPropertyForKey"
 
+///|
 /// Sets a property on an object using a JSValueRef as the property key.
 ///
 /// Parameters:
@@ -4104,8 +6026,20 @@ extern "C" fn objc2_ffi_js_object_set_property_for_key(ctx : JSContextRef, objec
 /// This function is the same as performing "object[propertyKey] = value" from JavaScript.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectsetpropertyforkey(_:_:_:_:_:_:)
-pub fn js_object_set_property_for_key(ctx : JSContextRef, object : JSObject, property_key : JSValueRef, value : JSValueRef, attributes : UInt) -> Unit {
-  objc2_ffi_js_object_set_property_for_key(ctx, object, property_key, value, attributes.reinterpret_as_int())
+pub fn js_object_set_property_for_key(
+  ctx : JSContextRef,
+  object : JSObject,
+  property_key : JSValueRef,
+  value : JSValueRef,
+  attributes : UInt32,
+) -> Unit {
+  objc2_ffi_js_object_set_property_for_key(
+    ctx,
+    object,
+    property_key,
+    value,
+    attributes.reinterpret_as_int(),
+  )
 }
 
 ///|
@@ -4123,12 +6057,21 @@ pub fn js_object_set_property_for_key(ctx : JSContextRef, object : JSObject, pro
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectdeletepropertyforkey(_:_:_:_:)
 #borrow(ctx, object, property_key)
-pub extern "C" fn js_object_delete_property_for_key(ctx : JSContextRef, object : JSObject, property_key : JSValueRef) -> Bool = "objc2_JSObjectDeletePropertyForKey"
+pub extern "C" fn js_object_delete_property_for_key(
+  ctx : JSContextRef,
+  object : JSObject,
+  property_key : JSValueRef,
+) -> Bool = "objc2_JSObjectDeletePropertyForKey"
 
 ///|
 #borrow(ctx, object)
-extern "C" fn objc2_ffi_js_object_get_property_at_index(ctx : JSContextRef, object : JSObject, property_index : Int32) -> JSValueRef = "objc2_JSObjectGetPropertyAtIndex"
+extern "C" fn objc2_ffi_js_object_get_property_at_index(
+  ctx : JSContextRef,
+  object : JSObject,
+  property_index : Int32,
+) -> JSValueRef = "objc2_JSObjectGetPropertyAtIndex"
 
+///|
 /// Gets a property from an object by numeric index.
 ///
 /// Parameters:
@@ -4142,14 +6085,28 @@ extern "C" fn objc2_ffi_js_object_get_property_at_index(ctx : JSContextRef, obje
 /// Calling JSObjectGetPropertyAtIndex is equivalent to calling JSObjectGetProperty with a string containing propertyIndex, but JSObjectGetPropertyAtIndex provides optimized access to numeric properties.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectgetpropertyatindex(_:_:_:_:)
-pub fn js_object_get_property_at_index(ctx : JSContextRef, object : JSObject, property_index : UInt) -> JSValueRef {
-  objc2_ffi_js_object_get_property_at_index(ctx, object, property_index.reinterpret_as_int())
+pub fn js_object_get_property_at_index(
+  ctx : JSContextRef,
+  object : JSObject,
+  property_index : UInt32,
+) -> JSValueRef {
+  objc2_ffi_js_object_get_property_at_index(
+    ctx,
+    object,
+    property_index.reinterpret_as_int(),
+  )
 }
 
 ///|
 #borrow(ctx, object, value)
-extern "C" fn objc2_ffi_js_object_set_property_at_index(ctx : JSContextRef, object : JSObject, property_index : Int32, value : JSValueRef) -> Unit = "objc2_JSObjectSetPropertyAtIndex"
+extern "C" fn objc2_ffi_js_object_set_property_at_index(
+  ctx : JSContextRef,
+  object : JSObject,
+  property_index : Int32,
+  value : JSValueRef,
+) -> Unit = "objc2_JSObjectSetPropertyAtIndex"
 
+///|
 /// Sets a property on an object by numeric index.
 ///
 /// Parameters:
@@ -4162,8 +6119,18 @@ extern "C" fn objc2_ffi_js_object_set_property_at_index(ctx : JSContextRef, obje
 /// Calling JSObjectSetPropertyAtIndex is equivalent to calling JSObjectSetProperty with a string containing propertyIndex, but JSObjectSetPropertyAtIndex provides optimized access to numeric properties.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectsetpropertyatindex(_:_:_:_:_:)
-pub fn js_object_set_property_at_index(ctx : JSContextRef, object : JSObject, property_index : UInt, value : JSValueRef) -> Unit {
-  objc2_ffi_js_object_set_property_at_index(ctx, object, property_index.reinterpret_as_int(), value)
+pub fn js_object_set_property_at_index(
+  ctx : JSContextRef,
+  object : JSObject,
+  property_index : UInt32,
+  value : JSValueRef,
+) -> Unit {
+  objc2_ffi_js_object_set_property_at_index(
+    ctx,
+    object,
+    property_index.reinterpret_as_int(),
+    value,
+  )
 }
 
 ///|
@@ -4191,7 +6158,10 @@ pub extern "C" fn js_object_get_private(object : JSObject) -> @Objc2Runtime.Ptr 
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectsetprivate(_:_:)
 #borrow(object, data)
-pub extern "C" fn js_object_set_private(object : JSObject, data : Bytes) -> Bool = "objc2_JSObjectSetPrivate"
+pub extern "C" fn js_object_set_private(
+  object : JSObject,
+  data : Bytes,
+) -> Bool = "objc2_JSObjectSetPrivate"
 
 ///|
 /// Tests whether an object can be called as a function.
@@ -4204,12 +6174,22 @@ pub extern "C" fn js_object_set_private(object : JSObject, data : Bytes) -> Bool
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectisfunction(_:_:)
 #borrow(ctx, object)
-pub extern "C" fn js_object_is_function(ctx : JSContextRef, object : JSObject) -> Bool = "JSObjectIsFunction"
+pub extern "C" fn js_object_is_function(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> Bool = "JSObjectIsFunction"
 
 ///|
 #borrow(ctx, object, this_object, arguments)
-extern "C" fn objc2_ffi_js_object_call_as_function(ctx : JSContextRef, object : JSObject, this_object : JSObject, argument_count : Int64, arguments : CFType) -> JSValueRef = "objc2_JSObjectCallAsFunction"
+extern "C" fn objc2_ffi_js_object_call_as_function(
+  ctx : JSContextRef,
+  object : JSObject,
+  this_object : JSObject,
+  argument_count : Int64,
+  arguments : CFType,
+) -> JSValueRef = "objc2_JSObjectCallAsFunction"
 
+///|
 /// Calls an object as a function.
 ///
 /// Parameters:
@@ -4223,9 +6203,21 @@ extern "C" fn objc2_ffi_js_object_call_as_function(ctx : JSContextRef, object : 
 /// Returns: The JSValue that results from calling object as a function, or NULL if an exception is thrown or object is not a function.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectcallasfunction(_:_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] js_object_call_as_function(ctx : JSContextRef, object : JSObject, this_object : JSObject, argument_count : UInt64, arguments : S) -> JSValueRef {
+pub fn[S : @Objc2Runtime.IsCFType] js_object_call_as_function(
+  ctx : JSContextRef,
+  object : JSObject,
+  this_object : JSObject,
+  argument_count : UInt64,
+  arguments : S,
+) -> JSValueRef {
   let arguments = arguments.as_cftype()
-  objc2_ffi_js_object_call_as_function(ctx, object, this_object, argument_count.reinterpret_as_int64(), arguments)
+  objc2_ffi_js_object_call_as_function(
+    ctx,
+    object,
+    this_object,
+    argument_count.reinterpret_as_int64(),
+    arguments,
+  )
 }
 
 ///|
@@ -4239,12 +6231,21 @@ pub fn[S : @Objc2Runtime.IsCFType] js_object_call_as_function(ctx : JSContextRef
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectisconstructor(_:_:)
 #borrow(ctx, object)
-pub extern "C" fn js_object_is_constructor(ctx : JSContextRef, object : JSObject) -> Bool = "JSObjectIsConstructor"
+pub extern "C" fn js_object_is_constructor(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> Bool = "JSObjectIsConstructor"
 
 ///|
 #borrow(ctx, object, arguments)
-extern "C" fn objc2_ffi_js_object_call_as_constructor(ctx : JSContextRef, object : JSObject, argument_count : Int64, arguments : CFType) -> JSObject = "objc2_JSObjectCallAsConstructor"
+extern "C" fn objc2_ffi_js_object_call_as_constructor(
+  ctx : JSContextRef,
+  object : JSObject,
+  argument_count : Int64,
+  arguments : CFType,
+) -> JSObject = "objc2_JSObjectCallAsConstructor"
 
+///|
 /// Calls an object as a constructor.
 ///
 /// Parameters:
@@ -4257,9 +6258,19 @@ extern "C" fn objc2_ffi_js_object_call_as_constructor(ctx : JSContextRef, object
 /// Returns: The JSObject that results from calling object as a constructor, or NULL if an exception is thrown or object is not a constructor.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectcallasconstructor(_:_:_:_:_:)
-pub fn[S : @Objc2Runtime.IsCFType] js_object_call_as_constructor(ctx : JSContextRef, object : JSObject, argument_count : UInt64, arguments : S) -> JSObject {
+pub fn[S : @Objc2Runtime.IsCFType] js_object_call_as_constructor(
+  ctx : JSContextRef,
+  object : JSObject,
+  argument_count : UInt64,
+  arguments : S,
+) -> JSObject {
   let arguments = arguments.as_cftype()
-  objc2_ffi_js_object_call_as_constructor(ctx, object, argument_count.reinterpret_as_int64(), arguments)
+  objc2_ffi_js_object_call_as_constructor(
+    ctx,
+    object,
+    argument_count.reinterpret_as_int64(),
+    arguments,
+  )
 }
 
 ///|
@@ -4273,7 +6284,10 @@ pub fn[S : @Objc2Runtime.IsCFType] js_object_call_as_constructor(ctx : JSContext
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectcopypropertynames(_:_:)
 #borrow(ctx, object)
-pub extern "C" fn js_object_copy_property_names(ctx : JSContextRef, object : JSObject) -> JSPropertyNameArray = "JSObjectCopyPropertyNames"
+pub extern "C" fn js_object_copy_property_names(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> JSPropertyNameArray = "JSObjectCopyPropertyNames"
 
 ///|
 /// Retains a JavaScript property name array.
@@ -4285,7 +6299,9 @@ pub extern "C" fn js_object_copy_property_names(ctx : JSContextRef, object : JSO
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jspropertynamearrayretain(_:)
 #borrow(array)
-pub extern "C" fn js_property_name_array_retain(array : JSPropertyNameArray) -> JSPropertyNameArray = "JSPropertyNameArrayRetain"
+pub extern "C" fn js_property_name_array_retain(
+  array : JSPropertyNameArray,
+) -> JSPropertyNameArray = "JSPropertyNameArrayRetain"
 
 ///|
 /// Releases a JavaScript property name array.
@@ -4295,12 +6311,17 @@ pub extern "C" fn js_property_name_array_retain(array : JSPropertyNameArray) -> 
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jspropertynamearrayrelease(_:)
 #borrow(array)
-pub extern "C" fn js_property_name_array_release(array : JSPropertyNameArray) -> Unit = "JSPropertyNameArrayRelease"
+pub extern "C" fn js_property_name_array_release(
+  array : JSPropertyNameArray,
+) -> Unit = "JSPropertyNameArrayRelease"
 
 ///|
 #borrow(array)
-extern "C" fn objc2_ffi_js_property_name_array_get_count(array : JSPropertyNameArray) -> Int64 = "JSPropertyNameArrayGetCount"
+extern "C" fn objc2_ffi_js_property_name_array_get_count(
+  array : JSPropertyNameArray,
+) -> Int64 = "JSPropertyNameArrayGetCount"
 
+///|
 /// Gets a count of the number of items in a JavaScript property name array.
 ///
 /// Parameters:
@@ -4310,13 +6331,17 @@ extern "C" fn objc2_ffi_js_property_name_array_get_count(array : JSPropertyNameA
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jspropertynamearraygetcount(_:)
 pub fn js_property_name_array_get_count(array : JSPropertyNameArray) -> UInt64 {
-  (objc2_ffi_js_property_name_array_get_count(array)).reinterpret_as_uint64()
+  objc2_ffi_js_property_name_array_get_count(array).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(array)
-extern "C" fn objc2_ffi_js_property_name_array_get_name_at_index(array : JSPropertyNameArray, index : Int64) -> JSString = "JSPropertyNameArrayGetNameAtIndex"
+extern "C" fn objc2_ffi_js_property_name_array_get_name_at_index(
+  array : JSPropertyNameArray,
+  index : Int64,
+) -> JSString = "JSPropertyNameArrayGetNameAtIndex"
 
+///|
 /// Gets a property name at a given index in a JavaScript property name array.
 ///
 /// Parameters:
@@ -4326,8 +6351,14 @@ extern "C" fn objc2_ffi_js_property_name_array_get_name_at_index(array : JSPrope
 /// Returns: A JSStringRef containing the property name.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jspropertynamearraygetnameatindex(_:_:)
-pub fn js_property_name_array_get_name_at_index(array : JSPropertyNameArray, index : UInt64) -> JSString {
-  objc2_ffi_js_property_name_array_get_name_at_index(array, index.reinterpret_as_int64())
+pub fn js_property_name_array_get_name_at_index(
+  array : JSPropertyNameArray,
+  index : UInt64,
+) -> JSString {
+  objc2_ffi_js_property_name_array_get_name_at_index(
+    array,
+    index.reinterpret_as_int64(),
+  )
 }
 
 ///|
@@ -4339,7 +6370,10 @@ pub fn js_property_name_array_get_name_at_index(array : JSPropertyNameArray, ind
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jspropertynameaccumulatoraddname(_:_:)
 #borrow(accumulator, property_name)
-pub extern "C" fn js_property_name_accumulator_add_name(accumulator : JSPropertyNameAccumulator, property_name : JSString) -> Unit = "JSPropertyNameAccumulatorAddName"
+pub extern "C" fn js_property_name_accumulator_add_name(
+  accumulator : JSPropertyNameAccumulator,
+  property_name : JSString,
+) -> Unit = "JSPropertyNameAccumulatorAddName"
 
 ///|
 /// Creates a JavaScript context group.
@@ -4370,7 +6404,9 @@ pub extern "C" fn js_context_group_create() -> JSContextGroup = "JSContextGroupC
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontextgroupretain(_:)
 #borrow(group)
-pub extern "C" fn js_context_group_retain(group : JSContextGroup) -> JSContextGroup = "JSContextGroupRetain"
+pub extern "C" fn js_context_group_retain(
+  group : JSContextGroup,
+) -> JSContextGroup = "JSContextGroupRetain"
 
 ///|
 /// Releases a JavaScript context group.
@@ -4400,7 +6436,9 @@ pub extern "C" fn js_context_group_release(group : JSContextGroup) -> Unit = "JS
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsglobalcontextcreate(_:)
 #borrow(global_object_class)
-pub extern "C" fn js_global_context_create(global_object_class : JSClass) -> JSGlobalContext = "JSGlobalContextCreate"
+pub extern "C" fn js_global_context_create(
+  global_object_class : JSClass,
+) -> JSGlobalContext = "JSGlobalContextCreate"
 
 ///|
 /// Creates a global JavaScript execution context in the context group provided.
@@ -4419,7 +6457,10 @@ pub extern "C" fn js_global_context_create(global_object_class : JSClass) -> JSG
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsglobalcontextcreateingroup(_:_:)
 #borrow(group, global_object_class)
-pub extern "C" fn js_global_context_create_in_group(group : JSContextGroup, global_object_class : JSClass) -> JSGlobalContext = "JSGlobalContextCreateInGroup"
+pub extern "C" fn js_global_context_create_in_group(
+  group : JSContextGroup,
+  global_object_class : JSClass,
+) -> JSGlobalContext = "JSGlobalContextCreateInGroup"
 
 ///|
 /// Retains a global JavaScript execution context.
@@ -4431,7 +6472,9 @@ pub extern "C" fn js_global_context_create_in_group(group : JSContextGroup, glob
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsglobalcontextretain(_:)
 #borrow(ctx)
-pub extern "C" fn js_global_context_retain(ctx : JSGlobalContext) -> JSGlobalContext = "JSGlobalContextRetain"
+pub extern "C" fn js_global_context_retain(
+  ctx : JSGlobalContext,
+) -> JSGlobalContext = "JSGlobalContextRetain"
 
 ///|
 /// Releases a global JavaScript execution context.
@@ -4477,7 +6520,9 @@ pub extern "C" fn js_context_get_group(ctx : JSContextRef) -> JSContextGroup = "
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jscontextgetglobalcontext(_:)
 #borrow(ctx)
-pub extern "C" fn js_context_get_global_context(ctx : JSContextRef) -> JSGlobalContext = "JSContextGetGlobalContext"
+pub extern "C" fn js_context_get_global_context(
+  ctx : JSContextRef,
+) -> JSGlobalContext = "JSContextGetGlobalContext"
 
 ///|
 /// Gets a copy of the name of a context.
@@ -4491,7 +6536,9 @@ pub extern "C" fn js_context_get_global_context(ctx : JSContextRef) -> JSGlobalC
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsglobalcontextcopyname(_:)
 #borrow(ctx)
-pub extern "C" fn js_global_context_copy_name(ctx : JSGlobalContext) -> JSString = "JSGlobalContextCopyName"
+pub extern "C" fn js_global_context_copy_name(
+  ctx : JSGlobalContext,
+) -> JSString = "JSGlobalContextCopyName"
 
 ///|
 /// Sets the name exposed when inspecting a context.
@@ -4502,7 +6549,10 @@ pub extern "C" fn js_global_context_copy_name(ctx : JSGlobalContext) -> JSString
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsglobalcontextsetname(_:_:)
 #borrow(ctx, name)
-pub extern "C" fn js_global_context_set_name(ctx : JSGlobalContext, name : JSString) -> Unit = "JSGlobalContextSetName"
+pub extern "C" fn js_global_context_set_name(
+  ctx : JSGlobalContext,
+  name : JSString,
+) -> Unit = "JSGlobalContextSetName"
 
 ///|
 /// Gets whether the context is inspectable in Web Inspector.
@@ -4514,7 +6564,9 @@ pub extern "C" fn js_global_context_set_name(ctx : JSGlobalContext, name : JSStr
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsglobalcontextisinspectable(_:)
 #borrow(ctx)
-pub extern "C" fn js_global_context_is_inspectable(ctx : JSGlobalContext) -> Bool = "JSGlobalContextIsInspectable"
+pub extern "C" fn js_global_context_is_inspectable(
+  ctx : JSGlobalContext,
+) -> Bool = "JSGlobalContextIsInspectable"
 
 ///|
 /// Sets whether the context is inspectable in Web Inspector. Default value is NO.
@@ -4525,12 +6577,21 @@ pub extern "C" fn js_global_context_is_inspectable(ctx : JSGlobalContext) -> Boo
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsglobalcontextsetinspectable(_:_:)
 #borrow(ctx)
-pub extern "C" fn js_global_context_set_inspectable(ctx : JSGlobalContext, inspectable : Bool) -> Unit = "JSGlobalContextSetInspectable"
+pub extern "C" fn js_global_context_set_inspectable(
+  ctx : JSGlobalContext,
+  inspectable : Bool,
+) -> Unit = "JSGlobalContextSetInspectable"
 
 ///|
 #borrow(chars_d, chars_i)
-extern "C" fn objc2_ffi_js_string_create_with_characters(chars_d : FixedArray[Double], chars_i : FixedArray[Int64], chars_n : Int64, num_chars : Int64) -> JSString = "objc2_JSStringCreateWithCharacters"
+extern "C" fn objc2_ffi_js_string_create_with_characters(
+  chars_d : FixedArray[Double],
+  chars_i : FixedArray[Int64],
+  chars_n : Int64,
+  num_chars : Int64,
+) -> JSString = "objc2_JSStringCreateWithCharacters"
 
+///|
 /// Creates a JavaScript string from a buffer of Unicode characters.
 ///
 /// Parameters:
@@ -4541,19 +6602,33 @@ extern "C" fn objc2_ffi_js_string_create_with_characters(chars_d : FixedArray[Do
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsstringcreatewithcharacters(_:_:)
 pub fn js_string_create_with_characters(chars : ArrayView[Int32]) -> JSString {
-  let objc2_chars_d : FixedArray[Double] = FixedArray::make(chars.length() * 0, 0.0)
-  let objc2_chars_i : FixedArray[Int64] = FixedArray::make(chars.length() * 1, 0L)
+  let objc2_chars_d : FixedArray[Double] = FixedArray::make(
+    chars.length() * 0,
+    0.0,
+  )
+  let objc2_chars_i : FixedArray[Int64] = FixedArray::make(
+    chars.length() * 1,
+    0L,
+  )
   for objc2_k, objc2_el in chars {
     let objc2_e0 = objc2_el
     objc2_chars_i[objc2_k * 1 + 0] = objc2_e0.to_int64()
   }
-  objc2_ffi_js_string_create_with_characters(objc2_chars_d, objc2_chars_i, chars.length().to_int64(), chars.length().to_int64())
+  objc2_ffi_js_string_create_with_characters(
+    objc2_chars_d,
+    objc2_chars_i,
+    chars.length().to_int64(),
+    chars.length().to_int64(),
+  )
 }
 
 ///|
 #borrow(string)
-extern "C" fn objc2_ffi_js_string_create_with_utf8_c_string(string : Bytes) -> JSString = "JSStringCreateWithUTF8CString"
+extern "C" fn objc2_ffi_js_string_create_with_utf8_c_string(
+  string : Bytes,
+) -> JSString = "JSStringCreateWithUTF8CString"
 
+///|
 /// Creates a JavaScript string from a null-terminated UTF8 string.
 ///
 /// Parameters:
@@ -4592,6 +6667,7 @@ pub extern "C" fn js_string_release(string : JSString) -> Unit = "JSStringReleas
 #borrow(string)
 extern "C" fn objc2_ffi_js_string_get_length(string : JSString) -> Int64 = "JSStringGetLength"
 
+///|
 /// Returns the number of Unicode characters in a JavaScript string.
 ///
 /// Parameters:
@@ -4601,7 +6677,7 @@ extern "C" fn objc2_ffi_js_string_get_length(string : JSString) -> Int64 = "JSSt
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsstringgetlength(_:)
 pub fn js_string_get_length(string : JSString) -> UInt64 {
-  (objc2_ffi_js_string_get_length(string)).reinterpret_as_uint64()
+  objc2_ffi_js_string_get_length(string).reinterpret_as_uint64()
 }
 
 ///|
@@ -4616,12 +6692,17 @@ pub fn js_string_get_length(string : JSString) -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsstringgetcharactersptr(_:)
 #borrow(string)
-pub extern "C" fn js_string_get_characters_ptr(string : JSString) -> @Objc2Runtime.Ptr = "JSStringGetCharactersPtr"
+pub extern "C" fn js_string_get_characters_ptr(
+  string : JSString,
+) -> @Objc2Runtime.Ptr = "JSStringGetCharactersPtr"
 
 ///|
 #borrow(string)
-extern "C" fn objc2_ffi_js_string_get_maximum_utf8_c_string_size(string : JSString) -> Int64 = "JSStringGetMaximumUTF8CStringSize"
+extern "C" fn objc2_ffi_js_string_get_maximum_utf8_c_string_size(
+  string : JSString,
+) -> Int64 = "JSStringGetMaximumUTF8CStringSize"
 
+///|
 /// Returns the maximum number of bytes a JavaScript string will
 ///  take up if converted into a null-terminated UTF8 string.
 ///
@@ -4635,13 +6716,18 @@ extern "C" fn objc2_ffi_js_string_get_maximum_utf8_c_string_size(string : JSStri
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsstringgetmaximumutf8cstringsize(_:)
 pub fn js_string_get_maximum_utf8_c_string_size(string : JSString) -> UInt64 {
-  (objc2_ffi_js_string_get_maximum_utf8_c_string_size(string)).reinterpret_as_uint64()
+  objc2_ffi_js_string_get_maximum_utf8_c_string_size(string).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(string, buffer)
-extern "C" fn objc2_ffi_js_string_get_utf8_c_string(string : JSString, buffer : Bytes, buffer_size : Int64) -> Int64 = "JSStringGetUTF8CString"
+extern "C" fn objc2_ffi_js_string_get_utf8_c_string(
+  string : JSString,
+  buffer : Bytes,
+  buffer_size : Int64,
+) -> Int64 = "JSStringGetUTF8CString"
 
+///|
 /// Converts a JavaScript string into a null-terminated UTF8 string,
 ///  and copies the result into an external byte buffer.
 ///
@@ -4657,8 +6743,16 @@ extern "C" fn objc2_ffi_js_string_get_utf8_c_string(string : JSString, buffer : 
 /// Returns: The number of bytes written into buffer (including the null-terminator byte).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsstringgetutf8cstring(_:_:_:)
-pub fn js_string_get_utf8_c_string(string : JSString, buffer : Bytes, buffer_size : UInt64) -> UInt64 {
-  (objc2_ffi_js_string_get_utf8_c_string(string, buffer, buffer_size.reinterpret_as_int64())).reinterpret_as_uint64()
+pub fn js_string_get_utf8_c_string(
+  string : JSString,
+  buffer : Bytes,
+  buffer_size : UInt64,
+) -> UInt64 {
+  objc2_ffi_js_string_get_utf8_c_string(
+    string,
+    buffer,
+    buffer_size.reinterpret_as_int64(),
+  ).reinterpret_as_uint64()
 }
 
 ///|
@@ -4676,8 +6770,12 @@ pub extern "C" fn js_string_is_equal(a : JSString, b : JSString) -> Bool = "JSSt
 
 ///|
 #borrow(a, b)
-extern "C" fn objc2_ffi_js_string_is_equal_to_utf8_c_string(a : JSString, b : Bytes) -> Bool = "JSStringIsEqualToUTF8CString"
+extern "C" fn objc2_ffi_js_string_is_equal_to_utf8_c_string(
+  a : JSString,
+  b : Bytes,
+) -> Bool = "JSStringIsEqualToUTF8CString"
 
+///|
 /// Tests whether a JavaScript string matches a null-terminated UTF8 string.
 ///
 /// Parameters:
@@ -4693,8 +6791,13 @@ pub fn js_string_is_equal_to_utf8_c_string(a : JSString, b : String) -> Bool {
 
 ///|
 #borrow(ctx)
-extern "C" fn objc2_ffi_js_object_make_typed_array(ctx : JSContextRef, array_type : Int32, length : Int64) -> JSObject = "objc2_JSObjectMakeTypedArray"
+extern "C" fn objc2_ffi_js_object_make_typed_array(
+  ctx : JSContextRef,
+  array_type : Int32,
+  length : Int64,
+) -> JSObject = "objc2_JSObjectMakeTypedArray"
 
+///|
 /// Creates a JavaScript Typed Array object with the given number of elements.
 ///
 /// Parameters:
@@ -4706,14 +6809,30 @@ extern "C" fn objc2_ffi_js_object_make_typed_array(ctx : JSContextRef, array_typ
 /// Returns: A JSObjectRef that is a Typed Array with all elements set to zero or NULL if there was an error.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectmaketypedarray(_:_:_:_:)
-pub fn js_object_make_typed_array(ctx : JSContextRef, array_type : JSTypedArrayType, length : UInt64) -> JSObject {
-  objc2_ffi_js_object_make_typed_array(ctx, @Objc2Runtime.enum_to_i32(array_type), length.reinterpret_as_int64())
+pub fn js_object_make_typed_array(
+  ctx : JSContextRef,
+  array_type : JSTypedArrayType,
+  length : UInt64,
+) -> JSObject {
+  objc2_ffi_js_object_make_typed_array(
+    ctx,
+    @Objc2Runtime.enum_to_i32(array_type),
+    length.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(ctx, bytes, bytes_deallocator, deallocator_context)
-extern "C" fn objc2_ffi_js_object_make_typed_array_with_bytes_no_copy(ctx : JSContextRef, array_type : Int32, bytes : Bytes, byte_length : Int64, bytes_deallocator : @Objc2Runtime.Ptr, deallocator_context : @Objc2Runtime.Ptr) -> JSObject = "objc2_JSObjectMakeTypedArrayWithBytesNoCopy"
+extern "C" fn objc2_ffi_js_object_make_typed_array_with_bytes_no_copy(
+  ctx : JSContextRef,
+  array_type : Int32,
+  bytes : Bytes,
+  byte_length : Int64,
+  bytes_deallocator : @Objc2Runtime.Ptr,
+  deallocator_context : @Objc2Runtime.Ptr,
+) -> JSObject = "objc2_JSObjectMakeTypedArrayWithBytesNoCopy"
 
+///|
 /// Creates a JavaScript Typed Array object from an existing pointer.
 ///
 /// Parameters:
@@ -4730,14 +6849,33 @@ extern "C" fn objc2_ffi_js_object_make_typed_array_with_bytes_no_copy(ctx : JSCo
 /// If an exception is thrown during this function the bytesDeallocator will always be called.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectmaketypedarraywithbytesnocopy(_:_:_:_:_:_:_:)
-pub fn js_object_make_typed_array_with_bytes_no_copy(ctx : JSContextRef, array_type : JSTypedArrayType, bytes : Bytes, byte_length : UInt64, bytes_deallocator : @Objc2Runtime.Ptr, deallocator_context : @Objc2Runtime.Ptr) -> JSObject {
-  objc2_ffi_js_object_make_typed_array_with_bytes_no_copy(ctx, @Objc2Runtime.enum_to_i32(array_type), bytes, byte_length.reinterpret_as_int64(), bytes_deallocator, deallocator_context)
+pub fn js_object_make_typed_array_with_bytes_no_copy(
+  ctx : JSContextRef,
+  array_type : JSTypedArrayType,
+  bytes : Bytes,
+  byte_length : UInt64,
+  bytes_deallocator : @Objc2Runtime.Ptr,
+  deallocator_context : @Objc2Runtime.Ptr,
+) -> JSObject {
+  objc2_ffi_js_object_make_typed_array_with_bytes_no_copy(
+    ctx,
+    @Objc2Runtime.enum_to_i32(array_type),
+    bytes,
+    byte_length.reinterpret_as_int64(),
+    bytes_deallocator,
+    deallocator_context,
+  )
 }
 
 ///|
 #borrow(ctx, buffer)
-extern "C" fn objc2_ffi_js_object_make_typed_array_with_array_buffer(ctx : JSContextRef, array_type : Int32, buffer : JSObject) -> JSObject = "objc2_JSObjectMakeTypedArrayWithArrayBuffer"
+extern "C" fn objc2_ffi_js_object_make_typed_array_with_array_buffer(
+  ctx : JSContextRef,
+  array_type : Int32,
+  buffer : JSObject,
+) -> JSObject = "objc2_JSObjectMakeTypedArrayWithArrayBuffer"
 
+///|
 /// Creates a JavaScript Typed Array object from an existing JavaScript Array Buffer object.
 ///
 /// Parameters:
@@ -4749,14 +6887,29 @@ extern "C" fn objc2_ffi_js_object_make_typed_array_with_array_buffer(ctx : JSCon
 /// Returns: A JSObjectRef that is a Typed Array or NULL if there was an error. The backing store of the Typed Array will be buffer.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectmaketypedarraywitharraybuffer(_:_:_:_:)
-pub fn js_object_make_typed_array_with_array_buffer(ctx : JSContextRef, array_type : JSTypedArrayType, buffer : JSObject) -> JSObject {
-  objc2_ffi_js_object_make_typed_array_with_array_buffer(ctx, @Objc2Runtime.enum_to_i32(array_type), buffer)
+pub fn js_object_make_typed_array_with_array_buffer(
+  ctx : JSContextRef,
+  array_type : JSTypedArrayType,
+  buffer : JSObject,
+) -> JSObject {
+  objc2_ffi_js_object_make_typed_array_with_array_buffer(
+    ctx,
+    @Objc2Runtime.enum_to_i32(array_type),
+    buffer,
+  )
 }
 
 ///|
 #borrow(ctx, buffer)
-extern "C" fn objc2_ffi_js_object_make_typed_array_with_array_buffer_and_offset(ctx : JSContextRef, array_type : Int32, buffer : JSObject, byte_offset : Int64, length : Int64) -> JSObject = "objc2_JSObjectMakeTypedArrayWithArrayBufferAndOffset"
+extern "C" fn objc2_ffi_js_object_make_typed_array_with_array_buffer_and_offset(
+  ctx : JSContextRef,
+  array_type : Int32,
+  buffer : JSObject,
+  byte_offset : Int64,
+  length : Int64,
+) -> JSObject = "objc2_JSObjectMakeTypedArrayWithArrayBufferAndOffset"
 
+///|
 /// Creates a JavaScript Typed Array object from an existing JavaScript Array Buffer object with the given offset and length.
 ///
 /// Parameters:
@@ -4770,8 +6923,20 @@ extern "C" fn objc2_ffi_js_object_make_typed_array_with_array_buffer_and_offset(
 /// Returns: A JSObjectRef that is a Typed Array or NULL if there was an error. The backing store of the Typed Array will be buffer.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectmaketypedarraywitharraybufferandoffset(_:_:_:_:_:_:)
-pub fn js_object_make_typed_array_with_array_buffer_and_offset(ctx : JSContextRef, array_type : JSTypedArrayType, buffer : JSObject, byte_offset : UInt64, length : UInt64) -> JSObject {
-  objc2_ffi_js_object_make_typed_array_with_array_buffer_and_offset(ctx, @Objc2Runtime.enum_to_i32(array_type), buffer, byte_offset.reinterpret_as_int64(), length.reinterpret_as_int64())
+pub fn js_object_make_typed_array_with_array_buffer_and_offset(
+  ctx : JSContextRef,
+  array_type : JSTypedArrayType,
+  buffer : JSObject,
+  byte_offset : UInt64,
+  length : UInt64,
+) -> JSObject {
+  objc2_ffi_js_object_make_typed_array_with_array_buffer_and_offset(
+    ctx,
+    @Objc2Runtime.enum_to_i32(array_type),
+    buffer,
+    byte_offset.reinterpret_as_int64(),
+    length.reinterpret_as_int64(),
+  )
 }
 
 ///|
@@ -4788,12 +6953,19 @@ pub fn js_object_make_typed_array_with_array_buffer_and_offset(ctx : JSContextRe
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectgettypedarraybytesptr(_:_:_:)
 #borrow(ctx, object)
-pub extern "C" fn js_object_get_typed_array_bytes_ptr(ctx : JSContextRef, object : JSObject) -> @Objc2Runtime.Ptr = "objc2_JSObjectGetTypedArrayBytesPtr"
+pub extern "C" fn js_object_get_typed_array_bytes_ptr(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> @Objc2Runtime.Ptr = "objc2_JSObjectGetTypedArrayBytesPtr"
 
 ///|
 #borrow(ctx, object)
-extern "C" fn objc2_ffi_js_object_get_typed_array_length(ctx : JSContextRef, object : JSObject) -> Int64 = "objc2_JSObjectGetTypedArrayLength"
+extern "C" fn objc2_ffi_js_object_get_typed_array_length(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> Int64 = "objc2_JSObjectGetTypedArrayLength"
 
+///|
 /// Returns the length of a JavaScript Typed Array object.
 ///
 /// Parameters:
@@ -4804,14 +6976,21 @@ extern "C" fn objc2_ffi_js_object_get_typed_array_length(ctx : JSContextRef, obj
 /// Returns: The length of the Typed Array object or 0 if the object is not a Typed Array object.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectgettypedarraylength(_:_:_:)
-pub fn js_object_get_typed_array_length(ctx : JSContextRef, object : JSObject) -> UInt64 {
-  (objc2_ffi_js_object_get_typed_array_length(ctx, object)).reinterpret_as_uint64()
+pub fn js_object_get_typed_array_length(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> UInt64 {
+  objc2_ffi_js_object_get_typed_array_length(ctx, object).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(ctx, object)
-extern "C" fn objc2_ffi_js_object_get_typed_array_byte_length(ctx : JSContextRef, object : JSObject) -> Int64 = "objc2_JSObjectGetTypedArrayByteLength"
+extern "C" fn objc2_ffi_js_object_get_typed_array_byte_length(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> Int64 = "objc2_JSObjectGetTypedArrayByteLength"
 
+///|
 /// Returns the byte length of a JavaScript Typed Array object.
 ///
 /// Parameters:
@@ -4822,14 +7001,21 @@ extern "C" fn objc2_ffi_js_object_get_typed_array_byte_length(ctx : JSContextRef
 /// Returns: The byte length of the Typed Array object or 0 if the object is not a Typed Array object.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectgettypedarraybytelength(_:_:_:)
-pub fn js_object_get_typed_array_byte_length(ctx : JSContextRef, object : JSObject) -> UInt64 {
-  (objc2_ffi_js_object_get_typed_array_byte_length(ctx, object)).reinterpret_as_uint64()
+pub fn js_object_get_typed_array_byte_length(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> UInt64 {
+  objc2_ffi_js_object_get_typed_array_byte_length(ctx, object).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(ctx, object)
-extern "C" fn objc2_ffi_js_object_get_typed_array_byte_offset(ctx : JSContextRef, object : JSObject) -> Int64 = "objc2_JSObjectGetTypedArrayByteOffset"
+extern "C" fn objc2_ffi_js_object_get_typed_array_byte_offset(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> Int64 = "objc2_JSObjectGetTypedArrayByteOffset"
 
+///|
 /// Returns the byte offset of a JavaScript Typed Array object.
 ///
 /// Parameters:
@@ -4840,8 +7026,11 @@ extern "C" fn objc2_ffi_js_object_get_typed_array_byte_offset(ctx : JSContextRef
 /// Returns: The byte offset of the Typed Array object or 0 if the object is not a Typed Array object.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectgettypedarraybyteoffset(_:_:_:)
-pub fn js_object_get_typed_array_byte_offset(ctx : JSContextRef, object : JSObject) -> UInt64 {
-  (objc2_ffi_js_object_get_typed_array_byte_offset(ctx, object)).reinterpret_as_uint64()
+pub fn js_object_get_typed_array_byte_offset(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> UInt64 {
+  objc2_ffi_js_object_get_typed_array_byte_offset(ctx, object).reinterpret_as_uint64()
 }
 
 ///|
@@ -4856,12 +7045,22 @@ pub fn js_object_get_typed_array_byte_offset(ctx : JSContextRef, object : JSObje
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectgettypedarraybuffer(_:_:_:)
 #borrow(ctx, object)
-pub extern "C" fn js_object_get_typed_array_buffer(ctx : JSContextRef, object : JSObject) -> JSObject = "objc2_JSObjectGetTypedArrayBuffer"
+pub extern "C" fn js_object_get_typed_array_buffer(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> JSObject = "objc2_JSObjectGetTypedArrayBuffer"
 
 ///|
 #borrow(ctx, bytes, bytes_deallocator, deallocator_context)
-extern "C" fn objc2_ffi_js_object_make_array_buffer_with_bytes_no_copy(ctx : JSContextRef, bytes : Bytes, byte_length : Int64, bytes_deallocator : @Objc2Runtime.Ptr, deallocator_context : @Objc2Runtime.Ptr) -> JSObject = "objc2_JSObjectMakeArrayBufferWithBytesNoCopy"
+extern "C" fn objc2_ffi_js_object_make_array_buffer_with_bytes_no_copy(
+  ctx : JSContextRef,
+  bytes : Bytes,
+  byte_length : Int64,
+  bytes_deallocator : @Objc2Runtime.Ptr,
+  deallocator_context : @Objc2Runtime.Ptr,
+) -> JSObject = "objc2_JSObjectMakeArrayBufferWithBytesNoCopy"
 
+///|
 /// Creates a JavaScript Array Buffer object from an existing pointer.
 ///
 /// Parameters:
@@ -4877,8 +7076,20 @@ extern "C" fn objc2_ffi_js_object_make_array_buffer_with_bytes_no_copy(ctx : JSC
 /// If an exception is thrown during this function the bytesDeallocator will always be called.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectmakearraybufferwithbytesnocopy(_:_:_:_:_:_:)
-pub fn js_object_make_array_buffer_with_bytes_no_copy(ctx : JSContextRef, bytes : Bytes, byte_length : UInt64, bytes_deallocator : @Objc2Runtime.Ptr, deallocator_context : @Objc2Runtime.Ptr) -> JSObject {
-  objc2_ffi_js_object_make_array_buffer_with_bytes_no_copy(ctx, bytes, byte_length.reinterpret_as_int64(), bytes_deallocator, deallocator_context)
+pub fn js_object_make_array_buffer_with_bytes_no_copy(
+  ctx : JSContextRef,
+  bytes : Bytes,
+  byte_length : UInt64,
+  bytes_deallocator : @Objc2Runtime.Ptr,
+  deallocator_context : @Objc2Runtime.Ptr,
+) -> JSObject {
+  objc2_ffi_js_object_make_array_buffer_with_bytes_no_copy(
+    ctx,
+    bytes,
+    byte_length.reinterpret_as_int64(),
+    bytes_deallocator,
+    deallocator_context,
+  )
 }
 
 ///|
@@ -4894,12 +7105,19 @@ pub fn js_object_make_array_buffer_with_bytes_no_copy(ctx : JSContextRef, bytes 
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectgetarraybufferbytesptr(_:_:_:)
 #borrow(ctx, object)
-pub extern "C" fn js_object_get_array_buffer_bytes_ptr(ctx : JSContextRef, object : JSObject) -> @Objc2Runtime.Ptr = "objc2_JSObjectGetArrayBufferBytesPtr"
+pub extern "C" fn js_object_get_array_buffer_bytes_ptr(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> @Objc2Runtime.Ptr = "objc2_JSObjectGetArrayBufferBytesPtr"
 
 ///|
 #borrow(ctx, object)
-extern "C" fn objc2_ffi_js_object_get_array_buffer_byte_length(ctx : JSContextRef, object : JSObject) -> Int64 = "objc2_JSObjectGetArrayBufferByteLength"
+extern "C" fn objc2_ffi_js_object_get_array_buffer_byte_length(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> Int64 = "objc2_JSObjectGetArrayBufferByteLength"
 
+///|
 /// Returns the number of bytes in a JavaScript data object.
 ///
 /// Parameters:
@@ -4910,13 +7128,18 @@ extern "C" fn objc2_ffi_js_object_get_array_buffer_byte_length(ctx : JSContextRe
 /// Returns: The number of bytes stored in the data object.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsobjectgetarraybufferbytelength(_:_:_:)
-pub fn js_object_get_array_buffer_byte_length(ctx : JSContextRef, object : JSObject) -> UInt64 {
-  (objc2_ffi_js_object_get_array_buffer_byte_length(ctx, object)).reinterpret_as_uint64()
+pub fn js_object_get_array_buffer_byte_length(
+  ctx : JSContextRef,
+  object : JSObject,
+) -> UInt64 {
+  objc2_ffi_js_object_get_array_buffer_byte_length(ctx, object).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(string)
-extern "C" fn objc2_cfp_js_string_create_with_cf_string(string : @CoreFoundation.CFString) -> JSString = "JSStringCreateWithCFString"
+extern "C" fn objc2_cfp_js_string_create_with_cf_string(
+  string : @CoreFoundation.CFString,
+) -> JSString = "JSStringCreateWithCFString"
 
 ///|
 /// Creates a JavaScript string from a CFString.
@@ -4930,15 +7153,21 @@ extern "C" fn objc2_cfp_js_string_create_with_cf_string(string : @CoreFoundation
 /// Returns: A JSString containing string. Ownership follows the Create Rule.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsstringcreatewithcfstring(_:)
-pub fn[S : @CoreFoundation.AsCFString] js_string_create_with_cf_string(string : S) -> JSString {
+pub fn[S : @CoreFoundation.AsCFString] js_string_create_with_cf_string(
+  string : S,
+) -> JSString {
   let string = string.as_cfstring()
   objc2_cfp_js_string_create_with_cf_string(string)
 }
 
 ///|
 #borrow(alloc, string)
-extern "C" fn objc2_ffi_js_string_copy_cf_string(alloc : @CoreFoundation.CFAllocator, string : JSString) -> @CoreFoundation.CFString = "JSStringCopyCFString"
+extern "C" fn objc2_ffi_js_string_copy_cf_string(
+  alloc : @CoreFoundation.CFAllocator,
+  string : JSString,
+) -> @CoreFoundation.CFString = "JSStringCopyCFString"
 
+///|
 /// Creates a CFString from a JavaScript string.
 ///
 /// Parameters:
@@ -4948,12 +7177,17 @@ extern "C" fn objc2_ffi_js_string_copy_cf_string(alloc : @CoreFoundation.CFAlloc
 /// Returns: A CFString containing string. Ownership follows the Create Rule.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsstringcopycfstring(_:_:)
-pub fn js_string_copy_cf_string(allocator? : @CoreFoundation.CFAllocator, string : JSString) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn js_string_copy_cf_string(
+  allocator? : @CoreFoundation.CFAllocator,
+  string : JSString,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_js_string_copy_cf_string(objc2_allocator_raw, string))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_js_string_copy_cf_string(objc2_allocator_raw, string),
+  )
 }
 
 ///|
@@ -4986,37 +7220,49 @@ pub fn js_string_copy_cf_string(allocator? : @CoreFoundation.CFAllocator, string
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jspropertydescriptorwritablekey
 pub fn js_property_descriptor_writable_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"JSPropertyDescriptorWritableKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"JSPropertyDescriptorWritableKey"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jspropertydescriptorenumerablekey
 pub fn js_property_descriptor_enumerable_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"JSPropertyDescriptorEnumerableKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"JSPropertyDescriptorEnumerableKey"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jspropertydescriptorconfigurablekey
 pub fn js_property_descriptor_configurable_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"JSPropertyDescriptorConfigurableKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"JSPropertyDescriptorConfigurableKey"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jspropertydescriptorvaluekey
 pub fn js_property_descriptor_value_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"JSPropertyDescriptorValueKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"JSPropertyDescriptorValueKey"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jspropertydescriptorgetkey
 pub fn js_property_descriptor_get_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"JSPropertyDescriptorGetKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"JSPropertyDescriptorGetKey"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jspropertydescriptorsetkey
 pub fn js_property_descriptor_set_key() -> String? {
-  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"JSPropertyDescriptorSetKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  @Foundation.NSString::adopt(
+    @Objc2Runtime.symbol_id_raw(b"JSPropertyDescriptorSetKey"),
+  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -5056,13 +7302,19 @@ pub fn JSPropertyNameArray::count(self : JSPropertyNameArray) -> UInt64 {
 /// Returns: A JSStringRef containing the property name.
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jspropertynamearraygetnameatindex(_:_:)
-pub fn JSPropertyNameArray::name_at_index(self : JSPropertyNameArray, index : UInt64) -> JSString {
+pub fn JSPropertyNameArray::name_at_index(
+  self : JSPropertyNameArray,
+  index : UInt64,
+) -> JSString {
   js_property_name_array_get_name_at_index(self, index)
 }
 
 ///|
 /// Method form of `js_property_name_accumulator_add_name`.
-pub fn JSPropertyNameAccumulator::add_name(self : JSPropertyNameAccumulator, property_name : JSString) -> Unit {
+pub fn JSPropertyNameAccumulator::add_name(
+  self : JSPropertyNameAccumulator,
+  property_name : JSString,
+) -> Unit {
   js_property_name_accumulator_add_name(self, property_name)
 }
 
@@ -5074,7 +7326,10 @@ pub fn JSGlobalContext::copy_name(self : JSGlobalContext) -> JSString {
 
 ///|
 /// Method form of `js_global_context_set_name`.
-pub fn JSGlobalContext::set_name(self : JSGlobalContext, name : JSString) -> Unit {
+pub fn JSGlobalContext::set_name(
+  self : JSGlobalContext,
+  name : JSString,
+) -> Unit {
   js_global_context_set_name(self, name)
 }
 
@@ -5086,7 +7341,10 @@ pub fn JSGlobalContext::is_inspectable(self : JSGlobalContext) -> Bool {
 
 ///|
 /// Method form of `js_global_context_set_inspectable`.
-pub fn JSGlobalContext::set_inspectable(self : JSGlobalContext, inspectable : Bool) -> Unit {
+pub fn JSGlobalContext::set_inspectable(
+  self : JSGlobalContext,
+  inspectable : Bool,
+) -> Unit {
   js_global_context_set_inspectable(self, inspectable)
 }
 
@@ -5145,7 +7403,11 @@ pub fn JSString::maximum_utf8_c_string_size(self : JSString) -> UInt64 {
 /// Returns: The number of bytes written into buffer (including the null-terminator byte).
 ///
 /// Docs: https://developer.apple.com/documentation/javascriptcore/jsstringgetutf8cstring(_:_:_:)
-pub fn JSString::utf8_c_string(self : JSString, buffer : Bytes, buffer_size : UInt64) -> UInt64 {
+pub fn JSString::utf8_c_string(
+  self : JSString,
+  buffer : Bytes,
+  buffer_size : UInt64,
+) -> UInt64 {
   js_string_get_utf8_c_string(self, buffer, buffer_size)
 }
 
@@ -5239,77 +7501,90 @@ pub fn JSValue::compare_double_available() -> Bool {
 ///|
 /// Whether `js_value_is_big_int` is available on the running OS.
 pub fn js_value_is_big_int_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"JSValueIsBigInt")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"JSValueIsBigInt")
 }
 
 ///|
 /// Whether `js_value_compare` is available on the running OS.
 pub fn js_value_compare_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"JSValueCompare")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"JSValueCompare")
 }
 
 ///|
 /// Whether `js_value_compare_int64` is available on the running OS.
 pub fn js_value_compare_int64_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"JSValueCompareInt64")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"JSValueCompareInt64")
 }
 
 ///|
 /// Whether `js_value_compare_u_int64` is available on the running OS.
 pub fn js_value_compare_u_int64_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"JSValueCompareUInt64")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"JSValueCompareUInt64")
 }
 
 ///|
 /// Whether `js_value_compare_double` is available on the running OS.
 pub fn js_value_compare_double_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"JSValueCompareDouble")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"JSValueCompareDouble")
 }
 
 ///|
 /// Whether `js_big_int_create_with_double` is available on the running OS.
 pub fn js_big_int_create_with_double_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"JSBigIntCreateWithDouble")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"JSBigIntCreateWithDouble")
 }
 
 ///|
 /// Whether `js_big_int_create_with_int64` is available on the running OS.
 pub fn js_big_int_create_with_int64_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"JSBigIntCreateWithInt64")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"JSBigIntCreateWithInt64")
 }
 
 ///|
 /// Whether `js_big_int_create_with_u_int64` is available on the running OS.
 pub fn js_big_int_create_with_u_int64_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"JSBigIntCreateWithUInt64")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"JSBigIntCreateWithUInt64")
 }
 
 ///|
 /// Whether `js_big_int_create_with_string` is available on the running OS.
 pub fn js_big_int_create_with_string_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"JSBigIntCreateWithString")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"JSBigIntCreateWithString")
 }
 
 ///|
 /// Whether `js_value_to_int32` is available on the running OS.
 pub fn js_value_to_int32_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"JSValueToInt32")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"JSValueToInt32")
 }
 
 ///|
 /// Whether `js_value_to_u_int32` is available on the running OS.
 pub fn js_value_to_u_int32_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"JSValueToUInt32")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"JSValueToUInt32")
 }
 
 ///|
 /// Whether `js_value_to_int64` is available on the running OS.
 pub fn js_value_to_int64_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"JSValueToInt64")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"JSValueToInt64")
 }
 
 ///|
 /// Whether `js_value_to_u_int64` is available on the running OS.
 pub fn js_value_to_u_int64_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"JSValueToUInt64")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"JSValueToUInt64")
 }

@@ -2,163 +2,215 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 /// C enum `AAHashFunctions`. Cases are `AAHashFunctions::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct AAHashFunctions(UInt)
+pub(all) struct AAHashFunctions(UInt32)
 
+///|
 pub extend AAHashFunctions with Eq::{equal, not_equal}
 
+///|
 pub extend AAHashFunctions with Hash::{hash, hash_combine}
 
+///|
 pub extend AAHashFunctions with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend AAHashFunctions with @debug.Debug::{to_repr}
 
-pub impl Show for AAHashFunctions with output(self, logger) {
+///|
+pub impl Show for AAHashFunctions with fn output(self, logger) {
   logger.write_string("AAHashFunctions(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend AAHashFunctions with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for AAHashFunctions with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for AAHashFunctions with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for AAHashFunctions with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for AAHashFunctions with fn from_raw(raw) {
   AAHashFunctions(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend AAHashFunctions with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `AACompressionAlgorithms`. Cases are `AACompressionAlgorithms::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct AACompressionAlgorithms(UInt)
+pub(all) struct AACompressionAlgorithms(UInt32)
 
+///|
 pub extend AACompressionAlgorithms with Eq::{equal, not_equal}
 
+///|
 pub extend AACompressionAlgorithms with Hash::{hash, hash_combine}
 
-pub extend AACompressionAlgorithms with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend AACompressionAlgorithms with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend AACompressionAlgorithms with @debug.Debug::{to_repr}
 
-pub impl Show for AACompressionAlgorithms with output(self, logger) {
+///|
+pub impl Show for AACompressionAlgorithms with fn output(self, logger) {
   logger.write_string("AACompressionAlgorithms(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend AACompressionAlgorithms with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for AACompressionAlgorithms with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for AACompressionAlgorithms with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for AACompressionAlgorithms with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for AACompressionAlgorithms with fn from_raw(raw) {
   AACompressionAlgorithms(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend AACompressionAlgorithms with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `AAEntryTypes`. Cases are `AAEntryTypes::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct AAEntryTypes(UInt)
+pub(all) struct AAEntryTypes(UInt32)
 
+///|
 pub extend AAEntryTypes with Eq::{equal, not_equal}
 
+///|
 pub extend AAEntryTypes with Hash::{hash, hash_combine}
 
+///|
 pub extend AAEntryTypes with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend AAEntryTypes with @debug.Debug::{to_repr}
 
-pub impl Show for AAEntryTypes with output(self, logger) {
+///|
+pub impl Show for AAEntryTypes with fn output(self, logger) {
   logger.write_string("AAEntryTypes(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend AAEntryTypes with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for AAEntryTypes with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for AAEntryTypes with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for AAEntryTypes with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for AAEntryTypes with fn from_raw(raw) {
   AAEntryTypes(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend AAEntryTypes with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `AAFieldTypes`. Cases are `AAFieldTypes::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct AAFieldTypes(UInt)
+pub(all) struct AAFieldTypes(UInt32)
 
+///|
 pub extend AAFieldTypes with Eq::{equal, not_equal}
 
+///|
 pub extend AAFieldTypes with Hash::{hash, hash_combine}
 
+///|
 pub extend AAFieldTypes with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend AAFieldTypes with @debug.Debug::{to_repr}
 
-pub impl Show for AAFieldTypes with output(self, logger) {
+///|
+pub impl Show for AAFieldTypes with fn output(self, logger) {
   logger.write_string("AAFieldTypes(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend AAFieldTypes with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for AAFieldTypes with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for AAFieldTypes with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for AAFieldTypes with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for AAFieldTypes with fn from_raw(raw) {
   AAFieldTypes(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend AAFieldTypes with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `AAEntryMessages`. Cases are `AAEntryMessages::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct AAEntryMessages(UInt)
+pub(all) struct AAEntryMessages(UInt32)
 
+///|
 pub extend AAEntryMessages with Eq::{equal, not_equal}
 
+///|
 pub extend AAEntryMessages with Hash::{hash, hash_combine}
 
+///|
 pub extend AAEntryMessages with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend AAEntryMessages with @debug.Debug::{to_repr}
 
-pub impl Show for AAEntryMessages with output(self, logger) {
+///|
+pub impl Show for AAEntryMessages with fn output(self, logger) {
   logger.write_string("AAEntryMessages(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend AAEntryMessages with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for AAEntryMessages with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for AAEntryMessages with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for AAEntryMessages with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for AAEntryMessages with fn from_raw(raw) {
   AAEntryMessages(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend AAEntryMessages with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -167,190 +219,269 @@ pub extend AAEntryMessages with @Objc2Runtime.CEnum::{to_raw, from_raw}
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct AAFlags(UInt64)
 
+///|
 pub extend AAFlags with Eq::{equal, not_equal}
 
+///|
 pub extend AAFlags with Hash::{hash, hash_combine}
 
+///|
 pub extend AAFlags with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend AAFlags with @debug.Debug::{to_repr}
 
-pub impl Show for AAFlags with output(self, logger) {
+///|
+pub impl Show for AAFlags with fn output(self, logger) {
   logger.write_string("AAFlags(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend AAFlags with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for AAFlags with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for AAFlags with fn to_raw(self) {
   self.0.reinterpret_as_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for AAFlags with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for AAFlags with fn from_raw(raw) {
   AAFlags(raw.reinterpret_as_uint64())
 }
 
+///|
 pub extend AAFlags with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `AAACEQualifierTypes`. Cases are `AAACEQualifierTypes::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct AAACEQualifierTypes(UInt)
+pub(all) struct AAACEQualifierTypes(UInt32)
 
+///|
 pub extend AAACEQualifierTypes with Eq::{equal, not_equal}
 
+///|
 pub extend AAACEQualifierTypes with Hash::{hash, hash_combine}
 
-pub extend AAACEQualifierTypes with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend AAACEQualifierTypes with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend AAACEQualifierTypes with @debug.Debug::{to_repr}
 
-pub impl Show for AAACEQualifierTypes with output(self, logger) {
+///|
+pub impl Show for AAACEQualifierTypes with fn output(self, logger) {
   logger.write_string("AAACEQualifierTypes(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend AAACEQualifierTypes with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for AAACEQualifierTypes with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for AAACEQualifierTypes with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for AAACEQualifierTypes with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for AAACEQualifierTypes with fn from_raw(raw) {
   AAACEQualifierTypes(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend AAACEQualifierTypes with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `AEAProfiles`. Cases are `AEAProfiles::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct AEAProfiles(UInt)
+pub(all) struct AEAProfiles(UInt32)
 
+///|
 pub extend AEAProfiles with Eq::{equal, not_equal}
 
+///|
 pub extend AEAProfiles with Hash::{hash, hash_combine}
 
+///|
 pub extend AEAProfiles with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend AEAProfiles with @debug.Debug::{to_repr}
 
-pub impl Show for AEAProfiles with output(self, logger) {
+///|
+pub impl Show for AEAProfiles with fn output(self, logger) {
   logger.write_string("AEAProfiles(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend AEAProfiles with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for AEAProfiles with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for AEAProfiles with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for AEAProfiles with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for AEAProfiles with fn from_raw(raw) {
   AEAProfiles(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend AEAProfiles with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `AEAContextFields`. Cases are `AEAContextFields::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct AEAContextFields(UInt)
+pub(all) struct AEAContextFields(UInt32)
 
+///|
 pub extend AEAContextFields with Eq::{equal, not_equal}
 
+///|
 pub extend AEAContextFields with Hash::{hash, hash_combine}
 
+///|
 pub extend AEAContextFields with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend AEAContextFields with @debug.Debug::{to_repr}
 
-pub impl Show for AEAContextFields with output(self, logger) {
+///|
+pub impl Show for AEAContextFields with fn output(self, logger) {
   logger.write_string("AEAContextFields(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend AEAContextFields with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for AEAContextFields with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for AEAContextFields with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for AEAContextFields with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for AEAContextFields with fn from_raw(raw) {
   AEAContextFields(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend AEAContextFields with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `AEAContextFieldRepresentations`. Cases are `AEAContextFieldRepresentations::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct AEAContextFieldRepresentations(UInt)
+pub(all) struct AEAContextFieldRepresentations(UInt32)
 
+///|
 pub extend AEAContextFieldRepresentations with Eq::{equal, not_equal}
 
+///|
 pub extend AEAContextFieldRepresentations with Hash::{hash, hash_combine}
 
-pub extend AEAContextFieldRepresentations with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend AEAContextFieldRepresentations with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend AEAContextFieldRepresentations with @debug.Debug::{to_repr}
 
-pub impl Show for AEAContextFieldRepresentations with output(self, logger) {
+///|
+pub impl Show for AEAContextFieldRepresentations with fn output(self, logger) {
   logger.write_string("AEAContextFieldRepresentations(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend AEAContextFieldRepresentations with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for AEAContextFieldRepresentations with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for AEAContextFieldRepresentations with fn to_raw(
+  self,
+) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for AEAContextFieldRepresentations with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for AEAContextFieldRepresentations with fn from_raw(
+  raw,
+) {
   AEAContextFieldRepresentations(raw.to_int().reinterpret_as_uint())
 }
 
-pub extend AEAContextFieldRepresentations with @Objc2Runtime.CEnum::{to_raw, from_raw}
+///|
+pub extend AEAContextFieldRepresentations with @Objc2Runtime.CEnum::{
+  to_raw,
+  from_raw,
+}
 
 ///|
 /// C enum `AEAContextFieldValues`. Cases are `AEAContextFieldValues::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct AEAContextFieldValues(UInt)
+pub(all) struct AEAContextFieldValues(UInt32)
 
+///|
 pub extend AEAContextFieldValues with Eq::{equal, not_equal}
 
+///|
 pub extend AEAContextFieldValues with Hash::{hash, hash_combine}
 
-pub extend AEAContextFieldValues with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend AEAContextFieldValues with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend AEAContextFieldValues with @debug.Debug::{to_repr}
 
-pub impl Show for AEAContextFieldValues with output(self, logger) {
+///|
+pub impl Show for AEAContextFieldValues with fn output(self, logger) {
   logger.write_string("AEAContextFieldValues(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend AEAContextFieldValues with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for AEAContextFieldValues with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for AEAContextFieldValues with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for AEAContextFieldValues with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for AEAContextFieldValues with fn from_raw(raw) {
   AEAContextFieldValues(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend AEAContextFieldValues with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -362,8 +493,9 @@ pub fn AAHashFunctions::hashfunctioncrc32() -> AAHashFunctions {
   AAHashFunctions(AA_HASH_FUNCTION_CRC32)
 }
 
+///|
 /// Raw value of `AAHashFunctions::hashfunctioncrc32()` (usable as a `match` pattern on `.0`).
-pub const AA_HASH_FUNCTION_CRC32 : UInt = 1U
+pub const AA_HASH_FUNCTION_CRC32 : UInt32 = 1U
 
 ///|
 /// SHA1 160 bits
@@ -371,8 +503,9 @@ pub fn AAHashFunctions::hashfunctionsha1() -> AAHashFunctions {
   AAHashFunctions(AA_HASH_FUNCTION_SHA1)
 }
 
+///|
 /// Raw value of `AAHashFunctions::hashfunctionsha1()` (usable as a `match` pattern on `.0`).
-pub const AA_HASH_FUNCTION_SHA1 : UInt = 2U
+pub const AA_HASH_FUNCTION_SHA1 : UInt32 = 2U
 
 ///|
 /// SHA2 256 bits
@@ -380,8 +513,9 @@ pub fn AAHashFunctions::hashfunctionsha256() -> AAHashFunctions {
   AAHashFunctions(AA_HASH_FUNCTION_SHA256)
 }
 
+///|
 /// Raw value of `AAHashFunctions::hashfunctionsha256()` (usable as a `match` pattern on `.0`).
-pub const AA_HASH_FUNCTION_SHA256 : UInt = 3U
+pub const AA_HASH_FUNCTION_SHA256 : UInt32 = 3U
 
 ///|
 /// SHA2 384 bits
@@ -389,8 +523,9 @@ pub fn AAHashFunctions::hashfunctionsha384() -> AAHashFunctions {
   AAHashFunctions(AA_HASH_FUNCTION_SHA384)
 }
 
+///|
 /// Raw value of `AAHashFunctions::hashfunctionsha384()` (usable as a `match` pattern on `.0`).
-pub const AA_HASH_FUNCTION_SHA384 : UInt = 4U
+pub const AA_HASH_FUNCTION_SHA384 : UInt32 = 4U
 
 ///|
 /// SHA2 512 bits
@@ -398,64 +533,72 @@ pub fn AAHashFunctions::hashfunctionsha512() -> AAHashFunctions {
   AAHashFunctions(AA_HASH_FUNCTION_SHA512)
 }
 
+///|
 /// Raw value of `AAHashFunctions::hashfunctionsha512()` (usable as a `match` pattern on `.0`).
-pub const AA_HASH_FUNCTION_SHA512 : UInt = 5U
+pub const AA_HASH_FUNCTION_SHA512 : UInt32 = 5U
 
 ///|
 pub fn AACompressionAlgorithms::compressionalgorithmnone() -> AACompressionAlgorithms {
   AACompressionAlgorithms(AA_COMPRESSION_ALGORITHM_NONE)
 }
 
+///|
 /// Raw value of `AACompressionAlgorithms::compressionalgorithmnone()` (usable as a `match` pattern on `.0`).
-pub const AA_COMPRESSION_ALGORITHM_NONE : UInt = 0U
+pub const AA_COMPRESSION_ALGORITHM_NONE : UInt32 = 0U
 
 ///|
 pub fn AACompressionAlgorithms::compressionalgorithmlz4() -> AACompressionAlgorithms {
   AACompressionAlgorithms(AA_COMPRESSION_ALGORITHM_LZ4)
 }
 
+///|
 /// Raw value of `AACompressionAlgorithms::compressionalgorithmlz4()` (usable as a `match` pattern on `.0`).
-pub const AA_COMPRESSION_ALGORITHM_LZ4 : UInt = 256U
+pub const AA_COMPRESSION_ALGORITHM_LZ4 : UInt32 = 256U
 
 ///|
 pub fn AACompressionAlgorithms::compressionalgorithmzlib() -> AACompressionAlgorithms {
   AACompressionAlgorithms(AA_COMPRESSION_ALGORITHM_ZLIB)
 }
 
+///|
 /// Raw value of `AACompressionAlgorithms::compressionalgorithmzlib()` (usable as a `match` pattern on `.0`).
-pub const AA_COMPRESSION_ALGORITHM_ZLIB : UInt = 1285U
+pub const AA_COMPRESSION_ALGORITHM_ZLIB : UInt32 = 1285U
 
 ///|
 pub fn AACompressionAlgorithms::compressionalgorithmlzma() -> AACompressionAlgorithms {
   AACompressionAlgorithms(AA_COMPRESSION_ALGORITHM_LZMA)
 }
 
+///|
 /// Raw value of `AACompressionAlgorithms::compressionalgorithmlzma()` (usable as a `match` pattern on `.0`).
-pub const AA_COMPRESSION_ALGORITHM_LZMA : UInt = 774U
+pub const AA_COMPRESSION_ALGORITHM_LZMA : UInt32 = 774U
 
 ///|
 pub fn AACompressionAlgorithms::compressionalgorithmlzfse() -> AACompressionAlgorithms {
   AACompressionAlgorithms(AA_COMPRESSION_ALGORITHM_LZFSE)
 }
 
+///|
 /// Raw value of `AACompressionAlgorithms::compressionalgorithmlzfse()` (usable as a `match` pattern on `.0`).
-pub const AA_COMPRESSION_ALGORITHM_LZFSE : UInt = 2049U
+pub const AA_COMPRESSION_ALGORITHM_LZFSE : UInt32 = 2049U
 
 ///|
 pub fn AACompressionAlgorithms::compressionalgorithmlzbitmap() -> AACompressionAlgorithms {
   AACompressionAlgorithms(AA_COMPRESSION_ALGORITHM_LZBITMAP)
 }
 
+///|
 /// Raw value of `AACompressionAlgorithms::compressionalgorithmlzbitmap()` (usable as a `match` pattern on `.0`).
-pub const AA_COMPRESSION_ALGORITHM_LZBITMAP : UInt = 1794U
+pub const AA_COMPRESSION_ALGORITHM_LZBITMAP : UInt32 = 1794U
 
 ///|
 pub fn AACompressionAlgorithms::compressionalgorithmlzraven() -> AACompressionAlgorithms {
   AACompressionAlgorithms(AA_COMPRESSION_ALGORITHM_LZRAVEN)
 }
 
+///|
 /// Raw value of `AACompressionAlgorithms::compressionalgorithmlzraven()` (usable as a `match` pattern on `.0`).
-pub const AA_COMPRESSION_ALGORITHM_LZRAVEN : UInt = 3333U
+pub const AA_COMPRESSION_ALGORITHM_LZRAVEN : UInt32 = 3333U
 
 ///|
 /// regular file
@@ -463,8 +606,9 @@ pub fn AAEntryTypes::entrytypereg() -> AAEntryTypes {
   AAEntryTypes(AA_ENTRY_TYPE_REG)
 }
 
+///|
 /// Raw value of `AAEntryTypes::entrytypereg()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_TYPE_REG : UInt = 70U
+pub const AA_ENTRY_TYPE_REG : UInt32 = 70U
 
 ///|
 /// directory
@@ -472,8 +616,9 @@ pub fn AAEntryTypes::entrytypedir() -> AAEntryTypes {
   AAEntryTypes(AA_ENTRY_TYPE_DIR)
 }
 
+///|
 /// Raw value of `AAEntryTypes::entrytypedir()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_TYPE_DIR : UInt = 68U
+pub const AA_ENTRY_TYPE_DIR : UInt32 = 68U
 
 ///|
 /// symbolic link
@@ -481,8 +626,9 @@ pub fn AAEntryTypes::entrytypelnk() -> AAEntryTypes {
   AAEntryTypes(AA_ENTRY_TYPE_LNK)
 }
 
+///|
 /// Raw value of `AAEntryTypes::entrytypelnk()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_TYPE_LNK : UInt = 76U
+pub const AA_ENTRY_TYPE_LNK : UInt32 = 76U
 
 ///|
 /// fifo
@@ -490,8 +636,9 @@ pub fn AAEntryTypes::entrytypefifo() -> AAEntryTypes {
   AAEntryTypes(AA_ENTRY_TYPE_FIFO)
 }
 
+///|
 /// Raw value of `AAEntryTypes::entrytypefifo()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_TYPE_FIFO : UInt = 80U
+pub const AA_ENTRY_TYPE_FIFO : UInt32 = 80U
 
 ///|
 /// character special
@@ -499,8 +646,9 @@ pub fn AAEntryTypes::entrytypechr() -> AAEntryTypes {
   AAEntryTypes(AA_ENTRY_TYPE_CHR)
 }
 
+///|
 /// Raw value of `AAEntryTypes::entrytypechr()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_TYPE_CHR : UInt = 67U
+pub const AA_ENTRY_TYPE_CHR : UInt32 = 67U
 
 ///|
 /// block special
@@ -508,8 +656,9 @@ pub fn AAEntryTypes::entrytypeblk() -> AAEntryTypes {
   AAEntryTypes(AA_ENTRY_TYPE_BLK)
 }
 
+///|
 /// Raw value of `AAEntryTypes::entrytypeblk()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_TYPE_BLK : UInt = 66U
+pub const AA_ENTRY_TYPE_BLK : UInt32 = 66U
 
 ///|
 /// socket
@@ -517,8 +666,9 @@ pub fn AAEntryTypes::entrytypesock() -> AAEntryTypes {
   AAEntryTypes(AA_ENTRY_TYPE_SOCK)
 }
 
+///|
 /// Raw value of `AAEntryTypes::entrytypesock()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_TYPE_SOCK : UInt = 83U
+pub const AA_ENTRY_TYPE_SOCK : UInt32 = 83U
 
 ///|
 /// whiteout
@@ -526,8 +676,9 @@ pub fn AAEntryTypes::entrytypewht() -> AAEntryTypes {
   AAEntryTypes(AA_ENTRY_TYPE_WHT)
 }
 
+///|
 /// Raw value of `AAEntryTypes::entrytypewht()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_TYPE_WHT : UInt = 87U
+pub const AA_ENTRY_TYPE_WHT : UInt32 = 87U
 
 ///|
 /// door
@@ -535,8 +686,9 @@ pub fn AAEntryTypes::entrytypedoor() -> AAEntryTypes {
   AAEntryTypes(AA_ENTRY_TYPE_DOOR)
 }
 
+///|
 /// Raw value of `AAEntryTypes::entrytypedoor()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_TYPE_DOOR : UInt = 82U
+pub const AA_ENTRY_TYPE_DOOR : UInt32 = 82U
 
 ///|
 /// port
@@ -544,8 +696,9 @@ pub fn AAEntryTypes::entrytypeport() -> AAEntryTypes {
   AAEntryTypes(AA_ENTRY_TYPE_PORT)
 }
 
+///|
 /// Raw value of `AAEntryTypes::entrytypeport()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_TYPE_PORT : UInt = 84U
+pub const AA_ENTRY_TYPE_PORT : UInt32 = 84U
 
 ///|
 /// metadata (not a file system object)
@@ -553,8 +706,9 @@ pub fn AAEntryTypes::entrytypemetadata() -> AAEntryTypes {
   AAEntryTypes(AA_ENTRY_TYPE_METADATA)
 }
 
+///|
 /// Raw value of `AAEntryTypes::entrytypemetadata()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_TYPE_METADATA : UInt = 77U
+pub const AA_ENTRY_TYPE_METADATA : UInt32 = 77U
 
 ///|
 /// flag
@@ -562,8 +716,9 @@ pub fn AAFieldTypes::fieldtypeflag() -> AAFieldTypes {
   AAFieldTypes(AA_FIELD_TYPE_FLAG)
 }
 
+///|
 /// Raw value of `AAFieldTypes::fieldtypeflag()` (usable as a `match` pattern on `.0`).
-pub const AA_FIELD_TYPE_FLAG : UInt = 0U
+pub const AA_FIELD_TYPE_FLAG : UInt32 = 0U
 
 ///|
 /// unsigned integer
@@ -571,8 +726,9 @@ pub fn AAFieldTypes::fieldtypeuint() -> AAFieldTypes {
   AAFieldTypes(AA_FIELD_TYPE_UINT)
 }
 
+///|
 /// Raw value of `AAFieldTypes::fieldtypeuint()` (usable as a `match` pattern on `.0`).
-pub const AA_FIELD_TYPE_UINT : UInt = 1U
+pub const AA_FIELD_TYPE_UINT : UInt32 = 1U
 
 ///|
 /// string
@@ -580,8 +736,9 @@ pub fn AAFieldTypes::fieldtypestring() -> AAFieldTypes {
   AAFieldTypes(AA_FIELD_TYPE_STRING)
 }
 
+///|
 /// Raw value of `AAFieldTypes::fieldtypestring()` (usable as a `match` pattern on `.0`).
-pub const AA_FIELD_TYPE_STRING : UInt = 2U
+pub const AA_FIELD_TYPE_STRING : UInt32 = 2U
 
 ///|
 /// hash
@@ -589,8 +746,9 @@ pub fn AAFieldTypes::fieldtypehash() -> AAFieldTypes {
   AAFieldTypes(AA_FIELD_TYPE_HASH)
 }
 
+///|
 /// Raw value of `AAFieldTypes::fieldtypehash()` (usable as a `match` pattern on `.0`).
-pub const AA_FIELD_TYPE_HASH : UInt = 3U
+pub const AA_FIELD_TYPE_HASH : UInt32 = 3U
 
 ///|
 /// time
@@ -598,8 +756,9 @@ pub fn AAFieldTypes::fieldtypetimespec() -> AAFieldTypes {
   AAFieldTypes(AA_FIELD_TYPE_TIMESPEC)
 }
 
+///|
 /// Raw value of `AAFieldTypes::fieldtypetimespec()` (usable as a `match` pattern on `.0`).
-pub const AA_FIELD_TYPE_TIMESPEC : UInt = 4U
+pub const AA_FIELD_TYPE_TIMESPEC : UInt32 = 4U
 
 ///|
 /// data blob
@@ -607,8 +766,9 @@ pub fn AAFieldTypes::fieldtypeblob() -> AAFieldTypes {
   AAFieldTypes(AA_FIELD_TYPE_BLOB)
 }
 
+///|
 /// Raw value of `AAFieldTypes::fieldtypeblob()` (usable as a `match` pattern on `.0`).
-pub const AA_FIELD_TYPE_BLOB : UInt = 5U
+pub const AA_FIELD_TYPE_BLOB : UInt32 = 5U
 
 ///|
 /// Skip directory \p path in search?
@@ -619,8 +779,9 @@ pub fn AAEntryMessages::entrymessagesearchprunedir() -> AAEntryMessages {
   AAEntryMessages(AA_ENTRY_MESSAGE_SEARCH_PRUNE_DIR)
 }
 
+///|
 /// Raw value of `AAEntryMessages::entrymessagesearchprunedir()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_MESSAGE_SEARCH_PRUNE_DIR : UInt = 10U
+pub const AA_ENTRY_MESSAGE_SEARCH_PRUNE_DIR : UInt32 = 10U
 
 ///|
 /// Exclude entry \p path in search?
@@ -631,8 +792,9 @@ pub fn AAEntryMessages::entrymessagesearchexclude() -> AAEntryMessages {
   AAEntryMessages(AA_ENTRY_MESSAGE_SEARCH_EXCLUDE)
 }
 
+///|
 /// Raw value of `AAEntryMessages::entrymessagesearchexclude()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_MESSAGE_SEARCH_EXCLUDE : UInt = 11U
+pub const AA_ENTRY_MESSAGE_SEARCH_EXCLUDE : UInt32 = 11U
 
 ///|
 /// Error on entry \p path in search
@@ -643,8 +805,9 @@ pub fn AAEntryMessages::entrymessagesearchfail() -> AAEntryMessages {
   AAEntryMessages(AA_ENTRY_MESSAGE_SEARCH_FAIL)
 }
 
+///|
 /// Raw value of `AAEntryMessages::entrymessagesearchfail()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_MESSAGE_SEARCH_FAIL : UInt = 12U
+pub const AA_ENTRY_MESSAGE_SEARCH_FAIL : UInt32 = 12U
 
 ///|
 /// Begin entry \p path, skip?
@@ -657,8 +820,9 @@ pub fn AAEntryMessages::entrymessageextractbegin() -> AAEntryMessages {
   AAEntryMessages(AA_ENTRY_MESSAGE_EXTRACT_BEGIN)
 }
 
+///|
 /// Raw value of `AAEntryMessages::entrymessageextractbegin()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_MESSAGE_EXTRACT_BEGIN : UInt = 20U
+pub const AA_ENTRY_MESSAGE_EXTRACT_BEGIN : UInt32 = 20U
 
 ///|
 /// End entry \p path
@@ -671,8 +835,9 @@ pub fn AAEntryMessages::entrymessageextractend() -> AAEntryMessages {
   AAEntryMessages(AA_ENTRY_MESSAGE_EXTRACT_END)
 }
 
+///|
 /// Raw value of `AAEntryMessages::entrymessageextractend()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_MESSAGE_EXTRACT_END : UInt = 21U
+pub const AA_ENTRY_MESSAGE_EXTRACT_END : UInt32 = 21U
 
 ///|
 /// Processing entry \p path failed, abort?
@@ -685,8 +850,9 @@ pub fn AAEntryMessages::entrymessageextractfail() -> AAEntryMessages {
   AAEntryMessages(AA_ENTRY_MESSAGE_EXTRACT_FAIL)
 }
 
+///|
 /// Raw value of `AAEntryMessages::entrymessageextractfail()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_MESSAGE_EXTRACT_FAIL : UInt = 22U
+pub const AA_ENTRY_MESSAGE_EXTRACT_FAIL : UInt32 = 22U
 
 ///|
 /// Modify entry attributes
@@ -697,8 +863,9 @@ pub fn AAEntryMessages::entrymessageextractattributes() -> AAEntryMessages {
   AAEntryMessages(AA_ENTRY_MESSAGE_EXTRACT_ATTRIBUTES)
 }
 
+///|
 /// Raw value of `AAEntryMessages::entrymessageextractattributes()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_MESSAGE_EXTRACT_ATTRIBUTES : UInt = 23U
+pub const AA_ENTRY_MESSAGE_EXTRACT_ATTRIBUTES : UInt32 = 23U
 
 ///|
 /// Modify entry XAT blob
@@ -709,8 +876,9 @@ pub fn AAEntryMessages::entrymessageextractxat() -> AAEntryMessages {
   AAEntryMessages(AA_ENTRY_MESSAGE_EXTRACT_XAT)
 }
 
+///|
 /// Raw value of `AAEntryMessages::entrymessageextractxat()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_MESSAGE_EXTRACT_XAT : UInt = 24U
+pub const AA_ENTRY_MESSAGE_EXTRACT_XAT : UInt32 = 24U
 
 ///|
 /// Modify entry ACL blob
@@ -721,8 +889,9 @@ pub fn AAEntryMessages::entrymessageextractacl() -> AAEntryMessages {
   AAEntryMessages(AA_ENTRY_MESSAGE_EXTRACT_ACL)
 }
 
+///|
 /// Raw value of `AAEntryMessages::entrymessageextractacl()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_MESSAGE_EXTRACT_ACL : UInt = 25U
+pub const AA_ENTRY_MESSAGE_EXTRACT_ACL : UInt32 = 25U
 
 ///|
 /// Report entry scanning (hashing data, collecting attributes) from the archive encoder
@@ -733,8 +902,9 @@ pub fn AAEntryMessages::entrymessageencodescanning() -> AAEntryMessages {
   AAEntryMessages(AA_ENTRY_MESSAGE_ENCODE_SCANNING)
 }
 
+///|
 /// Raw value of `AAEntryMessages::entrymessageencodescanning()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_MESSAGE_ENCODE_SCANNING : UInt = 30U
+pub const AA_ENTRY_MESSAGE_ENCODE_SCANNING : UInt32 = 30U
 
 ///|
 /// Report entry writing from the archive encoder
@@ -747,8 +917,9 @@ pub fn AAEntryMessages::entrymessageencodewriting() -> AAEntryMessages {
   AAEntryMessages(AA_ENTRY_MESSAGE_ENCODE_WRITING)
 }
 
+///|
 /// Raw value of `AAEntryMessages::entrymessageencodewriting()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_MESSAGE_ENCODE_WRITING : UInt = 31U
+pub const AA_ENTRY_MESSAGE_ENCODE_WRITING : UInt32 = 31U
 
 ///|
 /// Exclude entry \p path in conversion?
@@ -759,8 +930,9 @@ pub fn AAEntryMessages::entrymessageconvertexclude() -> AAEntryMessages {
   AAEntryMessages(AA_ENTRY_MESSAGE_CONVERT_EXCLUDE)
 }
 
+///|
 /// Raw value of `AAEntryMessages::entrymessageconvertexclude()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_MESSAGE_CONVERT_EXCLUDE : UInt = 40U
+pub const AA_ENTRY_MESSAGE_CONVERT_EXCLUDE : UInt32 = 40U
 
 ///|
 /// Exclude entry \p path in processing?
@@ -771,8 +943,9 @@ pub fn AAEntryMessages::entrymessageprocessexclude() -> AAEntryMessages {
   AAEntryMessages(AA_ENTRY_MESSAGE_PROCESS_EXCLUDE)
 }
 
+///|
 /// Raw value of `AAEntryMessages::entrymessageprocessexclude()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_MESSAGE_PROCESS_EXCLUDE : UInt = 50U
+pub const AA_ENTRY_MESSAGE_PROCESS_EXCLUDE : UInt32 = 50U
 
 ///|
 /// Report entry reading from the archive decoder
@@ -785,8 +958,9 @@ pub fn AAEntryMessages::entrymessagedecodereading() -> AAEntryMessages {
   AAEntryMessages(AA_ENTRY_MESSAGE_DECODE_READING)
 }
 
+///|
 /// Raw value of `AAEntryMessages::entrymessagedecodereading()` (usable as a `match` pattern on `.0`).
-pub const AA_ENTRY_MESSAGE_DECODE_READING : UInt = 60U
+pub const AA_ENTRY_MESSAGE_DECODE_READING : UInt32 = 60U
 
 ///|
 /// Ignore EPERM errors
@@ -796,6 +970,7 @@ pub fn AAFlags::flagignoreeperm() -> AAFlags {
   AAFlags(AA_FLAG_IGNORE_EPERM)
 }
 
+///|
 /// Raw value of `AAFlags::flagignoreeperm()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_IGNORE_EPERM : UInt64 = 1UL
 
@@ -815,6 +990,7 @@ pub fn AAFlags::flagarchivededuplicatedat() -> AAFlags {
   AAFlags(AA_FLAG_ARCHIVE_DEDUPLICATE_DAT)
 }
 
+///|
 /// Raw value of `AAFlags::flagarchivededuplicatedat()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_ARCHIVE_DEDUPLICATE_DAT : UInt64 = 2UL
 
@@ -827,6 +1003,7 @@ pub fn AAFlags::flagarchivenoresolveaclqualifiers() -> AAFlags {
   AAFlags(AA_FLAG_ARCHIVE_NO_RESOLVE_ACL_QUALIFIERS)
 }
 
+///|
 /// Raw value of `AAFlags::flagarchivenoresolveaclqualifiers()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_ARCHIVE_NO_RESOLVE_ACL_QUALIFIERS : UInt64 = 4UL
 
@@ -838,6 +1015,7 @@ pub fn AAFlags::flagreplaceattributes() -> AAFlags {
   AAFlags(AA_FLAG_REPLACE_ATTRIBUTES)
 }
 
+///|
 /// Raw value of `AAFlags::flagreplaceattributes()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_REPLACE_ATTRIBUTES : UInt64 = 8UL
 
@@ -850,6 +1028,7 @@ pub fn AAFlags::flagextractnoautodedup() -> AAFlags {
   AAFlags(AA_FLAG_EXTRACT_NO_AUTO_DEDUP)
 }
 
+///|
 /// Raw value of `AAFlags::flagextractnoautodedup()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_EXTRACT_NO_AUTO_DEDUP : UInt64 = 16UL
 
@@ -862,6 +1041,7 @@ pub fn AAFlags::flagextractnoautosparse() -> AAFlags {
   AAFlags(AA_FLAG_EXTRACT_NO_AUTO_SPARSE)
 }
 
+///|
 /// Raw value of `AAFlags::flagextractnoautosparse()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_EXTRACT_NO_AUTO_SPARSE : UInt64 = 32UL
 
@@ -874,6 +1054,7 @@ pub fn AAFlags::flagcrossvolumeboundaries() -> AAFlags {
   AAFlags(AA_FLAG_CROSS_VOLUME_BOUNDARIES)
 }
 
+///|
 /// Raw value of `AAFlags::flagcrossvolumeboundaries()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_CROSS_VOLUME_BOUNDARIES : UInt64 = 64UL
 
@@ -889,6 +1070,7 @@ pub fn AAFlags::flagextractautodedupashardlinks() -> AAFlags {
   AAFlags(AA_FLAG_EXTRACT_AUTO_DEDUP_AS_HARD_LINKS)
 }
 
+///|
 /// Raw value of `AAFlags::flagextractautodedupashardlinks()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_EXTRACT_AUTO_DEDUP_AS_HARD_LINKS : UInt64 = 128UL
 
@@ -902,6 +1084,7 @@ pub fn AAFlags::flagdecodeinsertidx() -> AAFlags {
   AAFlags(AA_FLAG_DECODE_INSERT_IDX)
 }
 
+///|
 /// Raw value of `AAFlags::flagdecodeinsertidx()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_DECODE_INSERT_IDX : UInt64 = 256UL
 
@@ -913,6 +1096,7 @@ pub fn AAFlags::flagexcludemetadataentries() -> AAFlags {
   AAFlags(AA_FLAG_EXCLUDE_METADATA_ENTRIES)
 }
 
+///|
 /// Raw value of `AAFlags::flagexcludemetadataentries()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_EXCLUDE_METADATA_ENTRIES : UInt64 = 512UL
 
@@ -922,6 +1106,7 @@ pub fn AAFlags::flagprocessrandomaccessoutput() -> AAFlags {
   AAFlags(AA_FLAG_PROCESS_RANDOM_ACCESS_OUTPUT)
 }
 
+///|
 /// Raw value of `AAFlags::flagprocessrandomaccessoutput()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_PROCESS_RANDOM_ACCESS_OUTPUT : UInt64 = 1024UL
 
@@ -937,6 +1122,7 @@ pub fn AAFlags::flagverbosity0() -> AAFlags {
   AAFlags(AA_FLAG_VERBOSITY_0)
 }
 
+///|
 /// Raw value of `AAFlags::flagverbosity0()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_VERBOSITY_0 : UInt64 = 0UL
 
@@ -952,6 +1138,7 @@ pub fn AAFlags::flagverbosity1() -> AAFlags {
   AAFlags(AA_FLAG_VERBOSITY_1)
 }
 
+///|
 /// Raw value of `AAFlags::flagverbosity1()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_VERBOSITY_1 : UInt64 = 4611686018427387904UL
 
@@ -967,6 +1154,7 @@ pub fn AAFlags::flagverbosity2() -> AAFlags {
   AAFlags(AA_FLAG_VERBOSITY_2)
 }
 
+///|
 /// Raw value of `AAFlags::flagverbosity2()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_VERBOSITY_2 : UInt64 = 9223372036854775808UL
 
@@ -982,6 +1170,7 @@ pub fn AAFlags::flagverbosity3() -> AAFlags {
   AAFlags(AA_FLAG_VERBOSITY_3)
 }
 
+///|
 /// Raw value of `AAFlags::flagverbosity3()` (usable as a `match` pattern on `.0`).
 pub const AA_FLAG_VERBOSITY_3 : UInt64 = 13835058055282163712UL
 
@@ -990,365 +1179,415 @@ pub fn AAACEQualifierTypes::aa_ace_qualifier_type_user() -> AAACEQualifierTypes 
   AAACEQualifierTypes(AA_ACE_QUALIFIER_TYPE_USER)
 }
 
+///|
 /// Raw value of `AAACEQualifierTypes::aa_ace_qualifier_type_user()` (usable as a `match` pattern on `.0`).
-pub const AA_ACE_QUALIFIER_TYPE_USER : UInt = 85U
+pub const AA_ACE_QUALIFIER_TYPE_USER : UInt32 = 85U
 
 ///|
 pub fn AAACEQualifierTypes::aa_ace_qualifier_type_group() -> AAACEQualifierTypes {
   AAACEQualifierTypes(AA_ACE_QUALIFIER_TYPE_GROUP)
 }
 
+///|
 /// Raw value of `AAACEQualifierTypes::aa_ace_qualifier_type_group()` (usable as a `match` pattern on `.0`).
-pub const AA_ACE_QUALIFIER_TYPE_GROUP : UInt = 71U
+pub const AA_ACE_QUALIFIER_TYPE_GROUP : UInt32 = 71U
 
 ///|
 pub fn AAACEQualifierTypes::aa_ace_qualifier_type_sid() -> AAACEQualifierTypes {
   AAACEQualifierTypes(AA_ACE_QUALIFIER_TYPE_SID)
 }
 
+///|
 /// Raw value of `AAACEQualifierTypes::aa_ace_qualifier_type_sid()` (usable as a `match` pattern on `.0`).
-pub const AA_ACE_QUALIFIER_TYPE_SID : UInt = 83U
+pub const AA_ACE_QUALIFIER_TYPE_SID : UInt32 = 83U
 
 ///|
 pub fn AAACEQualifierTypes::aa_ace_qualifier_type_uuid() -> AAACEQualifierTypes {
   AAACEQualifierTypes(AA_ACE_QUALIFIER_TYPE_UUID)
 }
 
+///|
 /// Raw value of `AAACEQualifierTypes::aa_ace_qualifier_type_uuid()` (usable as a `match` pattern on `.0`).
-pub const AA_ACE_QUALIFIER_TYPE_UUID : UInt = 73U
+pub const AA_ACE_QUALIFIER_TYPE_UUID : UInt32 = 73U
 
 ///|
 pub fn AEAProfiles::profilehkdfsha256_hmacnoneecdsap256() -> AEAProfiles {
   AEAProfiles(AEA_PROFILE__HKDF_SHA256_HMAC__NONE__ECDSA_P256)
 }
 
+///|
 /// Raw value of `AEAProfiles::profilehkdfsha256_hmacnoneecdsap256()` (usable as a `match` pattern on `.0`).
-pub const AEA_PROFILE__HKDF_SHA256_HMAC__NONE__ECDSA_P256 : UInt = 0U
+pub const AEA_PROFILE__HKDF_SHA256_HMAC__NONE__ECDSA_P256 : UInt32 = 0U
 
 ///|
 pub fn AEAProfiles::profilehkdfsha256_aesctrhmacsymmetricnone() -> AEAProfiles {
   AEAProfiles(AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__SYMMETRIC__NONE)
 }
 
+///|
 /// Raw value of `AEAProfiles::profilehkdfsha256_aesctrhmacsymmetricnone()` (usable as a `match` pattern on `.0`).
-pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__SYMMETRIC__NONE : UInt = 1U
+pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__SYMMETRIC__NONE : UInt32 = 1U
 
 ///|
 pub fn AEAProfiles::profilehkdfsha256_aesctrhmacsymmetricecdsap256() -> AEAProfiles {
   AEAProfiles(AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__SYMMETRIC__ECDSA_P256)
 }
 
+///|
 /// Raw value of `AEAProfiles::profilehkdfsha256_aesctrhmacsymmetricecdsap256()` (usable as a `match` pattern on `.0`).
-pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__SYMMETRIC__ECDSA_P256 : UInt = 2U
+pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__SYMMETRIC__ECDSA_P256 : UInt32 = 2U
 
 ///|
 pub fn AEAProfiles::profilehkdfsha256_aesctrhmacecdhep256_none() -> AEAProfiles {
   AEAProfiles(AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__ECDHE_P256__NONE)
 }
 
+///|
 /// Raw value of `AEAProfiles::profilehkdfsha256_aesctrhmacecdhep256_none()` (usable as a `match` pattern on `.0`).
-pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__ECDHE_P256__NONE : UInt = 3U
+pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__ECDHE_P256__NONE : UInt32 = 3U
 
 ///|
 pub fn AEAProfiles::profilehkdfsha256_aesctrhmacecdhep256_ecdsap256() -> AEAProfiles {
   AEAProfiles(AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__ECDHE_P256__ECDSA_P256)
 }
 
+///|
 /// Raw value of `AEAProfiles::profilehkdfsha256_aesctrhmacecdhep256_ecdsap256()` (usable as a `match` pattern on `.0`).
-pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__ECDHE_P256__ECDSA_P256 : UInt = 4U
+pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__ECDHE_P256__ECDSA_P256 : UInt32 = 4U
 
 ///|
 pub fn AEAProfiles::profilehkdfsha256_aesctrhmacscryptnone() -> AEAProfiles {
   AEAProfiles(AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__SCRYPT__NONE)
 }
 
+///|
 /// Raw value of `AEAProfiles::profilehkdfsha256_aesctrhmacscryptnone()` (usable as a `match` pattern on `.0`).
-pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__SCRYPT__NONE : UInt = 5U
+pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__SCRYPT__NONE : UInt32 = 5U
 
 ///|
 pub fn AEAContextFields::contextfieldprofile() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_PROFILE)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldprofile()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_PROFILE : UInt = 0U
+pub const AEA_CONTEXT_FIELD_PROFILE : UInt32 = 0U
 
 ///|
 pub fn AEAContextFields::contextfieldpaddingsize() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_PADDING_SIZE)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldpaddingsize()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_PADDING_SIZE : UInt = 1U
+pub const AEA_CONTEXT_FIELD_PADDING_SIZE : UInt32 = 1U
 
 ///|
 pub fn AEAContextFields::contextfieldchecksummode() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_CHECKSUM_MODE)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldchecksummode()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_CHECKSUM_MODE : UInt = 2U
+pub const AEA_CONTEXT_FIELD_CHECKSUM_MODE : UInt32 = 2U
 
 ///|
 pub fn AEAContextFields::contextfieldcompressionalgorithm() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_COMPRESSION_ALGORITHM)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldcompressionalgorithm()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_COMPRESSION_ALGORITHM : UInt = 3U
+pub const AEA_CONTEXT_FIELD_COMPRESSION_ALGORITHM : UInt32 = 3U
 
 ///|
 pub fn AEAContextFields::contextfieldcompressionblocksize() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_COMPRESSION_BLOCK_SIZE)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldcompressionblocksize()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_COMPRESSION_BLOCK_SIZE : UInt = 4U
+pub const AEA_CONTEXT_FIELD_COMPRESSION_BLOCK_SIZE : UInt32 = 4U
 
 ///|
 pub fn AEAContextFields::contextfieldauthdata() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_AUTH_DATA)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldauthdata()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_AUTH_DATA : UInt = 5U
+pub const AEA_CONTEXT_FIELD_AUTH_DATA : UInt32 = 5U
 
 ///|
 pub fn AEAContextFields::contextfieldmainkey() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_MAIN_KEY)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldmainkey()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_MAIN_KEY : UInt = 6U
+pub const AEA_CONTEXT_FIELD_MAIN_KEY : UInt32 = 6U
 
 ///|
 pub fn AEAContextFields::contextfieldsigningpublickey() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_SIGNING_PUBLIC_KEY)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldsigningpublickey()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_SIGNING_PUBLIC_KEY : UInt = 7U
+pub const AEA_CONTEXT_FIELD_SIGNING_PUBLIC_KEY : UInt32 = 7U
 
 ///|
 pub fn AEAContextFields::contextfieldsigningprivatekey() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_SIGNING_PRIVATE_KEY)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldsigningprivatekey()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_SIGNING_PRIVATE_KEY : UInt = 8U
+pub const AEA_CONTEXT_FIELD_SIGNING_PRIVATE_KEY : UInt32 = 8U
 
 ///|
 pub fn AEAContextFields::contextfieldsymmetrickey() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_SYMMETRIC_KEY)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldsymmetrickey()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_SYMMETRIC_KEY : UInt = 9U
+pub const AEA_CONTEXT_FIELD_SYMMETRIC_KEY : UInt32 = 9U
 
 ///|
 pub fn AEAContextFields::contextfieldrecipientpublickey() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_RECIPIENT_PUBLIC_KEY)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldrecipientpublickey()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_RECIPIENT_PUBLIC_KEY : UInt = 10U
+pub const AEA_CONTEXT_FIELD_RECIPIENT_PUBLIC_KEY : UInt32 = 10U
 
 ///|
 pub fn AEAContextFields::contextfieldrecipientprivatekey() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_RECIPIENT_PRIVATE_KEY)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldrecipientprivatekey()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_RECIPIENT_PRIVATE_KEY : UInt = 11U
+pub const AEA_CONTEXT_FIELD_RECIPIENT_PRIVATE_KEY : UInt32 = 11U
 
 ///|
 pub fn AEAContextFields::contextfieldsignatureencryptionkey() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_SIGNATURE_ENCRYPTION_KEY)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldsignatureencryptionkey()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_SIGNATURE_ENCRYPTION_KEY : UInt = 12U
+pub const AEA_CONTEXT_FIELD_SIGNATURE_ENCRYPTION_KEY : UInt32 = 12U
 
 ///|
 pub fn AEAContextFields::contextfieldrawsize() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_RAW_SIZE)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldrawsize()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_RAW_SIZE : UInt = 13U
+pub const AEA_CONTEXT_FIELD_RAW_SIZE : UInt32 = 13U
 
 ///|
 pub fn AEAContextFields::contextfieldcontainersize() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_CONTAINER_SIZE)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldcontainersize()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_CONTAINER_SIZE : UInt = 14U
+pub const AEA_CONTEXT_FIELD_CONTAINER_SIZE : UInt32 = 14U
 
 ///|
 pub fn AEAContextFields::contextfieldblockspercluster() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_BLOCKS_PER_CLUSTER)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldblockspercluster()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_BLOCKS_PER_CLUSTER : UInt = 17U
+pub const AEA_CONTEXT_FIELD_BLOCKS_PER_CLUSTER : UInt32 = 17U
 
 ///|
 pub fn AEAContextFields::contextfieldarchiveidentifier() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_ARCHIVE_IDENTIFIER)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldarchiveidentifier()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_ARCHIVE_IDENTIFIER : UInt = 18U
+pub const AEA_CONTEXT_FIELD_ARCHIVE_IDENTIFIER : UInt32 = 18U
 
 ///|
 pub fn AEAContextFields::contextfieldpassword() -> AEAContextFields {
   AEAContextFields(AEA_CONTEXT_FIELD_PASSWORD)
 }
 
+///|
 /// Raw value of `AEAContextFields::contextfieldpassword()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_PASSWORD : UInt = 19U
+pub const AEA_CONTEXT_FIELD_PASSWORD : UInt32 = 19U
 
 ///|
 pub fn AEAContextFieldRepresentations::contextfieldrepresentationraw() -> AEAContextFieldRepresentations {
   AEAContextFieldRepresentations(AEA_CONTEXT_FIELD_REPRESENTATION_RAW)
 }
 
+///|
 /// Raw value of `AEAContextFieldRepresentations::contextfieldrepresentationraw()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_REPRESENTATION_RAW : UInt = 0U
+pub const AEA_CONTEXT_FIELD_REPRESENTATION_RAW : UInt32 = 0U
 
 ///|
 pub fn AEAContextFieldRepresentations::contextfieldrepresentationx963() -> AEAContextFieldRepresentations {
   AEAContextFieldRepresentations(AEA_CONTEXT_FIELD_REPRESENTATION_X963)
 }
 
+///|
 /// Raw value of `AEAContextFieldRepresentations::contextfieldrepresentationx963()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_REPRESENTATION_X963 : UInt = 1U
+pub const AEA_CONTEXT_FIELD_REPRESENTATION_X963 : UInt32 = 1U
 
 ///|
 pub fn AEAContextFieldRepresentations::contextfieldrepresentationgenerate() -> AEAContextFieldRepresentations {
   AEAContextFieldRepresentations(AEA_CONTEXT_FIELD_REPRESENTATION_GENERATE)
 }
 
+///|
 /// Raw value of `AEAContextFieldRepresentations::contextfieldrepresentationgenerate()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_FIELD_REPRESENTATION_GENERATE : UInt = 2U
+pub const AEA_CONTEXT_FIELD_REPRESENTATION_GENERATE : UInt32 = 2U
 
 ///|
 pub fn AEAContextFieldValues::contextciphersuitehkdfsha256_hmac() -> AEAContextFieldValues {
   AEAContextFieldValues(AEA_CONTEXT_CIPHERSUITE_HKDF_SHA256_HMAC)
 }
 
+///|
 /// Raw value of `AEAContextFieldValues::contextciphersuitehkdfsha256_hmac()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_CIPHERSUITE_HKDF_SHA256_HMAC : UInt = 0U
+pub const AEA_CONTEXT_CIPHERSUITE_HKDF_SHA256_HMAC : UInt32 = 0U
 
 ///|
 pub fn AEAContextFieldValues::contextciphersuitehkdfsha256_aesctrhmac() -> AEAContextFieldValues {
   AEAContextFieldValues(AEA_CONTEXT_CIPHERSUITE_HKDF_SHA256_AESCTR_HMAC)
 }
 
+///|
 /// Raw value of `AEAContextFieldValues::contextciphersuitehkdfsha256_aesctrhmac()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_CIPHERSUITE_HKDF_SHA256_AESCTR_HMAC : UInt = 1U
+pub const AEA_CONTEXT_CIPHERSUITE_HKDF_SHA256_AESCTR_HMAC : UInt32 = 1U
 
 ///|
 pub fn AEAContextFieldValues::contextsignaturenone() -> AEAContextFieldValues {
   AEAContextFieldValues(AEA_CONTEXT_SIGNATURE_NONE)
 }
 
+///|
 /// Raw value of `AEAContextFieldValues::contextsignaturenone()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_SIGNATURE_NONE : UInt = 0U
+pub const AEA_CONTEXT_SIGNATURE_NONE : UInt32 = 0U
 
 ///|
 pub fn AEAContextFieldValues::contextsignatureecdsap256() -> AEAContextFieldValues {
   AEAContextFieldValues(AEA_CONTEXT_SIGNATURE_ECDSA_P256)
 }
 
+///|
 /// Raw value of `AEAContextFieldValues::contextsignatureecdsap256()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_SIGNATURE_ECDSA_P256 : UInt = 1U
+pub const AEA_CONTEXT_SIGNATURE_ECDSA_P256 : UInt32 = 1U
 
 ///|
 pub fn AEAContextFieldValues::contextencryptionnone() -> AEAContextFieldValues {
   AEAContextFieldValues(AEA_CONTEXT_ENCRYPTION_NONE)
 }
 
+///|
 /// Raw value of `AEAContextFieldValues::contextencryptionnone()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_ENCRYPTION_NONE : UInt = 0U
+pub const AEA_CONTEXT_ENCRYPTION_NONE : UInt32 = 0U
 
 ///|
 pub fn AEAContextFieldValues::contextencryptionsymmetric() -> AEAContextFieldValues {
   AEAContextFieldValues(AEA_CONTEXT_ENCRYPTION_SYMMETRIC)
 }
 
+///|
 /// Raw value of `AEAContextFieldValues::contextencryptionsymmetric()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_ENCRYPTION_SYMMETRIC : UInt = 1U
+pub const AEA_CONTEXT_ENCRYPTION_SYMMETRIC : UInt32 = 1U
 
 ///|
 pub fn AEAContextFieldValues::contextencryptionecdhep256() -> AEAContextFieldValues {
   AEAContextFieldValues(AEA_CONTEXT_ENCRYPTION_ECDHE_P256)
 }
 
+///|
 /// Raw value of `AEAContextFieldValues::contextencryptionecdhep256()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_ENCRYPTION_ECDHE_P256 : UInt = 2U
+pub const AEA_CONTEXT_ENCRYPTION_ECDHE_P256 : UInt32 = 2U
 
 ///|
 pub fn AEAContextFieldValues::contextencryptionscrypt() -> AEAContextFieldValues {
   AEAContextFieldValues(AEA_CONTEXT_ENCRYPTION_SCRYPT)
 }
 
+///|
 /// Raw value of `AEAContextFieldValues::contextencryptionscrypt()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_ENCRYPTION_SCRYPT : UInt = 3U
+pub const AEA_CONTEXT_ENCRYPTION_SCRYPT : UInt32 = 3U
 
 ///|
 pub fn AEAContextFieldValues::contextchecksumnone() -> AEAContextFieldValues {
   AEAContextFieldValues(AEA_CONTEXT_CHECKSUM_NONE)
 }
 
+///|
 /// Raw value of `AEAContextFieldValues::contextchecksumnone()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_CHECKSUM_NONE : UInt = 0U
+pub const AEA_CONTEXT_CHECKSUM_NONE : UInt32 = 0U
 
 ///|
 pub fn AEAContextFieldValues::contextchecksummurmurhash64() -> AEAContextFieldValues {
   AEAContextFieldValues(AEA_CONTEXT_CHECKSUM_MURMURHASH64)
 }
 
+///|
 /// Raw value of `AEAContextFieldValues::contextchecksummurmurhash64()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_CHECKSUM_MURMURHASH64 : UInt = 1U
+pub const AEA_CONTEXT_CHECKSUM_MURMURHASH64 : UInt32 = 1U
 
 ///|
 pub fn AEAContextFieldValues::contextchecksumsha256() -> AEAContextFieldValues {
   AEAContextFieldValues(AEA_CONTEXT_CHECKSUM_SHA256)
 }
 
+///|
 /// Raw value of `AEAContextFieldValues::contextchecksumsha256()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_CHECKSUM_SHA256 : UInt = 2U
+pub const AEA_CONTEXT_CHECKSUM_SHA256 : UInt32 = 2U
 
 ///|
 pub fn AEAContextFieldValues::contextpaddingnone() -> AEAContextFieldValues {
   AEAContextFieldValues(AEA_CONTEXT_PADDING_NONE)
 }
 
+///|
 /// Raw value of `AEAContextFieldValues::contextpaddingnone()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_PADDING_NONE : UInt = 0U
+pub const AEA_CONTEXT_PADDING_NONE : UInt32 = 0U
 
 ///|
 pub fn AEAContextFieldValues::contextpaddingadaptive() -> AEAContextFieldValues {
   AEAContextFieldValues(AEA_CONTEXT_PADDING_ADAPTIVE)
 }
 
+///|
 /// Raw value of `AEAContextFieldValues::contextpaddingadaptive()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_PADDING_ADAPTIVE : UInt = 1U
+pub const AEA_CONTEXT_PADDING_ADAPTIVE : UInt32 = 1U
 
 ///|
 pub fn AEAContextFieldValues::contextpaddingminsize() -> AEAContextFieldValues {
   AEAContextFieldValues(AEA_CONTEXT_PADDING_MIN_SIZE)
 }
 
+///|
 /// Raw value of `AEAContextFieldValues::contextpaddingminsize()` (usable as a `match` pattern on `.0`).
-pub const AEA_CONTEXT_PADDING_MIN_SIZE : UInt = 16U
+pub const AEA_CONTEXT_PADDING_MIN_SIZE : UInt32 = 16U
 
 ///|
 #borrow(s, buf)
-extern "C" fn objc2_ffi_aa_byte_stream_write(s : AAByteStream, buf : Bytes, nbyte : Int64) -> Int64 = "objc2_AAByteStreamWrite"
+extern "C" fn objc2_ffi_aa_byte_stream_write(
+  s : AAByteStream,
+  buf : Bytes,
+  nbyte : Int64,
+) -> Int64 = "objc2_AAByteStreamWrite"
 
+///|
 /// Sequential write
 ///
 /// Parameters:
@@ -1357,14 +1596,24 @@ extern "C" fn objc2_ffi_aa_byte_stream_write(s : AAByteStream, buf : Bytes, nbyt
 /// - `nbyte`: number of bytes to write
 ///
 /// Returns: number of bytes written on success, and a negative error code on failure or if \p write is not implemented
-pub fn aa_byte_stream_write(s : AAByteStream, buf : Bytes, nbyte : UInt64) -> Int64 {
+pub fn aa_byte_stream_write(
+  s : AAByteStream,
+  buf : Bytes,
+  nbyte : UInt64,
+) -> Int64 {
   objc2_ffi_aa_byte_stream_write(s, buf, nbyte.reinterpret_as_int64())
 }
 
 ///|
 #borrow(s, buf)
-extern "C" fn objc2_ffi_aa_byte_stream_p_write(s : AAByteStream, buf : Bytes, nbyte : Int64, offset : Int64) -> Int64 = "objc2_AAByteStreamPWrite"
+extern "C" fn objc2_ffi_aa_byte_stream_p_write(
+  s : AAByteStream,
+  buf : Bytes,
+  nbyte : Int64,
+  offset : Int64,
+) -> Int64 = "objc2_AAByteStreamPWrite"
 
+///|
 /// Random-access write
 ///
 /// Parameters:
@@ -1374,14 +1623,24 @@ extern "C" fn objc2_ffi_aa_byte_stream_p_write(s : AAByteStream, buf : Bytes, nb
 /// - `offset`: write location in stream
 ///
 /// Returns: number of bytes written on success, and a negative error code on failure or if \p pwrite is not implemented
-pub fn aa_byte_stream_p_write(s : AAByteStream, buf : Bytes, nbyte : UInt64, offset : Int64) -> Int64 {
+pub fn aa_byte_stream_p_write(
+  s : AAByteStream,
+  buf : Bytes,
+  nbyte : UInt64,
+  offset : Int64,
+) -> Int64 {
   objc2_ffi_aa_byte_stream_p_write(s, buf, nbyte.reinterpret_as_int64(), offset)
 }
 
 ///|
 #borrow(s, buf)
-extern "C" fn objc2_ffi_aa_byte_stream_read(s : AAByteStream, buf : Bytes, nbyte : Int64) -> Int64 = "objc2_AAByteStreamRead"
+extern "C" fn objc2_ffi_aa_byte_stream_read(
+  s : AAByteStream,
+  buf : Bytes,
+  nbyte : Int64,
+) -> Int64 = "objc2_AAByteStreamRead"
 
+///|
 /// Sequential read
 ///
 /// Parameters:
@@ -1390,14 +1649,24 @@ extern "C" fn objc2_ffi_aa_byte_stream_read(s : AAByteStream, buf : Bytes, nbyte
 /// - `nbyte`: number of bytes to read
 ///
 /// Returns: number of bytes read on success, and a negative error code on failure or if \p read is not implemented
-pub fn aa_byte_stream_read(s : AAByteStream, buf : Bytes, nbyte : UInt64) -> Int64 {
+pub fn aa_byte_stream_read(
+  s : AAByteStream,
+  buf : Bytes,
+  nbyte : UInt64,
+) -> Int64 {
   objc2_ffi_aa_byte_stream_read(s, buf, nbyte.reinterpret_as_int64())
 }
 
 ///|
 #borrow(s, buf)
-extern "C" fn objc2_ffi_aa_byte_stream_p_read(s : AAByteStream, buf : Bytes, nbyte : Int64, offset : Int64) -> Int64 = "objc2_AAByteStreamPRead"
+extern "C" fn objc2_ffi_aa_byte_stream_p_read(
+  s : AAByteStream,
+  buf : Bytes,
+  nbyte : Int64,
+  offset : Int64,
+) -> Int64 = "objc2_AAByteStreamPRead"
 
+///|
 /// Random-access read
 ///
 /// Parameters:
@@ -1407,7 +1676,12 @@ extern "C" fn objc2_ffi_aa_byte_stream_p_read(s : AAByteStream, buf : Bytes, nby
 /// - `offset`: read location in stream
 ///
 /// Returns: number of bytes read on success, and a negative error code on failure or if \p pread is not implemented
-pub fn aa_byte_stream_p_read(s : AAByteStream, buf : Bytes, nbyte : UInt64, offset : Int64) -> Int64 {
+pub fn aa_byte_stream_p_read(
+  s : AAByteStream,
+  buf : Bytes,
+  nbyte : UInt64,
+  offset : Int64,
+) -> Int64 {
   objc2_ffi_aa_byte_stream_p_read(s, buf, nbyte.reinterpret_as_int64(), offset)
 }
 
@@ -1423,7 +1697,11 @@ pub fn aa_byte_stream_p_read(s : AAByteStream, buf : Bytes, nbyte : UInt64, offs
 ///
 /// Returns: the new stream position on success, relative to the beginning of the stream, and a negative value on failure
 #borrow(s)
-pub extern "C" fn aa_byte_stream_seek(s : AAByteStream, offset : Int64, whence : Int32) -> Int64 = "AAByteStreamSeek"
+pub extern "C" fn aa_byte_stream_seek(
+  s : AAByteStream,
+  offset : Int64,
+  whence : Int32,
+) -> Int64 = "AAByteStreamSeek"
 
 ///|
 /// Cancel, the stream still needs to be closed
@@ -1439,6 +1717,7 @@ pub extern "C" fn aa_byte_stream_cancel(s : AAByteStream) -> Unit = "AAByteStrea
 #borrow(s)
 extern "C" fn objc2_ffi_aa_byte_stream_close(s : AAByteStream) -> Int32 = "AAByteStreamClose"
 
+///|
 /// Close stream
 ///
 /// Destroy the stream and release all resources.  The stream handle becomes invalid after this call.
@@ -1465,12 +1744,20 @@ pub fn aa_byte_stream_close(s : AAByteStream?) -> Int32 {
 /// - `automatic_close`: if not 0, we'll close(fd) when the stream is closed
 ///
 /// Returns: a new stream instance on success, and NULL on failure
-pub extern "C" fn aa_file_stream_open_with_fd(fd : Int32, automatic_close : Int32) -> AAByteStream = "AAFileStreamOpenWithFD"
+pub extern "C" fn aa_file_stream_open_with_fd(
+  fd : Int32,
+  automatic_close : Int32,
+) -> AAByteStream = "AAFileStreamOpenWithFD"
 
 ///|
 #borrow(path)
-extern "C" fn objc2_ffi_aa_file_stream_open_with_path(path : Bytes, open_flags : Int32, open_mode : Int32) -> AAByteStream = "AAFileStreamOpenWithPath"
+extern "C" fn objc2_ffi_aa_file_stream_open_with_path(
+  path : Bytes,
+  open_flags : Int32,
+  open_mode : Int32,
+) -> AAByteStream = "AAFileStreamOpenWithPath"
 
+///|
 /// Open a new file descriptor and create file stream
 ///
 /// The file is opened with open(path, open_flags, open_mode).
@@ -1483,14 +1770,29 @@ extern "C" fn objc2_ffi_aa_file_stream_open_with_path(path : Bytes, open_flags :
 /// - `open_mode`: is the creation mode passed to open(2)
 ///
 /// Returns: a new stream instance on success, and NULL on failure
-pub fn aa_file_stream_open_with_path(path : String, open_flags : Int32, open_mode : UInt16) -> AAByteStream {
-  objc2_ffi_aa_file_stream_open_with_path(@Objc2Runtime.cstring(path), open_flags, open_mode.to_int())
+pub fn aa_file_stream_open_with_path(
+  path : String,
+  open_flags : Int32,
+  open_mode : UInt16,
+) -> AAByteStream {
+  objc2_ffi_aa_file_stream_open_with_path(
+    @Objc2Runtime.cstring(path),
+    open_flags,
+    open_mode.to_int(),
+  )
 }
 
 ///|
 #borrow(compressed_stream)
-extern "C" fn objc2_ffi_aa_compression_output_stream_open(compressed_stream : AAByteStream, compression_algorithm : Int32, block_size : Int64, flags : Int64, n_threads : Int32) -> AAByteStream = "AACompressionOutputStreamOpen"
+extern "C" fn objc2_ffi_aa_compression_output_stream_open(
+  compressed_stream : AAByteStream,
+  compression_algorithm : Int32,
+  block_size : Int64,
+  flags : Int64,
+  n_threads : Int32,
+) -> AAByteStream = "AACompressionOutputStreamOpen"
 
+///|
 /// Create a block compression (pbz*) sequential output stream
 ///
 /// This stream is write-only, and supports only sequential writes.
@@ -1507,14 +1809,31 @@ extern "C" fn objc2_ffi_aa_compression_output_stream_open(compressed_stream : AA
 /// - `n_threads`: is the number of worker threads, 0 for default
 ///
 /// Returns: a new stream instance on success, and NULL on failure
-pub fn aa_compression_output_stream_open(compressed_stream : AAByteStream, compression_algorithm : UInt, block_size : UInt64, flags : UInt64, n_threads : Int32) -> AAByteStream {
-  objc2_ffi_aa_compression_output_stream_open(compressed_stream, compression_algorithm.reinterpret_as_int(), block_size.reinterpret_as_int64(), flags.reinterpret_as_int64(), n_threads)
+pub fn aa_compression_output_stream_open(
+  compressed_stream : AAByteStream,
+  compression_algorithm : UInt32,
+  block_size : UInt64,
+  flags : UInt64,
+  n_threads : Int32,
+) -> AAByteStream {
+  objc2_ffi_aa_compression_output_stream_open(
+    compressed_stream,
+    compression_algorithm.reinterpret_as_int(),
+    block_size.reinterpret_as_int64(),
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
 #borrow(compressed_stream)
-extern "C" fn objc2_ffi_aa_compression_output_stream_open_existing(compressed_stream : AAByteStream, flags : Int64, n_threads : Int32) -> AAByteStream = "AACompressionOutputStreamOpenExisting"
+extern "C" fn objc2_ffi_aa_compression_output_stream_open_existing(
+  compressed_stream : AAByteStream,
+  flags : Int64,
+  n_threads : Int32,
+) -> AAByteStream = "AACompressionOutputStreamOpenExisting"
 
+///|
 /// Create a block compression (pbz*) sequential output stream appending data to an
 /// existing block compression stream
 ///
@@ -1532,14 +1851,27 @@ extern "C" fn objc2_ffi_aa_compression_output_stream_open_existing(compressed_st
 /// - `n_threads`: is the number of worker threads, 0 for default
 ///
 /// Returns: a new stream instance on success, and NULL on failure
-pub fn aa_compression_output_stream_open_existing(compressed_stream : AAByteStream, flags : UInt64, n_threads : Int32) -> AAByteStream {
-  objc2_ffi_aa_compression_output_stream_open_existing(compressed_stream, flags.reinterpret_as_int64(), n_threads)
+pub fn aa_compression_output_stream_open_existing(
+  compressed_stream : AAByteStream,
+  flags : UInt64,
+  n_threads : Int32,
+) -> AAByteStream {
+  objc2_ffi_aa_compression_output_stream_open_existing(
+    compressed_stream,
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
 #borrow(compressed_stream)
-extern "C" fn objc2_ffi_aa_decompression_input_stream_open(compressed_stream : AAByteStream, flags : Int64, n_threads : Int32) -> AAByteStream = "AADecompressionInputStreamOpen"
+extern "C" fn objc2_ffi_aa_decompression_input_stream_open(
+  compressed_stream : AAByteStream,
+  flags : Int64,
+  n_threads : Int32,
+) -> AAByteStream = "AADecompressionInputStreamOpen"
 
+///|
 /// Create a decompression sequential input stream
 ///
 /// A few bytes of the input will be read by this function, to identify the compression used.
@@ -1558,14 +1890,28 @@ extern "C" fn objc2_ffi_aa_decompression_input_stream_open(compressed_stream : A
 /// - `n_threads`: is the number of worker threads (used only for block compression), 0 for default
 ///
 /// Returns: a new stream instance on success, and NULL on failure
-pub fn aa_decompression_input_stream_open(compressed_stream : AAByteStream, flags : UInt64, n_threads : Int32) -> AAByteStream {
-  objc2_ffi_aa_decompression_input_stream_open(compressed_stream, flags.reinterpret_as_int64(), n_threads)
+pub fn aa_decompression_input_stream_open(
+  compressed_stream : AAByteStream,
+  flags : UInt64,
+  n_threads : Int32,
+) -> AAByteStream {
+  objc2_ffi_aa_decompression_input_stream_open(
+    compressed_stream,
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
 #borrow(compressed_stream)
-extern "C" fn objc2_ffi_aa_decompression_random_access_input_stream_open(compressed_stream : AAByteStream, alloc_limit : Int64, flags : Int64, n_threads : Int32) -> AAByteStream = "AADecompressionRandomAccessInputStreamOpen"
+extern "C" fn objc2_ffi_aa_decompression_random_access_input_stream_open(
+  compressed_stream : AAByteStream,
+  alloc_limit : Int64,
+  flags : Int64,
+  n_threads : Int32,
+) -> AAByteStream = "AADecompressionRandomAccessInputStreamOpen"
 
+///|
 /// Create a decompression random access input stream
 ///
 /// The input stream MUST use the block compression format (pbz*).
@@ -1586,8 +1932,18 @@ extern "C" fn objc2_ffi_aa_decompression_random_access_input_stream_open(compres
 /// - `n_threads`: is the number of worker threads (used only for block compression), 0 for default
 ///
 /// Returns: a new stream instance on success, and NULL on failure
-pub fn aa_decompression_random_access_input_stream_open(compressed_stream : AAByteStream, alloc_limit : UInt64, flags : UInt64, n_threads : Int32) -> AAByteStream {
-  objc2_ffi_aa_decompression_random_access_input_stream_open(compressed_stream, alloc_limit.reinterpret_as_int64(), flags.reinterpret_as_int64(), n_threads)
+pub fn aa_decompression_random_access_input_stream_open(
+  compressed_stream : AAByteStream,
+  alloc_limit : UInt64,
+  flags : UInt64,
+  n_threads : Int32,
+) -> AAByteStream {
+  objc2_ffi_aa_decompression_random_access_input_stream_open(
+    compressed_stream,
+    alloc_limit.reinterpret_as_int64(),
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
@@ -1600,10 +1956,16 @@ pub fn aa_decompression_random_access_input_stream_open(compressed_stream : AABy
 pub extern "C" fn aa_temp_file_stream_open() -> AAByteStream = "AATempFileStreamOpen"
 
 ///|
-extern "C" fn objc2_multi_aa_shared_buffer_pipe_open(buffer_capacity : Int64) -> AAByteStream = "objc2_AASharedBufferPipeOpen"
+extern "C" fn objc2_multi_aa_shared_buffer_pipe_open(
+  buffer_capacity : Int64,
+) -> AAByteStream = "objc2_AASharedBufferPipeOpen"
 
-extern "C" fn objc2_lane_aa_shared_buffer_pipe_open_1(idx : Int) -> AAByteStream = "objc2_lane_ptr"
+///|
+extern "C" fn objc2_lane_aa_shared_buffer_pipe_open_1(
+  idx : Int32,
+) -> AAByteStream = "objc2_lane_ptr"
 
+///|
 /// Create a shared buffer and associated pair of stream streams
 ///
 /// This shared buffer allows data buffering between two threads. The writer thread writes to the buffer
@@ -1618,8 +1980,12 @@ extern "C" fn objc2_lane_aa_shared_buffer_pipe_open_1(idx : Int) -> AAByteStream
 /// - `buffer_capacity`: is the size to allocate for the buffer (bytes)
 ///
 /// Returns: 0 and set both streams to new instances on success, return a negative error code and set both streams to NULL on failure
-pub fn aa_shared_buffer_pipe_open(buffer_capacity : UInt64) -> (AAByteStream, AAByteStream) {
-  let r0 = objc2_multi_aa_shared_buffer_pipe_open(buffer_capacity.reinterpret_as_int64())
+pub fn aa_shared_buffer_pipe_open(
+  buffer_capacity : UInt64,
+) -> (AAByteStream, AAByteStream) {
+  let r0 = objc2_multi_aa_shared_buffer_pipe_open(
+    buffer_capacity.reinterpret_as_int64(),
+  )
   (r0, objc2_lane_aa_shared_buffer_pipe_open_1(1))
 }
 
@@ -1634,12 +2000,23 @@ pub fn aa_shared_buffer_pipe_open(buffer_capacity : UInt64) -> (AAByteStream, AA
 ///
 /// Returns: number of bytes processed on success, and a negative error code on failure
 #borrow(istream, ostream)
-pub extern "C" fn aa_byte_stream_process(istream : AAByteStream, ostream : AAByteStream) -> Int64 = "AAByteStreamProcess"
+pub extern "C" fn aa_byte_stream_process(
+  istream : AAByteStream,
+  ostream : AAByteStream,
+) -> Int64 = "AAByteStreamProcess"
 
 ///|
 #borrow(istream, ostream)
-extern "C" fn objc2_ffi_aa_random_access_byte_stream_process(istream : AAByteStream, ostream : AAByteStream, max_offset : Int64, block_size : Int64, flags : Int64, n_threads : Int32) -> Int64 = "AARandomAccessByteStreamProcess"
+extern "C" fn objc2_ffi_aa_random_access_byte_stream_process(
+  istream : AAByteStream,
+  ostream : AAByteStream,
+  max_offset : Int64,
+  block_size : Int64,
+  flags : Int64,
+  n_threads : Int32,
+) -> Int64 = "AARandomAccessByteStreamProcess"
 
+///|
 /// Process a random access stream
 ///
 /// Perform random access reads from \p istream with buffers of \p block_size bytes.
@@ -1655,8 +2032,22 @@ extern "C" fn objc2_ffi_aa_random_access_byte_stream_process(istream : AAByteStr
 /// - `n_threads`: number of reader threads
 ///
 /// Returns: number of bytes processed on success, and a negative error code on failure
-pub fn aa_random_access_byte_stream_process(istream : AAByteStream, ostream : AAByteStream, max_offset : Int64, block_size : UInt64, flags : UInt64, n_threads : Int32) -> Int64 {
-  objc2_ffi_aa_random_access_byte_stream_process(istream, ostream, max_offset, block_size.reinterpret_as_int64(), flags.reinterpret_as_int64(), n_threads)
+pub fn aa_random_access_byte_stream_process(
+  istream : AAByteStream,
+  ostream : AAByteStream,
+  max_offset : Int64,
+  block_size : UInt64,
+  flags : UInt64,
+  n_threads : Int32,
+) -> Int64 {
+  objc2_ffi_aa_random_access_byte_stream_process(
+    istream,
+    ostream,
+    max_offset,
+    block_size.reinterpret_as_int64(),
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
@@ -1674,7 +2065,10 @@ pub extern "C" fn aa_custom_byte_stream_open() -> AAByteStream = "AACustomByteSt
 /// - `s`: target object
 /// - `data`: stream data
 #borrow(s, data)
-pub extern "C" fn aa_custom_byte_stream_set_data(s : AAByteStream, data : Bytes) -> Unit = "objc2_AACustomByteStreamSetData"
+pub extern "C" fn aa_custom_byte_stream_set_data(
+  s : AAByteStream,
+  data : Bytes,
+) -> Unit = "objc2_AACustomByteStreamSetData"
 
 ///|
 /// Set custom byte stream close callback
@@ -1685,7 +2079,10 @@ pub extern "C" fn aa_custom_byte_stream_set_data(s : AAByteStream, data : Bytes)
 /// - `s`: target object
 /// - `proc`: callback
 #borrow(s, proc)
-pub extern "C" fn aa_custom_byte_stream_set_close_proc(s : AAByteStream, proc : @Objc2Runtime.Ptr) -> Unit = "AACustomByteStreamSetCloseProc"
+pub extern "C" fn aa_custom_byte_stream_set_close_proc(
+  s : AAByteStream,
+  proc : @Objc2Runtime.Ptr,
+) -> Unit = "AACustomByteStreamSetCloseProc"
 
 ///|
 /// Set custom byte stream read callback
@@ -1694,7 +2091,10 @@ pub extern "C" fn aa_custom_byte_stream_set_close_proc(s : AAByteStream, proc : 
 /// - `s`: target object
 /// - `proc`: callback
 #borrow(s, proc)
-pub extern "C" fn aa_custom_byte_stream_set_read_proc(s : AAByteStream, proc : @Objc2Runtime.Ptr) -> Unit = "AACustomByteStreamSetReadProc"
+pub extern "C" fn aa_custom_byte_stream_set_read_proc(
+  s : AAByteStream,
+  proc : @Objc2Runtime.Ptr,
+) -> Unit = "AACustomByteStreamSetReadProc"
 
 ///|
 /// Set custom byte stream pread callback
@@ -1703,7 +2103,10 @@ pub extern "C" fn aa_custom_byte_stream_set_read_proc(s : AAByteStream, proc : @
 /// - `s`: target object
 /// - `proc`: callback
 #borrow(s, proc)
-pub extern "C" fn aa_custom_byte_stream_set_p_read_proc(s : AAByteStream, proc : @Objc2Runtime.Ptr) -> Unit = "AACustomByteStreamSetPReadProc"
+pub extern "C" fn aa_custom_byte_stream_set_p_read_proc(
+  s : AAByteStream,
+  proc : @Objc2Runtime.Ptr,
+) -> Unit = "AACustomByteStreamSetPReadProc"
 
 ///|
 /// Set custom byte stream write callback
@@ -1712,7 +2115,10 @@ pub extern "C" fn aa_custom_byte_stream_set_p_read_proc(s : AAByteStream, proc :
 /// - `s`: target object
 /// - `proc`: callback
 #borrow(s, proc)
-pub extern "C" fn aa_custom_byte_stream_set_write_proc(s : AAByteStream, proc : @Objc2Runtime.Ptr) -> Unit = "AACustomByteStreamSetWriteProc"
+pub extern "C" fn aa_custom_byte_stream_set_write_proc(
+  s : AAByteStream,
+  proc : @Objc2Runtime.Ptr,
+) -> Unit = "AACustomByteStreamSetWriteProc"
 
 ///|
 /// Set custom byte stream pwrite callback
@@ -1721,7 +2127,10 @@ pub extern "C" fn aa_custom_byte_stream_set_write_proc(s : AAByteStream, proc : 
 /// - `s`: target object
 /// - `proc`: callback
 #borrow(s, proc)
-pub extern "C" fn aa_custom_byte_stream_set_p_write_proc(s : AAByteStream, proc : @Objc2Runtime.Ptr) -> Unit = "AACustomByteStreamSetPWriteProc"
+pub extern "C" fn aa_custom_byte_stream_set_p_write_proc(
+  s : AAByteStream,
+  proc : @Objc2Runtime.Ptr,
+) -> Unit = "AACustomByteStreamSetPWriteProc"
 
 ///|
 /// Set custom byte stream seek callback
@@ -1730,7 +2139,10 @@ pub extern "C" fn aa_custom_byte_stream_set_p_write_proc(s : AAByteStream, proc 
 /// - `s`: target object
 /// - `proc`: callback
 #borrow(s, proc)
-pub extern "C" fn aa_custom_byte_stream_set_seek_proc(s : AAByteStream, proc : @Objc2Runtime.Ptr) -> Unit = "AACustomByteStreamSetSeekProc"
+pub extern "C" fn aa_custom_byte_stream_set_seek_proc(
+  s : AAByteStream,
+  proc : @Objc2Runtime.Ptr,
+) -> Unit = "AACustomByteStreamSetSeekProc"
 
 ///|
 /// Set custom byte stream cancel callback
@@ -1739,7 +2151,10 @@ pub extern "C" fn aa_custom_byte_stream_set_seek_proc(s : AAByteStream, proc : @
 /// - `s`: target object
 /// - `proc`: callback
 #borrow(s, proc)
-pub extern "C" fn aa_custom_byte_stream_set_cancel_proc(s : AAByteStream, proc : @Objc2Runtime.Ptr) -> Unit = "AACustomByteStreamSetCancelProc"
+pub extern "C" fn aa_custom_byte_stream_set_cancel_proc(
+  s : AAByteStream,
+  proc : @Objc2Runtime.Ptr,
+) -> Unit = "AACustomByteStreamSetCancelProc"
 
 ///|
 /// Create an empty field key set
@@ -1749,8 +2164,11 @@ pub extern "C" fn aa_field_key_set_create() -> AAFieldKeySet = "AAFieldKeySetCre
 
 ///|
 #borrow(s)
-extern "C" fn objc2_ffi_aa_field_key_set_create_with_string(s : Bytes) -> AAFieldKeySet = "AAFieldKeySetCreateWithString"
+extern "C" fn objc2_ffi_aa_field_key_set_create_with_string(
+  s : Bytes,
+) -> AAFieldKeySet = "AAFieldKeySetCreateWithString"
 
+///|
 /// Create a field key set from a string representation
 ///
 /// Create a set from 0-terminated string \p s="AAA,BBB,CCC,DDD" (length must be exactly 4*N-1).
@@ -1772,12 +2190,17 @@ pub fn aa_field_key_set_create_with_string(s : String) -> AAFieldKeySet {
 ///
 /// Returns: a new non zero instance on success, and NULL on failure
 #borrow(key_set)
-pub extern "C" fn aa_field_key_set_clone(key_set : AAFieldKeySet) -> AAFieldKeySet = "AAFieldKeySetClone"
+pub extern "C" fn aa_field_key_set_clone(
+  key_set : AAFieldKeySet,
+) -> AAFieldKeySet = "AAFieldKeySetClone"
 
 ///|
 #borrow(key_set)
-extern "C" fn objc2_ffi_aa_field_key_set_destroy(key_set : AAFieldKeySet) -> Unit = "AAFieldKeySetDestroy"
+extern "C" fn objc2_ffi_aa_field_key_set_destroy(
+  key_set : AAFieldKeySet,
+) -> Unit = "AAFieldKeySetDestroy"
 
+///|
 /// Destroy a field key set
 ///
 /// Do nothing if \p key_set is NULL
@@ -1813,7 +2236,10 @@ pub extern "C" fn aa_field_key_set_clear(key_set : AAFieldKeySet) -> Int32 = "AA
 ///
 /// Returns: 0 on success, a negative error code on failure
 #borrow(key_set, s)
-pub extern "C" fn aa_field_key_set_insert_key_set(key_set : AAFieldKeySet, s : AAFieldKeySet) -> Int32 = "AAFieldKeySetInsertKeySet"
+pub extern "C" fn aa_field_key_set_insert_key_set(
+  key_set : AAFieldKeySet,
+  s : AAFieldKeySet,
+) -> Int32 = "AAFieldKeySetInsertKeySet"
 
 ///|
 /// Remove all keys in \p s from \p key_set
@@ -1826,7 +2252,10 @@ pub extern "C" fn aa_field_key_set_insert_key_set(key_set : AAFieldKeySet, s : A
 ///
 /// Returns: 0 on success, a negative error code on failure
 #borrow(key_set, s)
-pub extern "C" fn aa_field_key_set_remove_key_set(key_set : AAFieldKeySet, s : AAFieldKeySet) -> Int32 = "AAFieldKeySetRemoveKeySet"
+pub extern "C" fn aa_field_key_set_remove_key_set(
+  key_set : AAFieldKeySet,
+  s : AAFieldKeySet,
+) -> Int32 = "AAFieldKeySetRemoveKeySet"
 
 ///|
 /// Remove all keys not in \p s from \p key_set
@@ -1839,26 +2268,37 @@ pub extern "C" fn aa_field_key_set_remove_key_set(key_set : AAFieldKeySet, s : A
 ///
 /// Returns: 0 on success, a negative error code on failure
 #borrow(key_set, s)
-pub extern "C" fn aa_field_key_set_select_key_set(key_set : AAFieldKeySet, s : AAFieldKeySet) -> Int32 = "AAFieldKeySetSelectKeySet"
+pub extern "C" fn aa_field_key_set_select_key_set(
+  key_set : AAFieldKeySet,
+  s : AAFieldKeySet,
+) -> Int32 = "AAFieldKeySetSelectKeySet"
 
 ///|
 #borrow(key_set)
-extern "C" fn objc2_ffi_aa_field_key_set_get_key_count(key_set : AAFieldKeySet) -> Int32 = "AAFieldKeySetGetKeyCount"
+extern "C" fn objc2_ffi_aa_field_key_set_get_key_count(
+  key_set : AAFieldKeySet,
+) -> Int32 = "AAFieldKeySetGetKeyCount"
 
+///|
 /// Field key count
 ///
 /// Parameters:
 /// - `key_set`: target object
 ///
 /// Returns: number of keys in \p key_set
-pub fn aa_field_key_set_get_key_count(key_set : AAFieldKeySet) -> UInt {
-  (objc2_ffi_aa_field_key_set_get_key_count(key_set)).reinterpret_as_uint()
+pub fn aa_field_key_set_get_key_count(key_set : AAFieldKeySet) -> UInt32 {
+  objc2_ffi_aa_field_key_set_get_key_count(key_set).reinterpret_as_uint()
 }
 
 ///|
 #borrow(key_set, s)
-extern "C" fn objc2_ffi_aa_field_key_set_serialize(key_set : AAFieldKeySet, capacity : Int64, s : Bytes) -> Int32 = "AAFieldKeySetSerialize"
+extern "C" fn objc2_ffi_aa_field_key_set_serialize(
+  key_set : AAFieldKeySet,
+  capacity : Int64,
+  s : Bytes,
+) -> Int32 = "AAFieldKeySetSerialize"
 
+///|
 /// Serialize \p key_set to string
 ///
 /// Parameters:
@@ -1867,8 +2307,16 @@ extern "C" fn objc2_ffi_aa_field_key_set_serialize(key_set : AAFieldKeySet, capa
 /// - `s`: receives the string representation of \p key_set
 ///
 /// Returns: 0 on success, a negative error code on failure
-pub fn aa_field_key_set_serialize(key_set : AAFieldKeySet, capacity : UInt64, s : Bytes) -> Int32 {
-  objc2_ffi_aa_field_key_set_serialize(key_set, capacity.reinterpret_as_int64(), s)
+pub fn aa_field_key_set_serialize(
+  key_set : AAFieldKeySet,
+  capacity : UInt64,
+  s : Bytes,
+) -> Int32 {
+  objc2_ffi_aa_field_key_set_serialize(
+    key_set,
+    capacity.reinterpret_as_int64(),
+    s,
+  )
 }
 
 ///|
@@ -1881,6 +2329,7 @@ pub extern "C" fn aa_header_create() -> AAHeader = "AAHeaderCreate"
 #borrow(header)
 extern "C" fn objc2_ffi_aa_header_destroy(header : AAHeader) -> Unit = "AAHeaderDestroy"
 
+///|
 /// Destroy a Header
 ///
 /// Parameters:
@@ -1895,8 +2344,12 @@ pub fn aa_header_destroy(header : AAHeader?) -> Unit {
 
 ///|
 #borrow(data)
-extern "C" fn objc2_ffi_aa_header_create_with_encoded_data(data_size : Int64, data : Bytes) -> AAHeader = "AAHeaderCreateWithEncodedData"
+extern "C" fn objc2_ffi_aa_header_create_with_encoded_data(
+  data_size : Int64,
+  data : Bytes,
+) -> AAHeader = "AAHeaderCreateWithEncodedData"
 
+///|
 /// Create a Header and initialize with encoded data
 ///
 /// Parameters:
@@ -1904,8 +2357,14 @@ extern "C" fn objc2_ffi_aa_header_create_with_encoded_data(data_size : Int64, da
 /// - `data`: encoded data to parse
 ///
 /// Returns: a non-zero instance on success, and 0 on failure
-pub fn aa_header_create_with_encoded_data(data_size : UInt64, data : Bytes) -> AAHeader {
-  objc2_ffi_aa_header_create_with_encoded_data(data_size.reinterpret_as_int64(), data)
+pub fn aa_header_create_with_encoded_data(
+  data_size : UInt64,
+  data : Bytes,
+) -> AAHeader {
+  objc2_ffi_aa_header_create_with_encoded_data(
+    data_size.reinterpret_as_int64(),
+    data,
+  )
 }
 
 ///|
@@ -1923,12 +2382,21 @@ pub extern "C" fn aa_header_clone(header : AAHeader) -> AAHeader = "AAHeaderClon
 ///
 /// Returns: 0 on success, and a negative error code on failure
 #borrow(header, from_header)
-pub extern "C" fn aa_header_assign(header : AAHeader, from_header : AAHeader) -> Int32 = "AAHeaderAssign"
+pub extern "C" fn aa_header_assign(
+  header : AAHeader,
+  from_header : AAHeader,
+) -> Int32 = "AAHeaderAssign"
 
 ///|
 #borrow(key_set, dir, path)
-extern "C" fn objc2_ffi_aa_header_create_with_path(key_set : AAFieldKeySet, dir : Bytes, path : Bytes, flags : Int64) -> AAHeader = "AAHeaderCreateWithPath"
+extern "C" fn objc2_ffi_aa_header_create_with_path(
+  key_set : AAFieldKeySet,
+  dir : Bytes,
+  path : Bytes,
+  flags : Int64,
+) -> AAHeader = "AAHeaderCreateWithPath"
 
+///|
 /// Create header with fields \p key_set from filesystem object DIR+"/"+PATH
 ///
 /// Always includes the following fields:
@@ -1950,28 +2418,43 @@ extern "C" fn objc2_ffi_aa_header_create_with_path(key_set : AAFieldKeySet, dir 
 /// - `flags`: operation flags
 ///
 /// Returns: a non-zero instance on success, and 0 on failure
-pub fn aa_header_create_with_path(key_set : AAFieldKeySet, dir : String, path : String, flags : UInt64) -> AAHeader {
-  objc2_ffi_aa_header_create_with_path(key_set, @Objc2Runtime.cstring(dir), @Objc2Runtime.cstring(path), flags.reinterpret_as_int64())
+pub fn aa_header_create_with_path(
+  key_set : AAFieldKeySet,
+  dir : String,
+  path : String,
+  flags : UInt64,
+) -> AAHeader {
+  objc2_ffi_aa_header_create_with_path(
+    key_set,
+    @Objc2Runtime.cstring(dir),
+    @Objc2Runtime.cstring(path),
+    flags.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(header)
 extern "C" fn objc2_ffi_aa_header_get_field_count(header : AAHeader) -> Int32 = "AAHeaderGetFieldCount"
 
+///|
 /// Get number of fields in \p header
 ///
 /// Parameters:
 /// - `header`: target object
 ///
 /// Returns: the number of fields >= 0
-pub fn aa_header_get_field_count(header : AAHeader) -> UInt {
-  (objc2_ffi_aa_header_get_field_count(header)).reinterpret_as_uint()
+pub fn aa_header_get_field_count(header : AAHeader) -> UInt32 {
+  objc2_ffi_aa_header_get_field_count(header).reinterpret_as_uint()
 }
 
 ///|
 #borrow(header)
-extern "C" fn objc2_ffi_aa_header_get_field_type(header : AAHeader, i : Int32) -> Int32 = "AAHeaderGetFieldType"
+extern "C" fn objc2_ffi_aa_header_get_field_type(
+  header : AAHeader,
+  i : Int32,
+) -> Int32 = "AAHeaderGetFieldType"
 
+///|
 /// Get type for field \p i in \p header
 ///
 /// Parameters:
@@ -1979,7 +2462,7 @@ extern "C" fn objc2_ffi_aa_header_get_field_type(header : AAHeader, i : Int32) -
 /// - `i`: field index
 ///
 /// Returns: one of AA_FIELD_TYPE_... >= 0 on success, and a negative error code on failure
-pub fn aa_header_get_field_type(header : AAHeader, i : UInt) -> Int32 {
+pub fn aa_header_get_field_type(header : AAHeader, i : UInt32) -> Int32 {
   objc2_ffi_aa_header_get_field_type(header, i.reinterpret_as_int())
 }
 
@@ -1987,6 +2470,7 @@ pub fn aa_header_get_field_type(header : AAHeader, i : UInt) -> Int32 {
 #borrow(header)
 extern "C" fn objc2_ffi_aa_header_get_payload_size(header : AAHeader) -> Int64 = "AAHeaderGetPayloadSize"
 
+///|
 /// Get payload size, total size of all BLOB fields (64-bit)
 ///
 /// Parameters:
@@ -1994,13 +2478,17 @@ extern "C" fn objc2_ffi_aa_header_get_payload_size(header : AAHeader) -> Int64 =
 ///
 /// Returns: payload size >= 0
 pub fn aa_header_get_payload_size(header : AAHeader) -> UInt64 {
-  (objc2_ffi_aa_header_get_payload_size(header)).reinterpret_as_uint64()
+  objc2_ffi_aa_header_get_payload_size(header).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(header)
-extern "C" fn objc2_ffi_aa_header_remove_field(header : AAHeader, i : Int32) -> Int32 = "AAHeaderRemoveField"
+extern "C" fn objc2_ffi_aa_header_remove_field(
+  header : AAHeader,
+  i : Int32,
+) -> Int32 = "AAHeaderRemoveField"
 
+///|
 /// Remove field \p from \p header
 ///
 /// Parameters:
@@ -2008,7 +2496,7 @@ extern "C" fn objc2_ffi_aa_header_remove_field(header : AAHeader, i : Int32) -> 
 /// - `i`: field index
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aa_header_remove_field(header : AAHeader, i : UInt) -> Int32 {
+pub fn aa_header_remove_field(header : AAHeader, i : UInt32) -> Int32 {
   objc2_ffi_aa_header_remove_field(header, i.reinterpret_as_int())
 }
 
@@ -2024,8 +2512,13 @@ pub extern "C" fn aa_header_clear(header : AAHeader) -> Int32 = "AAHeaderClear"
 
 ///|
 #borrow(header, value)
-extern "C" fn objc2_ffi_aa_header_get_field_u_int(header : AAHeader, i : Int32, value : Bytes) -> Int32 = "objc2_AAHeaderGetFieldUInt"
+extern "C" fn objc2_ffi_aa_header_get_field_u_int(
+  header : AAHeader,
+  i : Int32,
+  value : Bytes,
+) -> Int32 = "objc2_AAHeaderGetFieldUInt"
 
+///|
 /// Get value for UInt field \p i in \p header
 ///
 /// Parameters:
@@ -2034,16 +2527,31 @@ extern "C" fn objc2_ffi_aa_header_get_field_u_int(header : AAHeader, i : Int32, 
 /// - `value`: receives the field value
 ///
 /// Returns: 0 and set return value on success, and a negative error code on failure
-pub fn aa_header_get_field_u_int(header : AAHeader, i : UInt, value : Ref[UInt64]) -> Int32 {
+pub fn aa_header_get_field_u_int(
+  header : AAHeader,
+  i : UInt32,
+  value : Ref[UInt64],
+) -> Int32 {
   let objc2_value_buf = @Objc2Runtime.ref_u64_buf(value)
   defer @Objc2Runtime.ref_u64_back(objc2_value_buf, value)
-  objc2_ffi_aa_header_get_field_u_int(header, i.reinterpret_as_int(), objc2_value_buf)
+  objc2_ffi_aa_header_get_field_u_int(
+    header,
+    i.reinterpret_as_int(),
+    objc2_value_buf,
+  )
 }
 
 ///|
 #borrow(header, value, length)
-extern "C" fn objc2_ffi_aa_header_get_field_string(header : AAHeader, i : Int32, capacity : Int64, value : Bytes, length : Bytes) -> Int32 = "objc2_AAHeaderGetFieldString"
+extern "C" fn objc2_ffi_aa_header_get_field_string(
+  header : AAHeader,
+  i : Int32,
+  capacity : Int64,
+  value : Bytes,
+  length : Bytes,
+) -> Int32 = "objc2_AAHeaderGetFieldString"
 
+///|
 /// Get value for String field \p i in \p header
 ///
 /// If \p capacity is 0, \p length receives the length of the string, and \p value not accessed.
@@ -2058,16 +2566,35 @@ extern "C" fn objc2_ffi_aa_header_get_field_string(header : AAHeader, i : Int32,
 /// - `length`: receives the length of the field string on success, if not NULL
 ///
 /// Returns: 0 and set return value on success, and a negative error code on failure (includes insufficient capacity)
-pub fn aa_header_get_field_string(header : AAHeader, i : UInt, capacity : UInt64, value : Bytes, length : Ref[UInt64]?) -> Int32 {
+pub fn aa_header_get_field_string(
+  header : AAHeader,
+  i : UInt32,
+  capacity : UInt64,
+  value : Bytes,
+  length : Ref[UInt64]?,
+) -> Int32 {
   let objc2_length_buf = @Objc2Runtime.ref_opt_u64_buf(length)
   defer @Objc2Runtime.ref_opt_u64_back(objc2_length_buf, length)
-  objc2_ffi_aa_header_get_field_string(header, i.reinterpret_as_int(), capacity.reinterpret_as_int64(), value, objc2_length_buf)
+  objc2_ffi_aa_header_get_field_string(
+    header,
+    i.reinterpret_as_int(),
+    capacity.reinterpret_as_int64(),
+    value,
+    objc2_length_buf,
+  )
 }
 
 ///|
 #borrow(header, hash_function, value)
-extern "C" fn objc2_ffi_aa_header_get_field_hash(header : AAHeader, i : Int32, capacity : Int64, hash_function : Bytes, value : Bytes) -> Int32 = "objc2_AAHeaderGetFieldHash"
+extern "C" fn objc2_ffi_aa_header_get_field_hash(
+  header : AAHeader,
+  i : Int32,
+  capacity : Int64,
+  hash_function : Bytes,
+  value : Bytes,
+) -> Int32 = "objc2_AAHeaderGetFieldHash"
 
+///|
 /// Get value for Hash field \p i in \p header
 /// If \p capacity is 0, \p hash_function receives the hash function, and \p value is not accessed
 ///
@@ -2079,14 +2606,30 @@ extern "C" fn objc2_ffi_aa_header_get_field_hash(header : AAHeader, i : Int32, c
 /// - `value`: receives the hash value on success, can be NULL if \p capacity is 0
 ///
 /// Returns: 0 and set return value on success, and a negative error code on failure (includes insufficient capacity)
-pub fn aa_header_get_field_hash(header : AAHeader, i : UInt, capacity : UInt64, hash_function : Bytes, value : Bytes) -> Int32 {
-  objc2_ffi_aa_header_get_field_hash(header, i.reinterpret_as_int(), capacity.reinterpret_as_int64(), hash_function, value)
+pub fn aa_header_get_field_hash(
+  header : AAHeader,
+  i : UInt32,
+  capacity : UInt64,
+  hash_function : Bytes,
+  value : Bytes,
+) -> Int32 {
+  objc2_ffi_aa_header_get_field_hash(
+    header,
+    i.reinterpret_as_int(),
+    capacity.reinterpret_as_int64(),
+    hash_function,
+    value,
+  )
 }
 
 ///|
 #borrow(header)
-extern "C" fn objc2_ffi_aa_header_get_field_timespec(header : AAHeader, i : Int32) -> Int32 = "objc2_AAHeaderGetFieldTimespec"
+extern "C" fn objc2_ffi_aa_header_get_field_timespec(
+  header : AAHeader,
+  i : Int32,
+) -> Int32 = "objc2_AAHeaderGetFieldTimespec"
 
+///|
 /// Get value for Timespec field \p i in \p header
 ///
 /// Parameters:
@@ -2095,15 +2638,27 @@ extern "C" fn objc2_ffi_aa_header_get_field_timespec(header : AAHeader, i : Int3
 /// - `value`: receives seconds, nanoseconds
 ///
 /// Returns: 0 and set return value on success, and a negative error code on failure
-pub fn aa_header_get_field_timespec(header : AAHeader, i : UInt) -> (Int32, (Int64, Int64)) {
-  let objc2_r = objc2_ffi_aa_header_get_field_timespec(header, i.reinterpret_as_int())
+pub fn aa_header_get_field_timespec(
+  header : AAHeader,
+  i : UInt32,
+) -> (Int32, (Int64, Int64)) {
+  let objc2_r = objc2_ffi_aa_header_get_field_timespec(
+    header,
+    i.reinterpret_as_int(),
+  )
   (objc2_r, (@Objc2Runtime.lane_i64(0), @Objc2Runtime.lane_i64(1)))
 }
 
 ///|
 #borrow(header, size, offset)
-extern "C" fn objc2_ffi_aa_header_get_field_blob(header : AAHeader, i : Int32, size : Bytes, offset : Bytes) -> Int32 = "objc2_AAHeaderGetFieldBlob"
+extern "C" fn objc2_ffi_aa_header_get_field_blob(
+  header : AAHeader,
+  i : Int32,
+  size : Bytes,
+  offset : Bytes,
+) -> Int32 = "objc2_AAHeaderGetFieldBlob"
 
+///|
 /// Get value for Blob field \p i in \p header
 ///
 /// Parameters:
@@ -2113,23 +2668,34 @@ extern "C" fn objc2_ffi_aa_header_get_field_blob(header : AAHeader, i : Int32, s
 /// - `offset`: receives the blob offset in the blob section of the entry. Offset 0 is the first byte after the header
 ///
 /// Returns: 0 and set return value on success, and a negative error code on failure
-pub fn aa_header_get_field_blob(header : AAHeader, i : UInt, size : Ref[UInt64], offset : Ref[UInt64]) -> Int32 {
+pub fn aa_header_get_field_blob(
+  header : AAHeader,
+  i : UInt32,
+  size : Ref[UInt64],
+  offset : Ref[UInt64],
+) -> Int32 {
   let objc2_size_buf = @Objc2Runtime.ref_u64_buf(size)
   defer @Objc2Runtime.ref_u64_back(objc2_size_buf, size)
   let objc2_offset_buf = @Objc2Runtime.ref_u64_buf(offset)
   defer @Objc2Runtime.ref_u64_back(objc2_offset_buf, offset)
-  objc2_ffi_aa_header_get_field_blob(header, i.reinterpret_as_int(), objc2_size_buf, objc2_offset_buf)
+  objc2_ffi_aa_header_get_field_blob(
+    header,
+    i.reinterpret_as_int(),
+    objc2_size_buf,
+    objc2_offset_buf,
+  )
 }
 
 ///|
 #borrow(header)
 extern "C" fn objc2_ffi_aa_header_get_encoded_size(header : AAHeader) -> Int64 = "AAHeaderGetEncodedSize"
 
+///|
 /// Get header blob size, size of the data blob encoding the header
 ///
 /// Returns: header blob size >= 0
 pub fn aa_header_get_encoded_size(header : AAHeader) -> UInt64 {
-  (objc2_ffi_aa_header_get_encoded_size(header)).reinterpret_as_uint64()
+  objc2_ffi_aa_header_get_encoded_size(header).reinterpret_as_uint64()
 }
 
 ///|
@@ -2137,7 +2703,9 @@ pub fn aa_header_get_encoded_size(header : AAHeader) -> UInt64 {
 ///
 /// Returns: a pointer to the read only header blob data on success, and 0 on failure
 #borrow(header)
-pub extern "C" fn aa_header_get_encoded_data(header : AAHeader) -> @Objc2Runtime.Ptr = "AAHeaderGetEncodedData"
+pub extern "C" fn aa_header_get_encoded_data(
+  header : AAHeader,
+) -> @Objc2Runtime.Ptr = "AAHeaderGetEncodedData"
 
 ///|
 /// Create an empty ACL (Access Control List blob)
@@ -2149,6 +2717,7 @@ pub extern "C" fn aa_entry_acl_blob_create() -> AAEntryACLBlob = "AAEntryACLBlob
 #borrow(acl)
 extern "C" fn objc2_ffi_aa_entry_acl_blob_destroy(acl : AAEntryACLBlob) -> Unit = "AAEntryACLBlobDestroy"
 
+///|
 /// Destroy ACL
 pub fn aa_entry_acl_blob_destroy(acl : AAEntryACLBlob?) -> Unit {
   let objc2_acl_raw = match acl {
@@ -2160,8 +2729,12 @@ pub fn aa_entry_acl_blob_destroy(acl : AAEntryACLBlob?) -> Unit {
 
 ///|
 #borrow(data)
-extern "C" fn objc2_ffi_aa_entry_acl_blob_create_with_encoded_data(data : Bytes, data_size : Int64) -> AAEntryACLBlob = "AAEntryACLBlobCreateWithEncodedData"
+extern "C" fn objc2_ffi_aa_entry_acl_blob_create_with_encoded_data(
+  data : Bytes,
+  data_size : Int64,
+) -> AAEntryACLBlob = "AAEntryACLBlobCreateWithEncodedData"
 
+///|
 /// Create from encoded data representing an ACL field
 ///
 /// Parameters:
@@ -2169,14 +2742,25 @@ extern "C" fn objc2_ffi_aa_entry_acl_blob_create_with_encoded_data(data : Bytes,
 /// - `data_size`: number of bytes in \p data
 ///
 /// Returns: a non-zero instance on success, and 0 on failure
-pub fn aa_entry_acl_blob_create_with_encoded_data(data : Bytes, data_size : UInt64) -> AAEntryACLBlob {
-  objc2_ffi_aa_entry_acl_blob_create_with_encoded_data(data, data_size.reinterpret_as_int64())
+pub fn aa_entry_acl_blob_create_with_encoded_data(
+  data : Bytes,
+  data_size : UInt64,
+) -> AAEntryACLBlob {
+  objc2_ffi_aa_entry_acl_blob_create_with_encoded_data(
+    data,
+    data_size.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(dir, path)
-extern "C" fn objc2_ffi_aa_entry_acl_blob_create_with_path(dir : Bytes, path : Bytes, flags : Int64) -> AAEntryACLBlob = "AAEntryACLBlobCreateWithPath"
+extern "C" fn objc2_ffi_aa_entry_acl_blob_create_with_path(
+  dir : Bytes,
+  path : Bytes,
+  flags : Int64,
+) -> AAEntryACLBlob = "AAEntryACLBlobCreateWithPath"
 
+///|
 /// Create ACL blob from filesystem object DIR+"/"+PATH
 ///
 /// Parameters:
@@ -2185,14 +2769,28 @@ extern "C" fn objc2_ffi_aa_entry_acl_blob_create_with_path(dir : Bytes, path : B
 /// - `flags`: operation flags
 ///
 /// Returns: a non-zero instance on success, and 0 on failure
-pub fn aa_entry_acl_blob_create_with_path(dir : String, path : String, flags : UInt64) -> AAEntryACLBlob {
-  objc2_ffi_aa_entry_acl_blob_create_with_path(@Objc2Runtime.cstring(dir), @Objc2Runtime.cstring(path), flags.reinterpret_as_int64())
+pub fn aa_entry_acl_blob_create_with_path(
+  dir : String,
+  path : String,
+  flags : UInt64,
+) -> AAEntryACLBlob {
+  objc2_ffi_aa_entry_acl_blob_create_with_path(
+    @Objc2Runtime.cstring(dir),
+    @Objc2Runtime.cstring(path),
+    flags.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(acl, dir, path)
-extern "C" fn objc2_ffi_aa_entry_acl_blob_apply_to_path(acl : AAEntryACLBlob, dir : Bytes, path : Bytes, flags : Int64) -> Int32 = "AAEntryACLBlobApplyToPath"
+extern "C" fn objc2_ffi_aa_entry_acl_blob_apply_to_path(
+  acl : AAEntryACLBlob,
+  dir : Bytes,
+  path : Bytes,
+  flags : Int64,
+) -> Int32 = "AAEntryACLBlobApplyToPath"
 
+///|
 /// Apply ACL contents to filesystem object DIR+"/"+PATH
 ///
 /// If \p AA_FLAG_IGNORE_EPERM is set, the call won't fail on permission errors (EPERM)
@@ -2205,25 +2803,45 @@ extern "C" fn objc2_ffi_aa_entry_acl_blob_apply_to_path(acl : AAEntryACLBlob, di
 /// - `flags`: operation flags
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aa_entry_acl_blob_apply_to_path(acl : AAEntryACLBlob, dir : String, path : String, flags : UInt64) -> Int32 {
-  objc2_ffi_aa_entry_acl_blob_apply_to_path(acl, @Objc2Runtime.cstring(dir), @Objc2Runtime.cstring(path), flags.reinterpret_as_int64())
+pub fn aa_entry_acl_blob_apply_to_path(
+  acl : AAEntryACLBlob,
+  dir : String,
+  path : String,
+  flags : UInt64,
+) -> Int32 {
+  objc2_ffi_aa_entry_acl_blob_apply_to_path(
+    acl,
+    @Objc2Runtime.cstring(dir),
+    @Objc2Runtime.cstring(path),
+    flags.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(acl)
-extern "C" fn objc2_ffi_aa_entry_acl_blob_get_entry_count(acl : AAEntryACLBlob) -> Int32 = "AAEntryACLBlobGetEntryCount"
+extern "C" fn objc2_ffi_aa_entry_acl_blob_get_entry_count(
+  acl : AAEntryACLBlob,
+) -> Int32 = "AAEntryACLBlobGetEntryCount"
 
+///|
 /// Get number of entries in ACL
 ///
 /// Returns: the number of entries >= 0
-pub fn aa_entry_acl_blob_get_entry_count(acl : AAEntryACLBlob) -> UInt {
-  (objc2_ffi_aa_entry_acl_blob_get_entry_count(acl)).reinterpret_as_uint()
+pub fn aa_entry_acl_blob_get_entry_count(acl : AAEntryACLBlob) -> UInt32 {
+  objc2_ffi_aa_entry_acl_blob_get_entry_count(acl).reinterpret_as_uint()
 }
 
 ///|
 #borrow(acl, qualifier_value, qualifier_size)
-extern "C" fn objc2_ffi_aa_entry_acl_blob_get_entry(acl : AAEntryACLBlob, i : Int32, qualifier_capacity : Int64, qualifier_value : Bytes, qualifier_size : Bytes) -> Int32 = "objc2_AAEntryACLBlobGetEntry"
+extern "C" fn objc2_ffi_aa_entry_acl_blob_get_entry(
+  acl : AAEntryACLBlob,
+  i : Int32,
+  qualifier_capacity : Int64,
+  qualifier_value : Bytes,
+  qualifier_size : Bytes,
+) -> Int32 = "objc2_AAEntryACLBlobGetEntry"
 
+///|
 /// Get ACL entry contents
 ///
 /// Set all fields in \p entry to the contents of entry \p i in \p acl.
@@ -2241,17 +2859,46 @@ extern "C" fn objc2_ffi_aa_entry_acl_blob_get_entry(acl : AAEntryACLBlob, i : In
 /// - `qualifier_size`: receives the ACE qualifier size, if not NULL
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aa_entry_acl_blob_get_entry(acl : AAEntryACLBlob, i : UInt, qualifier_capacity : UInt64, qualifier_value : Bytes, qualifier_size : Ref[UInt64]?) -> (Int32, (UInt, UInt64, UInt64, UInt)) {
+pub fn aa_entry_acl_blob_get_entry(
+  acl : AAEntryACLBlob,
+  i : UInt32,
+  qualifier_capacity : UInt64,
+  qualifier_value : Bytes,
+  qualifier_size : Ref[UInt64]?,
+) -> (Int32, (UInt32, UInt64, UInt64, UInt32)) {
   let objc2_qualifier_size_buf = @Objc2Runtime.ref_opt_u64_buf(qualifier_size)
   defer @Objc2Runtime.ref_opt_u64_back(objc2_qualifier_size_buf, qualifier_size)
-  let objc2_r = objc2_ffi_aa_entry_acl_blob_get_entry(acl, i.reinterpret_as_int(), qualifier_capacity.reinterpret_as_int64(), qualifier_value, objc2_qualifier_size_buf)
-  (objc2_r, ((@Objc2Runtime.lane_i32(0)).reinterpret_as_uint(), (@Objc2Runtime.lane_i64(1)).reinterpret_as_uint64(), (@Objc2Runtime.lane_i64(2)).reinterpret_as_uint64(), (@Objc2Runtime.lane_i32(3)).reinterpret_as_uint()))
+  let objc2_r = objc2_ffi_aa_entry_acl_blob_get_entry(
+    acl,
+    i.reinterpret_as_int(),
+    qualifier_capacity.reinterpret_as_int64(),
+    qualifier_value,
+    objc2_qualifier_size_buf,
+  )
+  (
+    objc2_r,
+    (
+      @Objc2Runtime.lane_i32(0).reinterpret_as_uint(),
+      @Objc2Runtime.lane_i64(1).reinterpret_as_uint64(),
+      @Objc2Runtime.lane_i64(2).reinterpret_as_uint64(),
+      @Objc2Runtime.lane_i32(3).reinterpret_as_uint(),
+    ),
+  )
 }
 
 ///|
 #borrow(acl, qualifier_value)
-extern "C" fn objc2_ffi_aa_entry_acl_blob_append_entry(acl : AAEntryACLBlob, ace_f0 : Int32, ace_f1 : Int64, ace_f2 : Int64, ace_f3 : Int32, qualifier_value : Bytes, qualifier_size : Int64) -> Int32 = "objc2_AAEntryACLBlobAppendEntry"
+extern "C" fn objc2_ffi_aa_entry_acl_blob_append_entry(
+  acl : AAEntryACLBlob,
+  ace_f0 : Int32,
+  ace_f1 : Int64,
+  ace_f2 : Int64,
+  ace_f3 : Int32,
+  qualifier_value : Bytes,
+  qualifier_size : Int64,
+) -> Int32 = "objc2_AAEntryACLBlobAppendEntry"
 
+///|
 /// Append an ACL entry
 ///
 /// Append \p entry, \p qualifier_value.
@@ -2264,14 +2911,37 @@ extern "C" fn objc2_ffi_aa_entry_acl_blob_append_entry(acl : AAEntryACLBlob, ace
 /// - `qualifier_size`: ACE qualifier size
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aa_entry_acl_blob_append_entry(acl : AAEntryACLBlob, ace : (UInt, UInt64, UInt64, UInt), qualifier_value : Bytes, qualifier_size : UInt64) -> Int32 {
-  objc2_ffi_aa_entry_acl_blob_append_entry(acl, ace.0.reinterpret_as_int(), ace.1.reinterpret_as_int64(), ace.2.reinterpret_as_int64(), ace.3.reinterpret_as_int(), qualifier_value, qualifier_size.reinterpret_as_int64())
+pub fn aa_entry_acl_blob_append_entry(
+  acl : AAEntryACLBlob,
+  ace : (UInt32, UInt64, UInt64, UInt32),
+  qualifier_value : Bytes,
+  qualifier_size : UInt64,
+) -> Int32 {
+  objc2_ffi_aa_entry_acl_blob_append_entry(
+    acl,
+    ace.0.reinterpret_as_int(),
+    ace.1.reinterpret_as_int64(),
+    ace.2.reinterpret_as_int64(),
+    ace.3.reinterpret_as_int(),
+    qualifier_value,
+    qualifier_size.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(acl, qualifier_value)
-extern "C" fn objc2_ffi_aa_entry_acl_blob_set_entry(acl : AAEntryACLBlob, i : Int32, ace_f0 : Int32, ace_f1 : Int64, ace_f2 : Int64, ace_f3 : Int32, qualifier_value : Bytes, qualifier_size : Int64) -> Int32 = "objc2_AAEntryACLBlobSetEntry"
+extern "C" fn objc2_ffi_aa_entry_acl_blob_set_entry(
+  acl : AAEntryACLBlob,
+  i : Int32,
+  ace_f0 : Int32,
+  ace_f1 : Int64,
+  ace_f2 : Int64,
+  ace_f3 : Int32,
+  qualifier_value : Bytes,
+  qualifier_size : Int64,
+) -> Int32 = "objc2_AAEntryACLBlobSetEntry"
 
+///|
 /// Update an ACL entry
 ///
 /// Set entry \p i in ACL to \p entry, \p qualifier_value.
@@ -2285,8 +2955,23 @@ extern "C" fn objc2_ffi_aa_entry_acl_blob_set_entry(acl : AAEntryACLBlob, i : In
 /// - `qualifier_value`: ACE qualifier value, \p qualifier_size bytes
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aa_entry_acl_blob_set_entry(acl : AAEntryACLBlob, i : UInt, ace : (UInt, UInt64, UInt64, UInt), qualifier_value : Bytes, qualifier_size : UInt64) -> Int32 {
-  objc2_ffi_aa_entry_acl_blob_set_entry(acl, i.reinterpret_as_int(), ace.0.reinterpret_as_int(), ace.1.reinterpret_as_int64(), ace.2.reinterpret_as_int64(), ace.3.reinterpret_as_int(), qualifier_value, qualifier_size.reinterpret_as_int64())
+pub fn aa_entry_acl_blob_set_entry(
+  acl : AAEntryACLBlob,
+  i : UInt32,
+  ace : (UInt32, UInt64, UInt64, UInt32),
+  qualifier_value : Bytes,
+  qualifier_size : UInt64,
+) -> Int32 {
+  objc2_ffi_aa_entry_acl_blob_set_entry(
+    acl,
+    i.reinterpret_as_int(),
+    ace.0.reinterpret_as_int(),
+    ace.1.reinterpret_as_int64(),
+    ace.2.reinterpret_as_int64(),
+    ace.3.reinterpret_as_int(),
+    qualifier_value,
+    qualifier_size.reinterpret_as_int64(),
+  )
 }
 
 ///|
@@ -2301,8 +2986,12 @@ pub extern "C" fn aa_entry_acl_blob_clear(acl : AAEntryACLBlob) -> Int32 = "AAEn
 
 ///|
 #borrow(acl)
-extern "C" fn objc2_ffi_aa_entry_acl_blob_remove_entry(acl : AAEntryACLBlob, i : Int32) -> Int32 = "AAEntryACLBlobRemoveEntry"
+extern "C" fn objc2_ffi_aa_entry_acl_blob_remove_entry(
+  acl : AAEntryACLBlob,
+  i : Int32,
+) -> Int32 = "AAEntryACLBlobRemoveEntry"
 
+///|
 /// Remove one ACL entry
 ///
 /// Parameters:
@@ -2310,14 +2999,20 @@ extern "C" fn objc2_ffi_aa_entry_acl_blob_remove_entry(acl : AAEntryACLBlob, i :
 /// - `i`: index of entry to remove
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aa_entry_acl_blob_remove_entry(acl : AAEntryACLBlob, i : UInt) -> Int32 {
+pub fn aa_entry_acl_blob_remove_entry(
+  acl : AAEntryACLBlob,
+  i : UInt32,
+) -> Int32 {
   objc2_ffi_aa_entry_acl_blob_remove_entry(acl, i.reinterpret_as_int())
 }
 
 ///|
 #borrow(acl)
-extern "C" fn objc2_ffi_aa_entry_acl_blob_get_encoded_size(acl : AAEntryACLBlob) -> Int64 = "AAEntryACLBlobGetEncodedSize"
+extern "C" fn objc2_ffi_aa_entry_acl_blob_get_encoded_size(
+  acl : AAEntryACLBlob,
+) -> Int64 = "AAEntryACLBlobGetEncodedSize"
 
+///|
 /// Get size of the data blob encoding the ACL field
 ///
 /// Parameters:
@@ -2325,7 +3020,7 @@ extern "C" fn objc2_ffi_aa_entry_acl_blob_get_encoded_size(acl : AAEntryACLBlob)
 ///
 /// Returns: blob size >= 0
 pub fn aa_entry_acl_blob_get_encoded_size(acl : AAEntryACLBlob) -> UInt64 {
-  (objc2_ffi_aa_entry_acl_blob_get_encoded_size(acl)).reinterpret_as_uint64()
+  objc2_ffi_aa_entry_acl_blob_get_encoded_size(acl).reinterpret_as_uint64()
 }
 
 ///|
@@ -2338,7 +3033,9 @@ pub fn aa_entry_acl_blob_get_encoded_size(acl : AAEntryACLBlob) -> UInt64 {
 ///
 /// Returns: a pointer to the ACL blob data on success, and 0 on failure
 #borrow(acl)
-pub extern "C" fn aa_entry_acl_blob_get_encoded_data(acl : AAEntryACLBlob) -> @Objc2Runtime.Ptr = "AAEntryACLBlobGetEncodedData"
+pub extern "C" fn aa_entry_acl_blob_get_encoded_data(
+  acl : AAEntryACLBlob,
+) -> @Objc2Runtime.Ptr = "AAEntryACLBlobGetEncodedData"
 
 ///|
 /// Create an empty XAT (extended attributes blob)
@@ -2350,6 +3047,7 @@ pub extern "C" fn aa_entry_xat_blob_create() -> AAEntryXATBlob = "AAEntryXATBlob
 #borrow(xat)
 extern "C" fn objc2_ffi_aa_entry_xat_blob_destroy(xat : AAEntryXATBlob) -> Unit = "AAEntryXATBlobDestroy"
 
+///|
 /// Destroy XAT
 ///
 /// Parameters:
@@ -2364,8 +3062,12 @@ pub fn aa_entry_xat_blob_destroy(xat : AAEntryXATBlob?) -> Unit {
 
 ///|
 #borrow(data)
-extern "C" fn objc2_ffi_aa_entry_xat_blob_create_with_encoded_data(data : Bytes, data_size : Int64) -> AAEntryXATBlob = "AAEntryXATBlobCreateWithEncodedData"
+extern "C" fn objc2_ffi_aa_entry_xat_blob_create_with_encoded_data(
+  data : Bytes,
+  data_size : Int64,
+) -> AAEntryXATBlob = "AAEntryXATBlobCreateWithEncodedData"
 
+///|
 /// Create from encoded data representing an XAT field
 ///
 /// Parameters:
@@ -2373,14 +3075,25 @@ extern "C" fn objc2_ffi_aa_entry_xat_blob_create_with_encoded_data(data : Bytes,
 /// - `data_size`: number of bytes in \p data
 ///
 /// Returns: a non-zero instance on success, and 0 on failure
-pub fn aa_entry_xat_blob_create_with_encoded_data(data : Bytes, data_size : UInt64) -> AAEntryXATBlob {
-  objc2_ffi_aa_entry_xat_blob_create_with_encoded_data(data, data_size.reinterpret_as_int64())
+pub fn aa_entry_xat_blob_create_with_encoded_data(
+  data : Bytes,
+  data_size : UInt64,
+) -> AAEntryXATBlob {
+  objc2_ffi_aa_entry_xat_blob_create_with_encoded_data(
+    data,
+    data_size.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(dir, path)
-extern "C" fn objc2_ffi_aa_entry_xat_blob_create_with_path(dir : Bytes, path : Bytes, flags : Int64) -> AAEntryXATBlob = "AAEntryXATBlobCreateWithPath"
+extern "C" fn objc2_ffi_aa_entry_xat_blob_create_with_path(
+  dir : Bytes,
+  path : Bytes,
+  flags : Int64,
+) -> AAEntryXATBlob = "AAEntryXATBlobCreateWithPath"
 
+///|
 /// Create XAT blob from filesystem object DIR+"/"+PATH
 ///
 /// Parameters:
@@ -2389,14 +3102,28 @@ extern "C" fn objc2_ffi_aa_entry_xat_blob_create_with_path(dir : Bytes, path : B
 /// - `flags`: operation flags
 ///
 /// Returns: a non-zero instance on success, and 0 on failure
-pub fn aa_entry_xat_blob_create_with_path(dir : String, path : String, flags : UInt64) -> AAEntryXATBlob {
-  objc2_ffi_aa_entry_xat_blob_create_with_path(@Objc2Runtime.cstring(dir), @Objc2Runtime.cstring(path), flags.reinterpret_as_int64())
+pub fn aa_entry_xat_blob_create_with_path(
+  dir : String,
+  path : String,
+  flags : UInt64,
+) -> AAEntryXATBlob {
+  objc2_ffi_aa_entry_xat_blob_create_with_path(
+    @Objc2Runtime.cstring(dir),
+    @Objc2Runtime.cstring(path),
+    flags.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(xat, dir, path)
-extern "C" fn objc2_ffi_aa_entry_xat_blob_apply_to_path(xat : AAEntryXATBlob, dir : Bytes, path : Bytes, flags : Int64) -> Int32 = "AAEntryXATBlobApplyToPath"
+extern "C" fn objc2_ffi_aa_entry_xat_blob_apply_to_path(
+  xat : AAEntryXATBlob,
+  dir : Bytes,
+  path : Bytes,
+  flags : Int64,
+) -> Int32 = "AAEntryXATBlobApplyToPath"
 
+///|
 /// Apply XAT contents to filesystem object DIR+"/"+PATH
 ///
 /// If \p AA_FLAG_IGNORE_EPERM is set, the call won't fail on permission errors (EPERM)
@@ -2409,28 +3136,51 @@ extern "C" fn objc2_ffi_aa_entry_xat_blob_apply_to_path(xat : AAEntryXATBlob, di
 /// - `flags`: operation flags
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aa_entry_xat_blob_apply_to_path(xat : AAEntryXATBlob, dir : String, path : String, flags : UInt64) -> Int32 {
-  objc2_ffi_aa_entry_xat_blob_apply_to_path(xat, @Objc2Runtime.cstring(dir), @Objc2Runtime.cstring(path), flags.reinterpret_as_int64())
+pub fn aa_entry_xat_blob_apply_to_path(
+  xat : AAEntryXATBlob,
+  dir : String,
+  path : String,
+  flags : UInt64,
+) -> Int32 {
+  objc2_ffi_aa_entry_xat_blob_apply_to_path(
+    xat,
+    @Objc2Runtime.cstring(dir),
+    @Objc2Runtime.cstring(path),
+    flags.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(xat)
-extern "C" fn objc2_ffi_aa_entry_xat_blob_get_entry_count(xat : AAEntryXATBlob) -> Int32 = "AAEntryXATBlobGetEntryCount"
+extern "C" fn objc2_ffi_aa_entry_xat_blob_get_entry_count(
+  xat : AAEntryXATBlob,
+) -> Int32 = "AAEntryXATBlobGetEntryCount"
 
+///|
 /// Get number of entries in XAT
 ///
 /// Parameters:
 /// - `xat`: target object
 ///
 /// Returns: the number of entries
-pub fn aa_entry_xat_blob_get_entry_count(xat : AAEntryXATBlob) -> UInt {
-  (objc2_ffi_aa_entry_xat_blob_get_entry_count(xat)).reinterpret_as_uint()
+pub fn aa_entry_xat_blob_get_entry_count(xat : AAEntryXATBlob) -> UInt32 {
+  objc2_ffi_aa_entry_xat_blob_get_entry_count(xat).reinterpret_as_uint()
 }
 
 ///|
 #borrow(xat, key, key_length, data, data_size)
-extern "C" fn objc2_ffi_aa_entry_xat_blob_get_entry(xat : AAEntryXATBlob, i : Int32, key_capacity : Int64, key : Bytes, key_length : Bytes, data_capacity : Int64, data : Bytes, data_size : Bytes) -> Int32 = "objc2_AAEntryXATBlobGetEntry"
+extern "C" fn objc2_ffi_aa_entry_xat_blob_get_entry(
+  xat : AAEntryXATBlob,
+  i : Int32,
+  key_capacity : Int64,
+  key : Bytes,
+  key_length : Bytes,
+  data_capacity : Int64,
+  data : Bytes,
+  data_size : Bytes,
+) -> Int32 = "objc2_AAEntryXATBlobGetEntry"
 
+///|
 /// Get a XAT entry
 ///
 /// If \p key_capacity is 0, \p key_length receives strlen(attribute_key), and \p key is not accessed.
@@ -2451,18 +3201,42 @@ extern "C" fn objc2_ffi_aa_entry_xat_blob_get_entry(xat : AAEntryXATBlob, i : In
 /// - `data_size`: receives data size, if not NULL
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aa_entry_xat_blob_get_entry(xat : AAEntryXATBlob, i : UInt, key_capacity : UInt64, key : Bytes, key_length : Ref[UInt64]?, data_capacity : UInt64, data : Bytes, data_size : Ref[UInt64]?) -> Int32 {
+pub fn aa_entry_xat_blob_get_entry(
+  xat : AAEntryXATBlob,
+  i : UInt32,
+  key_capacity : UInt64,
+  key : Bytes,
+  key_length : Ref[UInt64]?,
+  data_capacity : UInt64,
+  data : Bytes,
+  data_size : Ref[UInt64]?,
+) -> Int32 {
   let objc2_key_length_buf = @Objc2Runtime.ref_opt_u64_buf(key_length)
   defer @Objc2Runtime.ref_opt_u64_back(objc2_key_length_buf, key_length)
   let objc2_data_size_buf = @Objc2Runtime.ref_opt_u64_buf(data_size)
   defer @Objc2Runtime.ref_opt_u64_back(objc2_data_size_buf, data_size)
-  objc2_ffi_aa_entry_xat_blob_get_entry(xat, i.reinterpret_as_int(), key_capacity.reinterpret_as_int64(), key, objc2_key_length_buf, data_capacity.reinterpret_as_int64(), data, objc2_data_size_buf)
+  objc2_ffi_aa_entry_xat_blob_get_entry(
+    xat,
+    i.reinterpret_as_int(),
+    key_capacity.reinterpret_as_int64(),
+    key,
+    objc2_key_length_buf,
+    data_capacity.reinterpret_as_int64(),
+    data,
+    objc2_data_size_buf,
+  )
 }
 
 ///|
 #borrow(xat, key, data)
-extern "C" fn objc2_ffi_aa_entry_xat_blob_append_entry(xat : AAEntryXATBlob, key : Bytes, data : Bytes, data_size : Int64) -> Int32 = "AAEntryXATBlobAppendEntry"
+extern "C" fn objc2_ffi_aa_entry_xat_blob_append_entry(
+  xat : AAEntryXATBlob,
+  key : Bytes,
+  data : Bytes,
+  data_size : Int64,
+) -> Int32 = "AAEntryXATBlobAppendEntry"
 
+///|
 /// Append a XAT entry
 ///
 /// \p key must be 0-terminated, and \p data must point to \p data_size bytes
@@ -2474,14 +3248,31 @@ extern "C" fn objc2_ffi_aa_entry_xat_blob_append_entry(xat : AAEntryXATBlob, key
 /// - `data`: attribute value, \p data_size bytes, can be NULL if data_size is 0
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aa_entry_xat_blob_append_entry(xat : AAEntryXATBlob, key : String, data : Bytes, data_size : UInt64) -> Int32 {
-  objc2_ffi_aa_entry_xat_blob_append_entry(xat, @Objc2Runtime.cstring(key), data, data_size.reinterpret_as_int64())
+pub fn aa_entry_xat_blob_append_entry(
+  xat : AAEntryXATBlob,
+  key : String,
+  data : Bytes,
+  data_size : UInt64,
+) -> Int32 {
+  objc2_ffi_aa_entry_xat_blob_append_entry(
+    xat,
+    @Objc2Runtime.cstring(key),
+    data,
+    data_size.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(xat, key, data)
-extern "C" fn objc2_ffi_aa_entry_xat_blob_set_entry(xat : AAEntryXATBlob, i : Int32, key : Bytes, data : Bytes, data_size : Int64) -> Int32 = "AAEntryXATBlobSetEntry"
+extern "C" fn objc2_ffi_aa_entry_xat_blob_set_entry(
+  xat : AAEntryXATBlob,
+  i : Int32,
+  key : Bytes,
+  data : Bytes,
+  data_size : Int64,
+) -> Int32 = "AAEntryXATBlobSetEntry"
 
+///|
 /// Update a XAT entry
 ///
 /// \p key must be 0-terminated, and \p data must point to \p data_size bytes
@@ -2494,8 +3285,20 @@ extern "C" fn objc2_ffi_aa_entry_xat_blob_set_entry(xat : AAEntryXATBlob, i : In
 /// - `data`: attribute value, \p data_size bytes
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aa_entry_xat_blob_set_entry(xat : AAEntryXATBlob, i : UInt, key : String, data : Bytes, data_size : UInt64) -> Int32 {
-  objc2_ffi_aa_entry_xat_blob_set_entry(xat, i.reinterpret_as_int(), @Objc2Runtime.cstring(key), data, data_size.reinterpret_as_int64())
+pub fn aa_entry_xat_blob_set_entry(
+  xat : AAEntryXATBlob,
+  i : UInt32,
+  key : String,
+  data : Bytes,
+  data_size : UInt64,
+) -> Int32 {
+  objc2_ffi_aa_entry_xat_blob_set_entry(
+    xat,
+    i.reinterpret_as_int(),
+    @Objc2Runtime.cstring(key),
+    data,
+    data_size.reinterpret_as_int64(),
+  )
 }
 
 ///|
@@ -2510,8 +3313,12 @@ pub extern "C" fn aa_entry_xat_blob_clear(xat : AAEntryXATBlob) -> Int32 = "AAEn
 
 ///|
 #borrow(xat)
-extern "C" fn objc2_ffi_aa_entry_xat_blob_remove_entry(xat : AAEntryXATBlob, i : Int32) -> Int32 = "AAEntryXATBlobRemoveEntry"
+extern "C" fn objc2_ffi_aa_entry_xat_blob_remove_entry(
+  xat : AAEntryXATBlob,
+  i : Int32,
+) -> Int32 = "AAEntryXATBlobRemoveEntry"
 
+///|
 /// Remove an entry from XAT
 ///
 /// Parameters:
@@ -2519,14 +3326,20 @@ extern "C" fn objc2_ffi_aa_entry_xat_blob_remove_entry(xat : AAEntryXATBlob, i :
 /// - `i`: index of entry to remove
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aa_entry_xat_blob_remove_entry(xat : AAEntryXATBlob, i : UInt) -> Int32 {
+pub fn aa_entry_xat_blob_remove_entry(
+  xat : AAEntryXATBlob,
+  i : UInt32,
+) -> Int32 {
   objc2_ffi_aa_entry_xat_blob_remove_entry(xat, i.reinterpret_as_int())
 }
 
 ///|
 #borrow(xat)
-extern "C" fn objc2_ffi_aa_entry_xat_blob_get_encoded_size(xat : AAEntryXATBlob) -> Int64 = "AAEntryXATBlobGetEncodedSize"
+extern "C" fn objc2_ffi_aa_entry_xat_blob_get_encoded_size(
+  xat : AAEntryXATBlob,
+) -> Int64 = "AAEntryXATBlobGetEncodedSize"
 
+///|
 /// Get blob size, size of the data blob encoding the XAT field
 ///
 /// Parameters:
@@ -2534,7 +3347,7 @@ extern "C" fn objc2_ffi_aa_entry_xat_blob_get_encoded_size(xat : AAEntryXATBlob)
 ///
 /// Returns: blob size >= 0 on success, and a negative error code on failure
 pub fn aa_entry_xat_blob_get_encoded_size(xat : AAEntryXATBlob) -> UInt64 {
-  (objc2_ffi_aa_entry_xat_blob_get_encoded_size(xat)).reinterpret_as_uint64()
+  objc2_ffi_aa_entry_xat_blob_get_encoded_size(xat).reinterpret_as_uint64()
 }
 
 ///|
@@ -2547,12 +3360,22 @@ pub fn aa_entry_xat_blob_get_encoded_size(xat : AAEntryXATBlob) -> UInt64 {
 ///
 /// Returns: a pointer to the XAT blob data on success, and 0 on failure
 #borrow(xat)
-pub extern "C" fn aa_entry_xat_blob_get_encoded_data(xat : AAEntryXATBlob) -> @Objc2Runtime.Ptr = "AAEntryXATBlobGetEncodedData"
+pub extern "C" fn aa_entry_xat_blob_get_encoded_data(
+  xat : AAEntryXATBlob,
+) -> @Objc2Runtime.Ptr = "AAEntryXATBlobGetEncodedData"
 
 ///|
 #borrow(dir, path, msg_data, msg_proc)
-extern "C" fn objc2_ffi_aa_path_list_create_with_directory_contents(dir : Bytes, path : Bytes, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : Int64, n_threads : Int32) -> AAPathList = "objc2_AAPathListCreateWithDirectoryContents"
+extern "C" fn objc2_ffi_aa_path_list_create_with_directory_contents(
+  dir : Bytes,
+  path : Bytes,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : Int64,
+  n_threads : Int32,
+) -> AAPathList = "objc2_AAPathListCreateWithDirectoryContents"
 
+///|
 /// Create a new path list with validated entries from a directory
 ///
 /// Starting from directory \p dir/path, search sub-directories and then
@@ -2572,14 +3395,32 @@ extern "C" fn objc2_ffi_aa_path_list_create_with_directory_contents(dir : Bytes,
 /// - `n_threads`: is the number of worker threads, or 0 for default
 ///
 /// Returns: a new non-NULL instance on success, and NULL on failure
-pub fn aa_path_list_create_with_directory_contents(dir : String, path : Bytes, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : UInt64, n_threads : Int32) -> AAPathList {
-  objc2_ffi_aa_path_list_create_with_directory_contents(@Objc2Runtime.cstring(dir), path, msg_data, msg_proc, flags.reinterpret_as_int64(), n_threads)
+pub fn aa_path_list_create_with_directory_contents(
+  dir : String,
+  path : Bytes,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : UInt64,
+  n_threads : Int32,
+) -> AAPathList {
+  objc2_ffi_aa_path_list_create_with_directory_contents(
+    @Objc2Runtime.cstring(dir),
+    path,
+    msg_data,
+    msg_proc,
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
 #borrow(dir, path)
-extern "C" fn objc2_ffi_aa_path_list_create_with_path(dir : Bytes, path : Bytes) -> AAPathList = "AAPathListCreateWithPath"
+extern "C" fn objc2_ffi_aa_path_list_create_with_path(
+  dir : Bytes,
+  path : Bytes,
+) -> AAPathList = "AAPathListCreateWithPath"
 
+///|
 /// Create a new path list with a single path
 ///
 /// The path list only contains \p path, referring to existing filesystem object \p dir/path
@@ -2590,13 +3431,17 @@ extern "C" fn objc2_ffi_aa_path_list_create_with_path(dir : Bytes, path : Bytes)
 ///
 /// Returns: a new non-NULL instance on success, and NULL on failure
 pub fn aa_path_list_create_with_path(dir : String, path : String) -> AAPathList {
-  objc2_ffi_aa_path_list_create_with_path(@Objc2Runtime.cstring(dir), @Objc2Runtime.cstring(path))
+  objc2_ffi_aa_path_list_create_with_path(
+    @Objc2Runtime.cstring(dir),
+    @Objc2Runtime.cstring(path),
+  )
 }
 
 ///|
 #borrow(path_list)
 extern "C" fn objc2_ffi_aa_path_list_destroy(path_list : AAPathList) -> Unit = "AAPathListDestroy"
 
+///|
 /// Destroy a path list
 ///
 /// Do nothing if \p path_list is NULL
@@ -2613,8 +3458,15 @@ pub fn aa_path_list_destroy(path_list : AAPathList?) -> Unit {
 
 ///|
 #borrow(path_list, path, path_length)
-extern "C" fn objc2_ffi_aa_path_list_node_get_path(path_list : AAPathList, node : Int64, path_capacity : Int64, path : Bytes, path_length : Bytes) -> Int32 = "objc2_AAPathListNodeGetPath"
+extern "C" fn objc2_ffi_aa_path_list_node_get_path(
+  path_list : AAPathList,
+  node : Int64,
+  path_capacity : Int64,
+  path : Bytes,
+  path_length : Bytes,
+) -> Int32 = "objc2_AAPathListNodeGetPath"
 
+///|
 /// Get node path
 ///
 /// Let node_path be the path string corresponding to the given node.
@@ -2630,16 +3482,31 @@ extern "C" fn objc2_ffi_aa_path_list_node_get_path(path_list : AAPathList, node 
 /// - `path_length`: receives strlen(node_path) on success if not NULL
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aa_path_list_node_get_path(path_list : AAPathList, node : UInt64, path_capacity : UInt64, path : Bytes, path_length : Ref[UInt64]?) -> Int32 {
+pub fn aa_path_list_node_get_path(
+  path_list : AAPathList,
+  node : UInt64,
+  path_capacity : UInt64,
+  path : Bytes,
+  path_length : Ref[UInt64]?,
+) -> Int32 {
   let objc2_path_length_buf = @Objc2Runtime.ref_opt_u64_buf(path_length)
   defer @Objc2Runtime.ref_opt_u64_back(objc2_path_length_buf, path_length)
-  objc2_ffi_aa_path_list_node_get_path(path_list, node.reinterpret_as_int64(), path_capacity.reinterpret_as_int64(), path, objc2_path_length_buf)
+  objc2_ffi_aa_path_list_node_get_path(
+    path_list,
+    node.reinterpret_as_int64(),
+    path_capacity.reinterpret_as_int64(),
+    path,
+    objc2_path_length_buf,
+  )
 }
 
 ///|
 #borrow(path_list)
-extern "C" fn objc2_ffi_aa_path_list_node_first(path_list : AAPathList) -> Int64 = "AAPathListNodeFirst"
+extern "C" fn objc2_ffi_aa_path_list_node_first(
+  path_list : AAPathList,
+) -> Int64 = "AAPathListNodeFirst"
 
+///|
 /// Iterator on non-excluded entries, first node
 ///
 /// Parameters:
@@ -2647,13 +3514,17 @@ extern "C" fn objc2_ffi_aa_path_list_node_first(path_list : AAPathList) -> Int64
 ///
 /// Returns: index of first node, or UINT64_MAX if none
 pub fn aa_path_list_node_first(path_list : AAPathList) -> UInt64 {
-  (objc2_ffi_aa_path_list_node_first(path_list)).reinterpret_as_uint64()
+  objc2_ffi_aa_path_list_node_first(path_list).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(path_list)
-extern "C" fn objc2_ffi_aa_path_list_node_next(path_list : AAPathList, node : Int64) -> Int64 = "AAPathListNodeNext"
+extern "C" fn objc2_ffi_aa_path_list_node_next(
+  path_list : AAPathList,
+  node : Int64,
+) -> Int64 = "AAPathListNodeNext"
 
+///|
 /// Iterator on non-excluded entries, next node
 ///
 /// Parameters:
@@ -2662,7 +3533,7 @@ extern "C" fn objc2_ffi_aa_path_list_node_next(path_list : AAPathList, node : In
 ///
 /// Returns: index of next node, or UINT64_MAX if none
 pub fn aa_path_list_node_next(path_list : AAPathList, node : UInt64) -> UInt64 {
-  (objc2_ffi_aa_path_list_node_next(path_list, node.reinterpret_as_int64())).reinterpret_as_uint64()
+  objc2_ffi_aa_path_list_node_next(path_list, node.reinterpret_as_int64()).reinterpret_as_uint64()
 }
 
 ///|
@@ -2676,7 +3547,10 @@ pub fn aa_path_list_node_next(path_list : AAPathList, node : UInt64) -> UInt64 {
 ///
 /// Returns: 0 on success, a negative error code on failure
 #borrow(s, header)
-pub extern "C" fn aa_archive_stream_write_header(s : AAArchiveStream, header : AAHeader) -> Int32 = "AAArchiveStreamWriteHeader"
+pub extern "C" fn aa_archive_stream_write_header(
+  s : AAArchiveStream,
+  header : AAHeader,
+) -> Int32 = "AAArchiveStreamWriteHeader"
 
 ///|
 /// Get next archive entry header
@@ -2692,7 +3566,9 @@ pub extern "C" fn aa_archive_stream_write_header(s : AAArchiveStream, header : A
 ///
 /// Returns: 1 and set/update the parameters if an entry is found, 0 if we reached the end of the archive, and a negative error code on failure
 #borrow(s)
-pub extern "C" fn aa_archive_stream_read_header(s : AAArchiveStream) -> AAHeader = "objc2_AAArchiveStreamReadHeader"
+pub extern "C" fn aa_archive_stream_read_header(
+  s : AAArchiveStream,
+) -> AAHeader = "objc2_AAArchiveStreamReadHeader"
 
 ///|
 /// Cancel stream
@@ -2708,6 +3584,7 @@ pub extern "C" fn aa_archive_stream_cancel(s : AAArchiveStream) -> Unit = "AAArc
 #borrow(s)
 extern "C" fn objc2_ffi_aa_archive_stream_close(s : AAArchiveStream) -> Int32 = "AAArchiveStreamClose"
 
+///|
 /// Close an archive output stream
 ///
 /// Parameters:
@@ -2722,8 +3599,18 @@ pub fn aa_archive_stream_close(s : AAArchiveStream?) -> Int32 {
 
 ///|
 #borrow(s, path_list, key_set, dir, msg_data, msg_proc)
-extern "C" fn objc2_ffi_aa_archive_stream_write_path_list(s : AAArchiveStream, path_list : AAPathList, key_set : AAFieldKeySet, dir : Bytes, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : Int64, n_threads : Int32) -> Int32 = "objc2_AAArchiveStreamWritePathList"
+extern "C" fn objc2_ffi_aa_archive_stream_write_path_list(
+  s : AAArchiveStream,
+  path_list : AAPathList,
+  key_set : AAFieldKeySet,
+  dir : Bytes,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : Int64,
+  n_threads : Int32,
+) -> Int32 = "objc2_AAArchiveStreamWritePathList"
 
+///|
 /// Write the fields defined in \p key_set for all filesystem objects dir.'/'.path where \p path in \p path_list
 ///
 /// The following fields are accepted:
@@ -2753,14 +3640,39 @@ extern "C" fn objc2_ffi_aa_archive_stream_write_path_list(s : AAArchiveStream, p
 /// - `n_threads`: is the number of worker threads, or 0 for default
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aa_archive_stream_write_path_list(s : AAArchiveStream, path_list : AAPathList, key_set : AAFieldKeySet, dir : String, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : UInt64, n_threads : Int32) -> Int32 {
-  objc2_ffi_aa_archive_stream_write_path_list(s, path_list, key_set, @Objc2Runtime.cstring(dir), msg_data, msg_proc, flags.reinterpret_as_int64(), n_threads)
+pub fn aa_archive_stream_write_path_list(
+  s : AAArchiveStream,
+  path_list : AAPathList,
+  key_set : AAFieldKeySet,
+  dir : String,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : UInt64,
+  n_threads : Int32,
+) -> Int32 {
+  objc2_ffi_aa_archive_stream_write_path_list(
+    s,
+    path_list,
+    key_set,
+    @Objc2Runtime.cstring(dir),
+    msg_data,
+    msg_proc,
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
 #borrow(dir, msg_data, msg_proc)
-extern "C" fn objc2_ffi_aa_extract_archive_output_stream_open(dir : Bytes, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : Int64, n_threads : Int32) -> AAArchiveStream = "objc2_AAExtractArchiveOutputStreamOpen"
+extern "C" fn objc2_ffi_aa_extract_archive_output_stream_open(
+  dir : Bytes,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : Int64,
+  n_threads : Int32,
+) -> AAArchiveStream = "objc2_AAExtractArchiveOutputStreamOpen"
 
+///|
 /// Open an extraction archive output stream
 ///
 /// For each entry received by the stream, \p msg_proc is first called with the BEGIN message.
@@ -2786,14 +3698,35 @@ extern "C" fn objc2_ffi_aa_extract_archive_output_stream_open(dir : Bytes, msg_d
 /// - `n_threads`: is the number of worker threads, or 0 for default
 ///
 /// Returns: a new stream instance on success, and NULL on failure
-pub fn aa_extract_archive_output_stream_open(dir : String, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : UInt64, n_threads : Int32) -> AAArchiveStream {
-  objc2_ffi_aa_extract_archive_output_stream_open(@Objc2Runtime.cstring(dir), msg_data, msg_proc, flags.reinterpret_as_int64(), n_threads)
+pub fn aa_extract_archive_output_stream_open(
+  dir : String,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : UInt64,
+  n_threads : Int32,
+) -> AAArchiveStream {
+  objc2_ffi_aa_extract_archive_output_stream_open(
+    @Objc2Runtime.cstring(dir),
+    msg_data,
+    msg_proc,
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
 #borrow(stream, insert_key_set, remove_key_set, msg_data, msg_proc)
-extern "C" fn objc2_ffi_aa_convert_archive_output_stream_open(stream : AAArchiveStream, insert_key_set : AAFieldKeySet, remove_key_set : AAFieldKeySet, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : Int64, n_threads : Int32) -> AAArchiveStream = "objc2_AAConvertArchiveOutputStreamOpen"
+extern "C" fn objc2_ffi_aa_convert_archive_output_stream_open(
+  stream : AAArchiveStream,
+  insert_key_set : AAFieldKeySet,
+  remove_key_set : AAFieldKeySet,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : Int64,
+  n_threads : Int32,
+) -> AAArchiveStream = "objc2_AAConvertArchiveOutputStreamOpen"
 
+///|
 /// Create a conversion archive output stream
 ///
 /// For each entry received by the stream, the \p msg_proc is first called with the CONVERT_EXCLUDE message.
@@ -2814,14 +3747,37 @@ extern "C" fn objc2_ffi_aa_convert_archive_output_stream_open(stream : AAArchive
 /// - `n_threads`: is the number of worker threads, or 0 for default
 ///
 /// Returns: a new stream instance on success, and NULL on failure
-pub fn aa_convert_archive_output_stream_open(stream : AAArchiveStream, insert_key_set : AAFieldKeySet, remove_key_set : AAFieldKeySet, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : UInt64, n_threads : Int32) -> AAArchiveStream {
-  objc2_ffi_aa_convert_archive_output_stream_open(stream, insert_key_set, remove_key_set, msg_data, msg_proc, flags.reinterpret_as_int64(), n_threads)
+pub fn aa_convert_archive_output_stream_open(
+  stream : AAArchiveStream,
+  insert_key_set : AAFieldKeySet,
+  remove_key_set : AAFieldKeySet,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : UInt64,
+  n_threads : Int32,
+) -> AAArchiveStream {
+  objc2_ffi_aa_convert_archive_output_stream_open(
+    stream,
+    insert_key_set,
+    remove_key_set,
+    msg_data,
+    msg_proc,
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
 #borrow(stream, msg_data, msg_proc)
-extern "C" fn objc2_ffi_aa_encode_archive_output_stream_open(stream : AAByteStream, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : Int64, n_threads : Int32) -> AAArchiveStream = "objc2_AAEncodeArchiveOutputStreamOpen"
+extern "C" fn objc2_ffi_aa_encode_archive_output_stream_open(
+  stream : AAByteStream,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : Int64,
+  n_threads : Int32,
+) -> AAArchiveStream = "objc2_AAEncodeArchiveOutputStreamOpen"
 
+///|
 /// Encode archive to a byte stream
 ///
 /// Received archive data is encoded and sent to \p stream.
@@ -2835,14 +3791,33 @@ extern "C" fn objc2_ffi_aa_encode_archive_output_stream_open(stream : AAByteStre
 /// - `n_threads`: is the number of worker threads, or 0 for default
 ///
 /// Returns: a new stream instance on success, and NULL on failure
-pub fn aa_encode_archive_output_stream_open(stream : AAByteStream, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : UInt64, n_threads : Int32) -> AAArchiveStream {
-  objc2_ffi_aa_encode_archive_output_stream_open(stream, msg_data, msg_proc, flags.reinterpret_as_int64(), n_threads)
+pub fn aa_encode_archive_output_stream_open(
+  stream : AAByteStream,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : UInt64,
+  n_threads : Int32,
+) -> AAArchiveStream {
+  objc2_ffi_aa_encode_archive_output_stream_open(
+    stream,
+    msg_data,
+    msg_proc,
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
 #borrow(stream, msg_data, msg_proc)
-extern "C" fn objc2_ffi_aa_decode_archive_input_stream_open(stream : AAByteStream, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : Int64, n_threads : Int32) -> AAArchiveStream = "objc2_AADecodeArchiveInputStreamOpen"
+extern "C" fn objc2_ffi_aa_decode_archive_input_stream_open(
+  stream : AAByteStream,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : Int64,
+  n_threads : Int32,
+) -> AAArchiveStream = "objc2_AADecodeArchiveInputStreamOpen"
 
+///|
 /// Decode archive from a byte stream
 ///
 /// Raw archive data is read from \p stream and decoded.  The stream functions
@@ -2857,14 +3832,34 @@ extern "C" fn objc2_ffi_aa_decode_archive_input_stream_open(stream : AAByteStrea
 /// - `n_threads`: is the number of worker threads, or 0 for default
 ///
 /// Returns: a new stream instance on success, and NULL on failure
-pub fn aa_decode_archive_input_stream_open(stream : AAByteStream, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : UInt64, n_threads : Int32) -> AAArchiveStream {
-  objc2_ffi_aa_decode_archive_input_stream_open(stream, msg_data, msg_proc, flags.reinterpret_as_int64(), n_threads)
+pub fn aa_decode_archive_input_stream_open(
+  stream : AAByteStream,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : UInt64,
+  n_threads : Int32,
+) -> AAArchiveStream {
+  objc2_ffi_aa_decode_archive_input_stream_open(
+    stream,
+    msg_data,
+    msg_proc,
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
 #borrow(istream, ostream, msg_data, msg_proc)
-extern "C" fn objc2_ffi_aa_archive_stream_process(istream : AAArchiveStream, ostream : AAArchiveStream, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : Int64, n_threads : Int32) -> Int64 = "objc2_AAArchiveStreamProcess"
+extern "C" fn objc2_ffi_aa_archive_stream_process(
+  istream : AAArchiveStream,
+  ostream : AAArchiveStream,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : Int64,
+  n_threads : Int32,
+) -> Int64 = "objc2_AAArchiveStreamProcess"
 
+///|
 /// Process all entries of an archive
 ///
 /// Read all entries from \p istream, and write them to \p ostream.
@@ -2878,8 +3873,22 @@ extern "C" fn objc2_ffi_aa_archive_stream_process(istream : AAArchiveStream, ost
 /// - `n_threads`: is the number of worker threads, or 0 for default
 ///
 /// Returns: the number of archive entries transferred on success, and a negative error code on failure
-pub fn aa_archive_stream_process(istream : AAArchiveStream, ostream : AAArchiveStream, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : UInt64, n_threads : Int32) -> Int64 {
-  objc2_ffi_aa_archive_stream_process(istream, ostream, msg_data, msg_proc, flags.reinterpret_as_int64(), n_threads)
+pub fn aa_archive_stream_process(
+  istream : AAArchiveStream,
+  ostream : AAArchiveStream,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : UInt64,
+  n_threads : Int32,
+) -> Int64 {
+  objc2_ffi_aa_archive_stream_process(
+    istream,
+    ostream,
+    msg_data,
+    msg_proc,
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
@@ -2897,7 +3906,10 @@ pub extern "C" fn aa_custom_archive_stream_open() -> AAArchiveStream = "AACustom
 /// - `s`: target object
 /// - `data`: stream data
 #borrow(s, data)
-pub extern "C" fn aa_custom_archive_stream_set_data(s : AAArchiveStream, data : Bytes) -> Unit = "objc2_AACustomArchiveStreamSetData"
+pub extern "C" fn aa_custom_archive_stream_set_data(
+  s : AAArchiveStream,
+  data : Bytes,
+) -> Unit = "objc2_AACustomArchiveStreamSetData"
 
 ///|
 /// Set custom archive stream close callback
@@ -2908,7 +3920,10 @@ pub extern "C" fn aa_custom_archive_stream_set_data(s : AAArchiveStream, data : 
 /// - `s`: target object
 /// - `proc`: callback
 #borrow(s, proc)
-pub extern "C" fn aa_custom_archive_stream_set_close_proc(s : AAArchiveStream, proc : @Objc2Runtime.Ptr) -> Unit = "AACustomArchiveStreamSetCloseProc"
+pub extern "C" fn aa_custom_archive_stream_set_close_proc(
+  s : AAArchiveStream,
+  proc : @Objc2Runtime.Ptr,
+) -> Unit = "AACustomArchiveStreamSetCloseProc"
 
 ///|
 /// Set custom archive stream cancel callback
@@ -2917,7 +3932,10 @@ pub extern "C" fn aa_custom_archive_stream_set_close_proc(s : AAArchiveStream, p
 /// - `s`: target object
 /// - `proc`: callback
 #borrow(s, proc)
-pub extern "C" fn aa_custom_archive_stream_set_cancel_proc(s : AAArchiveStream, proc : @Objc2Runtime.Ptr) -> Unit = "AACustomArchiveStreamSetCancelProc"
+pub extern "C" fn aa_custom_archive_stream_set_cancel_proc(
+  s : AAArchiveStream,
+  proc : @Objc2Runtime.Ptr,
+) -> Unit = "AACustomArchiveStreamSetCancelProc"
 
 ///|
 /// Set custom archive stream write header callback
@@ -2926,7 +3944,10 @@ pub extern "C" fn aa_custom_archive_stream_set_cancel_proc(s : AAArchiveStream, 
 /// - `s`: target object
 /// - `proc`: callback
 #borrow(s, proc)
-pub extern "C" fn aa_custom_archive_stream_set_write_header_proc(s : AAArchiveStream, proc : @Objc2Runtime.Ptr) -> Unit = "AACustomArchiveStreamSetWriteHeaderProc"
+pub extern "C" fn aa_custom_archive_stream_set_write_header_proc(
+  s : AAArchiveStream,
+  proc : @Objc2Runtime.Ptr,
+) -> Unit = "AACustomArchiveStreamSetWriteHeaderProc"
 
 ///|
 /// Set custom archive stream write blob callback
@@ -2935,7 +3956,10 @@ pub extern "C" fn aa_custom_archive_stream_set_write_header_proc(s : AAArchiveSt
 /// - `s`: target object
 /// - `proc`: callback
 #borrow(s, proc)
-pub extern "C" fn aa_custom_archive_stream_set_write_blob_proc(s : AAArchiveStream, proc : @Objc2Runtime.Ptr) -> Unit = "AACustomArchiveStreamSetWriteBlobProc"
+pub extern "C" fn aa_custom_archive_stream_set_write_blob_proc(
+  s : AAArchiveStream,
+  proc : @Objc2Runtime.Ptr,
+) -> Unit = "AACustomArchiveStreamSetWriteBlobProc"
 
 ///|
 /// Set custom archive stream read header callback
@@ -2944,7 +3968,10 @@ pub extern "C" fn aa_custom_archive_stream_set_write_blob_proc(s : AAArchiveStre
 /// - `s`: target object
 /// - `proc`: callback
 #borrow(s, proc)
-pub extern "C" fn aa_custom_archive_stream_set_read_header_proc(s : AAArchiveStream, proc : @Objc2Runtime.Ptr) -> Unit = "AACustomArchiveStreamSetReadHeaderProc"
+pub extern "C" fn aa_custom_archive_stream_set_read_header_proc(
+  s : AAArchiveStream,
+  proc : @Objc2Runtime.Ptr,
+) -> Unit = "AACustomArchiveStreamSetReadHeaderProc"
 
 ///|
 /// Set custom archive stream read blob callback
@@ -2953,7 +3980,10 @@ pub extern "C" fn aa_custom_archive_stream_set_read_header_proc(s : AAArchiveStr
 /// - `s`: target object
 /// - `proc`: callback
 #borrow(s, proc)
-pub extern "C" fn aa_custom_archive_stream_set_read_blob_proc(s : AAArchiveStream, proc : @Objc2Runtime.Ptr) -> Unit = "AACustomArchiveStreamSetReadBlobProc"
+pub extern "C" fn aa_custom_archive_stream_set_read_blob_proc(
+  s : AAArchiveStream,
+  proc : @Objc2Runtime.Ptr,
+) -> Unit = "AACustomArchiveStreamSetReadBlobProc"
 
 ///|
 /// Create an empty auth data blob
@@ -2965,6 +3995,7 @@ pub extern "C" fn aea_auth_data_create() -> AEAAuthData = "AEAAuthDataCreate"
 #borrow(auth_data)
 extern "C" fn objc2_ffi_aea_auth_data_destroy(auth_data : AEAAuthData) -> Unit = "AEAAuthDataDestroy"
 
+///|
 /// Destroy auth data blob
 ///
 /// Parameters:
@@ -2985,26 +4016,41 @@ pub fn aea_auth_data_destroy(auth_data : AEAAuthData?) -> Unit {
 ///
 /// Returns: a non-zero instance on success, and 0 on failure
 #borrow(context)
-pub extern "C" fn aea_auth_data_create_with_context(context : AEAContext) -> AEAAuthData = "AEAAuthDataCreateWithContext"
+pub extern "C" fn aea_auth_data_create_with_context(
+  context : AEAContext,
+) -> AEAAuthData = "AEAAuthDataCreateWithContext"
 
 ///|
 #borrow(auth_data)
-extern "C" fn objc2_ffi_aea_auth_data_get_entry_count(auth_data : AEAAuthData) -> Int32 = "AEAAuthDataGetEntryCount"
+extern "C" fn objc2_ffi_aea_auth_data_get_entry_count(
+  auth_data : AEAAuthData,
+) -> Int32 = "AEAAuthDataGetEntryCount"
 
+///|
 /// Get number of entries in auth data
 ///
 /// Parameters:
 /// - `auth_data`: target object
 ///
 /// Returns: the number of entries
-pub fn aea_auth_data_get_entry_count(auth_data : AEAAuthData) -> UInt {
-  (objc2_ffi_aea_auth_data_get_entry_count(auth_data)).reinterpret_as_uint()
+pub fn aea_auth_data_get_entry_count(auth_data : AEAAuthData) -> UInt32 {
+  objc2_ffi_aea_auth_data_get_entry_count(auth_data).reinterpret_as_uint()
 }
 
 ///|
 #borrow(auth_data, key, key_length, data, data_size)
-extern "C" fn objc2_ffi_aea_auth_data_get_entry(auth_data : AEAAuthData, i : Int32, key_capacity : Int64, key : Bytes, key_length : Bytes, data_capacity : Int64, data : Bytes, data_size : Bytes) -> Int32 = "objc2_AEAAuthDataGetEntry"
+extern "C" fn objc2_ffi_aea_auth_data_get_entry(
+  auth_data : AEAAuthData,
+  i : Int32,
+  key_capacity : Int64,
+  key : Bytes,
+  key_length : Bytes,
+  data_capacity : Int64,
+  data : Bytes,
+  data_size : Bytes,
+) -> Int32 = "objc2_AEAAuthDataGetEntry"
 
+///|
 /// Get a auth data entry
 ///
 /// If \p key_capacity is 0, \p key_length receives strlen(entry_key), and \p key is not accessed.
@@ -3025,18 +4071,42 @@ extern "C" fn objc2_ffi_aea_auth_data_get_entry(auth_data : AEAAuthData, i : Int
 /// - `data_size`: receives data size, if not NULL
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aea_auth_data_get_entry(auth_data : AEAAuthData, i : UInt, key_capacity : UInt64, key : Bytes, key_length : Ref[UInt64]?, data_capacity : UInt64, data : Bytes, data_size : Ref[UInt64]?) -> Int32 {
+pub fn aea_auth_data_get_entry(
+  auth_data : AEAAuthData,
+  i : UInt32,
+  key_capacity : UInt64,
+  key : Bytes,
+  key_length : Ref[UInt64]?,
+  data_capacity : UInt64,
+  data : Bytes,
+  data_size : Ref[UInt64]?,
+) -> Int32 {
   let objc2_key_length_buf = @Objc2Runtime.ref_opt_u64_buf(key_length)
   defer @Objc2Runtime.ref_opt_u64_back(objc2_key_length_buf, key_length)
   let objc2_data_size_buf = @Objc2Runtime.ref_opt_u64_buf(data_size)
   defer @Objc2Runtime.ref_opt_u64_back(objc2_data_size_buf, data_size)
-  objc2_ffi_aea_auth_data_get_entry(auth_data, i.reinterpret_as_int(), key_capacity.reinterpret_as_int64(), key, objc2_key_length_buf, data_capacity.reinterpret_as_int64(), data, objc2_data_size_buf)
+  objc2_ffi_aea_auth_data_get_entry(
+    auth_data,
+    i.reinterpret_as_int(),
+    key_capacity.reinterpret_as_int64(),
+    key,
+    objc2_key_length_buf,
+    data_capacity.reinterpret_as_int64(),
+    data,
+    objc2_data_size_buf,
+  )
 }
 
 ///|
 #borrow(auth_data, key, data)
-extern "C" fn objc2_ffi_aea_auth_data_append_entry(auth_data : AEAAuthData, key : Bytes, data : Bytes, data_size : Int64) -> Int32 = "AEAAuthDataAppendEntry"
+extern "C" fn objc2_ffi_aea_auth_data_append_entry(
+  auth_data : AEAAuthData,
+  key : Bytes,
+  data : Bytes,
+  data_size : Int64,
+) -> Int32 = "AEAAuthDataAppendEntry"
 
+///|
 /// Append a auth data entry
 ///
 /// \p key must be 0-terminated, and \p data must point to \p data_size bytes
@@ -3048,14 +4118,31 @@ extern "C" fn objc2_ffi_aea_auth_data_append_entry(auth_data : AEAAuthData, key 
 /// - `data`: entry value, \p data_size bytes, can be NULL if data_size is 0
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aea_auth_data_append_entry(auth_data : AEAAuthData, key : String, data : Bytes, data_size : UInt64) -> Int32 {
-  objc2_ffi_aea_auth_data_append_entry(auth_data, @Objc2Runtime.cstring(key), data, data_size.reinterpret_as_int64())
+pub fn aea_auth_data_append_entry(
+  auth_data : AEAAuthData,
+  key : String,
+  data : Bytes,
+  data_size : UInt64,
+) -> Int32 {
+  objc2_ffi_aea_auth_data_append_entry(
+    auth_data,
+    @Objc2Runtime.cstring(key),
+    data,
+    data_size.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(auth_data, key, data)
-extern "C" fn objc2_ffi_aea_auth_data_set_entry(auth_data : AEAAuthData, i : Int32, key : Bytes, data : Bytes, data_size : Int64) -> Int32 = "AEAAuthDataSetEntry"
+extern "C" fn objc2_ffi_aea_auth_data_set_entry(
+  auth_data : AEAAuthData,
+  i : Int32,
+  key : Bytes,
+  data : Bytes,
+  data_size : Int64,
+) -> Int32 = "AEAAuthDataSetEntry"
 
+///|
 /// Update a auth data entry
 ///
 /// \p key must be 0-terminated, and \p data must point to \p data_size bytes
@@ -3068,8 +4155,20 @@ extern "C" fn objc2_ffi_aea_auth_data_set_entry(auth_data : AEAAuthData, i : Int
 /// - `data`: entry value, \p data_size bytes
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aea_auth_data_set_entry(auth_data : AEAAuthData, i : UInt, key : String, data : Bytes, data_size : UInt64) -> Int32 {
-  objc2_ffi_aea_auth_data_set_entry(auth_data, i.reinterpret_as_int(), @Objc2Runtime.cstring(key), data, data_size.reinterpret_as_int64())
+pub fn aea_auth_data_set_entry(
+  auth_data : AEAAuthData,
+  i : UInt32,
+  key : String,
+  data : Bytes,
+  data_size : UInt64,
+) -> Int32 {
+  objc2_ffi_aea_auth_data_set_entry(
+    auth_data,
+    i.reinterpret_as_int(),
+    @Objc2Runtime.cstring(key),
+    data,
+    data_size.reinterpret_as_int64(),
+  )
 }
 
 ///|
@@ -3084,8 +4183,12 @@ pub extern "C" fn aea_auth_data_clear(auth_data : AEAAuthData) -> Int32 = "AEAAu
 
 ///|
 #borrow(auth_data)
-extern "C" fn objc2_ffi_aea_auth_data_remove_entry(auth_data : AEAAuthData, i : Int32) -> Int32 = "AEAAuthDataRemoveEntry"
+extern "C" fn objc2_ffi_aea_auth_data_remove_entry(
+  auth_data : AEAAuthData,
+  i : Int32,
+) -> Int32 = "AEAAuthDataRemoveEntry"
 
+///|
 /// Remove an entry from auth data
 ///
 /// Parameters:
@@ -3093,14 +4196,17 @@ extern "C" fn objc2_ffi_aea_auth_data_remove_entry(auth_data : AEAAuthData, i : 
 /// - `i`: index of entry to remove
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn aea_auth_data_remove_entry(auth_data : AEAAuthData, i : UInt) -> Int32 {
+pub fn aea_auth_data_remove_entry(auth_data : AEAAuthData, i : UInt32) -> Int32 {
   objc2_ffi_aea_auth_data_remove_entry(auth_data, i.reinterpret_as_int())
 }
 
 ///|
 #borrow(auth_data)
-extern "C" fn objc2_ffi_aea_auth_data_get_encoded_size(auth_data : AEAAuthData) -> Int64 = "AEAAuthDataGetEncodedSize"
+extern "C" fn objc2_ffi_aea_auth_data_get_encoded_size(
+  auth_data : AEAAuthData,
+) -> Int64 = "AEAAuthDataGetEncodedSize"
 
+///|
 /// Get blob size, size of the data blob encoding the auth data
 ///
 /// Parameters:
@@ -3108,7 +4214,7 @@ extern "C" fn objc2_ffi_aea_auth_data_get_encoded_size(auth_data : AEAAuthData) 
 ///
 /// Returns: blob size >= 0 on success, and a negative error code on failure
 pub fn aea_auth_data_get_encoded_size(auth_data : AEAAuthData) -> UInt64 {
-  (objc2_ffi_aea_auth_data_get_encoded_size(auth_data)).reinterpret_as_uint64()
+  objc2_ffi_aea_auth_data_get_encoded_size(auth_data).reinterpret_as_uint64()
 }
 
 ///|
@@ -3121,11 +4227,16 @@ pub fn aea_auth_data_get_encoded_size(auth_data : AEAAuthData) -> UInt64 {
 ///
 /// Returns: a pointer to the encoded blob data on success, and 0 on failure
 #borrow(auth_data)
-pub extern "C" fn aea_auth_data_get_encoded_data(auth_data : AEAAuthData) -> @Objc2Runtime.Ptr = "AEAAuthDataGetEncodedData"
+pub extern "C" fn aea_auth_data_get_encoded_data(
+  auth_data : AEAAuthData,
+) -> @Objc2Runtime.Ptr = "AEAAuthDataGetEncodedData"
 
 ///|
-extern "C" fn objc2_ffi_aea_context_create_with_profile(profile : Int32) -> AEAContext = "AEAContextCreateWithProfile"
+extern "C" fn objc2_ffi_aea_context_create_with_profile(
+  profile : Int32,
+) -> AEAContext = "AEAContextCreateWithProfile"
 
+///|
 /// Create a new encryption context from a profile
 ///
 /// The new context will be initialized with the given \p profile.
@@ -3137,7 +4248,7 @@ extern "C" fn objc2_ffi_aea_context_create_with_profile(profile : Int32) -> AEAC
 /// - `profile`: one of the pre-defined profiles
 ///
 /// Returns: a new context instance on success, NULL on failure
-pub fn aea_context_create_with_profile(profile : UInt) -> AEAContext {
+pub fn aea_context_create_with_profile(profile : UInt32) -> AEAContext {
   objc2_ffi_aea_context_create_with_profile(profile.reinterpret_as_int())
 }
 
@@ -3159,12 +4270,15 @@ pub fn aea_context_create_with_profile(profile : UInt) -> AEAContext {
 ///
 /// Returns: a new context instance on success, NULL on failure
 #borrow(encrypted_stream)
-pub extern "C" fn aea_context_create_with_encrypted_stream(encrypted_stream : AAByteStream) -> AEAContext = "AEAContextCreateWithEncryptedStream"
+pub extern "C" fn aea_context_create_with_encrypted_stream(
+  encrypted_stream : AAByteStream,
+) -> AEAContext = "AEAContextCreateWithEncryptedStream"
 
 ///|
 #borrow(context)
 extern "C" fn objc2_ffi_aea_context_destroy(context : AEAContext) -> Unit = "AEAContextDestroy"
 
+///|
 /// Destroy an encryption context
 ///
 /// Parameters:
@@ -3179,8 +4293,12 @@ pub fn aea_context_destroy(context : AEAContext?) -> Unit {
 
 ///|
 #borrow(context)
-extern "C" fn objc2_ffi_aea_context_get_field_u_int(context : AEAContext, field : Int32) -> Int64 = "AEAContextGetFieldUInt"
+extern "C" fn objc2_ffi_aea_context_get_field_u_int(
+  context : AEAContext,
+  field : Int32,
+) -> Int64 = "AEAContextGetFieldUInt"
 
+///|
 /// Get context uint field
 ///
 /// Parameters:
@@ -3188,14 +4306,25 @@ extern "C" fn objc2_ffi_aea_context_get_field_u_int(context : AEAContext, field 
 /// - `field`: query field
 ///
 /// Returns: context field value on success, UINT64_MAX on failure
-pub fn aea_context_get_field_u_int(context : AEAContext, field : UInt) -> UInt64 {
-  (objc2_ffi_aea_context_get_field_u_int(context, field.reinterpret_as_int())).reinterpret_as_uint64()
+pub fn aea_context_get_field_u_int(
+  context : AEAContext,
+  field : UInt32,
+) -> UInt64 {
+  objc2_ffi_aea_context_get_field_u_int(context, field.reinterpret_as_int()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(context, buf, buf_size)
-extern "C" fn objc2_ffi_aea_context_get_field_blob(context : AEAContext, field : Int32, representation : Int32, buf_capacity : Int64, buf : Bytes, buf_size : Bytes) -> Int32 = "objc2_AEAContextGetFieldBlob"
+extern "C" fn objc2_ffi_aea_context_get_field_blob(
+  context : AEAContext,
+  field : Int32,
+  representation : Int32,
+  buf_capacity : Int64,
+  buf : Bytes,
+  buf_size : Bytes,
+) -> Int32 = "objc2_AEAContextGetFieldBlob"
 
+///|
 /// Get context blob field
 ///
 /// Parameters:
@@ -3207,16 +4336,35 @@ extern "C" fn objc2_ffi_aea_context_get_field_blob(context : AEAContext, field :
 /// - `buf_size`: receives the data size if not NULL (bytes)
 ///
 /// Returns: 0 on success, a negative error code on failure
-pub fn aea_context_get_field_blob(context : AEAContext, field : UInt, representation : UInt, buf_capacity : UInt64, buf : Bytes, buf_size : Ref[UInt64]?) -> Int32 {
+pub fn aea_context_get_field_blob(
+  context : AEAContext,
+  field : UInt32,
+  representation : UInt32,
+  buf_capacity : UInt64,
+  buf : Bytes,
+  buf_size : Ref[UInt64]?,
+) -> Int32 {
   let objc2_buf_size_buf = @Objc2Runtime.ref_opt_u64_buf(buf_size)
   defer @Objc2Runtime.ref_opt_u64_back(objc2_buf_size_buf, buf_size)
-  objc2_ffi_aea_context_get_field_blob(context, field.reinterpret_as_int(), representation.reinterpret_as_int(), buf_capacity.reinterpret_as_int64(), buf, objc2_buf_size_buf)
+  objc2_ffi_aea_context_get_field_blob(
+    context,
+    field.reinterpret_as_int(),
+    representation.reinterpret_as_int(),
+    buf_capacity.reinterpret_as_int64(),
+    buf,
+    objc2_buf_size_buf,
+  )
 }
 
 ///|
 #borrow(context)
-extern "C" fn objc2_ffi_aea_context_set_field_u_int(context : AEAContext, field : Int32, value : Int64) -> Int32 = "AEAContextSetFieldUInt"
+extern "C" fn objc2_ffi_aea_context_set_field_u_int(
+  context : AEAContext,
+  field : Int32,
+  value : Int64,
+) -> Int32 = "AEAContextSetFieldUInt"
 
+///|
 /// Set context uint field
 ///
 /// Parameters:
@@ -3225,14 +4373,29 @@ extern "C" fn objc2_ffi_aea_context_set_field_u_int(context : AEAContext, field 
 /// - `value`: new field value
 ///
 /// Returns: 0 on success, a negative error code on failure
-pub fn aea_context_set_field_u_int(context : AEAContext, field : UInt, value : UInt64) -> Int32 {
-  objc2_ffi_aea_context_set_field_u_int(context, field.reinterpret_as_int(), value.reinterpret_as_int64())
+pub fn aea_context_set_field_u_int(
+  context : AEAContext,
+  field : UInt32,
+  value : UInt64,
+) -> Int32 {
+  objc2_ffi_aea_context_set_field_u_int(
+    context,
+    field.reinterpret_as_int(),
+    value.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(context, buf)
-extern "C" fn objc2_ffi_aea_context_set_field_blob(context : AEAContext, field : Int32, representation : Int32, buf : Bytes, buf_size : Int64) -> Int32 = "AEAContextSetFieldBlob"
+extern "C" fn objc2_ffi_aea_context_set_field_blob(
+  context : AEAContext,
+  field : Int32,
+  representation : Int32,
+  buf : Bytes,
+  buf_size : Int64,
+) -> Int32 = "AEAContextSetFieldBlob"
 
+///|
 /// Set context blob field
 ///
 /// Parameters:
@@ -3243,14 +4406,30 @@ extern "C" fn objc2_ffi_aea_context_set_field_blob(context : AEAContext, field :
 /// - `buf_size`: bytes in \p buf
 ///
 /// Returns: 0 on success, a negative error code on failure
-pub fn aea_context_set_field_blob(context : AEAContext, field : UInt, representation : UInt, buf : Bytes, buf_size : UInt64) -> Int32 {
-  objc2_ffi_aea_context_set_field_blob(context, field.reinterpret_as_int(), representation.reinterpret_as_int(), buf, buf_size.reinterpret_as_int64())
+pub fn aea_context_set_field_blob(
+  context : AEAContext,
+  field : UInt32,
+  representation : UInt32,
+  buf : Bytes,
+  buf_size : UInt64,
+) -> Int32 {
+  objc2_ffi_aea_context_set_field_blob(
+    context,
+    field.reinterpret_as_int(),
+    representation.reinterpret_as_int(),
+    buf,
+    buf_size.reinterpret_as_int64(),
+  )
 }
 
 ///|
 #borrow(context)
-extern "C" fn objc2_ffi_aea_context_generate_field_blob(context : AEAContext, field : Int32) -> Int32 = "AEAContextGenerateFieldBlob"
+extern "C" fn objc2_ffi_aea_context_generate_field_blob(
+  context : AEAContext,
+  field : Int32,
+) -> Int32 = "AEAContextGenerateFieldBlob"
 
+///|
 /// Generate random context blob field
 ///
 /// Uses a cryptographic random number generator to set the field.
@@ -3262,14 +4441,23 @@ extern "C" fn objc2_ffi_aea_context_generate_field_blob(context : AEAContext, fi
 /// - `field`: field to set
 ///
 /// Returns: 0 on success, a negative error code on failure
-pub fn aea_context_generate_field_blob(context : AEAContext, field : UInt) -> Int32 {
+pub fn aea_context_generate_field_blob(
+  context : AEAContext,
+  field : UInt32,
+) -> Int32 {
   objc2_ffi_aea_context_generate_field_blob(context, field.reinterpret_as_int())
 }
 
 ///|
 #borrow(encrypted_stream, context)
-extern "C" fn objc2_ffi_aea_encryption_output_stream_open(encrypted_stream : AAByteStream, context : AEAContext, flags : Int64, n_threads : Int32) -> AAByteStream = "AEAEncryptionOutputStreamOpen"
+extern "C" fn objc2_ffi_aea_encryption_output_stream_open(
+  encrypted_stream : AAByteStream,
+  context : AEAContext,
+  flags : Int64,
+  n_threads : Int32,
+) -> AAByteStream = "AEAEncryptionOutputStreamOpen"
 
+///|
 /// Create a new encryption output stream
 ///
 /// The stream receiving the data \p encrypted_stream must implement random access \p pwrite.
@@ -3287,14 +4475,30 @@ extern "C" fn objc2_ffi_aea_encryption_output_stream_open(encrypted_stream : AAB
 /// - `n_threads`: is the number of worker threads, 0 for default
 ///
 /// Returns: a new stream instance on success, and NULL on failure
-pub fn aea_encryption_output_stream_open(encrypted_stream : AAByteStream, context : AEAContext, flags : UInt64, n_threads : Int32) -> AAByteStream {
-  objc2_ffi_aea_encryption_output_stream_open(encrypted_stream, context, flags.reinterpret_as_int64(), n_threads)
+pub fn aea_encryption_output_stream_open(
+  encrypted_stream : AAByteStream,
+  context : AEAContext,
+  flags : UInt64,
+  n_threads : Int32,
+) -> AAByteStream {
+  objc2_ffi_aea_encryption_output_stream_open(
+    encrypted_stream,
+    context,
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
 #borrow(encrypted_stream, context)
-extern "C" fn objc2_ffi_aea_encryption_output_stream_open_existing(encrypted_stream : AAByteStream, context : AEAContext, flags : Int64, n_threads : Int32) -> AAByteStream = "AEAEncryptionOutputStreamOpenExisting"
+extern "C" fn objc2_ffi_aea_encryption_output_stream_open_existing(
+  encrypted_stream : AAByteStream,
+  context : AEAContext,
+  flags : Int64,
+  n_threads : Int32,
+) -> AAByteStream = "AEAEncryptionOutputStreamOpenExisting"
 
+///|
 /// Create a new encryption output stream appending data to an existing archive
 ///
 /// The stream receiving the data \p encrypted_stream must implement random access \p pread,pwrite.
@@ -3314,8 +4518,18 @@ extern "C" fn objc2_ffi_aea_encryption_output_stream_open_existing(encrypted_str
 /// - `n_threads`: is the number of worker threads, 0 for default
 ///
 /// Returns: a new stream instance on success, and NULL on failure
-pub fn aea_encryption_output_stream_open_existing(encrypted_stream : AAByteStream, context : AEAContext, flags : UInt64, n_threads : Int32) -> AAByteStream {
-  objc2_ffi_aea_encryption_output_stream_open_existing(encrypted_stream, context, flags.reinterpret_as_int64(), n_threads)
+pub fn aea_encryption_output_stream_open_existing(
+  encrypted_stream : AAByteStream,
+  context : AEAContext,
+  flags : UInt64,
+  n_threads : Int32,
+) -> AAByteStream {
+  objc2_ffi_aea_encryption_output_stream_open_existing(
+    encrypted_stream,
+    context,
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
@@ -3332,7 +4546,10 @@ pub fn aea_encryption_output_stream_open_existing(encrypted_stream : AAByteStrea
 ///
 /// Returns: 0 on success, a negative error code on failure
 #borrow(stream, context)
-pub extern "C" fn aea_encryption_output_stream_close_and_update_context(stream : AAByteStream, context : AEAContext) -> Int32 = "AEAEncryptionOutputStreamCloseAndUpdateContext"
+pub extern "C" fn aea_encryption_output_stream_close_and_update_context(
+  stream : AAByteStream,
+  context : AEAContext,
+) -> Int32 = "AEAEncryptionOutputStreamCloseAndUpdateContext"
 
 ///|
 /// Validate decryption keys, and collect archive attributes
@@ -3354,8 +4571,14 @@ pub extern "C" fn aea_context_decrypt_attributes(context : AEAContext) -> Int32 
 
 ///|
 #borrow(encrypted_stream, context)
-extern "C" fn objc2_ffi_aea_decryption_input_stream_open(encrypted_stream : AAByteStream, context : AEAContext, flags : Int64, n_threads : Int32) -> AAByteStream = "AEADecryptionInputStreamOpen"
+extern "C" fn objc2_ffi_aea_decryption_input_stream_open(
+  encrypted_stream : AAByteStream,
+  context : AEAContext,
+  flags : Int64,
+  n_threads : Int32,
+) -> AAByteStream = "AEADecryptionInputStreamOpen"
 
+///|
 /// Create a new sequential decryption input stream
 ///
 /// The stream providing the data \p encrypted_stream must implement sequential \p read.
@@ -3374,14 +4597,31 @@ extern "C" fn objc2_ffi_aea_decryption_input_stream_open(encrypted_stream : AABy
 /// - `n_threads`: is the number of worker threads, 0 for default
 ///
 /// Returns: a new stream instance on success, and NULL on failure
-pub fn aea_decryption_input_stream_open(encrypted_stream : AAByteStream, context : AEAContext, flags : UInt64, n_threads : Int32) -> AAByteStream {
-  objc2_ffi_aea_decryption_input_stream_open(encrypted_stream, context, flags.reinterpret_as_int64(), n_threads)
+pub fn aea_decryption_input_stream_open(
+  encrypted_stream : AAByteStream,
+  context : AEAContext,
+  flags : UInt64,
+  n_threads : Int32,
+) -> AAByteStream {
+  objc2_ffi_aea_decryption_input_stream_open(
+    encrypted_stream,
+    context,
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
 #borrow(encrypted_stream, context)
-extern "C" fn objc2_ffi_aea_decryption_random_access_input_stream_open(encrypted_stream : AAByteStream, context : AEAContext, alloc_limit : Int64, flags : Int64, n_threads : Int32) -> AAByteStream = "AEADecryptionRandomAccessInputStreamOpen"
+extern "C" fn objc2_ffi_aea_decryption_random_access_input_stream_open(
+  encrypted_stream : AAByteStream,
+  context : AEAContext,
+  alloc_limit : Int64,
+  flags : Int64,
+  n_threads : Int32,
+) -> AAByteStream = "AEADecryptionRandomAccessInputStreamOpen"
 
+///|
 /// Create a new random access decryption input stream
 ///
 /// The stream providing the data \p encrypted_stream must implement \p read, \p pread and \p seek.
@@ -3404,8 +4644,20 @@ extern "C" fn objc2_ffi_aea_decryption_random_access_input_stream_open(encrypted
 /// - `n_threads`: is the number of worker threads, 0 for default
 ///
 /// Returns: a new stream instance on success, and NULL on failure
-pub fn aea_decryption_random_access_input_stream_open(encrypted_stream : AAByteStream, context : AEAContext, alloc_limit : UInt64, flags : UInt64, n_threads : Int32) -> AAByteStream {
-  objc2_ffi_aea_decryption_random_access_input_stream_open(encrypted_stream, context, alloc_limit.reinterpret_as_int64(), flags.reinterpret_as_int64(), n_threads)
+pub fn aea_decryption_random_access_input_stream_open(
+  encrypted_stream : AAByteStream,
+  context : AEAContext,
+  alloc_limit : UInt64,
+  flags : UInt64,
+  n_threads : Int32,
+) -> AAByteStream {
+  objc2_ffi_aea_decryption_random_access_input_stream_open(
+    encrypted_stream,
+    context,
+    alloc_limit.reinterpret_as_int64(),
+    flags.reinterpret_as_int64(),
+    n_threads,
+  )
 }
 
 ///|
@@ -3428,7 +4680,10 @@ pub fn aea_decryption_random_access_input_stream_open(encrypted_stream : AAByteS
 ///
 /// Returns: 0 on success, a negative error code on failure
 #borrow(encrypted_stream, context)
-pub extern "C" fn aea_stream_sign(encrypted_stream : AAByteStream, context : AEAContext) -> Int32 = "AEAStreamSign"
+pub extern "C" fn aea_stream_sign(
+  encrypted_stream : AAByteStream,
+  context : AEAContext,
+) -> Int32 = "AEAStreamSign"
 
 ///|
 /// Method form of `aa_byte_stream_write`.
@@ -3440,7 +4695,11 @@ pub extern "C" fn aea_stream_sign(encrypted_stream : AAByteStream, context : AEA
 /// - `nbyte`: number of bytes to write
 ///
 /// Returns: number of bytes written on success, and a negative error code on failure or if \p write is not implemented
-pub fn AAByteStream::write(self : AAByteStream, buf : Bytes, nbyte : UInt64) -> Int64 {
+pub fn AAByteStream::write(
+  self : AAByteStream,
+  buf : Bytes,
+  nbyte : UInt64,
+) -> Int64 {
   aa_byte_stream_write(self, buf, nbyte)
 }
 
@@ -3455,7 +4714,12 @@ pub fn AAByteStream::write(self : AAByteStream, buf : Bytes, nbyte : UInt64) -> 
 /// - `offset`: write location in stream
 ///
 /// Returns: number of bytes written on success, and a negative error code on failure or if \p pwrite is not implemented
-pub fn AAByteStream::p_write(self : AAByteStream, buf : Bytes, nbyte : UInt64, offset : Int64) -> Int64 {
+pub fn AAByteStream::p_write(
+  self : AAByteStream,
+  buf : Bytes,
+  nbyte : UInt64,
+  offset : Int64,
+) -> Int64 {
   aa_byte_stream_p_write(self, buf, nbyte, offset)
 }
 
@@ -3469,7 +4733,11 @@ pub fn AAByteStream::p_write(self : AAByteStream, buf : Bytes, nbyte : UInt64, o
 /// - `nbyte`: number of bytes to read
 ///
 /// Returns: number of bytes read on success, and a negative error code on failure or if \p read is not implemented
-pub fn AAByteStream::read(self : AAByteStream, buf : Bytes, nbyte : UInt64) -> Int64 {
+pub fn AAByteStream::read(
+  self : AAByteStream,
+  buf : Bytes,
+  nbyte : UInt64,
+) -> Int64 {
   aa_byte_stream_read(self, buf, nbyte)
 }
 
@@ -3484,13 +4752,22 @@ pub fn AAByteStream::read(self : AAByteStream, buf : Bytes, nbyte : UInt64) -> I
 /// - `offset`: read location in stream
 ///
 /// Returns: number of bytes read on success, and a negative error code on failure or if \p pread is not implemented
-pub fn AAByteStream::p_read(self : AAByteStream, buf : Bytes, nbyte : UInt64, offset : Int64) -> Int64 {
+pub fn AAByteStream::p_read(
+  self : AAByteStream,
+  buf : Bytes,
+  nbyte : UInt64,
+  offset : Int64,
+) -> Int64 {
   aa_byte_stream_p_read(self, buf, nbyte, offset)
 }
 
 ///|
 /// Method form of `aa_byte_stream_seek`.
-pub fn AAByteStream::seek(self : AAByteStream, offset : Int64, whence : Int32) -> Int64 {
+pub fn AAByteStream::seek(
+  self : AAByteStream,
+  offset : Int64,
+  whence : Int32,
+) -> Int64 {
   aa_byte_stream_seek(self, offset, whence)
 }
 
@@ -3516,7 +4793,10 @@ pub fn AAByteStream::close(self : AAByteStream) -> Int32 {
 
 ///|
 /// Method form of `aa_byte_stream_process`.
-pub fn AAByteStream::process(self : AAByteStream, ostream : AAByteStream) -> Int64 {
+pub fn AAByteStream::process(
+  self : AAByteStream,
+  ostream : AAByteStream,
+) -> Int64 {
   aa_byte_stream_process(self, ostream)
 }
 
@@ -3546,19 +4826,28 @@ pub fn AAFieldKeySet::clear(self : AAFieldKeySet) -> Int32 {
 
 ///|
 /// Method form of `aa_field_key_set_insert_key_set`.
-pub fn AAFieldKeySet::insert_key_set(self : AAFieldKeySet, s : AAFieldKeySet) -> Int32 {
+pub fn AAFieldKeySet::insert_key_set(
+  self : AAFieldKeySet,
+  s : AAFieldKeySet,
+) -> Int32 {
   aa_field_key_set_insert_key_set(self, s)
 }
 
 ///|
 /// Method form of `aa_field_key_set_remove_key_set`.
-pub fn AAFieldKeySet::remove_key_set(self : AAFieldKeySet, s : AAFieldKeySet) -> Int32 {
+pub fn AAFieldKeySet::remove_key_set(
+  self : AAFieldKeySet,
+  s : AAFieldKeySet,
+) -> Int32 {
   aa_field_key_set_remove_key_set(self, s)
 }
 
 ///|
 /// Method form of `aa_field_key_set_select_key_set`.
-pub fn AAFieldKeySet::select_key_set(self : AAFieldKeySet, s : AAFieldKeySet) -> Int32 {
+pub fn AAFieldKeySet::select_key_set(
+  self : AAFieldKeySet,
+  s : AAFieldKeySet,
+) -> Int32 {
   aa_field_key_set_select_key_set(self, s)
 }
 
@@ -3570,7 +4859,7 @@ pub fn AAFieldKeySet::select_key_set(self : AAFieldKeySet, s : AAFieldKeySet) ->
 /// - `key_set`: target object
 ///
 /// Returns: number of keys in \p key_set
-pub fn AAFieldKeySet::key_count(self : AAFieldKeySet) -> UInt {
+pub fn AAFieldKeySet::key_count(self : AAFieldKeySet) -> UInt32 {
   aa_field_key_set_get_key_count(self)
 }
 
@@ -3584,7 +4873,11 @@ pub fn AAFieldKeySet::key_count(self : AAFieldKeySet) -> UInt {
 /// - `s`: receives the string representation of \p key_set
 ///
 /// Returns: 0 on success, a negative error code on failure
-pub fn AAFieldKeySet::serialize(self : AAFieldKeySet, capacity : UInt64, s : Bytes) -> Int32 {
+pub fn AAFieldKeySet::serialize(
+  self : AAFieldKeySet,
+  capacity : UInt64,
+  s : Bytes,
+) -> Int32 {
   aa_field_key_set_serialize(self, capacity, s)
 }
 
@@ -3618,7 +4911,7 @@ pub fn AAHeader::assign(self : AAHeader, from_header : AAHeader) -> Int32 {
 /// - `header`: target object
 ///
 /// Returns: the number of fields >= 0
-pub fn AAHeader::field_count(self : AAHeader) -> UInt {
+pub fn AAHeader::field_count(self : AAHeader) -> UInt32 {
   aa_header_get_field_count(self)
 }
 
@@ -3631,7 +4924,7 @@ pub fn AAHeader::field_count(self : AAHeader) -> UInt {
 /// - `i`: field index
 ///
 /// Returns: one of AA_FIELD_TYPE_... >= 0 on success, and a negative error code on failure
-pub fn AAHeader::field_type(self : AAHeader, i : UInt) -> Int32 {
+pub fn AAHeader::field_type(self : AAHeader, i : UInt32) -> Int32 {
   aa_header_get_field_type(self, i)
 }
 
@@ -3656,7 +4949,7 @@ pub fn AAHeader::payload_size(self : AAHeader) -> UInt64 {
 /// - `i`: field index
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AAHeader::remove_field(self : AAHeader, i : UInt) -> Int32 {
+pub fn AAHeader::remove_field(self : AAHeader, i : UInt32) -> Int32 {
   aa_header_remove_field(self, i)
 }
 
@@ -3676,7 +4969,11 @@ pub fn AAHeader::clear(self : AAHeader) -> Int32 {
 /// - `value`: receives the field value
 ///
 /// Returns: 0 and set return value on success, and a negative error code on failure
-pub fn AAHeader::field_u_int(self : AAHeader, i : UInt, value : Ref[UInt64]) -> Int32 {
+pub fn AAHeader::field_u_int(
+  self : AAHeader,
+  i : UInt32,
+  value : Ref[UInt64],
+) -> Int32 {
   aa_header_get_field_u_int(self, i, value)
 }
 
@@ -3696,7 +4993,13 @@ pub fn AAHeader::field_u_int(self : AAHeader, i : UInt, value : Ref[UInt64]) -> 
 /// - `length`: receives the length of the field string on success, if not NULL
 ///
 /// Returns: 0 and set return value on success, and a negative error code on failure (includes insufficient capacity)
-pub fn AAHeader::field_string(self : AAHeader, i : UInt, capacity : UInt64, value : Bytes, length : Ref[UInt64]?) -> Int32 {
+pub fn AAHeader::field_string(
+  self : AAHeader,
+  i : UInt32,
+  capacity : UInt64,
+  value : Bytes,
+  length : Ref[UInt64]?,
+) -> Int32 {
   aa_header_get_field_string(self, i, capacity, value, length)
 }
 
@@ -3713,7 +5016,13 @@ pub fn AAHeader::field_string(self : AAHeader, i : UInt, capacity : UInt64, valu
 /// - `value`: receives the hash value on success, can be NULL if \p capacity is 0
 ///
 /// Returns: 0 and set return value on success, and a negative error code on failure (includes insufficient capacity)
-pub fn AAHeader::field_hash(self : AAHeader, i : UInt, capacity : UInt64, hash_function : Bytes, value : Bytes) -> Int32 {
+pub fn AAHeader::field_hash(
+  self : AAHeader,
+  i : UInt32,
+  capacity : UInt64,
+  hash_function : Bytes,
+  value : Bytes,
+) -> Int32 {
   aa_header_get_field_hash(self, i, capacity, hash_function, value)
 }
 
@@ -3727,7 +5036,10 @@ pub fn AAHeader::field_hash(self : AAHeader, i : UInt, capacity : UInt64, hash_f
 /// - `value`: receives seconds, nanoseconds
 ///
 /// Returns: 0 and set return value on success, and a negative error code on failure
-pub fn AAHeader::field_timespec(self : AAHeader, i : UInt) -> (Int32, (Int64, Int64)) {
+pub fn AAHeader::field_timespec(
+  self : AAHeader,
+  i : UInt32,
+) -> (Int32, (Int64, Int64)) {
   aa_header_get_field_timespec(self, i)
 }
 
@@ -3742,7 +5054,12 @@ pub fn AAHeader::field_timespec(self : AAHeader, i : UInt) -> (Int32, (Int64, In
 /// - `offset`: receives the blob offset in the blob section of the entry. Offset 0 is the first byte after the header
 ///
 /// Returns: 0 and set return value on success, and a negative error code on failure
-pub fn AAHeader::field_blob(self : AAHeader, i : UInt, size : Ref[UInt64], offset : Ref[UInt64]) -> Int32 {
+pub fn AAHeader::field_blob(
+  self : AAHeader,
+  i : UInt32,
+  size : Ref[UInt64],
+  offset : Ref[UInt64],
+) -> Int32 {
   aa_header_get_field_blob(self, i, size, offset)
 }
 
@@ -3782,7 +5099,12 @@ pub fn AAEntryACLBlob::destroy(self : AAEntryACLBlob) -> Unit {
 /// - `flags`: operation flags
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AAEntryACLBlob::apply_to_path(self : AAEntryACLBlob, dir : String, path : String, flags : UInt64) -> Int32 {
+pub fn AAEntryACLBlob::apply_to_path(
+  self : AAEntryACLBlob,
+  dir : String,
+  path : String,
+  flags : UInt64,
+) -> Int32 {
   aa_entry_acl_blob_apply_to_path(self, dir, path, flags)
 }
 
@@ -3791,7 +5113,7 @@ pub fn AAEntryACLBlob::apply_to_path(self : AAEntryACLBlob, dir : String, path :
 /// Get number of entries in ACL
 ///
 /// Returns: the number of entries >= 0
-pub fn AAEntryACLBlob::entry_count(self : AAEntryACLBlob) -> UInt {
+pub fn AAEntryACLBlob::entry_count(self : AAEntryACLBlob) -> UInt32 {
   aa_entry_acl_blob_get_entry_count(self)
 }
 
@@ -3814,8 +5136,16 @@ pub fn AAEntryACLBlob::entry_count(self : AAEntryACLBlob) -> UInt {
 /// - `qualifier_size`: receives the ACE qualifier size, if not NULL
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AAEntryACLBlob::entry(self : AAEntryACLBlob, i : UInt, qualifier_capacity : UInt64, qualifier_value : Bytes, qualifier_size : Ref[UInt64]?) -> (Int32, (UInt, UInt64, UInt64, UInt)) {
-  aa_entry_acl_blob_get_entry(self, i, qualifier_capacity, qualifier_value, qualifier_size)
+pub fn AAEntryACLBlob::entry(
+  self : AAEntryACLBlob,
+  i : UInt32,
+  qualifier_capacity : UInt64,
+  qualifier_value : Bytes,
+  qualifier_size : Ref[UInt64]?,
+) -> (Int32, (UInt32, UInt64, UInt64, UInt32)) {
+  aa_entry_acl_blob_get_entry(
+    self, i, qualifier_capacity, qualifier_value, qualifier_size,
+  )
 }
 
 ///|
@@ -3832,7 +5162,12 @@ pub fn AAEntryACLBlob::entry(self : AAEntryACLBlob, i : UInt, qualifier_capacity
 /// - `qualifier_size`: ACE qualifier size
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AAEntryACLBlob::append_entry(self : AAEntryACLBlob, ace : (UInt, UInt64, UInt64, UInt), qualifier_value : Bytes, qualifier_size : UInt64) -> Int32 {
+pub fn AAEntryACLBlob::append_entry(
+  self : AAEntryACLBlob,
+  ace : (UInt32, UInt64, UInt64, UInt32),
+  qualifier_value : Bytes,
+  qualifier_size : UInt64,
+) -> Int32 {
   aa_entry_acl_blob_append_entry(self, ace, qualifier_value, qualifier_size)
 }
 
@@ -3851,7 +5186,13 @@ pub fn AAEntryACLBlob::append_entry(self : AAEntryACLBlob, ace : (UInt, UInt64, 
 /// - `qualifier_value`: ACE qualifier value, \p qualifier_size bytes
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AAEntryACLBlob::set_entry(self : AAEntryACLBlob, i : UInt, ace : (UInt, UInt64, UInt64, UInt), qualifier_value : Bytes, qualifier_size : UInt64) -> Int32 {
+pub fn AAEntryACLBlob::set_entry(
+  self : AAEntryACLBlob,
+  i : UInt32,
+  ace : (UInt32, UInt64, UInt64, UInt32),
+  qualifier_value : Bytes,
+  qualifier_size : UInt64,
+) -> Int32 {
   aa_entry_acl_blob_set_entry(self, i, ace, qualifier_value, qualifier_size)
 }
 
@@ -3870,7 +5211,7 @@ pub fn AAEntryACLBlob::clear(self : AAEntryACLBlob) -> Int32 {
 /// - `i`: index of entry to remove
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AAEntryACLBlob::remove_entry(self : AAEntryACLBlob, i : UInt) -> Int32 {
+pub fn AAEntryACLBlob::remove_entry(self : AAEntryACLBlob, i : UInt32) -> Int32 {
   aa_entry_acl_blob_remove_entry(self, i)
 }
 
@@ -3916,7 +5257,12 @@ pub fn AAEntryXATBlob::destroy(self : AAEntryXATBlob) -> Unit {
 /// - `flags`: operation flags
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AAEntryXATBlob::apply_to_path(self : AAEntryXATBlob, dir : String, path : String, flags : UInt64) -> Int32 {
+pub fn AAEntryXATBlob::apply_to_path(
+  self : AAEntryXATBlob,
+  dir : String,
+  path : String,
+  flags : UInt64,
+) -> Int32 {
   aa_entry_xat_blob_apply_to_path(self, dir, path, flags)
 }
 
@@ -3928,7 +5274,7 @@ pub fn AAEntryXATBlob::apply_to_path(self : AAEntryXATBlob, dir : String, path :
 /// - `xat`: target object
 ///
 /// Returns: the number of entries
-pub fn AAEntryXATBlob::entry_count(self : AAEntryXATBlob) -> UInt {
+pub fn AAEntryXATBlob::entry_count(self : AAEntryXATBlob) -> UInt32 {
   aa_entry_xat_blob_get_entry_count(self)
 }
 
@@ -3954,8 +5300,19 @@ pub fn AAEntryXATBlob::entry_count(self : AAEntryXATBlob) -> UInt {
 /// - `data_size`: receives data size, if not NULL
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AAEntryXATBlob::entry(self : AAEntryXATBlob, i : UInt, key_capacity : UInt64, key : Bytes, key_length : Ref[UInt64]?, data_capacity : UInt64, data : Bytes, data_size : Ref[UInt64]?) -> Int32 {
-  aa_entry_xat_blob_get_entry(self, i, key_capacity, key, key_length, data_capacity, data, data_size)
+pub fn AAEntryXATBlob::entry(
+  self : AAEntryXATBlob,
+  i : UInt32,
+  key_capacity : UInt64,
+  key : Bytes,
+  key_length : Ref[UInt64]?,
+  data_capacity : UInt64,
+  data : Bytes,
+  data_size : Ref[UInt64]?,
+) -> Int32 {
+  aa_entry_xat_blob_get_entry(
+    self, i, key_capacity, key, key_length, data_capacity, data, data_size,
+  )
 }
 
 ///|
@@ -3971,7 +5328,12 @@ pub fn AAEntryXATBlob::entry(self : AAEntryXATBlob, i : UInt, key_capacity : UIn
 /// - `data`: attribute value, \p data_size bytes, can be NULL if data_size is 0
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AAEntryXATBlob::append_entry(self : AAEntryXATBlob, key : String, data : Bytes, data_size : UInt64) -> Int32 {
+pub fn AAEntryXATBlob::append_entry(
+  self : AAEntryXATBlob,
+  key : String,
+  data : Bytes,
+  data_size : UInt64,
+) -> Int32 {
   aa_entry_xat_blob_append_entry(self, key, data, data_size)
 }
 
@@ -3989,7 +5351,13 @@ pub fn AAEntryXATBlob::append_entry(self : AAEntryXATBlob, key : String, data : 
 /// - `data`: attribute value, \p data_size bytes
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AAEntryXATBlob::set_entry(self : AAEntryXATBlob, i : UInt, key : String, data : Bytes, data_size : UInt64) -> Int32 {
+pub fn AAEntryXATBlob::set_entry(
+  self : AAEntryXATBlob,
+  i : UInt32,
+  key : String,
+  data : Bytes,
+  data_size : UInt64,
+) -> Int32 {
   aa_entry_xat_blob_set_entry(self, i, key, data, data_size)
 }
 
@@ -4008,7 +5376,7 @@ pub fn AAEntryXATBlob::clear(self : AAEntryXATBlob) -> Int32 {
 /// - `i`: index of entry to remove
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AAEntryXATBlob::remove_entry(self : AAEntryXATBlob, i : UInt) -> Int32 {
+pub fn AAEntryXATBlob::remove_entry(self : AAEntryXATBlob, i : UInt32) -> Int32 {
   aa_entry_xat_blob_remove_entry(self, i)
 }
 
@@ -4059,7 +5427,13 @@ pub fn AAPathList::destroy(self : AAPathList) -> Unit {
 /// - `path_length`: receives strlen(node_path) on success if not NULL
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AAPathList::node_get_path(self : AAPathList, node : UInt64, path_capacity : UInt64, path : Bytes, path_length : Ref[UInt64]?) -> Int32 {
+pub fn AAPathList::node_get_path(
+  self : AAPathList,
+  node : UInt64,
+  path_capacity : UInt64,
+  path : Bytes,
+  path_length : Ref[UInt64]?,
+) -> Int32 {
   aa_path_list_node_get_path(self, node, path_capacity, path, path_length)
 }
 
@@ -4090,7 +5464,10 @@ pub fn AAPathList::node_next(self : AAPathList, node : UInt64) -> UInt64 {
 
 ///|
 /// Method form of `aa_archive_stream_write_header`.
-pub fn AAArchiveStream::write_header(self : AAArchiveStream, header : AAHeader) -> Int32 {
+pub fn AAArchiveStream::write_header(
+  self : AAArchiveStream,
+  header : AAHeader,
+) -> Int32 {
   aa_archive_stream_write_header(self, header)
 }
 
@@ -4147,8 +5524,19 @@ pub fn AAArchiveStream::close(self : AAArchiveStream) -> Int32 {
 /// - `n_threads`: is the number of worker threads, or 0 for default
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AAArchiveStream::write_path_list(self : AAArchiveStream, path_list : AAPathList, key_set : AAFieldKeySet, dir : String, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : UInt64, n_threads : Int32) -> Int32 {
-  aa_archive_stream_write_path_list(self, path_list, key_set, dir, msg_data, msg_proc, flags, n_threads)
+pub fn AAArchiveStream::write_path_list(
+  self : AAArchiveStream,
+  path_list : AAPathList,
+  key_set : AAFieldKeySet,
+  dir : String,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : UInt64,
+  n_threads : Int32,
+) -> Int32 {
+  aa_archive_stream_write_path_list(
+    self, path_list, key_set, dir, msg_data, msg_proc, flags, n_threads,
+  )
 }
 
 ///|
@@ -4166,7 +5554,14 @@ pub fn AAArchiveStream::write_path_list(self : AAArchiveStream, path_list : AAPa
 /// - `n_threads`: is the number of worker threads, or 0 for default
 ///
 /// Returns: the number of archive entries transferred on success, and a negative error code on failure
-pub fn AAArchiveStream::process(self : AAArchiveStream, ostream : AAArchiveStream, msg_data : Bytes, msg_proc : @Objc2Runtime.Ptr, flags : UInt64, n_threads : Int32) -> Int64 {
+pub fn AAArchiveStream::process(
+  self : AAArchiveStream,
+  ostream : AAArchiveStream,
+  msg_data : Bytes,
+  msg_proc : @Objc2Runtime.Ptr,
+  flags : UInt64,
+  n_threads : Int32,
+) -> Int64 {
   aa_archive_stream_process(self, ostream, msg_data, msg_proc, flags, n_threads)
 }
 
@@ -4188,7 +5583,7 @@ pub fn AEAAuthData::destroy(self : AEAAuthData) -> Unit {
 /// - `auth_data`: target object
 ///
 /// Returns: the number of entries
-pub fn AEAAuthData::entry_count(self : AEAAuthData) -> UInt {
+pub fn AEAAuthData::entry_count(self : AEAAuthData) -> UInt32 {
   aea_auth_data_get_entry_count(self)
 }
 
@@ -4214,8 +5609,19 @@ pub fn AEAAuthData::entry_count(self : AEAAuthData) -> UInt {
 /// - `data_size`: receives data size, if not NULL
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AEAAuthData::entry(self : AEAAuthData, i : UInt, key_capacity : UInt64, key : Bytes, key_length : Ref[UInt64]?, data_capacity : UInt64, data : Bytes, data_size : Ref[UInt64]?) -> Int32 {
-  aea_auth_data_get_entry(self, i, key_capacity, key, key_length, data_capacity, data, data_size)
+pub fn AEAAuthData::entry(
+  self : AEAAuthData,
+  i : UInt32,
+  key_capacity : UInt64,
+  key : Bytes,
+  key_length : Ref[UInt64]?,
+  data_capacity : UInt64,
+  data : Bytes,
+  data_size : Ref[UInt64]?,
+) -> Int32 {
+  aea_auth_data_get_entry(
+    self, i, key_capacity, key, key_length, data_capacity, data, data_size,
+  )
 }
 
 ///|
@@ -4231,7 +5637,12 @@ pub fn AEAAuthData::entry(self : AEAAuthData, i : UInt, key_capacity : UInt64, k
 /// - `data`: entry value, \p data_size bytes, can be NULL if data_size is 0
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AEAAuthData::append_entry(self : AEAAuthData, key : String, data : Bytes, data_size : UInt64) -> Int32 {
+pub fn AEAAuthData::append_entry(
+  self : AEAAuthData,
+  key : String,
+  data : Bytes,
+  data_size : UInt64,
+) -> Int32 {
   aea_auth_data_append_entry(self, key, data, data_size)
 }
 
@@ -4249,7 +5660,13 @@ pub fn AEAAuthData::append_entry(self : AEAAuthData, key : String, data : Bytes,
 /// - `data`: entry value, \p data_size bytes
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AEAAuthData::set_entry(self : AEAAuthData, i : UInt, key : String, data : Bytes, data_size : UInt64) -> Int32 {
+pub fn AEAAuthData::set_entry(
+  self : AEAAuthData,
+  i : UInt32,
+  key : String,
+  data : Bytes,
+  data_size : UInt64,
+) -> Int32 {
   aea_auth_data_set_entry(self, i, key, data, data_size)
 }
 
@@ -4268,7 +5685,7 @@ pub fn AEAAuthData::clear(self : AEAAuthData) -> Int32 {
 /// - `i`: index of entry to remove
 ///
 /// Returns: 0 on success, and a negative error code on failure
-pub fn AEAAuthData::remove_entry(self : AEAAuthData, i : UInt) -> Int32 {
+pub fn AEAAuthData::remove_entry(self : AEAAuthData, i : UInt32) -> Int32 {
   aea_auth_data_remove_entry(self, i)
 }
 
@@ -4309,7 +5726,7 @@ pub fn AEAContext::destroy(self : AEAContext) -> Unit {
 /// - `field`: query field
 ///
 /// Returns: context field value on success, UINT64_MAX on failure
-pub fn AEAContext::field_u_int(self : AEAContext, field : UInt) -> UInt64 {
+pub fn AEAContext::field_u_int(self : AEAContext, field : UInt32) -> UInt64 {
   aea_context_get_field_u_int(self, field)
 }
 
@@ -4326,8 +5743,17 @@ pub fn AEAContext::field_u_int(self : AEAContext, field : UInt) -> UInt64 {
 /// - `buf_size`: receives the data size if not NULL (bytes)
 ///
 /// Returns: 0 on success, a negative error code on failure
-pub fn AEAContext::field_blob(self : AEAContext, field : UInt, representation : UInt, buf_capacity : UInt64, buf : Bytes, buf_size : Ref[UInt64]?) -> Int32 {
-  aea_context_get_field_blob(self, field, representation, buf_capacity, buf, buf_size)
+pub fn AEAContext::field_blob(
+  self : AEAContext,
+  field : UInt32,
+  representation : UInt32,
+  buf_capacity : UInt64,
+  buf : Bytes,
+  buf_size : Ref[UInt64]?,
+) -> Int32 {
+  aea_context_get_field_blob(
+    self, field, representation, buf_capacity, buf, buf_size,
+  )
 }
 
 ///|
@@ -4340,7 +5766,11 @@ pub fn AEAContext::field_blob(self : AEAContext, field : UInt, representation : 
 /// - `value`: new field value
 ///
 /// Returns: 0 on success, a negative error code on failure
-pub fn AEAContext::set_field_u_int(self : AEAContext, field : UInt, value : UInt64) -> Int32 {
+pub fn AEAContext::set_field_u_int(
+  self : AEAContext,
+  field : UInt32,
+  value : UInt64,
+) -> Int32 {
   aea_context_set_field_u_int(self, field, value)
 }
 
@@ -4356,7 +5786,13 @@ pub fn AEAContext::set_field_u_int(self : AEAContext, field : UInt, value : UInt
 /// - `buf_size`: bytes in \p buf
 ///
 /// Returns: 0 on success, a negative error code on failure
-pub fn AEAContext::set_field_blob(self : AEAContext, field : UInt, representation : UInt, buf : Bytes, buf_size : UInt64) -> Int32 {
+pub fn AEAContext::set_field_blob(
+  self : AEAContext,
+  field : UInt32,
+  representation : UInt32,
+  buf : Bytes,
+  buf_size : UInt64,
+) -> Int32 {
   aea_context_set_field_blob(self, field, representation, buf, buf_size)
 }
 
@@ -4373,7 +5809,10 @@ pub fn AEAContext::set_field_blob(self : AEAContext, field : UInt, representatio
 /// - `field`: field to set
 ///
 /// Returns: 0 on success, a negative error code on failure
-pub fn AEAContext::generate_field_blob(self : AEAContext, field : UInt) -> Int32 {
+pub fn AEAContext::generate_field_blob(
+  self : AEAContext,
+  field : UInt32,
+) -> Int32 {
   aea_context_generate_field_blob(self, field)
 }
 

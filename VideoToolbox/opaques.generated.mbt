@@ -3,7 +3,10 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(
+  a : @Objc2Runtime.Ptr,
+  b : @Objc2Runtime.Ptr,
+) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -44,7 +47,7 @@ pub fn VTSession::from_ptr(p : @Objc2Runtime.Ptr) -> VTSession {
 }
 
 ///|
-pub impl Eq for VTSession with equal(self, other) {
+pub impl Eq for VTSession with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -91,11 +94,15 @@ pub fn VTFrameSilo::from_ptr(p : @Objc2Runtime.Ptr) -> VTFrameSilo {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtframesilo_to_cftype(p : VTFrameSilo) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_vtframesilo_to_cftype(
+  p : VTFrameSilo,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtframesilo_from_cftype(p : @Objc2Runtime.CFType) -> VTFrameSilo = "objc2_assume_object"
+extern "C" fn objc2_vtframesilo_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> VTFrameSilo = "objc2_assume_object"
 
 ///|
 pub fn VTFrameSilo::as_cftype(self : VTFrameSilo) -> @Objc2Runtime.CFType {
@@ -118,27 +125,31 @@ pub fn VTFrameSilo::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTFrameSilo? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTFrameSilo with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for VTFrameSilo with fn as_cftype(self) {
   objc2_vtframesilo_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTFrameSilo with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for VTFrameSilo with fn from_cftype(cf) {
   objc2_vtframesilo_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_vtframesilo_retained(p : VTFrameSilo) -> @Objc2Runtime.CFRetained[VTFrameSilo]? {
+pub fn adopt_vtframesilo_retained(
+  p : VTFrameSilo,
+) -> @Objc2Runtime.CFRetained[VTFrameSilo]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_vtframesilo(p : VTFrameSilo) -> @Objc2Runtime.CFRetained[VTFrameSilo]? {
+pub fn retain_vtframesilo(
+  p : VTFrameSilo,
+) -> @Objc2Runtime.CFRetained[VTFrameSilo]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for VTFrameSilo with equal(self, other) {
+pub impl Eq for VTFrameSilo with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -167,43 +178,61 @@ pub fn adopt_vtmultipassstorage(p : VTMultiPassStorage) -> VTMultiPassStorage? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtmultipassstorage_to_ptr(p : VTMultiPassStorage) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vtmultipassstorage_to_ptr(
+  p : VTMultiPassStorage,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtmultipassstorage_from_ptr(p : @Objc2Runtime.Ptr) -> VTMultiPassStorage = "objc2_assume_object"
+extern "C" fn objc2_vtmultipassstorage_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTMultiPassStorage = "objc2_assume_object"
 
 ///|
-pub fn VTMultiPassStorage::as_ptr(self : VTMultiPassStorage) -> @Objc2Runtime.Ptr {
+pub fn VTMultiPassStorage::as_ptr(
+  self : VTMultiPassStorage,
+) -> @Objc2Runtime.Ptr {
   objc2_vtmultipassstorage_to_ptr(self)
 }
 
 ///|
-pub fn VTMultiPassStorage::from_ptr(p : @Objc2Runtime.Ptr) -> VTMultiPassStorage {
+pub fn VTMultiPassStorage::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTMultiPassStorage {
   objc2_vtmultipassstorage_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtmultipassstorage_to_cftype(p : VTMultiPassStorage) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_vtmultipassstorage_to_cftype(
+  p : VTMultiPassStorage,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtmultipassstorage_from_cftype(p : @Objc2Runtime.CFType) -> VTMultiPassStorage = "objc2_assume_object"
+extern "C" fn objc2_vtmultipassstorage_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> VTMultiPassStorage = "objc2_assume_object"
 
 ///|
-pub fn VTMultiPassStorage::as_cftype(self : VTMultiPassStorage) -> @Objc2Runtime.CFType {
+pub fn VTMultiPassStorage::as_cftype(
+  self : VTMultiPassStorage,
+) -> @Objc2Runtime.CFType {
   objc2_vtmultipassstorage_to_cftype(self)
 }
 
 ///|
-pub fn VTMultiPassStorage::from_cftype(cf : @Objc2Runtime.CFType) -> VTMultiPassStorage {
+pub fn VTMultiPassStorage::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTMultiPassStorage {
   objc2_vtmultipassstorage_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a VTMultiPassStorage (`VTMultiPassStorageGetTypeID`).
-pub fn VTMultiPassStorage::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTMultiPassStorage? {
+pub fn VTMultiPassStorage::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTMultiPassStorage? {
   if @Objc2Runtime.cf_is_type(cf, b"VTMultiPassStorageGetTypeID") {
     Some(objc2_vtmultipassstorage_from_cftype(cf))
   } else {
@@ -212,27 +241,31 @@ pub fn VTMultiPassStorage::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTMulti
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTMultiPassStorage with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for VTMultiPassStorage with fn as_cftype(self) {
   objc2_vtmultipassstorage_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTMultiPassStorage with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for VTMultiPassStorage with fn from_cftype(cf) {
   objc2_vtmultipassstorage_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_vtmultipassstorage_retained(p : VTMultiPassStorage) -> @Objc2Runtime.CFRetained[VTMultiPassStorage]? {
+pub fn adopt_vtmultipassstorage_retained(
+  p : VTMultiPassStorage,
+) -> @Objc2Runtime.CFRetained[VTMultiPassStorage]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_vtmultipassstorage(p : VTMultiPassStorage) -> @Objc2Runtime.CFRetained[VTMultiPassStorage]? {
+pub fn retain_vtmultipassstorage(
+  p : VTMultiPassStorage,
+) -> @Objc2Runtime.CFRetained[VTMultiPassStorage]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for VTMultiPassStorage with equal(self, other) {
+pub impl Eq for VTMultiPassStorage with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -248,10 +281,14 @@ pub extern "C" fn null_vtcompressionsession() -> VTCompressionSession = "objc2_n
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtcompressionsession_is_null(p : VTCompressionSession) -> Bool = "objc2_is_null"
+extern "C" fn objc2_vtcompressionsession_is_null(
+  p : VTCompressionSession,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_vtcompressionsession(p : VTCompressionSession) -> VTCompressionSession? {
+pub fn adopt_vtcompressionsession(
+  p : VTCompressionSession,
+) -> VTCompressionSession? {
   if objc2_vtcompressionsession_is_null(p) {
     None
   } else {
@@ -261,43 +298,61 @@ pub fn adopt_vtcompressionsession(p : VTCompressionSession) -> VTCompressionSess
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtcompressionsession_to_ptr(p : VTCompressionSession) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vtcompressionsession_to_ptr(
+  p : VTCompressionSession,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtcompressionsession_from_ptr(p : @Objc2Runtime.Ptr) -> VTCompressionSession = "objc2_assume_object"
+extern "C" fn objc2_vtcompressionsession_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTCompressionSession = "objc2_assume_object"
 
 ///|
-pub fn VTCompressionSession::as_ptr(self : VTCompressionSession) -> @Objc2Runtime.Ptr {
+pub fn VTCompressionSession::as_ptr(
+  self : VTCompressionSession,
+) -> @Objc2Runtime.Ptr {
   objc2_vtcompressionsession_to_ptr(self)
 }
 
 ///|
-pub fn VTCompressionSession::from_ptr(p : @Objc2Runtime.Ptr) -> VTCompressionSession {
+pub fn VTCompressionSession::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTCompressionSession {
   objc2_vtcompressionsession_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtcompressionsession_to_cftype(p : VTCompressionSession) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_vtcompressionsession_to_cftype(
+  p : VTCompressionSession,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtcompressionsession_from_cftype(p : @Objc2Runtime.CFType) -> VTCompressionSession = "objc2_assume_object"
+extern "C" fn objc2_vtcompressionsession_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> VTCompressionSession = "objc2_assume_object"
 
 ///|
-pub fn VTCompressionSession::as_cftype(self : VTCompressionSession) -> @Objc2Runtime.CFType {
+pub fn VTCompressionSession::as_cftype(
+  self : VTCompressionSession,
+) -> @Objc2Runtime.CFType {
   objc2_vtcompressionsession_to_cftype(self)
 }
 
 ///|
-pub fn VTCompressionSession::from_cftype(cf : @Objc2Runtime.CFType) -> VTCompressionSession {
+pub fn VTCompressionSession::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTCompressionSession {
   objc2_vtcompressionsession_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a VTCompressionSession (`VTCompressionSessionGetTypeID`).
-pub fn VTCompressionSession::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTCompressionSession? {
+pub fn VTCompressionSession::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTCompressionSession? {
   if @Objc2Runtime.cf_is_type(cf, b"VTCompressionSessionGetTypeID") {
     Some(objc2_vtcompressionsession_from_cftype(cf))
   } else {
@@ -306,27 +361,31 @@ pub fn VTCompressionSession::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTCom
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTCompressionSession with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for VTCompressionSession with fn as_cftype(self) {
   objc2_vtcompressionsession_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTCompressionSession with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for VTCompressionSession with fn from_cftype(cf) {
   objc2_vtcompressionsession_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_vtcompressionsession_retained(p : VTCompressionSession) -> @Objc2Runtime.CFRetained[VTCompressionSession]? {
+pub fn adopt_vtcompressionsession_retained(
+  p : VTCompressionSession,
+) -> @Objc2Runtime.CFRetained[VTCompressionSession]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_vtcompressionsession(p : VTCompressionSession) -> @Objc2Runtime.CFRetained[VTCompressionSession]? {
+pub fn retain_vtcompressionsession(
+  p : VTCompressionSession,
+) -> @Objc2Runtime.CFRetained[VTCompressionSession]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for VTCompressionSession with equal(self, other) {
+pub impl Eq for VTCompressionSession with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -342,10 +401,14 @@ pub extern "C" fn null_vtdecompressionsession() -> VTDecompressionSession = "obj
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtdecompressionsession_is_null(p : VTDecompressionSession) -> Bool = "objc2_is_null"
+extern "C" fn objc2_vtdecompressionsession_is_null(
+  p : VTDecompressionSession,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_vtdecompressionsession(p : VTDecompressionSession) -> VTDecompressionSession? {
+pub fn adopt_vtdecompressionsession(
+  p : VTDecompressionSession,
+) -> VTDecompressionSession? {
   if objc2_vtdecompressionsession_is_null(p) {
     None
   } else {
@@ -355,43 +418,61 @@ pub fn adopt_vtdecompressionsession(p : VTDecompressionSession) -> VTDecompressi
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtdecompressionsession_to_ptr(p : VTDecompressionSession) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vtdecompressionsession_to_ptr(
+  p : VTDecompressionSession,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtdecompressionsession_from_ptr(p : @Objc2Runtime.Ptr) -> VTDecompressionSession = "objc2_assume_object"
+extern "C" fn objc2_vtdecompressionsession_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTDecompressionSession = "objc2_assume_object"
 
 ///|
-pub fn VTDecompressionSession::as_ptr(self : VTDecompressionSession) -> @Objc2Runtime.Ptr {
+pub fn VTDecompressionSession::as_ptr(
+  self : VTDecompressionSession,
+) -> @Objc2Runtime.Ptr {
   objc2_vtdecompressionsession_to_ptr(self)
 }
 
 ///|
-pub fn VTDecompressionSession::from_ptr(p : @Objc2Runtime.Ptr) -> VTDecompressionSession {
+pub fn VTDecompressionSession::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTDecompressionSession {
   objc2_vtdecompressionsession_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtdecompressionsession_to_cftype(p : VTDecompressionSession) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_vtdecompressionsession_to_cftype(
+  p : VTDecompressionSession,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtdecompressionsession_from_cftype(p : @Objc2Runtime.CFType) -> VTDecompressionSession = "objc2_assume_object"
+extern "C" fn objc2_vtdecompressionsession_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> VTDecompressionSession = "objc2_assume_object"
 
 ///|
-pub fn VTDecompressionSession::as_cftype(self : VTDecompressionSession) -> @Objc2Runtime.CFType {
+pub fn VTDecompressionSession::as_cftype(
+  self : VTDecompressionSession,
+) -> @Objc2Runtime.CFType {
   objc2_vtdecompressionsession_to_cftype(self)
 }
 
 ///|
-pub fn VTDecompressionSession::from_cftype(cf : @Objc2Runtime.CFType) -> VTDecompressionSession {
+pub fn VTDecompressionSession::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTDecompressionSession {
   objc2_vtdecompressionsession_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a VTDecompressionSession (`VTDecompressionSessionGetTypeID`).
-pub fn VTDecompressionSession::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTDecompressionSession? {
+pub fn VTDecompressionSession::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTDecompressionSession? {
   if @Objc2Runtime.cf_is_type(cf, b"VTDecompressionSessionGetTypeID") {
     Some(objc2_vtdecompressionsession_from_cftype(cf))
   } else {
@@ -400,27 +481,35 @@ pub fn VTDecompressionSession::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTD
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTDecompressionSession with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for VTDecompressionSession with fn as_cftype(
+  self,
+) {
   objc2_vtdecompressionsession_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTDecompressionSession with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for VTDecompressionSession with fn from_cftype(
+  cf,
+) {
   objc2_vtdecompressionsession_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_vtdecompressionsession_retained(p : VTDecompressionSession) -> @Objc2Runtime.CFRetained[VTDecompressionSession]? {
+pub fn adopt_vtdecompressionsession_retained(
+  p : VTDecompressionSession,
+) -> @Objc2Runtime.CFRetained[VTDecompressionSession]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_vtdecompressionsession(p : VTDecompressionSession) -> @Objc2Runtime.CFRetained[VTDecompressionSession]? {
+pub fn retain_vtdecompressionsession(
+  p : VTDecompressionSession,
+) -> @Objc2Runtime.CFRetained[VTDecompressionSession]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for VTDecompressionSession with equal(self, other) {
+pub impl Eq for VTDecompressionSession with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -436,10 +525,14 @@ pub extern "C" fn null_vtpixelrotationsession() -> VTPixelRotationSession = "obj
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtpixelrotationsession_is_null(p : VTPixelRotationSession) -> Bool = "objc2_is_null"
+extern "C" fn objc2_vtpixelrotationsession_is_null(
+  p : VTPixelRotationSession,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_vtpixelrotationsession(p : VTPixelRotationSession) -> VTPixelRotationSession? {
+pub fn adopt_vtpixelrotationsession(
+  p : VTPixelRotationSession,
+) -> VTPixelRotationSession? {
   if objc2_vtpixelrotationsession_is_null(p) {
     None
   } else {
@@ -449,43 +542,61 @@ pub fn adopt_vtpixelrotationsession(p : VTPixelRotationSession) -> VTPixelRotati
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtpixelrotationsession_to_ptr(p : VTPixelRotationSession) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vtpixelrotationsession_to_ptr(
+  p : VTPixelRotationSession,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtpixelrotationsession_from_ptr(p : @Objc2Runtime.Ptr) -> VTPixelRotationSession = "objc2_assume_object"
+extern "C" fn objc2_vtpixelrotationsession_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTPixelRotationSession = "objc2_assume_object"
 
 ///|
-pub fn VTPixelRotationSession::as_ptr(self : VTPixelRotationSession) -> @Objc2Runtime.Ptr {
+pub fn VTPixelRotationSession::as_ptr(
+  self : VTPixelRotationSession,
+) -> @Objc2Runtime.Ptr {
   objc2_vtpixelrotationsession_to_ptr(self)
 }
 
 ///|
-pub fn VTPixelRotationSession::from_ptr(p : @Objc2Runtime.Ptr) -> VTPixelRotationSession {
+pub fn VTPixelRotationSession::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTPixelRotationSession {
   objc2_vtpixelrotationsession_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtpixelrotationsession_to_cftype(p : VTPixelRotationSession) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_vtpixelrotationsession_to_cftype(
+  p : VTPixelRotationSession,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtpixelrotationsession_from_cftype(p : @Objc2Runtime.CFType) -> VTPixelRotationSession = "objc2_assume_object"
+extern "C" fn objc2_vtpixelrotationsession_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> VTPixelRotationSession = "objc2_assume_object"
 
 ///|
-pub fn VTPixelRotationSession::as_cftype(self : VTPixelRotationSession) -> @Objc2Runtime.CFType {
+pub fn VTPixelRotationSession::as_cftype(
+  self : VTPixelRotationSession,
+) -> @Objc2Runtime.CFType {
   objc2_vtpixelrotationsession_to_cftype(self)
 }
 
 ///|
-pub fn VTPixelRotationSession::from_cftype(cf : @Objc2Runtime.CFType) -> VTPixelRotationSession {
+pub fn VTPixelRotationSession::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTPixelRotationSession {
   objc2_vtpixelrotationsession_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a VTPixelRotationSession (`VTPixelRotationSessionGetTypeID`).
-pub fn VTPixelRotationSession::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTPixelRotationSession? {
+pub fn VTPixelRotationSession::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTPixelRotationSession? {
   if @Objc2Runtime.cf_is_type(cf, b"VTPixelRotationSessionGetTypeID") {
     Some(objc2_vtpixelrotationsession_from_cftype(cf))
   } else {
@@ -494,27 +605,35 @@ pub fn VTPixelRotationSession::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTP
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTPixelRotationSession with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for VTPixelRotationSession with fn as_cftype(
+  self,
+) {
   objc2_vtpixelrotationsession_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTPixelRotationSession with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for VTPixelRotationSession with fn from_cftype(
+  cf,
+) {
   objc2_vtpixelrotationsession_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_vtpixelrotationsession_retained(p : VTPixelRotationSession) -> @Objc2Runtime.CFRetained[VTPixelRotationSession]? {
+pub fn adopt_vtpixelrotationsession_retained(
+  p : VTPixelRotationSession,
+) -> @Objc2Runtime.CFRetained[VTPixelRotationSession]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_vtpixelrotationsession(p : VTPixelRotationSession) -> @Objc2Runtime.CFRetained[VTPixelRotationSession]? {
+pub fn retain_vtpixelrotationsession(
+  p : VTPixelRotationSession,
+) -> @Objc2Runtime.CFRetained[VTPixelRotationSession]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for VTPixelRotationSession with equal(self, other) {
+pub impl Eq for VTPixelRotationSession with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -530,10 +649,14 @@ pub extern "C" fn null_vtpixeltransfersession() -> VTPixelTransferSession = "obj
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtpixeltransfersession_is_null(p : VTPixelTransferSession) -> Bool = "objc2_is_null"
+extern "C" fn objc2_vtpixeltransfersession_is_null(
+  p : VTPixelTransferSession,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_vtpixeltransfersession(p : VTPixelTransferSession) -> VTPixelTransferSession? {
+pub fn adopt_vtpixeltransfersession(
+  p : VTPixelTransferSession,
+) -> VTPixelTransferSession? {
   if objc2_vtpixeltransfersession_is_null(p) {
     None
   } else {
@@ -543,43 +666,61 @@ pub fn adopt_vtpixeltransfersession(p : VTPixelTransferSession) -> VTPixelTransf
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtpixeltransfersession_to_ptr(p : VTPixelTransferSession) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vtpixeltransfersession_to_ptr(
+  p : VTPixelTransferSession,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtpixeltransfersession_from_ptr(p : @Objc2Runtime.Ptr) -> VTPixelTransferSession = "objc2_assume_object"
+extern "C" fn objc2_vtpixeltransfersession_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTPixelTransferSession = "objc2_assume_object"
 
 ///|
-pub fn VTPixelTransferSession::as_ptr(self : VTPixelTransferSession) -> @Objc2Runtime.Ptr {
+pub fn VTPixelTransferSession::as_ptr(
+  self : VTPixelTransferSession,
+) -> @Objc2Runtime.Ptr {
   objc2_vtpixeltransfersession_to_ptr(self)
 }
 
 ///|
-pub fn VTPixelTransferSession::from_ptr(p : @Objc2Runtime.Ptr) -> VTPixelTransferSession {
+pub fn VTPixelTransferSession::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTPixelTransferSession {
   objc2_vtpixeltransfersession_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtpixeltransfersession_to_cftype(p : VTPixelTransferSession) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_vtpixeltransfersession_to_cftype(
+  p : VTPixelTransferSession,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtpixeltransfersession_from_cftype(p : @Objc2Runtime.CFType) -> VTPixelTransferSession = "objc2_assume_object"
+extern "C" fn objc2_vtpixeltransfersession_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> VTPixelTransferSession = "objc2_assume_object"
 
 ///|
-pub fn VTPixelTransferSession::as_cftype(self : VTPixelTransferSession) -> @Objc2Runtime.CFType {
+pub fn VTPixelTransferSession::as_cftype(
+  self : VTPixelTransferSession,
+) -> @Objc2Runtime.CFType {
   objc2_vtpixeltransfersession_to_cftype(self)
 }
 
 ///|
-pub fn VTPixelTransferSession::from_cftype(cf : @Objc2Runtime.CFType) -> VTPixelTransferSession {
+pub fn VTPixelTransferSession::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTPixelTransferSession {
   objc2_vtpixeltransfersession_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a VTPixelTransferSession (`VTPixelTransferSessionGetTypeID`).
-pub fn VTPixelTransferSession::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTPixelTransferSession? {
+pub fn VTPixelTransferSession::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTPixelTransferSession? {
   if @Objc2Runtime.cf_is_type(cf, b"VTPixelTransferSessionGetTypeID") {
     Some(objc2_vtpixeltransfersession_from_cftype(cf))
   } else {
@@ -588,27 +729,35 @@ pub fn VTPixelTransferSession::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTP
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTPixelTransferSession with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for VTPixelTransferSession with fn as_cftype(
+  self,
+) {
   objc2_vtpixeltransfersession_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTPixelTransferSession with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for VTPixelTransferSession with fn from_cftype(
+  cf,
+) {
   objc2_vtpixeltransfersession_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_vtpixeltransfersession_retained(p : VTPixelTransferSession) -> @Objc2Runtime.CFRetained[VTPixelTransferSession]? {
+pub fn adopt_vtpixeltransfersession_retained(
+  p : VTPixelTransferSession,
+) -> @Objc2Runtime.CFRetained[VTPixelTransferSession]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_vtpixeltransfersession(p : VTPixelTransferSession) -> @Objc2Runtime.CFRetained[VTPixelTransferSession]? {
+pub fn retain_vtpixeltransfersession(
+  p : VTPixelTransferSession,
+) -> @Objc2Runtime.CFRetained[VTPixelTransferSession]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for VTPixelTransferSession with equal(self, other) {
+pub impl Eq for VTPixelTransferSession with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -624,10 +773,14 @@ pub extern "C" fn null_vtrawprocessingsession() -> VTRAWProcessingSession = "obj
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtrawprocessingsession_is_null(p : VTRAWProcessingSession) -> Bool = "objc2_is_null"
+extern "C" fn objc2_vtrawprocessingsession_is_null(
+  p : VTRAWProcessingSession,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_vtrawprocessingsession(p : VTRAWProcessingSession) -> VTRAWProcessingSession? {
+pub fn adopt_vtrawprocessingsession(
+  p : VTRAWProcessingSession,
+) -> VTRAWProcessingSession? {
   if objc2_vtrawprocessingsession_is_null(p) {
     None
   } else {
@@ -637,43 +790,61 @@ pub fn adopt_vtrawprocessingsession(p : VTRAWProcessingSession) -> VTRAWProcessi
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtrawprocessingsession_to_ptr(p : VTRAWProcessingSession) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vtrawprocessingsession_to_ptr(
+  p : VTRAWProcessingSession,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtrawprocessingsession_from_ptr(p : @Objc2Runtime.Ptr) -> VTRAWProcessingSession = "objc2_assume_object"
+extern "C" fn objc2_vtrawprocessingsession_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTRAWProcessingSession = "objc2_assume_object"
 
 ///|
-pub fn VTRAWProcessingSession::as_ptr(self : VTRAWProcessingSession) -> @Objc2Runtime.Ptr {
+pub fn VTRAWProcessingSession::as_ptr(
+  self : VTRAWProcessingSession,
+) -> @Objc2Runtime.Ptr {
   objc2_vtrawprocessingsession_to_ptr(self)
 }
 
 ///|
-pub fn VTRAWProcessingSession::from_ptr(p : @Objc2Runtime.Ptr) -> VTRAWProcessingSession {
+pub fn VTRAWProcessingSession::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTRAWProcessingSession {
   objc2_vtrawprocessingsession_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtrawprocessingsession_to_cftype(p : VTRAWProcessingSession) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_vtrawprocessingsession_to_cftype(
+  p : VTRAWProcessingSession,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtrawprocessingsession_from_cftype(p : @Objc2Runtime.CFType) -> VTRAWProcessingSession = "objc2_assume_object"
+extern "C" fn objc2_vtrawprocessingsession_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> VTRAWProcessingSession = "objc2_assume_object"
 
 ///|
-pub fn VTRAWProcessingSession::as_cftype(self : VTRAWProcessingSession) -> @Objc2Runtime.CFType {
+pub fn VTRAWProcessingSession::as_cftype(
+  self : VTRAWProcessingSession,
+) -> @Objc2Runtime.CFType {
   objc2_vtrawprocessingsession_to_cftype(self)
 }
 
 ///|
-pub fn VTRAWProcessingSession::from_cftype(cf : @Objc2Runtime.CFType) -> VTRAWProcessingSession {
+pub fn VTRAWProcessingSession::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTRAWProcessingSession {
   objc2_vtrawprocessingsession_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a VTRAWProcessingSession (`VTRAWProcessingSessionGetTypeID`).
-pub fn VTRAWProcessingSession::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTRAWProcessingSession? {
+pub fn VTRAWProcessingSession::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTRAWProcessingSession? {
   if @Objc2Runtime.cf_is_type(cf, b"VTRAWProcessingSessionGetTypeID") {
     Some(objc2_vtrawprocessingsession_from_cftype(cf))
   } else {
@@ -682,27 +853,35 @@ pub fn VTRAWProcessingSession::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTR
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTRAWProcessingSession with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for VTRAWProcessingSession with fn as_cftype(
+  self,
+) {
   objc2_vtrawprocessingsession_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTRAWProcessingSession with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for VTRAWProcessingSession with fn from_cftype(
+  cf,
+) {
   objc2_vtrawprocessingsession_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_vtrawprocessingsession_retained(p : VTRAWProcessingSession) -> @Objc2Runtime.CFRetained[VTRAWProcessingSession]? {
+pub fn adopt_vtrawprocessingsession_retained(
+  p : VTRAWProcessingSession,
+) -> @Objc2Runtime.CFRetained[VTRAWProcessingSession]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_vtrawprocessingsession(p : VTRAWProcessingSession) -> @Objc2Runtime.CFRetained[VTRAWProcessingSession]? {
+pub fn retain_vtrawprocessingsession(
+  p : VTRAWProcessingSession,
+) -> @Objc2Runtime.CFRetained[VTRAWProcessingSession]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for VTRAWProcessingSession with equal(self, other) {
+pub impl Eq for VTRAWProcessingSession with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -718,10 +897,14 @@ pub extern "C" fn null_vtmotionestimationsession() -> VTMotionEstimationSession 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtmotionestimationsession_is_null(p : VTMotionEstimationSession) -> Bool = "objc2_is_null"
+extern "C" fn objc2_vtmotionestimationsession_is_null(
+  p : VTMotionEstimationSession,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_vtmotionestimationsession(p : VTMotionEstimationSession) -> VTMotionEstimationSession? {
+pub fn adopt_vtmotionestimationsession(
+  p : VTMotionEstimationSession,
+) -> VTMotionEstimationSession? {
   if objc2_vtmotionestimationsession_is_null(p) {
     None
   } else {
@@ -731,43 +914,61 @@ pub fn adopt_vtmotionestimationsession(p : VTMotionEstimationSession) -> VTMotio
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtmotionestimationsession_to_ptr(p : VTMotionEstimationSession) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vtmotionestimationsession_to_ptr(
+  p : VTMotionEstimationSession,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtmotionestimationsession_from_ptr(p : @Objc2Runtime.Ptr) -> VTMotionEstimationSession = "objc2_assume_object"
+extern "C" fn objc2_vtmotionestimationsession_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTMotionEstimationSession = "objc2_assume_object"
 
 ///|
-pub fn VTMotionEstimationSession::as_ptr(self : VTMotionEstimationSession) -> @Objc2Runtime.Ptr {
+pub fn VTMotionEstimationSession::as_ptr(
+  self : VTMotionEstimationSession,
+) -> @Objc2Runtime.Ptr {
   objc2_vtmotionestimationsession_to_ptr(self)
 }
 
 ///|
-pub fn VTMotionEstimationSession::from_ptr(p : @Objc2Runtime.Ptr) -> VTMotionEstimationSession {
+pub fn VTMotionEstimationSession::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTMotionEstimationSession {
   objc2_vtmotionestimationsession_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtmotionestimationsession_to_cftype(p : VTMotionEstimationSession) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_vtmotionestimationsession_to_cftype(
+  p : VTMotionEstimationSession,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vtmotionestimationsession_from_cftype(p : @Objc2Runtime.CFType) -> VTMotionEstimationSession = "objc2_assume_object"
+extern "C" fn objc2_vtmotionestimationsession_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> VTMotionEstimationSession = "objc2_assume_object"
 
 ///|
-pub fn VTMotionEstimationSession::as_cftype(self : VTMotionEstimationSession) -> @Objc2Runtime.CFType {
+pub fn VTMotionEstimationSession::as_cftype(
+  self : VTMotionEstimationSession,
+) -> @Objc2Runtime.CFType {
   objc2_vtmotionestimationsession_to_cftype(self)
 }
 
 ///|
-pub fn VTMotionEstimationSession::from_cftype(cf : @Objc2Runtime.CFType) -> VTMotionEstimationSession {
+pub fn VTMotionEstimationSession::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTMotionEstimationSession {
   objc2_vtmotionestimationsession_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a VTMotionEstimationSession (`VTMotionEstimationSessionGetTypeID`).
-pub fn VTMotionEstimationSession::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTMotionEstimationSession? {
+pub fn VTMotionEstimationSession::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTMotionEstimationSession? {
   if @Objc2Runtime.cf_is_type(cf, b"VTMotionEstimationSessionGetTypeID") {
     Some(objc2_vtmotionestimationsession_from_cftype(cf))
   } else {
@@ -776,27 +977,35 @@ pub fn VTMotionEstimationSession::try_from_cftype(cf : @Objc2Runtime.CFType) -> 
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTMotionEstimationSession with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for VTMotionEstimationSession with fn as_cftype(
+  self,
+) {
   objc2_vtmotionestimationsession_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTMotionEstimationSession with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for VTMotionEstimationSession with fn from_cftype(
+  cf,
+) {
   objc2_vtmotionestimationsession_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_vtmotionestimationsession_retained(p : VTMotionEstimationSession) -> @Objc2Runtime.CFRetained[VTMotionEstimationSession]? {
+pub fn adopt_vtmotionestimationsession_retained(
+  p : VTMotionEstimationSession,
+) -> @Objc2Runtime.CFRetained[VTMotionEstimationSession]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_vtmotionestimationsession(p : VTMotionEstimationSession) -> @Objc2Runtime.CFRetained[VTMotionEstimationSession]? {
+pub fn retain_vtmotionestimationsession(
+  p : VTMotionEstimationSession,
+) -> @Objc2Runtime.CFRetained[VTMotionEstimationSession]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for VTMotionEstimationSession with equal(self, other) {
+pub impl Eq for VTMotionEstimationSession with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -812,10 +1021,14 @@ pub extern "C" fn null_vthdrperframemetadatagenerationsession() -> VTHDRPerFrame
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vthdrperframemetadatagenerationsession_is_null(p : VTHDRPerFrameMetadataGenerationSession) -> Bool = "objc2_is_null"
+extern "C" fn objc2_vthdrperframemetadatagenerationsession_is_null(
+  p : VTHDRPerFrameMetadataGenerationSession,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_vthdrperframemetadatagenerationsession(p : VTHDRPerFrameMetadataGenerationSession) -> VTHDRPerFrameMetadataGenerationSession? {
+pub fn adopt_vthdrperframemetadatagenerationsession(
+  p : VTHDRPerFrameMetadataGenerationSession,
+) -> VTHDRPerFrameMetadataGenerationSession? {
   if objc2_vthdrperframemetadatagenerationsession_is_null(p) {
     None
   } else {
@@ -825,44 +1038,64 @@ pub fn adopt_vthdrperframemetadatagenerationsession(p : VTHDRPerFrameMetadataGen
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vthdrperframemetadatagenerationsession_to_ptr(p : VTHDRPerFrameMetadataGenerationSession) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_vthdrperframemetadatagenerationsession_to_ptr(
+  p : VTHDRPerFrameMetadataGenerationSession,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vthdrperframemetadatagenerationsession_from_ptr(p : @Objc2Runtime.Ptr) -> VTHDRPerFrameMetadataGenerationSession = "objc2_assume_object"
+extern "C" fn objc2_vthdrperframemetadatagenerationsession_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTHDRPerFrameMetadataGenerationSession = "objc2_assume_object"
 
 ///|
-pub fn VTHDRPerFrameMetadataGenerationSession::as_ptr(self : VTHDRPerFrameMetadataGenerationSession) -> @Objc2Runtime.Ptr {
+pub fn VTHDRPerFrameMetadataGenerationSession::as_ptr(
+  self : VTHDRPerFrameMetadataGenerationSession,
+) -> @Objc2Runtime.Ptr {
   objc2_vthdrperframemetadatagenerationsession_to_ptr(self)
 }
 
 ///|
-pub fn VTHDRPerFrameMetadataGenerationSession::from_ptr(p : @Objc2Runtime.Ptr) -> VTHDRPerFrameMetadataGenerationSession {
+pub fn VTHDRPerFrameMetadataGenerationSession::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> VTHDRPerFrameMetadataGenerationSession {
   objc2_vthdrperframemetadatagenerationsession_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vthdrperframemetadatagenerationsession_to_cftype(p : VTHDRPerFrameMetadataGenerationSession) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_vthdrperframemetadatagenerationsession_to_cftype(
+  p : VTHDRPerFrameMetadataGenerationSession,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vthdrperframemetadatagenerationsession_from_cftype(p : @Objc2Runtime.CFType) -> VTHDRPerFrameMetadataGenerationSession = "objc2_assume_object"
+extern "C" fn objc2_vthdrperframemetadatagenerationsession_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> VTHDRPerFrameMetadataGenerationSession = "objc2_assume_object"
 
 ///|
-pub fn VTHDRPerFrameMetadataGenerationSession::as_cftype(self : VTHDRPerFrameMetadataGenerationSession) -> @Objc2Runtime.CFType {
+pub fn VTHDRPerFrameMetadataGenerationSession::as_cftype(
+  self : VTHDRPerFrameMetadataGenerationSession,
+) -> @Objc2Runtime.CFType {
   objc2_vthdrperframemetadatagenerationsession_to_cftype(self)
 }
 
 ///|
-pub fn VTHDRPerFrameMetadataGenerationSession::from_cftype(cf : @Objc2Runtime.CFType) -> VTHDRPerFrameMetadataGenerationSession {
+pub fn VTHDRPerFrameMetadataGenerationSession::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTHDRPerFrameMetadataGenerationSession {
   objc2_vthdrperframemetadatagenerationsession_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a VTHDRPerFrameMetadataGenerationSession (`VTHDRPerFrameMetadataGenerationSessionGetTypeID`).
-pub fn VTHDRPerFrameMetadataGenerationSession::try_from_cftype(cf : @Objc2Runtime.CFType) -> VTHDRPerFrameMetadataGenerationSession? {
-  if @Objc2Runtime.cf_is_type(cf, b"VTHDRPerFrameMetadataGenerationSessionGetTypeID") {
+pub fn VTHDRPerFrameMetadataGenerationSession::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> VTHDRPerFrameMetadataGenerationSession? {
+  if @Objc2Runtime.cf_is_type(
+      cf, b"VTHDRPerFrameMetadataGenerationSessionGetTypeID",
+    ) {
     Some(objc2_vthdrperframemetadatagenerationsession_from_cftype(cf))
   } else {
     None
@@ -870,30 +1103,40 @@ pub fn VTHDRPerFrameMetadataGenerationSession::try_from_cftype(cf : @Objc2Runtim
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTHDRPerFrameMetadataGenerationSession with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for VTHDRPerFrameMetadataGenerationSession with fn as_cftype(
+  self,
+) {
   objc2_vthdrperframemetadatagenerationsession_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for VTHDRPerFrameMetadataGenerationSession with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for VTHDRPerFrameMetadataGenerationSession with fn from_cftype(
+  cf,
+) {
   objc2_vthdrperframemetadatagenerationsession_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_vthdrperframemetadatagenerationsession_retained(p : VTHDRPerFrameMetadataGenerationSession) -> @Objc2Runtime.CFRetained[VTHDRPerFrameMetadataGenerationSession]? {
+pub fn adopt_vthdrperframemetadatagenerationsession_retained(
+  p : VTHDRPerFrameMetadataGenerationSession,
+) -> @Objc2Runtime.CFRetained[VTHDRPerFrameMetadataGenerationSession]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_vthdrperframemetadatagenerationsession(p : VTHDRPerFrameMetadataGenerationSession) -> @Objc2Runtime.CFRetained[VTHDRPerFrameMetadataGenerationSession]? {
+pub fn retain_vthdrperframemetadatagenerationsession(
+  p : VTHDRPerFrameMetadataGenerationSession,
+) -> @Objc2Runtime.CFRetained[VTHDRPerFrameMetadataGenerationSession]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for VTHDRPerFrameMetadataGenerationSession with equal(self, other) {
+pub impl Eq for VTHDRPerFrameMetadataGenerationSession with fn equal(
+  self,
+  other,
+) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend VTHDRPerFrameMetadataGenerationSession with Eq::{equal, not_equal}
-

@@ -41,7 +41,7 @@ pub fn Acl::from_ptr(p : Ptr) -> Acl {
 }
 
 ///|
-pub impl Eq for Acl with equal(self, other) {
+pub impl Eq for Acl with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -87,7 +87,7 @@ pub fn Ipp::from_ptr(p : Ptr) -> Ipp {
 }
 
 ///|
-pub impl Eq for Ipp with equal(self, other) {
+pub impl Eq for Ipp with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -133,7 +133,7 @@ pub fn Http::from_ptr(p : Ptr) -> Http {
 }
 
 ///|
-pub impl Eq for Http with equal(self, other) {
+pub impl Eq for Http with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -179,7 +179,7 @@ pub fn GLsync::from_ptr(p : Ptr) -> GLsync {
 }
 
 ///|
-pub impl Eq for GLsync with equal(self, other) {
+pub impl Eq for GLsync with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -225,7 +225,7 @@ pub fn GssOID::from_ptr(p : Ptr) -> GssOID {
 }
 
 ///|
-pub impl Eq for GssOID with equal(self, other) {
+pub impl Eq for GssOID with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -271,7 +271,7 @@ pub fn CupsJob::from_ptr(p : Ptr) -> CupsJob {
 }
 
 ///|
-pub impl Eq for CupsJob with equal(self, other) {
+pub impl Eq for CupsJob with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -317,7 +317,7 @@ pub fn Filesec::from_ptr(p : Ptr) -> Filesec {
 }
 
 ///|
-pub impl Eq for Filesec with equal(self, other) {
+pub impl Eq for Filesec with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -363,7 +363,7 @@ pub fn ABRecord::from_ptr(p : Ptr) -> ABRecord {
 }
 
 ///|
-pub impl Eq for ABRecord with equal(self, other) {
+pub impl Eq for ABRecord with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -409,7 +409,7 @@ pub fn AclEntry::from_ptr(p : Ptr) -> AclEntry {
 }
 
 ///|
-pub impl Eq for AclEntry with equal(self, other) {
+pub impl Eq for AclEntry with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -455,7 +455,7 @@ pub fn CupsDest::from_ptr(p : Ptr) -> CupsDest {
 }
 
 ///|
-pub impl Eq for CupsDest with equal(self, other) {
+pub impl Eq for CupsDest with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -501,7 +501,7 @@ pub fn CupsFile::from_ptr(p : Ptr) -> CupsFile {
 }
 
 ///|
-pub impl Eq for CupsFile with equal(self, other) {
+pub impl Eq for CupsFile with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -547,7 +547,7 @@ pub fn EsClient::from_ptr(p : Ptr) -> EsClient {
 }
 
 ///|
-pub impl Eq for EsClient with equal(self, other) {
+pub impl Eq for EsClient with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -593,7 +593,7 @@ pub fn CupsArray::from_ptr(p : Ptr) -> CupsArray {
 }
 
 ///|
-pub impl Eq for CupsArray with equal(self, other) {
+pub impl Eq for CupsArray with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -639,7 +639,7 @@ pub fn CupsDinfo::from_ptr(p : Ptr) -> CupsDinfo {
 }
 
 ///|
-pub impl Eq for CupsDinfo with equal(self, other) {
+pub impl Eq for CupsDinfo with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -685,7 +685,7 @@ pub fn FFDHIDDEN::from_ptr(p : Ptr) -> FFDHIDDEN {
 }
 
 ///|
-pub impl Eq for FFDHIDDEN with equal(self, other) {
+pub impl Eq for FFDHIDDEN with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -731,7 +731,7 @@ pub fn FFEHIDDEN::from_ptr(p : Ptr) -> FFEHIDDEN {
 }
 
 ///|
-pub impl Eq for FFEHIDDEN with equal(self, other) {
+pub impl Eq for FFEHIDDEN with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -777,7 +777,7 @@ pub fn GssOIDSet::from_ptr(p : Ptr) -> GssOIDSet {
 }
 
 ///|
-pub impl Eq for GssOIDSet with equal(self, other) {
+pub impl Eq for GssOIDSet with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -823,7 +823,7 @@ pub fn TXTRecord::from_ptr(p : Ptr) -> TXTRecord {
 }
 
 ///|
-pub impl Eq for TXTRecord with equal(self, other) {
+pub impl Eq for TXTRecord with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -869,7 +869,7 @@ pub fn AclFlagset::from_ptr(p : Ptr) -> AclFlagset {
 }
 
 ///|
-pub impl Eq for AclFlagset with equal(self, other) {
+pub impl Eq for AclFlagset with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -915,7 +915,7 @@ pub fn AclPermset::from_ptr(p : Ptr) -> AclPermset {
 }
 
 ///|
-pub impl Eq for AclPermset with equal(self, other) {
+pub impl Eq for AclPermset with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -961,7 +961,7 @@ pub fn AuditToken::from_ptr(p : Ptr) -> AuditToken {
 }
 
 ///|
-pub impl Eq for AuditToken with equal(self, other) {
+pub impl Eq for AuditToken with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1007,7 +1007,7 @@ pub fn CSSMKEYPTR::from_ptr(p : Ptr) -> CSSMKEYPTR {
 }
 
 ///|
-pub impl Eq for CSSMKEYPTR with equal(self, other) {
+pub impl Eq for CSSMKEYPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1053,7 +1053,7 @@ pub fn CSSMOIDPTR::from_ptr(p : Ptr) -> CSSMOIDPTR {
 }
 
 ///|
-pub impl Eq for CSSMOIDPTR with equal(self, other) {
+pub impl Eq for CSSMOIDPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1099,7 +1099,7 @@ pub fn ClDeviceId::from_ptr(p : Ptr) -> ClDeviceId {
 }
 
 ///|
-pub impl Eq for ClDeviceId with equal(self, other) {
+pub impl Eq for ClDeviceId with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1145,7 +1145,7 @@ pub fn CupsOption::from_ptr(p : Ptr) -> CupsOption {
 }
 
 ///|
-pub impl Eq for CupsOption with equal(self, other) {
+pub impl Eq for CupsOption with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1191,7 +1191,7 @@ pub fn CupsRaster::from_ptr(p : Ptr) -> CupsRaster {
 }
 
 ///|
-pub impl Eq for CupsRaster with equal(self, other) {
+pub impl Eq for CupsRaster with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1237,7 +1237,7 @@ pub fn HvVcpuExit::from_ptr(p : Ptr) -> HvVcpuExit {
 }
 
 ///|
-pub impl Eq for HvVcpuExit with equal(self, other) {
+pub impl Eq for HvVcpuExit with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1283,7 +1283,7 @@ pub fn LaunchData::from_ptr(p : Ptr) -> LaunchData {
 }
 
 ///|
-pub impl Eq for LaunchData with equal(self, other) {
+pub impl Eq for LaunchData with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1329,7 +1329,7 @@ pub fn MIDIDriver::from_ptr(p : Ptr) -> MIDIDriver {
 }
 
 ///|
-pub impl Eq for MIDIDriver with equal(self, other) {
+pub impl Eq for MIDIDriver with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1375,7 +1375,7 @@ pub fn MallocZone::from_ptr(p : Ptr) -> MallocZone {
 }
 
 ///|
-pub impl Eq for MallocZone with equal(self, other) {
+pub impl Eq for MallocZone with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1421,7 +1421,7 @@ pub fn CSSMDATAPTR::from_ptr(p : Ptr) -> CSSMDATAPTR {
 }
 
 ///|
-pub impl Eq for CSSMDATAPTR with equal(self, other) {
+pub impl Eq for CSSMDATAPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1467,7 +1467,7 @@ pub fn CSSMFIELDPTR::from_ptr(p : Ptr) -> CSSMFIELDPTR {
 }
 
 ///|
-pub impl Eq for CSSMFIELDPTR with equal(self, other) {
+pub impl Eq for CSSMFIELDPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1513,7 +1513,7 @@ pub fn EsMutedPaths::from_ptr(p : Ptr) -> EsMutedPaths {
 }
 
 ///|
-pub impl Eq for EsMutedPaths with equal(self, other) {
+pub impl Eq for EsMutedPaths with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1559,7 +1559,7 @@ pub fn GssBufferSet::from_ptr(p : Ptr) -> GssBufferSet {
 }
 
 ///|
-pub impl Eq for GssBufferSet with equal(self, other) {
+pub impl Eq for GssBufferSet with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1605,7 +1605,7 @@ pub fn IppAttribute::from_ptr(p : Ptr) -> IppAttribute {
 }
 
 ///|
-pub impl Eq for IppAttribute with equal(self, other) {
+pub impl Eq for IppAttribute with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1651,7 +1651,7 @@ pub fn ABAddressBook::from_ptr(p : Ptr) -> ABAddressBook {
 }
 
 ///|
-pub impl Eq for ABAddressBook with equal(self, other) {
+pub impl Eq for ABAddressBook with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1697,7 +1697,7 @@ pub fn CGLContextObj::from_ptr(p : Ptr) -> CGLContextObj {
 }
 
 ///|
-pub impl Eq for CGLContextObj with equal(self, other) {
+pub impl Eq for CGLContextObj with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1743,7 +1743,7 @@ pub fn CGLPBufferObj::from_ptr(p : Ptr) -> CGLPBufferObj {
 }
 
 ///|
-pub impl Eq for CGLPBufferObj with equal(self, other) {
+pub impl Eq for CGLPBufferObj with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1789,7 +1789,7 @@ pub fn SpeechChannel::from_ptr(p : Ptr) -> SpeechChannel {
 }
 
 ///|
-pub impl Eq for SpeechChannel with equal(self, other) {
+pub impl Eq for SpeechChannel with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1835,7 +1835,7 @@ pub fn CFPropertyList::from_ptr(p : Ptr) -> CFPropertyList {
 }
 
 ///|
-pub impl Eq for CFPropertyList with equal(self, other) {
+pub impl Eq for CFPropertyList with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1881,7 +1881,7 @@ pub fn CSSMCONTEXTPTR::from_ptr(p : Ptr) -> CSSMCONTEXTPTR {
 }
 
 ///|
-pub impl Eq for CSSMCONTEXTPTR with equal(self, other) {
+pub impl Eq for CSSMCONTEXTPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1955,17 +1955,19 @@ pub fn GLKMatrixStack::try_from_cftype(cf : CFType) -> GLKMatrixStack? {
 }
 
 ///|
-pub impl IsCFType for GLKMatrixStack with as_cftype(self) {
+pub impl IsCFType for GLKMatrixStack with fn as_cftype(self) {
   objc2_glkmatrixstack_to_cftype(self)
 }
 
 ///|
-pub impl IsCFType for GLKMatrixStack with from_cftype(cf) {
+pub impl IsCFType for GLKMatrixStack with fn from_cftype(cf) {
   objc2_glkmatrixstack_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_glkmatrixstack_retained(p : GLKMatrixStack) -> CFRetained[GLKMatrixStack]? {
+pub fn adopt_glkmatrixstack_retained(
+  p : GLKMatrixStack,
+) -> CFRetained[GLKMatrixStack]? {
   CFRetained::adopt(p)
 }
 
@@ -1975,7 +1977,7 @@ pub fn retain_glkmatrixstack(p : GLKMatrixStack) -> CFRetained[GLKMatrixStack]? 
 }
 
 ///|
-pub impl Eq for GLKMatrixStack with equal(self, other) {
+pub impl Eq for GLKMatrixStack with fn equal(self, other) {
   cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2021,7 +2023,7 @@ pub fn CSSMNAMELISTPTR::from_ptr(p : Ptr) -> CSSMNAMELISTPTR {
 }
 
 ///|
-pub impl Eq for CSSMNAMELISTPTR with equal(self, other) {
+pub impl Eq for CSSMNAMELISTPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2067,7 +2069,7 @@ pub fn CGLShareGroupObj::from_ptr(p : Ptr) -> CGLShareGroupObj {
 }
 
 ///|
-pub impl Eq for CGLShareGroupObj with equal(self, other) {
+pub impl Eq for CGLShareGroupObj with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2113,7 +2115,7 @@ pub fn CSSMCERTGROUPPTR::from_ptr(p : Ptr) -> CSSMCERTGROUPPTR {
 }
 
 ///|
-pub impl Eq for CSSMCERTGROUPPTR with equal(self, other) {
+pub impl Eq for CSSMCERTGROUPPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2159,7 +2161,7 @@ pub fn EsMutedProcesses::from_ptr(p : Ptr) -> EsMutedProcesses {
 }
 
 ///|
-pub impl Eq for EsMutedProcesses with equal(self, other) {
+pub impl Eq for EsMutedProcesses with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2205,7 +2207,7 @@ pub fn IpcInfoNameArray::from_ptr(p : Ptr) -> IpcInfoNameArray {
 }
 
 ///|
-pub impl Eq for IpcInfoNameArray with equal(self, other) {
+pub impl Eq for IpcInfoNameArray with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2251,7 +2253,7 @@ pub fn CGLPixelFormatObj::from_ptr(p : Ptr) -> CGLPixelFormatObj {
 }
 
 ///|
-pub impl Eq for CGLPixelFormatObj with equal(self, other) {
+pub impl Eq for CGLPixelFormatObj with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2297,7 +2299,7 @@ pub fn CSSMTUPLEGROUPPTR::from_ptr(p : Ptr) -> CSSMTUPLEGROUPPTR {
 }
 
 ///|
-pub impl Eq for CSSMTUPLEGROUPPTR with equal(self, other) {
+pub impl Eq for CSSMTUPLEGROUPPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2343,7 +2345,7 @@ pub fn ComponentInstance::from_ptr(p : Ptr) -> ComponentInstance {
 }
 
 ///|
-pub impl Eq for ComponentInstance with equal(self, other) {
+pub impl Eq for ComponentInstance with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2389,7 +2391,7 @@ pub fn MachZoneInfoArray::from_ptr(p : Ptr) -> MachZoneInfoArray {
 }
 
 ///|
-pub impl Eq for MachZoneInfoArray with equal(self, other) {
+pub impl Eq for MachZoneInfoArray with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2435,7 +2437,7 @@ pub fn MachZoneNameArray::from_ptr(p : Ptr) -> MachZoneNameArray {
 }
 
 ///|
-pub impl Eq for MachZoneNameArray with equal(self, other) {
+pub impl Eq for MachZoneNameArray with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2481,7 +2483,7 @@ pub fn TaskZoneInfoArray::from_ptr(p : Ptr) -> TaskZoneInfoArray {
 }
 
 ///|
-pub impl Eq for TaskZoneInfoArray with equal(self, other) {
+pub impl Eq for TaskZoneInfoArray with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2527,7 +2529,7 @@ pub fn VmInfoObjectArray::from_ptr(p : Ptr) -> VmInfoObjectArray {
 }
 
 ///|
-pub impl Eq for VmInfoObjectArray with equal(self, other) {
+pub impl Eq for VmInfoObjectArray with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2573,7 +2575,7 @@ pub fn CGLRendererInfoObj::from_ptr(p : Ptr) -> CGLRendererInfoObj {
 }
 
 ///|
-pub impl Eq for CGLRendererInfoObj with equal(self, other) {
+pub impl Eq for CGLRendererInfoObj with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2619,7 +2621,7 @@ pub fn CSSMTPRESULTSETPTR::from_ptr(p : Ptr) -> CSSMTPRESULTSETPTR {
 }
 
 ///|
-pub impl Eq for CSSMTPRESULTSETPTR with equal(self, other) {
+pub impl Eq for CSSMTPRESULTSETPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2665,7 +2667,7 @@ pub fn DispatchSourceType::from_ptr(p : Ptr) -> DispatchSourceType {
 }
 
 ///|
-pub impl Eq for DispatchSourceType with equal(self, other) {
+pub impl Eq for DispatchSourceType with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2711,7 +2713,7 @@ pub fn LockgroupInfoArray::from_ptr(p : Ptr) -> LockgroupInfoArray {
 }
 
 ///|
-pub impl Eq for LockgroupInfoArray with equal(self, other) {
+pub impl Eq for LockgroupInfoArray with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2727,10 +2729,14 @@ pub extern "C" fn null_cssmaclentryinfoptr() -> CSSMACLENTRYINFOPTR = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmaclentryinfoptr_is_null(p : CSSMACLENTRYINFOPTR) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cssmaclentryinfoptr_is_null(
+  p : CSSMACLENTRYINFOPTR,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cssmaclentryinfoptr(p : CSSMACLENTRYINFOPTR) -> CSSMACLENTRYINFOPTR? {
+pub fn adopt_cssmaclentryinfoptr(
+  p : CSSMACLENTRYINFOPTR,
+) -> CSSMACLENTRYINFOPTR? {
   if objc2_cssmaclentryinfoptr_is_null(p) {
     None
   } else {
@@ -2744,7 +2750,9 @@ extern "C" fn objc2_cssmaclentryinfoptr_to_ptr(p : CSSMACLENTRYINFOPTR) -> Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmaclentryinfoptr_from_ptr(p : Ptr) -> CSSMACLENTRYINFOPTR = "objc2_assume_object"
+extern "C" fn objc2_cssmaclentryinfoptr_from_ptr(
+  p : Ptr,
+) -> CSSMACLENTRYINFOPTR = "objc2_assume_object"
 
 ///|
 pub fn CSSMACLENTRYINFOPTR::as_ptr(self : CSSMACLENTRYINFOPTR) -> Ptr {
@@ -2757,7 +2765,7 @@ pub fn CSSMACLENTRYINFOPTR::from_ptr(p : Ptr) -> CSSMACLENTRYINFOPTR {
 }
 
 ///|
-pub impl Eq for CSSMACLENTRYINFOPTR with equal(self, other) {
+pub impl Eq for CSSMACLENTRYINFOPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2773,10 +2781,14 @@ pub extern "C" fn null_hashinfobucketarray() -> HashInfoBucketArray = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_hashinfobucketarray_is_null(p : HashInfoBucketArray) -> Bool = "objc2_is_null"
+extern "C" fn objc2_hashinfobucketarray_is_null(
+  p : HashInfoBucketArray,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_hashinfobucketarray(p : HashInfoBucketArray) -> HashInfoBucketArray? {
+pub fn adopt_hashinfobucketarray(
+  p : HashInfoBucketArray,
+) -> HashInfoBucketArray? {
   if objc2_hashinfobucketarray_is_null(p) {
     None
   } else {
@@ -2790,7 +2802,9 @@ extern "C" fn objc2_hashinfobucketarray_to_ptr(p : HashInfoBucketArray) -> Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_hashinfobucketarray_from_ptr(p : Ptr) -> HashInfoBucketArray = "objc2_assume_object"
+extern "C" fn objc2_hashinfobucketarray_from_ptr(
+  p : Ptr,
+) -> HashInfoBucketArray = "objc2_assume_object"
 
 ///|
 pub fn HashInfoBucketArray::as_ptr(self : HashInfoBucketArray) -> Ptr {
@@ -2803,7 +2817,7 @@ pub fn HashInfoBucketArray::from_ptr(p : Ptr) -> HashInfoBucketArray {
 }
 
 ///|
-pub impl Eq for HashInfoBucketArray with equal(self, other) {
+pub impl Eq for HashInfoBucketArray with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2819,10 +2833,14 @@ pub extern "C" fn null_machmemoryinfoarray() -> MachMemoryInfoArray = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_machmemoryinfoarray_is_null(p : MachMemoryInfoArray) -> Bool = "objc2_is_null"
+extern "C" fn objc2_machmemoryinfoarray_is_null(
+  p : MachMemoryInfoArray,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_machmemoryinfoarray(p : MachMemoryInfoArray) -> MachMemoryInfoArray? {
+pub fn adopt_machmemoryinfoarray(
+  p : MachMemoryInfoArray,
+) -> MachMemoryInfoArray? {
   if objc2_machmemoryinfoarray_is_null(p) {
     None
   } else {
@@ -2836,7 +2854,9 @@ extern "C" fn objc2_machmemoryinfoarray_to_ptr(p : MachMemoryInfoArray) -> Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_machmemoryinfoarray_from_ptr(p : Ptr) -> MachMemoryInfoArray = "objc2_assume_object"
+extern "C" fn objc2_machmemoryinfoarray_from_ptr(
+  p : Ptr,
+) -> MachMemoryInfoArray = "objc2_assume_object"
 
 ///|
 pub fn MachMemoryInfoArray::as_ptr(self : MachMemoryInfoArray) -> Ptr {
@@ -2849,7 +2869,7 @@ pub fn MachMemoryInfoArray::from_ptr(p : Ptr) -> MachMemoryInfoArray {
 }
 
 ///|
-pub impl Eq for MachMemoryInfoArray with equal(self, other) {
+pub impl Eq for MachMemoryInfoArray with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2865,10 +2885,14 @@ pub extern "C" fn null_vouchermachmsgstate() -> VoucherMachMsgState = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vouchermachmsgstate_is_null(p : VoucherMachMsgState) -> Bool = "objc2_is_null"
+extern "C" fn objc2_vouchermachmsgstate_is_null(
+  p : VoucherMachMsgState,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_vouchermachmsgstate(p : VoucherMachMsgState) -> VoucherMachMsgState? {
+pub fn adopt_vouchermachmsgstate(
+  p : VoucherMachMsgState,
+) -> VoucherMachMsgState? {
   if objc2_vouchermachmsgstate_is_null(p) {
     None
   } else {
@@ -2882,7 +2906,9 @@ extern "C" fn objc2_vouchermachmsgstate_to_ptr(p : VoucherMachMsgState) -> Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_vouchermachmsgstate_from_ptr(p : Ptr) -> VoucherMachMsgState = "objc2_assume_object"
+extern "C" fn objc2_vouchermachmsgstate_from_ptr(
+  p : Ptr,
+) -> VoucherMachMsgState = "objc2_assume_object"
 
 ///|
 pub fn VoucherMachMsgState::as_ptr(self : VoucherMachMsgState) -> Ptr {
@@ -2895,7 +2921,7 @@ pub fn VoucherMachMsgState::from_ptr(p : Ptr) -> VoucherMachMsgState {
 }
 
 ///|
-pub impl Eq for VoucherMachMsgState with equal(self, other) {
+pub impl Eq for VoucherMachMsgState with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2911,10 +2937,14 @@ pub extern "C" fn null_ipcinfotreenamearray() -> IpcInfoTreeNameArray = "objc2_n
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ipcinfotreenamearray_is_null(p : IpcInfoTreeNameArray) -> Bool = "objc2_is_null"
+extern "C" fn objc2_ipcinfotreenamearray_is_null(
+  p : IpcInfoTreeNameArray,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_ipcinfotreenamearray(p : IpcInfoTreeNameArray) -> IpcInfoTreeNameArray? {
+pub fn adopt_ipcinfotreenamearray(
+  p : IpcInfoTreeNameArray,
+) -> IpcInfoTreeNameArray? {
   if objc2_ipcinfotreenamearray_is_null(p) {
     None
   } else {
@@ -2924,11 +2954,15 @@ pub fn adopt_ipcinfotreenamearray(p : IpcInfoTreeNameArray) -> IpcInfoTreeNameAr
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ipcinfotreenamearray_to_ptr(p : IpcInfoTreeNameArray) -> Ptr = "objc2_assume_object"
+extern "C" fn objc2_ipcinfotreenamearray_to_ptr(
+  p : IpcInfoTreeNameArray,
+) -> Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ipcinfotreenamearray_from_ptr(p : Ptr) -> IpcInfoTreeNameArray = "objc2_assume_object"
+extern "C" fn objc2_ipcinfotreenamearray_from_ptr(
+  p : Ptr,
+) -> IpcInfoTreeNameArray = "objc2_assume_object"
 
 ///|
 pub fn IpcInfoTreeNameArray::as_ptr(self : IpcInfoTreeNameArray) -> Ptr {
@@ -2941,7 +2975,7 @@ pub fn IpcInfoTreeNameArray::from_ptr(p : Ptr) -> IpcInfoTreeNameArray {
 }
 
 ///|
-pub impl Eq for IpcInfoTreeNameArray with equal(self, other) {
+pub impl Eq for IpcInfoTreeNameArray with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2957,10 +2991,14 @@ pub extern "C" fn null_cssmdbuniquerecordptr() -> CSSMDBUNIQUERECORDPTR = "objc2
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmdbuniquerecordptr_is_null(p : CSSMDBUNIQUERECORDPTR) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cssmdbuniquerecordptr_is_null(
+  p : CSSMDBUNIQUERECORDPTR,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cssmdbuniquerecordptr(p : CSSMDBUNIQUERECORDPTR) -> CSSMDBUNIQUERECORDPTR? {
+pub fn adopt_cssmdbuniquerecordptr(
+  p : CSSMDBUNIQUERECORDPTR,
+) -> CSSMDBUNIQUERECORDPTR? {
   if objc2_cssmdbuniquerecordptr_is_null(p) {
     None
   } else {
@@ -2970,11 +3008,15 @@ pub fn adopt_cssmdbuniquerecordptr(p : CSSMDBUNIQUERECORDPTR) -> CSSMDBUNIQUEREC
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmdbuniquerecordptr_to_ptr(p : CSSMDBUNIQUERECORDPTR) -> Ptr = "objc2_assume_object"
+extern "C" fn objc2_cssmdbuniquerecordptr_to_ptr(
+  p : CSSMDBUNIQUERECORDPTR,
+) -> Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmdbuniquerecordptr_from_ptr(p : Ptr) -> CSSMDBUNIQUERECORDPTR = "objc2_assume_object"
+extern "C" fn objc2_cssmdbuniquerecordptr_from_ptr(
+  p : Ptr,
+) -> CSSMDBUNIQUERECORDPTR = "objc2_assume_object"
 
 ///|
 pub fn CSSMDBUNIQUERECORDPTR::as_ptr(self : CSSMDBUNIQUERECORDPTR) -> Ptr {
@@ -2987,7 +3029,7 @@ pub fn CSSMDBUNIQUERECORDPTR::from_ptr(p : Ptr) -> CSSMDBUNIQUERECORDPTR {
 }
 
 ///|
-pub impl Eq for CSSMDBUNIQUERECORDPTR with equal(self, other) {
+pub impl Eq for CSSMDBUNIQUERECORDPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3003,10 +3045,14 @@ pub extern "C" fn null_audioserverplugindriver() -> AudioServerPlugInDriver = "o
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audioserverplugindriver_is_null(p : AudioServerPlugInDriver) -> Bool = "objc2_is_null"
+extern "C" fn objc2_audioserverplugindriver_is_null(
+  p : AudioServerPlugInDriver,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_audioserverplugindriver(p : AudioServerPlugInDriver) -> AudioServerPlugInDriver? {
+pub fn adopt_audioserverplugindriver(
+  p : AudioServerPlugInDriver,
+) -> AudioServerPlugInDriver? {
   if objc2_audioserverplugindriver_is_null(p) {
     None
   } else {
@@ -3016,11 +3062,15 @@ pub fn adopt_audioserverplugindriver(p : AudioServerPlugInDriver) -> AudioServer
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audioserverplugindriver_to_ptr(p : AudioServerPlugInDriver) -> Ptr = "objc2_assume_object"
+extern "C" fn objc2_audioserverplugindriver_to_ptr(
+  p : AudioServerPlugInDriver,
+) -> Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audioserverplugindriver_from_ptr(p : Ptr) -> AudioServerPlugInDriver = "objc2_assume_object"
+extern "C" fn objc2_audioserverplugindriver_from_ptr(
+  p : Ptr,
+) -> AudioServerPlugInDriver = "objc2_assume_object"
 
 ///|
 pub fn AudioServerPlugInDriver::as_ptr(self : AudioServerPlugInDriver) -> Ptr {
@@ -3033,7 +3083,7 @@ pub fn AudioServerPlugInDriver::from_ptr(p : Ptr) -> AudioServerPlugInDriver {
 }
 
 ///|
-pub impl Eq for AudioServerPlugInDriver with equal(self, other) {
+pub impl Eq for AudioServerPlugInDriver with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3049,10 +3099,14 @@ pub extern "C" fn null_cssmcontextattributeptr() -> CSSMCONTEXTATTRIBUTEPTR = "o
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmcontextattributeptr_is_null(p : CSSMCONTEXTATTRIBUTEPTR) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cssmcontextattributeptr_is_null(
+  p : CSSMCONTEXTATTRIBUTEPTR,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cssmcontextattributeptr(p : CSSMCONTEXTATTRIBUTEPTR) -> CSSMCONTEXTATTRIBUTEPTR? {
+pub fn adopt_cssmcontextattributeptr(
+  p : CSSMCONTEXTATTRIBUTEPTR,
+) -> CSSMCONTEXTATTRIBUTEPTR? {
   if objc2_cssmcontextattributeptr_is_null(p) {
     None
   } else {
@@ -3062,11 +3116,15 @@ pub fn adopt_cssmcontextattributeptr(p : CSSMCONTEXTATTRIBUTEPTR) -> CSSMCONTEXT
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmcontextattributeptr_to_ptr(p : CSSMCONTEXTATTRIBUTEPTR) -> Ptr = "objc2_assume_object"
+extern "C" fn objc2_cssmcontextattributeptr_to_ptr(
+  p : CSSMCONTEXTATTRIBUTEPTR,
+) -> Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmcontextattributeptr_from_ptr(p : Ptr) -> CSSMCONTEXTATTRIBUTEPTR = "objc2_assume_object"
+extern "C" fn objc2_cssmcontextattributeptr_from_ptr(
+  p : Ptr,
+) -> CSSMCONTEXTATTRIBUTEPTR = "objc2_assume_object"
 
 ///|
 pub fn CSSMCONTEXTATTRIBUTEPTR::as_ptr(self : CSSMCONTEXTATTRIBUTEPTR) -> Ptr {
@@ -3079,7 +3137,7 @@ pub fn CSSMCONTEXTATTRIBUTEPTR::from_ptr(p : Ptr) -> CSSMCONTEXTATTRIBUTEPTR {
 }
 
 ///|
-pub impl Eq for CSSMCONTEXTATTRIBUTEPTR with equal(self, other) {
+pub impl Eq for CSSMCONTEXTATTRIBUTEPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3095,10 +3153,14 @@ pub extern "C" fn null_cssmaclownerprototypeptr() -> CSSMACLOWNERPROTOTYPEPTR = 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmaclownerprototypeptr_is_null(p : CSSMACLOWNERPROTOTYPEPTR) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cssmaclownerprototypeptr_is_null(
+  p : CSSMACLOWNERPROTOTYPEPTR,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cssmaclownerprototypeptr(p : CSSMACLOWNERPROTOTYPEPTR) -> CSSMACLOWNERPROTOTYPEPTR? {
+pub fn adopt_cssmaclownerprototypeptr(
+  p : CSSMACLOWNERPROTOTYPEPTR,
+) -> CSSMACLOWNERPROTOTYPEPTR? {
   if objc2_cssmaclownerprototypeptr_is_null(p) {
     None
   } else {
@@ -3108,11 +3170,15 @@ pub fn adopt_cssmaclownerprototypeptr(p : CSSMACLOWNERPROTOTYPEPTR) -> CSSMACLOW
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmaclownerprototypeptr_to_ptr(p : CSSMACLOWNERPROTOTYPEPTR) -> Ptr = "objc2_assume_object"
+extern "C" fn objc2_cssmaclownerprototypeptr_to_ptr(
+  p : CSSMACLOWNERPROTOTYPEPTR,
+) -> Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmaclownerprototypeptr_from_ptr(p : Ptr) -> CSSMACLOWNERPROTOTYPEPTR = "objc2_assume_object"
+extern "C" fn objc2_cssmaclownerprototypeptr_from_ptr(
+  p : Ptr,
+) -> CSSMACLOWNERPROTOTYPEPTR = "objc2_assume_object"
 
 ///|
 pub fn CSSMACLOWNERPROTOTYPEPTR::as_ptr(self : CSSMACLOWNERPROTOTYPEPTR) -> Ptr {
@@ -3125,7 +3191,7 @@ pub fn CSSMACLOWNERPROTOTYPEPTR::from_ptr(p : Ptr) -> CSSMACLOWNERPROTOTYPEPTR {
 }
 
 ///|
-pub impl Eq for CSSMACLOWNERPROTOTYPEPTR with equal(self, other) {
+pub impl Eq for CSSMACLOWNERPROTOTYPEPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3141,10 +3207,14 @@ pub extern "C" fn null_cssmtpconfirmresponseptr() -> CSSMTPCONFIRMRESPONSEPTR = 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmtpconfirmresponseptr_is_null(p : CSSMTPCONFIRMRESPONSEPTR) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cssmtpconfirmresponseptr_is_null(
+  p : CSSMTPCONFIRMRESPONSEPTR,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cssmtpconfirmresponseptr(p : CSSMTPCONFIRMRESPONSEPTR) -> CSSMTPCONFIRMRESPONSEPTR? {
+pub fn adopt_cssmtpconfirmresponseptr(
+  p : CSSMTPCONFIRMRESPONSEPTR,
+) -> CSSMTPCONFIRMRESPONSEPTR? {
   if objc2_cssmtpconfirmresponseptr_is_null(p) {
     None
   } else {
@@ -3154,11 +3224,15 @@ pub fn adopt_cssmtpconfirmresponseptr(p : CSSMTPCONFIRMRESPONSEPTR) -> CSSMTPCON
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmtpconfirmresponseptr_to_ptr(p : CSSMTPCONFIRMRESPONSEPTR) -> Ptr = "objc2_assume_object"
+extern "C" fn objc2_cssmtpconfirmresponseptr_to_ptr(
+  p : CSSMTPCONFIRMRESPONSEPTR,
+) -> Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmtpconfirmresponseptr_from_ptr(p : Ptr) -> CSSMTPCONFIRMRESPONSEPTR = "objc2_assume_object"
+extern "C" fn objc2_cssmtpconfirmresponseptr_from_ptr(
+  p : Ptr,
+) -> CSSMTPCONFIRMRESPONSEPTR = "objc2_assume_object"
 
 ///|
 pub fn CSSMTPCONFIRMRESPONSEPTR::as_ptr(self : CSSMTPCONFIRMRESPONSEPTR) -> Ptr {
@@ -3171,7 +3245,7 @@ pub fn CSSMTPCONFIRMRESPONSEPTR::from_ptr(p : Ptr) -> CSSMTPCONFIRMRESPONSEPTR {
 }
 
 ///|
-pub impl Eq for CSSMTPCONFIRMRESPONSEPTR with equal(self, other) {
+pub impl Eq for CSSMTPCONFIRMRESPONSEPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3187,10 +3261,14 @@ pub extern "C" fn null_dyldkernelimageinfoarray() -> DyldKernelImageInfoArray = 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_dyldkernelimageinfoarray_is_null(p : DyldKernelImageInfoArray) -> Bool = "objc2_is_null"
+extern "C" fn objc2_dyldkernelimageinfoarray_is_null(
+  p : DyldKernelImageInfoArray,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_dyldkernelimageinfoarray(p : DyldKernelImageInfoArray) -> DyldKernelImageInfoArray? {
+pub fn adopt_dyldkernelimageinfoarray(
+  p : DyldKernelImageInfoArray,
+) -> DyldKernelImageInfoArray? {
   if objc2_dyldkernelimageinfoarray_is_null(p) {
     None
   } else {
@@ -3200,11 +3278,15 @@ pub fn adopt_dyldkernelimageinfoarray(p : DyldKernelImageInfoArray) -> DyldKerne
 
 ///|
 #borrow(p)
-extern "C" fn objc2_dyldkernelimageinfoarray_to_ptr(p : DyldKernelImageInfoArray) -> Ptr = "objc2_assume_object"
+extern "C" fn objc2_dyldkernelimageinfoarray_to_ptr(
+  p : DyldKernelImageInfoArray,
+) -> Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_dyldkernelimageinfoarray_from_ptr(p : Ptr) -> DyldKernelImageInfoArray = "objc2_assume_object"
+extern "C" fn objc2_dyldkernelimageinfoarray_from_ptr(
+  p : Ptr,
+) -> DyldKernelImageInfoArray = "objc2_assume_object"
 
 ///|
 pub fn DyldKernelImageInfoArray::as_ptr(self : DyldKernelImageInfoArray) -> Ptr {
@@ -3217,7 +3299,7 @@ pub fn DyldKernelImageInfoArray::from_ptr(p : Ptr) -> DyldKernelImageInfoArray {
 }
 
 ///|
-pub impl Eq for DyldKernelImageInfoArray with equal(self, other) {
+pub impl Eq for DyldKernelImageInfoArray with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3233,10 +3315,14 @@ pub extern "C" fn null_cssmtpverifycontextresultptr() -> CSSMTPVERIFYCONTEXTRESU
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmtpverifycontextresultptr_is_null(p : CSSMTPVERIFYCONTEXTRESULTPTR) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cssmtpverifycontextresultptr_is_null(
+  p : CSSMTPVERIFYCONTEXTRESULTPTR,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cssmtpverifycontextresultptr(p : CSSMTPVERIFYCONTEXTRESULTPTR) -> CSSMTPVERIFYCONTEXTRESULTPTR? {
+pub fn adopt_cssmtpverifycontextresultptr(
+  p : CSSMTPVERIFYCONTEXTRESULTPTR,
+) -> CSSMTPVERIFYCONTEXTRESULTPTR? {
   if objc2_cssmtpverifycontextresultptr_is_null(p) {
     None
   } else {
@@ -3246,24 +3332,32 @@ pub fn adopt_cssmtpverifycontextresultptr(p : CSSMTPVERIFYCONTEXTRESULTPTR) -> C
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmtpverifycontextresultptr_to_ptr(p : CSSMTPVERIFYCONTEXTRESULTPTR) -> Ptr = "objc2_assume_object"
+extern "C" fn objc2_cssmtpverifycontextresultptr_to_ptr(
+  p : CSSMTPVERIFYCONTEXTRESULTPTR,
+) -> Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cssmtpverifycontextresultptr_from_ptr(p : Ptr) -> CSSMTPVERIFYCONTEXTRESULTPTR = "objc2_assume_object"
+extern "C" fn objc2_cssmtpverifycontextresultptr_from_ptr(
+  p : Ptr,
+) -> CSSMTPVERIFYCONTEXTRESULTPTR = "objc2_assume_object"
 
 ///|
-pub fn CSSMTPVERIFYCONTEXTRESULTPTR::as_ptr(self : CSSMTPVERIFYCONTEXTRESULTPTR) -> Ptr {
+pub fn CSSMTPVERIFYCONTEXTRESULTPTR::as_ptr(
+  self : CSSMTPVERIFYCONTEXTRESULTPTR,
+) -> Ptr {
   objc2_cssmtpverifycontextresultptr_to_ptr(self)
 }
 
 ///|
-pub fn CSSMTPVERIFYCONTEXTRESULTPTR::from_ptr(p : Ptr) -> CSSMTPVERIFYCONTEXTRESULTPTR {
+pub fn CSSMTPVERIFYCONTEXTRESULTPTR::from_ptr(
+  p : Ptr,
+) -> CSSMTPVERIFYCONTEXTRESULTPTR {
   objc2_cssmtpverifycontextresultptr_from_ptr(p)
 }
 
 ///|
-pub impl Eq for CSSMTPVERIFYCONTEXTRESULTPTR with equal(self, other) {
+pub impl Eq for CSSMTPVERIFYCONTEXTRESULTPTR with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3279,10 +3373,14 @@ pub extern "C" fn null_nsappleeventmanagersuspension() -> NSAppleEventManagerSus
 
 ///|
 #borrow(p)
-extern "C" fn objc2_nsappleeventmanagersuspension_is_null(p : NSAppleEventManagerSuspension) -> Bool = "objc2_is_null"
+extern "C" fn objc2_nsappleeventmanagersuspension_is_null(
+  p : NSAppleEventManagerSuspension,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_nsappleeventmanagersuspension(p : NSAppleEventManagerSuspension) -> NSAppleEventManagerSuspension? {
+pub fn adopt_nsappleeventmanagersuspension(
+  p : NSAppleEventManagerSuspension,
+) -> NSAppleEventManagerSuspension? {
   if objc2_nsappleeventmanagersuspension_is_null(p) {
     None
   } else {
@@ -3292,27 +3390,34 @@ pub fn adopt_nsappleeventmanagersuspension(p : NSAppleEventManagerSuspension) ->
 
 ///|
 #borrow(p)
-extern "C" fn objc2_nsappleeventmanagersuspension_to_ptr(p : NSAppleEventManagerSuspension) -> Ptr = "objc2_assume_object"
+extern "C" fn objc2_nsappleeventmanagersuspension_to_ptr(
+  p : NSAppleEventManagerSuspension,
+) -> Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_nsappleeventmanagersuspension_from_ptr(p : Ptr) -> NSAppleEventManagerSuspension = "objc2_assume_object"
+extern "C" fn objc2_nsappleeventmanagersuspension_from_ptr(
+  p : Ptr,
+) -> NSAppleEventManagerSuspension = "objc2_assume_object"
 
 ///|
-pub fn NSAppleEventManagerSuspension::as_ptr(self : NSAppleEventManagerSuspension) -> Ptr {
+pub fn NSAppleEventManagerSuspension::as_ptr(
+  self : NSAppleEventManagerSuspension,
+) -> Ptr {
   objc2_nsappleeventmanagersuspension_to_ptr(self)
 }
 
 ///|
-pub fn NSAppleEventManagerSuspension::from_ptr(p : Ptr) -> NSAppleEventManagerSuspension {
+pub fn NSAppleEventManagerSuspension::from_ptr(
+  p : Ptr,
+) -> NSAppleEventManagerSuspension {
   objc2_nsappleeventmanagersuspension_from_ptr(p)
 }
 
 ///|
-pub impl Eq for NSAppleEventManagerSuspension with equal(self, other) {
+pub impl Eq for NSAppleEventManagerSuspension with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend NSAppleEventManagerSuspension with Eq::{equal, not_equal}
-

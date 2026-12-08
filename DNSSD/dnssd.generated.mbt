@@ -2,99 +2,139 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 /// C enum `DNSServiceAAAAPolicy`. Cases are `DNSServiceAAAAPolicy::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct DNSServiceAAAAPolicy(UInt)
+pub(all) struct DNSServiceAAAAPolicy(UInt32)
 
+///|
 pub extend DNSServiceAAAAPolicy with Eq::{equal, not_equal}
 
+///|
 pub extend DNSServiceAAAAPolicy with Hash::{hash, hash_combine}
 
-pub extend DNSServiceAAAAPolicy with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend DNSServiceAAAAPolicy with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend DNSServiceAAAAPolicy with @debug.Debug::{to_repr}
 
-pub impl Show for DNSServiceAAAAPolicy with output(self, logger) {
+///|
+pub impl Show for DNSServiceAAAAPolicy with fn output(self, logger) {
   logger.write_string("DNSServiceAAAAPolicy(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend DNSServiceAAAAPolicy with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for DNSServiceAAAAPolicy with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for DNSServiceAAAAPolicy with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for DNSServiceAAAAPolicy with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for DNSServiceAAAAPolicy with fn from_raw(raw) {
   DNSServiceAAAAPolicy(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend DNSServiceAAAAPolicy with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `DNSServiceFlags`. Cases are `DNSServiceFlags::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct DNSServiceFlags(UInt)
+pub(all) struct DNSServiceFlags(UInt32)
 
+///|
 pub extend DNSServiceFlags with Eq::{equal, not_equal}
 
+///|
 pub extend DNSServiceFlags with Hash::{hash, hash_combine}
 
+///|
 pub extend DNSServiceFlags with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend DNSServiceFlags with @debug.Debug::{to_repr}
 
-pub impl Show for DNSServiceFlags with output(self, logger) {
+///|
+pub impl Show for DNSServiceFlags with fn output(self, logger) {
   logger.write_string("DNSServiceFlags(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend DNSServiceFlags with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for DNSServiceFlags with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for DNSServiceFlags with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for DNSServiceFlags with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for DNSServiceFlags with fn from_raw(raw) {
   DNSServiceFlags(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend DNSServiceFlags with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `DNSServiceProtocol`. Cases are `DNSServiceProtocol::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct DNSServiceProtocol(UInt)
+pub(all) struct DNSServiceProtocol(UInt32)
 
+///|
 pub extend DNSServiceProtocol with Eq::{equal, not_equal}
 
+///|
 pub extend DNSServiceProtocol with Hash::{hash, hash_combine}
 
-pub extend DNSServiceProtocol with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend DNSServiceProtocol with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend DNSServiceProtocol with @debug.Debug::{to_repr}
 
-pub impl Show for DNSServiceProtocol with output(self, logger) {
+///|
+pub impl Show for DNSServiceProtocol with fn output(self, logger) {
   logger.write_string("DNSServiceProtocol(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend DNSServiceProtocol with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for DNSServiceProtocol with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for DNSServiceProtocol with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for DNSServiceProtocol with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for DNSServiceProtocol with fn from_raw(raw) {
   DNSServiceProtocol(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend DNSServiceProtocol with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -117,704 +157,757 @@ pub fn DNSServiceAAAAPolicy::none() -> DNSServiceAAAAPolicy {
   DNSServiceAAAAPolicy(kDNSServiceAAAAPolicyNone)
 }
 
+///|
 /// Raw value of `DNSServiceAAAAPolicy::none()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceAAAAPolicyNone : UInt = 0U
+pub let kDNSServiceAAAAPolicyNone : UInt32 = 0U
 
 ///|
 pub fn DNSServiceAAAAPolicy::fallback() -> DNSServiceAAAAPolicy {
   DNSServiceAAAAPolicy(kDNSServiceAAAAPolicyFallback)
 }
 
+///|
 /// Raw value of `DNSServiceAAAAPolicy::fallback()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceAAAAPolicyFallback : UInt = 1U
+pub let kDNSServiceAAAAPolicyFallback : UInt32 = 1U
 
 ///|
 pub fn DNSServiceFlags::more_coming() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsMoreComing)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::more_coming()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsMoreComing : UInt = 1U
+pub let kDNSServiceFlagsMoreComing : UInt32 = 1U
 
 ///|
 pub fn DNSServiceFlags::queue_request() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsQueueRequest)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::queue_request()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsQueueRequest : UInt = 1U
+pub let kDNSServiceFlagsQueueRequest : UInt32 = 1U
 
 ///|
 pub fn DNSServiceFlags::auto_trigger() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsAutoTrigger)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::auto_trigger()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsAutoTrigger : UInt = 1U
+pub let kDNSServiceFlagsAutoTrigger : UInt32 = 1U
 
 ///|
 pub fn DNSServiceFlags::add() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsAdd)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::add()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsAdd : UInt = 2U
+pub let kDNSServiceFlagsAdd : UInt32 = 2U
 
 ///|
 pub fn DNSServiceFlags::default() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsDefault)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::default()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsDefault : UInt = 4U
+pub let kDNSServiceFlagsDefault : UInt32 = 4U
 
 ///|
 pub fn DNSServiceFlags::no_auto_rename() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsNoAutoRename)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::no_auto_rename()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsNoAutoRename : UInt = 8U
+pub let kDNSServiceFlagsNoAutoRename : UInt32 = 8U
 
 ///|
 pub fn DNSServiceFlags::shared() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsShared)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::shared()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsShared : UInt = 16U
+pub let kDNSServiceFlagsShared : UInt32 = 16U
 
 ///|
 pub fn DNSServiceFlags::unique() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsUnique)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::unique()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsUnique : UInt = 32U
+pub let kDNSServiceFlagsUnique : UInt32 = 32U
 
 ///|
 pub fn DNSServiceFlags::browse_domains() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsBrowseDomains)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::browse_domains()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsBrowseDomains : UInt = 64U
+pub let kDNSServiceFlagsBrowseDomains : UInt32 = 64U
 
 ///|
 pub fn DNSServiceFlags::registration_domains() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsRegistrationDomains)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::registration_domains()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsRegistrationDomains : UInt = 128U
+pub let kDNSServiceFlagsRegistrationDomains : UInt32 = 128U
 
 ///|
 pub fn DNSServiceFlags::long_lived_query() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsLongLivedQuery)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::long_lived_query()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsLongLivedQuery : UInt = 256U
+pub let kDNSServiceFlagsLongLivedQuery : UInt32 = 256U
 
 ///|
 pub fn DNSServiceFlags::allow_remote_query() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsAllowRemoteQuery)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::allow_remote_query()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsAllowRemoteQuery : UInt = 512U
+pub let kDNSServiceFlagsAllowRemoteQuery : UInt32 = 512U
 
 ///|
 pub fn DNSServiceFlags::force_multicast() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsForceMulticast)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::force_multicast()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsForceMulticast : UInt = 1024U
+pub let kDNSServiceFlagsForceMulticast : UInt32 = 1024U
 
 ///|
 pub fn DNSServiceFlags::force() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsForce)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::force()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsForce : UInt = 2048U
+pub let kDNSServiceFlagsForce : UInt32 = 2048U
 
 ///|
 pub fn DNSServiceFlags::known_unique() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsKnownUnique)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::known_unique()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsKnownUnique : UInt = 2048U
+pub let kDNSServiceFlagsKnownUnique : UInt32 = 2048U
 
 ///|
 pub fn DNSServiceFlags::return_intermediates() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsReturnIntermediates)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::return_intermediates()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsReturnIntermediates : UInt = 4096U
+pub let kDNSServiceFlagsReturnIntermediates : UInt32 = 4096U
 
 ///|
 pub fn DNSServiceFlags::share_connection() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsShareConnection)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::share_connection()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsShareConnection : UInt = 16384U
+pub let kDNSServiceFlagsShareConnection : UInt32 = 16384U
 
 ///|
 pub fn DNSServiceFlags::suppress_unusable() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsSuppressUnusable)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::suppress_unusable()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsSuppressUnusable : UInt = 32768U
+pub let kDNSServiceFlagsSuppressUnusable : UInt32 = 32768U
 
 ///|
 pub fn DNSServiceFlags::timeout() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsTimeout)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::timeout()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsTimeout : UInt = 65536U
+pub let kDNSServiceFlagsTimeout : UInt32 = 65536U
 
 ///|
 pub fn DNSServiceFlags::include_p2_p() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsIncludeP2P)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::include_p2_p()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsIncludeP2P : UInt = 131072U
+pub let kDNSServiceFlagsIncludeP2P : UInt32 = 131072U
 
 ///|
 pub fn DNSServiceFlags::wake_on_resolve() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsWakeOnResolve)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::wake_on_resolve()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsWakeOnResolve : UInt = 262144U
+pub let kDNSServiceFlagsWakeOnResolve : UInt32 = 262144U
 
 ///|
 pub fn DNSServiceFlags::background_traffic_class() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsBackgroundTrafficClass)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::background_traffic_class()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsBackgroundTrafficClass : UInt = 524288U
+pub let kDNSServiceFlagsBackgroundTrafficClass : UInt32 = 524288U
 
 ///|
 pub fn DNSServiceFlags::include_awdl() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsIncludeAWDL)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::include_awdl()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsIncludeAWDL : UInt = 1048576U
+pub let kDNSServiceFlagsIncludeAWDL : UInt32 = 1048576U
 
 ///|
 pub fn DNSServiceFlags::enable_dnssec() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsEnableDNSSEC)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::enable_dnssec()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsEnableDNSSEC : UInt = 2097152U
+pub let kDNSServiceFlagsEnableDNSSEC : UInt32 = 2097152U
 
 ///|
 pub fn DNSServiceFlags::validate() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsValidate)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::validate()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsValidate : UInt = 2097152U
+pub let kDNSServiceFlagsValidate : UInt32 = 2097152U
 
 ///|
 pub fn DNSServiceFlags::secure() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsSecure)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::secure()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsSecure : UInt = 2097168U
+pub let kDNSServiceFlagsSecure : UInt32 = 2097168U
 
 ///|
 pub fn DNSServiceFlags::insecure() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsInsecure)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::insecure()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsInsecure : UInt = 2097184U
+pub let kDNSServiceFlagsInsecure : UInt32 = 2097184U
 
 ///|
 pub fn DNSServiceFlags::bogus() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsBogus)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::bogus()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsBogus : UInt = 2097216U
+pub let kDNSServiceFlagsBogus : UInt32 = 2097216U
 
 ///|
 pub fn DNSServiceFlags::indeterminate() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsIndeterminate)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::indeterminate()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsIndeterminate : UInt = 2097280U
+pub let kDNSServiceFlagsIndeterminate : UInt32 = 2097280U
 
 ///|
 pub fn DNSServiceFlags::unicast_response() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsUnicastResponse)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::unicast_response()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsUnicastResponse : UInt = 4194304U
+pub let kDNSServiceFlagsUnicastResponse : UInt32 = 4194304U
 
 ///|
 pub fn DNSServiceFlags::validate_optional() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsValidateOptional)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::validate_optional()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsValidateOptional : UInt = 8388608U
+pub let kDNSServiceFlagsValidateOptional : UInt32 = 8388608U
 
 ///|
 pub fn DNSServiceFlags::wake_only_service() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsWakeOnlyService)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::wake_only_service()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsWakeOnlyService : UInt = 16777216U
+pub let kDNSServiceFlagsWakeOnlyService : UInt32 = 16777216U
 
 ///|
 pub fn DNSServiceFlags::threshold_one() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsThresholdOne)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::threshold_one()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsThresholdOne : UInt = 33554432U
+pub let kDNSServiceFlagsThresholdOne : UInt32 = 33554432U
 
 ///|
 pub fn DNSServiceFlags::threshold_finder() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsThresholdFinder)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::threshold_finder()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsThresholdFinder : UInt = 67108864U
+pub let kDNSServiceFlagsThresholdFinder : UInt32 = 67108864U
 
 ///|
 pub fn DNSServiceFlags::threshold_reached() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsThresholdReached)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::threshold_reached()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsThresholdReached : UInt = 33554432U
+pub let kDNSServiceFlagsThresholdReached : UInt32 = 33554432U
 
 ///|
 pub fn DNSServiceFlags::private_one() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsPrivateOne)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::private_one()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsPrivateOne : UInt = 8192U
+pub let kDNSServiceFlagsPrivateOne : UInt32 = 8192U
 
 ///|
 pub fn DNSServiceFlags::private_two() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsPrivateTwo)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::private_two()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsPrivateTwo : UInt = 134217728U
+pub let kDNSServiceFlagsPrivateTwo : UInt32 = 134217728U
 
 ///|
 pub fn DNSServiceFlags::private_three() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsPrivateThree)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::private_three()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsPrivateThree : UInt = 268435456U
+pub let kDNSServiceFlagsPrivateThree : UInt32 = 268435456U
 
 ///|
 pub fn DNSServiceFlags::private_four() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsPrivateFour)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::private_four()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsPrivateFour : UInt = 536870912U
+pub let kDNSServiceFlagsPrivateFour : UInt32 = 536870912U
 
 ///|
 pub fn DNSServiceFlags::private_five() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsPrivateFive)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::private_five()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsPrivateFive : UInt = 1073741824U
+pub let kDNSServiceFlagsPrivateFive : UInt32 = 1073741824U
 
 ///|
-pub let kDNSServiceFlagAnsweredFromCache : UInt = 1073741824U
+pub let kDNSServiceFlagAnsweredFromCache : UInt32 = 1073741824U
 
 ///|
 pub fn DNSServiceFlags::allow_expired_answers() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsAllowExpiredAnswers)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::allow_expired_answers()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsAllowExpiredAnswers : UInt = 2147483648U
+pub let kDNSServiceFlagsAllowExpiredAnswers : UInt32 = 2147483648U
 
 ///|
 pub fn DNSServiceFlags::expired_answer() -> DNSServiceFlags {
   DNSServiceFlags(kDNSServiceFlagsExpiredAnswer)
 }
 
+///|
 /// Raw value of `DNSServiceFlags::expired_answer()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceFlagsExpiredAnswer : UInt = 2147483648U
+pub let kDNSServiceFlagsExpiredAnswer : UInt32 = 2147483648U
 
 ///|
 pub fn DNSServiceProtocol::i_pv4() -> DNSServiceProtocol {
   DNSServiceProtocol(kDNSServiceProtocol_IPv4)
 }
 
+///|
 /// Raw value of `DNSServiceProtocol::i_pv4()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceProtocol_IPv4 : UInt = 1U
+pub let kDNSServiceProtocol_IPv4 : UInt32 = 1U
 
 ///|
 pub fn DNSServiceProtocol::i_pv6() -> DNSServiceProtocol {
   DNSServiceProtocol(kDNSServiceProtocol_IPv6)
 }
 
+///|
 /// Raw value of `DNSServiceProtocol::i_pv6()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceProtocol_IPv6 : UInt = 2U
+pub let kDNSServiceProtocol_IPv6 : UInt32 = 2U
 
 ///|
 pub fn DNSServiceProtocol::udp() -> DNSServiceProtocol {
   DNSServiceProtocol(kDNSServiceProtocol_UDP)
 }
 
+///|
 /// Raw value of `DNSServiceProtocol::udp()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceProtocol_UDP : UInt = 16U
+pub let kDNSServiceProtocol_UDP : UInt32 = 16U
 
 ///|
 pub fn DNSServiceProtocol::tcp() -> DNSServiceProtocol {
   DNSServiceProtocol(kDNSServiceProtocol_TCP)
 }
 
+///|
 /// Raw value of `DNSServiceProtocol::tcp()` (usable as a `match` pattern on `.0`).
-pub let kDNSServiceProtocol_TCP : UInt = 32U
+pub let kDNSServiceProtocol_TCP : UInt32 = 32U
 
 ///|
-pub let kDNSServiceClass_IN : UInt = 1U
+pub let kDNSServiceClass_IN : UInt32 = 1U
 
 ///|
-pub let kDNSServiceType_A : UInt = 1U
+pub let kDNSServiceType_A : UInt32 = 1U
 
 ///|
-pub let kDNSServiceType_NS : UInt = 2U
+pub let kDNSServiceType_NS : UInt32 = 2U
 
 ///|
-pub let kDNSServiceType_MD : UInt = 3U
+pub let kDNSServiceType_MD : UInt32 = 3U
 
 ///|
-pub let kDNSServiceType_MF : UInt = 4U
+pub let kDNSServiceType_MF : UInt32 = 4U
 
 ///|
-pub let kDNSServiceType_CNAME : UInt = 5U
+pub let kDNSServiceType_CNAME : UInt32 = 5U
 
 ///|
-pub let kDNSServiceType_SOA : UInt = 6U
+pub let kDNSServiceType_SOA : UInt32 = 6U
 
 ///|
-pub let kDNSServiceType_MB : UInt = 7U
+pub let kDNSServiceType_MB : UInt32 = 7U
 
 ///|
-pub let kDNSServiceType_MG : UInt = 8U
+pub let kDNSServiceType_MG : UInt32 = 8U
 
 ///|
-pub let kDNSServiceType_MR : UInt = 9U
+pub let kDNSServiceType_MR : UInt32 = 9U
 
 ///|
-pub let kDNSServiceType_NULL : UInt = 10U
+pub let kDNSServiceType_NULL : UInt32 = 10U
 
 ///|
-pub let kDNSServiceType_WKS : UInt = 11U
+pub let kDNSServiceType_WKS : UInt32 = 11U
 
 ///|
-pub let kDNSServiceType_PTR : UInt = 12U
+pub let kDNSServiceType_PTR : UInt32 = 12U
 
 ///|
-pub let kDNSServiceType_HINFO : UInt = 13U
+pub let kDNSServiceType_HINFO : UInt32 = 13U
 
 ///|
-pub let kDNSServiceType_MINFO : UInt = 14U
+pub let kDNSServiceType_MINFO : UInt32 = 14U
 
 ///|
-pub let kDNSServiceType_MX : UInt = 15U
+pub let kDNSServiceType_MX : UInt32 = 15U
 
 ///|
-pub let kDNSServiceType_TXT : UInt = 16U
+pub let kDNSServiceType_TXT : UInt32 = 16U
 
 ///|
-pub let kDNSServiceType_RP : UInt = 17U
+pub let kDNSServiceType_RP : UInt32 = 17U
 
 ///|
-pub let kDNSServiceType_AFSDB : UInt = 18U
+pub let kDNSServiceType_AFSDB : UInt32 = 18U
 
 ///|
-pub let kDNSServiceType_X25 : UInt = 19U
+pub let kDNSServiceType_X25 : UInt32 = 19U
 
 ///|
-pub let kDNSServiceType_ISDN : UInt = 20U
+pub let kDNSServiceType_ISDN : UInt32 = 20U
 
 ///|
-pub let kDNSServiceType_RT : UInt = 21U
+pub let kDNSServiceType_RT : UInt32 = 21U
 
 ///|
-pub let kDNSServiceType_NSAP : UInt = 22U
+pub let kDNSServiceType_NSAP : UInt32 = 22U
 
 ///|
-pub let kDNSServiceType_NSAP_PTR : UInt = 23U
+pub let kDNSServiceType_NSAP_PTR : UInt32 = 23U
 
 ///|
-pub let kDNSServiceType_SIG : UInt = 24U
+pub let kDNSServiceType_SIG : UInt32 = 24U
 
 ///|
-pub let kDNSServiceType_KEY : UInt = 25U
+pub let kDNSServiceType_KEY : UInt32 = 25U
 
 ///|
-pub let kDNSServiceType_PX : UInt = 26U
+pub let kDNSServiceType_PX : UInt32 = 26U
 
 ///|
-pub let kDNSServiceType_GPOS : UInt = 27U
+pub let kDNSServiceType_GPOS : UInt32 = 27U
 
 ///|
-pub let kDNSServiceType_AAAA : UInt = 28U
+pub let kDNSServiceType_AAAA : UInt32 = 28U
 
 ///|
-pub let kDNSServiceType_LOC : UInt = 29U
+pub let kDNSServiceType_LOC : UInt32 = 29U
 
 ///|
-pub let kDNSServiceType_NXT : UInt = 30U
+pub let kDNSServiceType_NXT : UInt32 = 30U
 
 ///|
-pub let kDNSServiceType_EID : UInt = 31U
+pub let kDNSServiceType_EID : UInt32 = 31U
 
 ///|
-pub let kDNSServiceType_NIMLOC : UInt = 32U
+pub let kDNSServiceType_NIMLOC : UInt32 = 32U
 
 ///|
-pub let kDNSServiceType_SRV : UInt = 33U
+pub let kDNSServiceType_SRV : UInt32 = 33U
 
 ///|
-pub let kDNSServiceType_ATMA : UInt = 34U
+pub let kDNSServiceType_ATMA : UInt32 = 34U
 
 ///|
-pub let kDNSServiceType_NAPTR : UInt = 35U
+pub let kDNSServiceType_NAPTR : UInt32 = 35U
 
 ///|
-pub let kDNSServiceType_KX : UInt = 36U
+pub let kDNSServiceType_KX : UInt32 = 36U
 
 ///|
-pub let kDNSServiceType_CERT : UInt = 37U
+pub let kDNSServiceType_CERT : UInt32 = 37U
 
 ///|
-pub let kDNSServiceType_A6 : UInt = 38U
+pub let kDNSServiceType_A6 : UInt32 = 38U
 
 ///|
-pub let kDNSServiceType_DNAME : UInt = 39U
+pub let kDNSServiceType_DNAME : UInt32 = 39U
 
 ///|
-pub let kDNSServiceType_SINK : UInt = 40U
+pub let kDNSServiceType_SINK : UInt32 = 40U
 
 ///|
-pub let kDNSServiceType_OPT : UInt = 41U
+pub let kDNSServiceType_OPT : UInt32 = 41U
 
 ///|
-pub let kDNSServiceType_APL : UInt = 42U
+pub let kDNSServiceType_APL : UInt32 = 42U
 
 ///|
-pub let kDNSServiceType_DS : UInt = 43U
+pub let kDNSServiceType_DS : UInt32 = 43U
 
 ///|
-pub let kDNSServiceType_SSHFP : UInt = 44U
+pub let kDNSServiceType_SSHFP : UInt32 = 44U
 
 ///|
-pub let kDNSServiceType_IPSECKEY : UInt = 45U
+pub let kDNSServiceType_IPSECKEY : UInt32 = 45U
 
 ///|
-pub let kDNSServiceType_RRSIG : UInt = 46U
+pub let kDNSServiceType_RRSIG : UInt32 = 46U
 
 ///|
-pub let kDNSServiceType_NSEC : UInt = 47U
+pub let kDNSServiceType_NSEC : UInt32 = 47U
 
 ///|
-pub let kDNSServiceType_DNSKEY : UInt = 48U
+pub let kDNSServiceType_DNSKEY : UInt32 = 48U
 
 ///|
-pub let kDNSServiceType_DHCID : UInt = 49U
+pub let kDNSServiceType_DHCID : UInt32 = 49U
 
 ///|
-pub let kDNSServiceType_NSEC3 : UInt = 50U
+pub let kDNSServiceType_NSEC3 : UInt32 = 50U
 
 ///|
-pub let kDNSServiceType_NSEC3PARAM : UInt = 51U
+pub let kDNSServiceType_NSEC3PARAM : UInt32 = 51U
 
 ///|
-pub let kDNSServiceType_HIP : UInt = 55U
+pub let kDNSServiceType_HIP : UInt32 = 55U
 
 ///|
-pub let kDNSServiceType_SVCB : UInt = 64U
+pub let kDNSServiceType_SVCB : UInt32 = 64U
 
 ///|
-pub let kDNSServiceType_HTTPS : UInt = 65U
+pub let kDNSServiceType_HTTPS : UInt32 = 65U
 
 ///|
-pub let kDNSServiceType_SPF : UInt = 99U
+pub let kDNSServiceType_SPF : UInt32 = 99U
 
 ///|
-pub let kDNSServiceType_UINFO : UInt = 100U
+pub let kDNSServiceType_UINFO : UInt32 = 100U
 
 ///|
-pub let kDNSServiceType_UID : UInt = 101U
+pub let kDNSServiceType_UID : UInt32 = 101U
 
 ///|
-pub let kDNSServiceType_GID : UInt = 102U
+pub let kDNSServiceType_GID : UInt32 = 102U
 
 ///|
-pub let kDNSServiceType_UNSPEC : UInt = 103U
+pub let kDNSServiceType_UNSPEC : UInt32 = 103U
 
 ///|
-pub let kDNSServiceType_TKEY : UInt = 249U
+pub let kDNSServiceType_TKEY : UInt32 = 249U
 
 ///|
-pub let kDNSServiceType_TSIG : UInt = 250U
+pub let kDNSServiceType_TSIG : UInt32 = 250U
 
 ///|
-pub let kDNSServiceType_IXFR : UInt = 251U
+pub let kDNSServiceType_IXFR : UInt32 = 251U
 
 ///|
-pub let kDNSServiceType_AXFR : UInt = 252U
+pub let kDNSServiceType_AXFR : UInt32 = 252U
 
 ///|
-pub let kDNSServiceType_MAILB : UInt = 253U
+pub let kDNSServiceType_MAILB : UInt32 = 253U
 
 ///|
-pub let kDNSServiceType_MAILA : UInt = 254U
+pub let kDNSServiceType_MAILA : UInt32 = 254U
 
 ///|
-pub let kDNSServiceType_ANY : UInt = 255U
+pub let kDNSServiceType_ANY : UInt32 = 255U
 
 ///|
-pub let kDNSServiceErr_NoError : Int = 0
+pub let kDNSServiceErr_NoError : Int32 = 0
 
 ///|
-pub let kDNSServiceErr_Unknown : Int = -65537
+pub let kDNSServiceErr_Unknown : Int32 = -65537
 
 ///|
-pub let kDNSServiceErr_NoSuchName : Int = -65538
+pub let kDNSServiceErr_NoSuchName : Int32 = -65538
 
 ///|
-pub let kDNSServiceErr_NoMemory : Int = -65539
+pub let kDNSServiceErr_NoMemory : Int32 = -65539
 
 ///|
-pub let kDNSServiceErr_BadParam : Int = -65540
+pub let kDNSServiceErr_BadParam : Int32 = -65540
 
 ///|
-pub let kDNSServiceErr_BadReference : Int = -65541
+pub let kDNSServiceErr_BadReference : Int32 = -65541
 
 ///|
-pub let kDNSServiceErr_BadState : Int = -65542
+pub let kDNSServiceErr_BadState : Int32 = -65542
 
 ///|
-pub let kDNSServiceErr_BadFlags : Int = -65543
+pub let kDNSServiceErr_BadFlags : Int32 = -65543
 
 ///|
-pub let kDNSServiceErr_Unsupported : Int = -65544
+pub let kDNSServiceErr_Unsupported : Int32 = -65544
 
 ///|
-pub let kDNSServiceErr_NotInitialized : Int = -65545
+pub let kDNSServiceErr_NotInitialized : Int32 = -65545
 
 ///|
-pub let kDNSServiceErr_AlreadyRegistered : Int = -65547
+pub let kDNSServiceErr_AlreadyRegistered : Int32 = -65547
 
 ///|
-pub let kDNSServiceErr_NameConflict : Int = -65548
+pub let kDNSServiceErr_NameConflict : Int32 = -65548
 
 ///|
-pub let kDNSServiceErr_Invalid : Int = -65549
+pub let kDNSServiceErr_Invalid : Int32 = -65549
 
 ///|
-pub let kDNSServiceErr_Firewall : Int = -65550
+pub let kDNSServiceErr_Firewall : Int32 = -65550
 
 ///|
-pub let kDNSServiceErr_Incompatible : Int = -65551
+pub let kDNSServiceErr_Incompatible : Int32 = -65551
 
 ///|
-pub let kDNSServiceErr_BadInterfaceIndex : Int = -65552
+pub let kDNSServiceErr_BadInterfaceIndex : Int32 = -65552
 
 ///|
-pub let kDNSServiceErr_Refused : Int = -65553
+pub let kDNSServiceErr_Refused : Int32 = -65553
 
 ///|
-pub let kDNSServiceErr_NoSuchRecord : Int = -65554
+pub let kDNSServiceErr_NoSuchRecord : Int32 = -65554
 
 ///|
-pub let kDNSServiceErr_NoAuth : Int = -65555
+pub let kDNSServiceErr_NoAuth : Int32 = -65555
 
 ///|
-pub let kDNSServiceErr_NoSuchKey : Int = -65556
+pub let kDNSServiceErr_NoSuchKey : Int32 = -65556
 
 ///|
-pub let kDNSServiceErr_NATTraversal : Int = -65557
+pub let kDNSServiceErr_NATTraversal : Int32 = -65557
 
 ///|
-pub let kDNSServiceErr_DoubleNAT : Int = -65558
+pub let kDNSServiceErr_DoubleNAT : Int32 = -65558
 
 ///|
-pub let kDNSServiceErr_BadTime : Int = -65559
+pub let kDNSServiceErr_BadTime : Int32 = -65559
 
 ///|
-pub let kDNSServiceErr_BadSig : Int = -65560
+pub let kDNSServiceErr_BadSig : Int32 = -65560
 
 ///|
-pub let kDNSServiceErr_BadKey : Int = -65561
+pub let kDNSServiceErr_BadKey : Int32 = -65561
 
 ///|
-pub let kDNSServiceErr_Transient : Int = -65562
+pub let kDNSServiceErr_Transient : Int32 = -65562
 
 ///|
-pub let kDNSServiceErr_ServiceNotRunning : Int = -65563
+pub let kDNSServiceErr_ServiceNotRunning : Int32 = -65563
 
 ///|
-pub let kDNSServiceErr_NATPortMappingUnsupported : Int = -65564
+pub let kDNSServiceErr_NATPortMappingUnsupported : Int32 = -65564
 
 ///|
-pub let kDNSServiceErr_NATPortMappingDisabled : Int = -65565
+pub let kDNSServiceErr_NATPortMappingDisabled : Int32 = -65565
 
 ///|
-pub let kDNSServiceErr_NoRouter : Int = -65566
+pub let kDNSServiceErr_NoRouter : Int32 = -65566
 
 ///|
-pub let kDNSServiceErr_PollingMode : Int = -65567
+pub let kDNSServiceErr_PollingMode : Int32 = -65567
 
 ///|
-pub let kDNSServiceErr_Timeout : Int = -65568
+pub let kDNSServiceErr_Timeout : Int32 = -65568
 
 ///|
-pub let kDNSServiceErr_DefunctConnection : Int = -65569
+pub let kDNSServiceErr_DefunctConnection : Int32 = -65569
 
 ///|
-pub let kDNSServiceErr_PolicyDenied : Int = -65570
+pub let kDNSServiceErr_PolicyDenied : Int32 = -65570
 
 ///|
-pub let kDNSServiceErr_NotPermitted : Int = -65571
+pub let kDNSServiceErr_NotPermitted : Int32 = -65571
 
 ///|
-pub let kDNSServiceErr_StaleData : Int = -65572
+pub let kDNSServiceErr_StaleData : Int32 = -65572
 
 ///|
-pub let kDNSServiceErr_AWDLTimeout : Int = -65573
+pub let kDNSServiceErr_AWDLTimeout : Int32 = -65573
 
 ///|
 #borrow(property, result, size)
-extern "C" fn objc2_ffi_dns_service_get_property(property : Bytes, result : Bytes, size : Bytes) -> Int32 = "objc2_DNSServiceGetProperty"
+extern "C" fn objc2_ffi_dns_service_get_property(
+  property : Bytes,
+  result : Bytes,
+  size : Bytes,
+) -> Int32 = "objc2_DNSServiceGetProperty"
 
+///|
 ///                 Get value of service property.
 ///
 /// Parameters:
@@ -836,10 +929,18 @@ extern "C" fn objc2_ffi_dns_service_get_property(property : Bytes, result : Byte
 /// Returns:
 ///                 Returns kDNSServiceErr_NoError on success, or kDNSServiceErr_ServiceNotRunning
 ///                 if the daemon (or "system service" on Windows) is not running.
-pub fn dns_service_get_property(property : String, result : Bytes, size : Ref[UInt]) -> Int32 {
+pub fn dns_service_get_property(
+  property : String,
+  result : Bytes,
+  size : Ref[UInt32],
+) -> Int32 {
   let objc2_size_buf = @Objc2Runtime.ref_u32_buf(size)
   defer @Objc2Runtime.ref_u32_back(objc2_size_buf, size)
-  objc2_ffi_dns_service_get_property(@Objc2Runtime.cstring(property), result, objc2_size_buf)
+  objc2_ffi_dns_service_get_property(
+    @Objc2Runtime.cstring(property),
+    result,
+    objc2_size_buf,
+  )
 }
 
 ///|
@@ -924,8 +1025,14 @@ pub extern "C" fn dns_service_ref_deallocate(sd_ref : DNSService) -> Unit = "DNS
 
 ///|
 #borrow(call_back, context)
-extern "C" fn objc2_ffi_dns_service_enumerate_domains(flags : Int32, interface_index : Int32, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService = "objc2_DNSServiceEnumerateDomains"
+extern "C" fn objc2_ffi_dns_service_enumerate_domains(
+  flags : Int32,
+  interface_index : Int32,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService = "objc2_DNSServiceEnumerateDomains"
 
+///|
 ///                 Asynchronously enumerate domains available for browsing and registration.
 ///
 /// Parameters:
@@ -966,14 +1073,37 @@ extern "C" fn objc2_ffi_dns_service_enumerate_domains(flags : Int32, interface_i
 ///                 the error that occurred (the callback is not invoked and the DNSServiceRef
 ///                 is not initialized).
 /// …
-pub fn dns_service_enumerate_domains(flags : DNSServiceFlags, interface_index : UInt, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService {
-  objc2_ffi_dns_service_enumerate_domains(@Objc2Runtime.enum_to_i32(flags), interface_index.reinterpret_as_int(), call_back, context)
+pub fn dns_service_enumerate_domains(
+  flags : DNSServiceFlags,
+  interface_index : UInt32,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService {
+  objc2_ffi_dns_service_enumerate_domains(
+    @Objc2Runtime.enum_to_i32(flags),
+    interface_index.reinterpret_as_int(),
+    call_back,
+    context,
+  )
 }
 
 ///|
 #borrow(name, regtype, domain, host, txt_record, call_back, context)
-extern "C" fn objc2_ffi_dns_service_register(flags : Int32, interface_index : Int32, name : Bytes, regtype : Bytes, domain : Bytes, host : Bytes, port : Int32, txt_len : Int32, txt_record : @Objc2Runtime.Ptr, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService = "objc2_DNSServiceRegister"
+extern "C" fn objc2_ffi_dns_service_register(
+  flags : Int32,
+  interface_index : Int32,
+  name : Bytes,
+  regtype : Bytes,
+  domain : Bytes,
+  host : Bytes,
+  port : Int32,
+  txt_len : Int32,
+  txt_record : @Objc2Runtime.Ptr,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService = "objc2_DNSServiceRegister"
 
+///|
 ///                 Register a service that is discovered via Browse() and Resolve() calls.
 ///
 /// Parameters:
@@ -1015,14 +1145,46 @@ extern "C" fn objc2_ffi_dns_service_register(flags : Int32, interface_index : In
 ///   by 1-15 characters, which may be letters, digits, or hyphens.
 ///   The transport protocol must be "_tcp" or "_udp". New service types
 /// …
-pub fn dns_service_register(flags : DNSServiceFlags, interface_index : UInt, name : String, regtype : String, domain : String, host : String, port : UInt16, txt_len : UInt16, txt_record : @Objc2Runtime.Ptr, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService {
-  objc2_ffi_dns_service_register(@Objc2Runtime.enum_to_i32(flags), interface_index.reinterpret_as_int(), @Objc2Runtime.cstring(name), @Objc2Runtime.cstring(regtype), @Objc2Runtime.cstring(domain), @Objc2Runtime.cstring(host), port.to_int(), txt_len.to_int(), txt_record, call_back, context)
+pub fn dns_service_register(
+  flags : DNSServiceFlags,
+  interface_index : UInt32,
+  name : String,
+  regtype : String,
+  domain : String,
+  host : String,
+  port : UInt16,
+  txt_len : UInt16,
+  txt_record : @Objc2Runtime.Ptr,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService {
+  objc2_ffi_dns_service_register(
+    @Objc2Runtime.enum_to_i32(flags),
+    interface_index.reinterpret_as_int(),
+    @Objc2Runtime.cstring(name),
+    @Objc2Runtime.cstring(regtype),
+    @Objc2Runtime.cstring(domain),
+    @Objc2Runtime.cstring(host),
+    port.to_int(),
+    txt_len.to_int(),
+    txt_record,
+    call_back,
+    context,
+  )
 }
 
 ///|
 #borrow(sd_ref, rdata)
-extern "C" fn objc2_ffi_dns_service_add_record(sd_ref : DNSService, flags : Int32, rrtype : Int32, rdlen : Int32, rdata : Bytes, ttl : Int32) -> DNSRecord = "objc2_DNSServiceAddRecord"
+extern "C" fn objc2_ffi_dns_service_add_record(
+  sd_ref : DNSService,
+  flags : Int32,
+  rrtype : Int32,
+  rdlen : Int32,
+  rdata : Bytes,
+  ttl : Int32,
+) -> DNSRecord = "objc2_DNSServiceAddRecord"
 
+///|
 ///                 Add a record to a registered service.
 ///
 /// Parameters:
@@ -1064,14 +1226,36 @@ extern "C" fn objc2_ffi_dns_service_add_record(sd_ref : DNSService, flags : Int3
 ///                 Note that the DNSServiceAddRecord/UpdateRecord/RemoveRecord are *NOT* thread-safe
 ///                 with respect to a single DNSServiceRef. If you plan to have multiple threads
 /// …
-pub fn dns_service_add_record(sd_ref : DNSService, flags : DNSServiceFlags, rrtype : UInt16, rdlen : UInt16, rdata : Bytes, ttl : UInt) -> DNSRecord {
-  objc2_ffi_dns_service_add_record(sd_ref, @Objc2Runtime.enum_to_i32(flags), rrtype.to_int(), rdlen.to_int(), rdata, ttl.reinterpret_as_int())
+pub fn dns_service_add_record(
+  sd_ref : DNSService,
+  flags : DNSServiceFlags,
+  rrtype : UInt16,
+  rdlen : UInt16,
+  rdata : Bytes,
+  ttl : UInt32,
+) -> DNSRecord {
+  objc2_ffi_dns_service_add_record(
+    sd_ref,
+    @Objc2Runtime.enum_to_i32(flags),
+    rrtype.to_int(),
+    rdlen.to_int(),
+    rdata,
+    ttl.reinterpret_as_int(),
+  )
 }
 
 ///|
 #borrow(sd_ref, record_ref, rdata)
-extern "C" fn objc2_ffi_dns_service_update_record(sd_ref : DNSService, record_ref : DNSRecord, flags : Int32, rdlen : Int32, rdata : Bytes, ttl : Int32) -> Int32 = "objc2_DNSServiceUpdateRecord"
+extern "C" fn objc2_ffi_dns_service_update_record(
+  sd_ref : DNSService,
+  record_ref : DNSRecord,
+  flags : Int32,
+  rdlen : Int32,
+  rdata : Bytes,
+  ttl : Int32,
+) -> Int32 = "objc2_DNSServiceUpdateRecord"
 
+///|
 ///                 Update a registered resource record. This function can update three types of records:
 ///                   1. The primary txt record for a service that was previously registered.
 ///                   2. Some other record that was added to the service using DNSServiceAddRecord().
@@ -1105,15 +1289,46 @@ extern "C" fn objc2_ffi_dns_service_update_record(sd_ref : DNSService, record_re
 /// Returns:
 ///                 Returns kDNSServiceErr_NoError on success, otherwise returns an
 ///                 error code indicating the error that occurred.
-pub fn dns_service_update_record(sd_ref : DNSService, record_ref : DNSRecord, flags : DNSServiceFlags, rdlen : UInt16, rdata : Bytes, ttl : UInt) -> Int32 {
-  objc2_ffi_dns_service_update_record(sd_ref, record_ref, @Objc2Runtime.enum_to_i32(flags), rdlen.to_int(), rdata, ttl.reinterpret_as_int())
+pub fn dns_service_update_record(
+  sd_ref : DNSService,
+  record_ref : DNSRecord,
+  flags : DNSServiceFlags,
+  rdlen : UInt16,
+  rdata : Bytes,
+  ttl : UInt32,
+) -> Int32 {
+  objc2_ffi_dns_service_update_record(
+    sd_ref,
+    record_ref,
+    @Objc2Runtime.enum_to_i32(flags),
+    rdlen.to_int(),
+    rdata,
+    ttl.reinterpret_as_int(),
+  )
 }
 
 ///|
 #borrow(sd_ref, record_ref, rdata, attr)
-extern "C" fn objc2_ffi_dns_service_update_record_with_attribute(sd_ref : DNSService, record_ref : DNSRecord, flags : Int32, rdlen : Int32, rdata : Bytes, ttl : Int32, attr : DNSServiceAttribute) -> Int32 = "objc2_DNSServiceUpdateRecordWithAttribute"
+extern "C" fn objc2_ffi_dns_service_update_record_with_attribute(
+  sd_ref : DNSService,
+  record_ref : DNSRecord,
+  flags : Int32,
+  rdlen : Int32,
+  rdata : Bytes,
+  ttl : Int32,
+  attr : DNSServiceAttribute,
+) -> Int32 = "objc2_DNSServiceUpdateRecordWithAttribute"
 
-pub fn dns_service_update_record_with_attribute(sd_ref : DNSService?, record_ref : DNSRecord?, flags : DNSServiceFlags, rdlen : UInt16, rdata : Bytes, ttl : UInt, attr : DNSServiceAttribute?) -> Int32 {
+///|
+pub fn dns_service_update_record_with_attribute(
+  sd_ref : DNSService?,
+  record_ref : DNSRecord?,
+  flags : DNSServiceFlags,
+  rdlen : UInt16,
+  rdata : Bytes,
+  ttl : UInt32,
+  attr : DNSServiceAttribute?,
+) -> Int32 {
   let objc2_sd_ref_raw = match sd_ref {
     Some(v) => v
     None => null_dnsservice()
@@ -1126,13 +1341,26 @@ pub fn dns_service_update_record_with_attribute(sd_ref : DNSService?, record_ref
     Some(v) => v
     None => null_dnsserviceattribute()
   }
-  objc2_ffi_dns_service_update_record_with_attribute(objc2_sd_ref_raw, objc2_record_ref_raw, @Objc2Runtime.enum_to_i32(flags), rdlen.to_int(), rdata, ttl.reinterpret_as_int(), objc2_attr_raw)
+  objc2_ffi_dns_service_update_record_with_attribute(
+    objc2_sd_ref_raw,
+    objc2_record_ref_raw,
+    @Objc2Runtime.enum_to_i32(flags),
+    rdlen.to_int(),
+    rdata,
+    ttl.reinterpret_as_int(),
+    objc2_attr_raw,
+  )
 }
 
 ///|
 #borrow(sd_ref, record_ref)
-extern "C" fn objc2_ffi_dns_service_remove_record(sd_ref : DNSService, record_ref : DNSRecord, flags : Int32) -> Int32 = "DNSServiceRemoveRecord"
+extern "C" fn objc2_ffi_dns_service_remove_record(
+  sd_ref : DNSService,
+  record_ref : DNSRecord,
+  flags : Int32,
+) -> Int32 = "DNSServiceRemoveRecord"
 
+///|
 ///                 Remove a record previously added to a service record set via DNSServiceAddRecord(), or deregister
 ///                 a record registered individually via DNSServiceRegisterRecord().
 ///
@@ -1153,14 +1381,30 @@ extern "C" fn objc2_ffi_dns_service_remove_record(sd_ref : DNSService, record_re
 /// Returns:
 ///                 Returns kDNSServiceErr_NoError on success, otherwise returns an
 ///                 error code indicating the error that occurred.
-pub fn dns_service_remove_record(sd_ref : DNSService, record_ref : DNSRecord, flags : DNSServiceFlags) -> Int32 {
-  objc2_ffi_dns_service_remove_record(sd_ref, record_ref, @Objc2Runtime.enum_to_i32(flags))
+pub fn dns_service_remove_record(
+  sd_ref : DNSService,
+  record_ref : DNSRecord,
+  flags : DNSServiceFlags,
+) -> Int32 {
+  objc2_ffi_dns_service_remove_record(
+    sd_ref,
+    record_ref,
+    @Objc2Runtime.enum_to_i32(flags),
+  )
 }
 
 ///|
 #borrow(regtype, domain, call_back, context)
-extern "C" fn objc2_ffi_dns_service_browse(flags : Int32, interface_index : Int32, regtype : Bytes, domain : Bytes, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService = "objc2_DNSServiceBrowse"
+extern "C" fn objc2_ffi_dns_service_browse(
+  flags : Int32,
+  interface_index : Int32,
+  regtype : Bytes,
+  domain : Bytes,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService = "objc2_DNSServiceBrowse"
 
+///|
 ///                 Browse for instances of a service.
 ///
 /// Parameters:
@@ -1201,14 +1445,37 @@ extern "C" fn objc2_ffi_dns_service_browse(flags : Int32, interface_index : Int3
 ///   The function to be called when an instance of the service being browsed for
 ///   is found, or if the call asynchronously fails.
 /// …
-pub fn dns_service_browse(flags : DNSServiceFlags, interface_index : UInt, regtype : String, domain : String, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService {
-  objc2_ffi_dns_service_browse(@Objc2Runtime.enum_to_i32(flags), interface_index.reinterpret_as_int(), @Objc2Runtime.cstring(regtype), @Objc2Runtime.cstring(domain), call_back, context)
+pub fn dns_service_browse(
+  flags : DNSServiceFlags,
+  interface_index : UInt32,
+  regtype : String,
+  domain : String,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService {
+  objc2_ffi_dns_service_browse(
+    @Objc2Runtime.enum_to_i32(flags),
+    interface_index.reinterpret_as_int(),
+    @Objc2Runtime.cstring(regtype),
+    @Objc2Runtime.cstring(domain),
+    call_back,
+    context,
+  )
 }
 
 ///|
 #borrow(name, regtype, domain, call_back, context)
-extern "C" fn objc2_ffi_dns_service_resolve(flags : Int32, interface_index : Int32, name : Bytes, regtype : Bytes, domain : Bytes, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService = "objc2_DNSServiceResolve"
+extern "C" fn objc2_ffi_dns_service_resolve(
+  flags : Int32,
+  interface_index : Int32,
+  name : Bytes,
+  regtype : Bytes,
+  domain : Bytes,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService = "objc2_DNSServiceResolve"
 
+///|
 ///                 Resolve a service name discovered via DNSServiceBrowse() to a target host name, port number, and
 ///                 txt record.
 ///
@@ -1250,14 +1517,39 @@ extern "C" fn objc2_ffi_dns_service_resolve(flags : Int32, interface_index : Int
 /// - `domain`
 ///   The domain of the service instance to be resolved, as reported to the
 /// …
-pub fn dns_service_resolve(flags : DNSServiceFlags, interface_index : UInt, name : String, regtype : String, domain : String, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService {
-  objc2_ffi_dns_service_resolve(@Objc2Runtime.enum_to_i32(flags), interface_index.reinterpret_as_int(), @Objc2Runtime.cstring(name), @Objc2Runtime.cstring(regtype), @Objc2Runtime.cstring(domain), call_back, context)
+pub fn dns_service_resolve(
+  flags : DNSServiceFlags,
+  interface_index : UInt32,
+  name : String,
+  regtype : String,
+  domain : String,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService {
+  objc2_ffi_dns_service_resolve(
+    @Objc2Runtime.enum_to_i32(flags),
+    interface_index.reinterpret_as_int(),
+    @Objc2Runtime.cstring(name),
+    @Objc2Runtime.cstring(regtype),
+    @Objc2Runtime.cstring(domain),
+    call_back,
+    context,
+  )
 }
 
 ///|
 #borrow(fullname, call_back, context)
-extern "C" fn objc2_ffi_dns_service_query_record(flags : Int32, interface_index : Int32, fullname : Bytes, rrtype : Int32, rrclass : Int32, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService = "objc2_DNSServiceQueryRecord"
+extern "C" fn objc2_ffi_dns_service_query_record(
+  flags : Int32,
+  interface_index : Int32,
+  fullname : Bytes,
+  rrtype : Int32,
+  rrclass : Int32,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService = "objc2_DNSServiceQueryRecord"
 
+///|
 ///                 Query for an arbitrary DNS record.
 ///
 /// Parameters:
@@ -1299,14 +1591,38 @@ extern "C" fn objc2_ffi_dns_service_query_record(flags : Int32, interface_index 
 ///   The function to be called when a result is found, or if the call
 ///   asynchronously fails.
 /// …
-pub fn dns_service_query_record(flags : DNSServiceFlags, interface_index : UInt, fullname : String, rrtype : UInt16, rrclass : UInt16, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService {
-  objc2_ffi_dns_service_query_record(@Objc2Runtime.enum_to_i32(flags), interface_index.reinterpret_as_int(), @Objc2Runtime.cstring(fullname), rrtype.to_int(), rrclass.to_int(), call_back, context)
+pub fn dns_service_query_record(
+  flags : DNSServiceFlags,
+  interface_index : UInt32,
+  fullname : String,
+  rrtype : UInt16,
+  rrclass : UInt16,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService {
+  objc2_ffi_dns_service_query_record(
+    @Objc2Runtime.enum_to_i32(flags),
+    interface_index.reinterpret_as_int(),
+    @Objc2Runtime.cstring(fullname),
+    rrtype.to_int(),
+    rrclass.to_int(),
+    call_back,
+    context,
+  )
 }
 
 ///|
 #borrow(hostname, call_back, context)
-extern "C" fn objc2_ffi_dns_service_get_addr_info(flags : Int32, interface_index : Int32, protocol : Int32, hostname : Bytes, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService = "objc2_DNSServiceGetAddrInfo"
+extern "C" fn objc2_ffi_dns_service_get_addr_info(
+  flags : Int32,
+  interface_index : Int32,
+  protocol : Int32,
+  hostname : Bytes,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService = "objc2_DNSServiceGetAddrInfo"
 
+///|
 ///                 Queries for the IP address of a hostname by using either Multicast or Unicast DNS.
 ///
 /// Parameters:
@@ -1348,8 +1664,22 @@ extern "C" fn objc2_ffi_dns_service_get_addr_info(flags : Int32, interface_index
 /// - `callBack`
 ///   The function to be called when the query succeeds or fails asynchronously.
 /// …
-pub fn dns_service_get_addr_info(flags : DNSServiceFlags, interface_index : UInt, protocol : DNSServiceProtocol, hostname : String, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService {
-  objc2_ffi_dns_service_get_addr_info(@Objc2Runtime.enum_to_i32(flags), interface_index.reinterpret_as_int(), @Objc2Runtime.enum_to_i32(protocol), @Objc2Runtime.cstring(hostname), call_back, context)
+pub fn dns_service_get_addr_info(
+  flags : DNSServiceFlags,
+  interface_index : UInt32,
+  protocol : DNSServiceProtocol,
+  hostname : String,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService {
+  objc2_ffi_dns_service_get_addr_info(
+    @Objc2Runtime.enum_to_i32(flags),
+    interface_index.reinterpret_as_int(),
+    @Objc2Runtime.enum_to_i32(protocol),
+    @Objc2Runtime.cstring(hostname),
+    call_back,
+    context,
+  )
 }
 
 ///|
@@ -1371,8 +1701,21 @@ pub extern "C" fn dns_service_create_connection() -> DNSService = "objc2_DNSServ
 
 ///|
 #borrow(sd_ref, fullname, rdata, call_back, context)
-extern "C" fn objc2_ffi_dns_service_register_record(sd_ref : DNSService, flags : Int32, interface_index : Int32, fullname : Bytes, rrtype : Int32, rrclass : Int32, rdlen : Int32, rdata : Bytes, ttl : Int32, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSRecord = "objc2_DNSServiceRegisterRecord"
+extern "C" fn objc2_ffi_dns_service_register_record(
+  sd_ref : DNSService,
+  flags : Int32,
+  interface_index : Int32,
+  fullname : Bytes,
+  rrtype : Int32,
+  rrclass : Int32,
+  rdlen : Int32,
+  rdata : Bytes,
+  ttl : Int32,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSRecord = "objc2_DNSServiceRegisterRecord"
 
+///|
 ///                 Register an individual resource record on a connected DNSServiceRef.
 ///
 /// Parameters:
@@ -1414,14 +1757,47 @@ extern "C" fn objc2_ffi_dns_service_register_record(sd_ref : DNSService, flags :
 /// - `rdlen`
 ///   Length, in bytes, of the rdata.
 /// …
-pub fn dns_service_register_record(sd_ref : DNSService, flags : DNSServiceFlags, interface_index : UInt, fullname : String, rrtype : UInt16, rrclass : UInt16, rdlen : UInt16, rdata : Bytes, ttl : UInt, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSRecord {
-  objc2_ffi_dns_service_register_record(sd_ref, @Objc2Runtime.enum_to_i32(flags), interface_index.reinterpret_as_int(), @Objc2Runtime.cstring(fullname), rrtype.to_int(), rrclass.to_int(), rdlen.to_int(), rdata, ttl.reinterpret_as_int(), call_back, context)
+pub fn dns_service_register_record(
+  sd_ref : DNSService,
+  flags : DNSServiceFlags,
+  interface_index : UInt32,
+  fullname : String,
+  rrtype : UInt16,
+  rrclass : UInt16,
+  rdlen : UInt16,
+  rdata : Bytes,
+  ttl : UInt32,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSRecord {
+  objc2_ffi_dns_service_register_record(
+    sd_ref,
+    @Objc2Runtime.enum_to_i32(flags),
+    interface_index.reinterpret_as_int(),
+    @Objc2Runtime.cstring(fullname),
+    rrtype.to_int(),
+    rrclass.to_int(),
+    rdlen.to_int(),
+    rdata,
+    ttl.reinterpret_as_int(),
+    call_back,
+    context,
+  )
 }
 
 ///|
 #borrow(fullname, rdata)
-extern "C" fn objc2_ffi_dns_service_reconfirm_record(flags : Int32, interface_index : Int32, fullname : Bytes, rrtype : Int32, rrclass : Int32, rdlen : Int32, rdata : Bytes) -> Int32 = "objc2_DNSServiceReconfirmRecord"
+extern "C" fn objc2_ffi_dns_service_reconfirm_record(
+  flags : Int32,
+  interface_index : Int32,
+  fullname : Bytes,
+  rrtype : Int32,
+  rrclass : Int32,
+  rdlen : Int32,
+  rdata : Bytes,
+) -> Int32 = "objc2_DNSServiceReconfirmRecord"
 
+///|
 ///                 Instruct the daemon to verify the validity of a resource record that appears
 ///                 to be out of date (e.g. because TCP connection to a service's target failed.)
 ///                 Causes the record to be flushed from the daemon's cache (as well as all other
@@ -1455,14 +1831,36 @@ extern "C" fn objc2_ffi_dns_service_reconfirm_record(flags : Int32, interface_in
 ///
 /// - `rdata`
 ///   The raw rdata of the resource record.
-pub fn dns_service_reconfirm_record(flags : DNSServiceFlags, interface_index : UInt, fullname : String, rrtype : UInt16, rrclass : UInt16, rdlen : UInt16, rdata : Bytes) -> Int32 {
-  objc2_ffi_dns_service_reconfirm_record(@Objc2Runtime.enum_to_i32(flags), interface_index.reinterpret_as_int(), @Objc2Runtime.cstring(fullname), rrtype.to_int(), rrclass.to_int(), rdlen.to_int(), rdata)
+pub fn dns_service_reconfirm_record(
+  flags : DNSServiceFlags,
+  interface_index : UInt32,
+  fullname : String,
+  rrtype : UInt16,
+  rrclass : UInt16,
+  rdlen : UInt16,
+  rdata : Bytes,
+) -> Int32 {
+  objc2_ffi_dns_service_reconfirm_record(
+    @Objc2Runtime.enum_to_i32(flags),
+    interface_index.reinterpret_as_int(),
+    @Objc2Runtime.cstring(fullname),
+    rrtype.to_int(),
+    rrclass.to_int(),
+    rdlen.to_int(),
+    rdata,
+  )
 }
 
 ///|
 #borrow(name, regtype, domain)
-extern "C" fn objc2_ffi_peer_connection_release(flags : Int32, name : Bytes, regtype : Bytes, domain : Bytes) -> Int32 = "PeerConnectionRelease"
+extern "C" fn objc2_ffi_peer_connection_release(
+  flags : Int32,
+  name : Bytes,
+  regtype : Bytes,
+  domain : Bytes,
+) -> Int32 = "PeerConnectionRelease"
 
+///|
 ///                 Release P2P connection resources associated with the service instance.
 ///
 /// Parameters:
@@ -1504,14 +1902,34 @@ extern "C" fn objc2_ffi_peer_connection_release(flags : Int32, name : Bytes, reg
 ///                 DNSServiceRefDeallocate(BrowseRef)  // stop the browse
 ///                                             // Any further calls to PeerConnectionRelease() will have no affect since the
 /// …
-pub fn peer_connection_release(flags : DNSServiceFlags, name : String, regtype : String, domain : String) -> Int32 {
-  objc2_ffi_peer_connection_release(@Objc2Runtime.enum_to_i32(flags), @Objc2Runtime.cstring(name), @Objc2Runtime.cstring(regtype), @Objc2Runtime.cstring(domain))
+pub fn peer_connection_release(
+  flags : DNSServiceFlags,
+  name : String,
+  regtype : String,
+  domain : String,
+) -> Int32 {
+  objc2_ffi_peer_connection_release(
+    @Objc2Runtime.enum_to_i32(flags),
+    @Objc2Runtime.cstring(name),
+    @Objc2Runtime.cstring(regtype),
+    @Objc2Runtime.cstring(domain),
+  )
 }
 
 ///|
 #borrow(call_back, context)
-extern "C" fn objc2_ffi_dns_service_nat_port_mapping_create(flags : Int32, interface_index : Int32, protocol : Int32, internal_port : Int32, external_port : Int32, ttl : Int32, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService = "objc2_DNSServiceNATPortMappingCreate"
+extern "C" fn objc2_ffi_dns_service_nat_port_mapping_create(
+  flags : Int32,
+  interface_index : Int32,
+  protocol : Int32,
+  internal_port : Int32,
+  external_port : Int32,
+  ttl : Int32,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService = "objc2_DNSServiceNATPortMappingCreate"
 
+///|
 ///                 Request a port mapping in the NAT gateway, which maps a port on the local machine
 ///                 to an external port on the NAT.
 ///
@@ -1553,14 +1971,38 @@ extern "C" fn objc2_ffi_dns_service_nat_port_mapping_create(flags : Int32, inter
 ///   If the client machine crashes, suffers a power failure, is disconnected from
 ///   the network, or suffers some other unfortunate demise which causes it to vanish
 /// …
-pub fn dns_service_nat_port_mapping_create(flags : DNSServiceFlags, interface_index : UInt, protocol : DNSServiceProtocol, internal_port : UInt16, external_port : UInt16, ttl : UInt, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService {
-  objc2_ffi_dns_service_nat_port_mapping_create(@Objc2Runtime.enum_to_i32(flags), interface_index.reinterpret_as_int(), @Objc2Runtime.enum_to_i32(protocol), internal_port.to_int(), external_port.to_int(), ttl.reinterpret_as_int(), call_back, context)
+pub fn dns_service_nat_port_mapping_create(
+  flags : DNSServiceFlags,
+  interface_index : UInt32,
+  protocol : DNSServiceProtocol,
+  internal_port : UInt16,
+  external_port : UInt16,
+  ttl : UInt32,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService {
+  objc2_ffi_dns_service_nat_port_mapping_create(
+    @Objc2Runtime.enum_to_i32(flags),
+    interface_index.reinterpret_as_int(),
+    @Objc2Runtime.enum_to_i32(protocol),
+    internal_port.to_int(),
+    external_port.to_int(),
+    ttl.reinterpret_as_int(),
+    call_back,
+    context,
+  )
 }
 
 ///|
 #borrow(full_name, service, regtype, domain)
-extern "C" fn objc2_ffi_dns_service_construct_full_name(full_name : Bytes, service : Bytes, regtype : Bytes, domain : Bytes) -> Int32 = "DNSServiceConstructFullName"
+extern "C" fn objc2_ffi_dns_service_construct_full_name(
+  full_name : Bytes,
+  service : Bytes,
+  regtype : Bytes,
+  domain : Bytes,
+) -> Int32 = "DNSServiceConstructFullName"
 
+///|
 ///                 Concatenate a three-part domain name (as returned by the above callbacks) into a
 ///                 properly-escaped full domain name. Note that callbacks in the above functions ALREADY ESCAPE
 ///                 strings where necessary.
@@ -1586,14 +2028,29 @@ extern "C" fn objc2_ffi_dns_service_construct_full_name(full_name : Bytes, servi
 ///
 /// Returns:
 ///                 Returns kDNSServiceErr_NoError (0) on success, kDNSServiceErr_BadParam on error.
-pub fn dns_service_construct_full_name(full_name : Bytes, service : String, regtype : String, domain : String) -> Int32 {
-  objc2_ffi_dns_service_construct_full_name(full_name, @Objc2Runtime.cstring(service), @Objc2Runtime.cstring(regtype), @Objc2Runtime.cstring(domain))
+pub fn dns_service_construct_full_name(
+  full_name : Bytes,
+  service : String,
+  regtype : String,
+  domain : String,
+) -> Int32 {
+  objc2_ffi_dns_service_construct_full_name(
+    full_name,
+    @Objc2Runtime.cstring(service),
+    @Objc2Runtime.cstring(regtype),
+    @Objc2Runtime.cstring(domain),
+  )
 }
 
 ///|
 #borrow(txt_record, buffer)
-extern "C" fn objc2_ffi_txt_record_create(txt_record : @Objc2Runtime.TXTRecord, buffer_len : Int32, buffer : Bytes) -> Unit = "objc2_TXTRecordCreate"
+extern "C" fn objc2_ffi_txt_record_create(
+  txt_record : @Objc2Runtime.TXTRecord,
+  buffer_len : Int32,
+  buffer : Bytes,
+) -> Unit = "objc2_TXTRecordCreate"
 
+///|
 ///                 Creates a new empty TXTRecordRef referencing the specified storage.
 ///
 /// Parameters:
@@ -1635,7 +2092,11 @@ extern "C" fn objc2_ffi_txt_record_create(txt_record : @Objc2Runtime.TXTRecord, 
 ///                 Recommended size limits for DNS-SD TXT Records are discussed in RFC 6763
 ///                 <https://tools.ietf.org/html/rfc6763#section-6.2>
 /// …
-pub fn txt_record_create(txt_record : @Objc2Runtime.TXTRecord, buffer_len : UInt16, buffer : Bytes) -> Unit {
+pub fn txt_record_create(
+  txt_record : @Objc2Runtime.TXTRecord,
+  buffer_len : UInt16,
+  buffer : Bytes,
+) -> Unit {
   objc2_ffi_txt_record_create(txt_record, buffer_len.to_int(), buffer)
 }
 
@@ -1648,7 +2109,9 @@ pub fn txt_record_create(txt_record : @Objc2Runtime.TXTRecord, buffer_len : UInt
 /// - `txtRecord`
 ///   A TXTRecordRef initialized by calling TXTRecordCreate().
 #borrow(txt_record)
-pub extern "C" fn txt_record_deallocate(txt_record : @Objc2Runtime.TXTRecord) -> Unit = "TXTRecordDeallocate"
+pub extern "C" fn txt_record_deallocate(
+  txt_record : @Objc2Runtime.TXTRecord,
+) -> Unit = "TXTRecordDeallocate"
 
 ///|
 ///                 Adds a key (optionally with value) to a TXTRecordRef.
@@ -1693,12 +2156,21 @@ pub extern "C" fn txt_record_deallocate(txt_record : @Objc2Runtime.TXTRecord) ->
 ///                 For more details refer to "Data Syntax for DNS-SD TXT Records" in RFC 6763
 /// …
 #borrow(txt_record, key, value)
-pub extern "C" fn txt_record_set_value(txt_record : @Objc2Runtime.TXTRecord, key : Bytes, value_size : Int32, value : @Objc2Runtime.Ptr) -> Int32 = "TXTRecordSetValue"
+pub extern "C" fn txt_record_set_value(
+  txt_record : @Objc2Runtime.TXTRecord,
+  key : Bytes,
+  value_size : Int32,
+  value : @Objc2Runtime.Ptr,
+) -> Int32 = "TXTRecordSetValue"
 
 ///|
 #borrow(txt_record, key)
-extern "C" fn objc2_ffi_txt_record_remove_value(txt_record : @Objc2Runtime.TXTRecord, key : Bytes) -> Int32 = "TXTRecordRemoveValue"
+extern "C" fn objc2_ffi_txt_record_remove_value(
+  txt_record : @Objc2Runtime.TXTRecord,
+  key : Bytes,
+) -> Int32 = "TXTRecordRemoveValue"
 
+///|
 ///                 Removes a key from a TXTRecordRef. The "key" must be an
 ///                 ASCII string which exists in the TXTRecordRef.
 ///
@@ -1713,14 +2185,20 @@ extern "C" fn objc2_ffi_txt_record_remove_value(txt_record : @Objc2Runtime.TXTRe
 ///                 Returns kDNSServiceErr_NoError on success.
 ///                 Returns kDNSServiceErr_NoSuchKey if the "key" does not
 ///                 exist in the TXTRecordRef.
-pub fn txt_record_remove_value(txt_record : @Objc2Runtime.TXTRecord, key : String) -> Int32 {
+pub fn txt_record_remove_value(
+  txt_record : @Objc2Runtime.TXTRecord,
+  key : String,
+) -> Int32 {
   objc2_ffi_txt_record_remove_value(txt_record, @Objc2Runtime.cstring(key))
 }
 
 ///|
 #borrow(txt_record)
-extern "C" fn objc2_ffi_txt_record_get_length(txt_record : @Objc2Runtime.TXTRecord) -> Int32 = "TXTRecordGetLength"
+extern "C" fn objc2_ffi_txt_record_get_length(
+  txt_record : @Objc2Runtime.TXTRecord,
+) -> Int32 = "TXTRecordGetLength"
 
+///|
 ///                 Allows you to determine the length of the raw bytes within a TXTRecordRef.
 ///
 /// Parameters:
@@ -1733,7 +2211,7 @@ extern "C" fn objc2_ffi_txt_record_get_length(txt_record : @Objc2Runtime.TXTReco
 ///                 to DNSServiceUpdateRecord().
 ///                 Returns 0 if the TXTRecordRef is empty.
 pub fn txt_record_get_length(txt_record : @Objc2Runtime.TXTRecord) -> UInt16 {
-  (objc2_ffi_txt_record_get_length(txt_record)).to_uint16()
+  objc2_ffi_txt_record_get_length(txt_record).to_uint16()
 }
 
 ///|
@@ -1748,12 +2226,19 @@ pub fn txt_record_get_length(txt_record : @Objc2Runtime.TXTRecord) -> UInt16 {
 ///                 which you can pass directly to DNSServiceRegister() or
 ///                 to DNSServiceUpdateRecord().
 #borrow(txt_record)
-pub extern "C" fn txt_record_get_bytes_ptr(txt_record : @Objc2Runtime.TXTRecord) -> @Objc2Runtime.Ptr = "TXTRecordGetBytesPtr"
+pub extern "C" fn txt_record_get_bytes_ptr(
+  txt_record : @Objc2Runtime.TXTRecord,
+) -> @Objc2Runtime.Ptr = "TXTRecordGetBytesPtr"
 
 ///|
 #borrow(txt_record, key)
-extern "C" fn objc2_ffi_txt_record_contains_key(txt_len : Int32, txt_record : @Objc2Runtime.Ptr, key : Bytes) -> Int32 = "TXTRecordContainsKey"
+extern "C" fn objc2_ffi_txt_record_contains_key(
+  txt_len : Int32,
+  txt_record : @Objc2Runtime.Ptr,
+  key : Bytes,
+) -> Int32 = "TXTRecordContainsKey"
 
+///|
 ///                 Allows you to determine if a given TXT Record contains a specified key.
 ///
 /// Parameters:
@@ -1769,14 +2254,28 @@ extern "C" fn objc2_ffi_txt_record_contains_key(txt_len : Int32, txt_record : @O
 /// Returns:
 ///                 Returns 1 if the TXT Record contains the specified key.
 ///                 Otherwise, it returns 0.
-pub fn txt_record_contains_key(txt_len : UInt16, txt_record : @Objc2Runtime.Ptr, key : String) -> Int32 {
-  objc2_ffi_txt_record_contains_key(txt_len.to_int(), txt_record, @Objc2Runtime.cstring(key))
+pub fn txt_record_contains_key(
+  txt_len : UInt16,
+  txt_record : @Objc2Runtime.Ptr,
+  key : String,
+) -> Int32 {
+  objc2_ffi_txt_record_contains_key(
+    txt_len.to_int(),
+    txt_record,
+    @Objc2Runtime.cstring(key),
+  )
 }
 
 ///|
 #borrow(txt_record, key, value_len)
-extern "C" fn objc2_ffi_txt_record_get_value_ptr(txt_len : Int32, txt_record : @Objc2Runtime.Ptr, key : Bytes, value_len : Bytes) -> @Objc2Runtime.Ptr = "TXTRecordGetValuePtr"
+extern "C" fn objc2_ffi_txt_record_get_value_ptr(
+  txt_len : Int32,
+  txt_record : @Objc2Runtime.Ptr,
+  key : Bytes,
+  value_len : Bytes,
+) -> @Objc2Runtime.Ptr = "TXTRecordGetValuePtr"
 
+///|
 ///                 Allows you to retrieve the value for a given key from a TXT Record.
 ///
 /// Parameters:
@@ -1799,14 +2298,28 @@ extern "C" fn objc2_ffi_txt_record_get_value_ptr(txt_len : Int32, txt_record : @
 ///                 if the key exists with empty or non-empty value.
 ///                 For empty value, valueLen will be zero.
 ///                 For non-empty value, valueLen will be length of value data.
-pub fn txt_record_get_value_ptr(txt_len : UInt16, txt_record : @Objc2Runtime.Ptr, key : Bytes, value_len : Bytes) -> @Objc2Runtime.Ptr {
-  objc2_ffi_txt_record_get_value_ptr(txt_len.to_int(), txt_record, key, value_len)
+pub fn txt_record_get_value_ptr(
+  txt_len : UInt16,
+  txt_record : @Objc2Runtime.Ptr,
+  key : Bytes,
+  value_len : Bytes,
+) -> @Objc2Runtime.Ptr {
+  objc2_ffi_txt_record_get_value_ptr(
+    txt_len.to_int(),
+    txt_record,
+    key,
+    value_len,
+  )
 }
 
 ///|
 #borrow(txt_record)
-extern "C" fn objc2_ffi_txt_record_get_count(txt_len : Int32, txt_record : @Objc2Runtime.Ptr) -> Int32 = "TXTRecordGetCount"
+extern "C" fn objc2_ffi_txt_record_get_count(
+  txt_len : Int32,
+  txt_record : @Objc2Runtime.Ptr,
+) -> Int32 = "TXTRecordGetCount"
 
+///|
 ///                 Returns the number of keys stored in the TXT Record. The count
 ///                 can be used with TXTRecordGetItemAtIndex() to iterate through the keys.
 ///
@@ -1819,14 +2332,26 @@ extern "C" fn objc2_ffi_txt_record_get_count(txt_len : Int32, txt_record : @Objc
 ///
 /// Returns:
 ///                 Returns the total number of keys in the TXT Record.
-pub fn txt_record_get_count(txt_len : UInt16, txt_record : @Objc2Runtime.Ptr) -> UInt16 {
-  (objc2_ffi_txt_record_get_count(txt_len.to_int(), txt_record)).to_uint16()
+pub fn txt_record_get_count(
+  txt_len : UInt16,
+  txt_record : @Objc2Runtime.Ptr,
+) -> UInt16 {
+  objc2_ffi_txt_record_get_count(txt_len.to_int(), txt_record).to_uint16()
 }
 
 ///|
 #borrow(txt_record, key, value_len, value)
-extern "C" fn objc2_ffi_txt_record_get_item_at_index(txt_len : Int32, txt_record : @Objc2Runtime.Ptr, item_index : Int32, key_buf_len : Int32, key : Bytes, value_len : Bytes, value : @Objc2Runtime.Ptr) -> Int32 = "TXTRecordGetItemAtIndex"
+extern "C" fn objc2_ffi_txt_record_get_item_at_index(
+  txt_len : Int32,
+  txt_record : @Objc2Runtime.Ptr,
+  item_index : Int32,
+  key_buf_len : Int32,
+  key : Bytes,
+  value_len : Bytes,
+  value : @Objc2Runtime.Ptr,
+) -> Int32 = "TXTRecordGetItemAtIndex"
 
+///|
 ///                 Allows you to retrieve a key name and value pointer, given an index into
 ///                 a TXT Record. Legal index values range from zero to TXTRecordGetCount()-1.
 ///                 It's also possible to iterate through keys in a TXT record by simply
@@ -1868,14 +2393,34 @@ extern "C" fn objc2_ffi_txt_record_get_item_at_index(txt_len : Int32, txt_record
 ///                 On return:
 ///                 For keys with no value, *value is set to NULL and *valueLen is zero.
 /// …
-pub fn txt_record_get_item_at_index(txt_len : UInt16, txt_record : @Objc2Runtime.Ptr, item_index : UInt16, key_buf_len : UInt16, key : Bytes, value_len : Bytes, value : @Objc2Runtime.Ptr) -> Int32 {
-  objc2_ffi_txt_record_get_item_at_index(txt_len.to_int(), txt_record, item_index.to_int(), key_buf_len.to_int(), key, value_len, value)
+pub fn txt_record_get_item_at_index(
+  txt_len : UInt16,
+  txt_record : @Objc2Runtime.Ptr,
+  item_index : UInt16,
+  key_buf_len : UInt16,
+  key : Bytes,
+  value_len : Bytes,
+  value : @Objc2Runtime.Ptr,
+) -> Int32 {
+  objc2_ffi_txt_record_get_item_at_index(
+    txt_len.to_int(),
+    txt_record,
+    item_index.to_int(),
+    key_buf_len.to_int(),
+    key,
+    value_len,
+    value,
+  )
 }
 
 ///|
 #borrow(service, queue)
-extern "C" fn objc2_ffi_dns_service_set_dispatch_queue(service : DNSService, queue : Object) -> Int32 = "objc2_DNSServiceSetDispatchQueue"
+extern "C" fn objc2_ffi_dns_service_set_dispatch_queue(
+  service : DNSService,
+  queue : Object,
+) -> Int32 = "objc2_DNSServiceSetDispatchQueue"
 
+///|
 ///                 Allows you to schedule a DNSServiceRef on a serial dispatch queue for receiving asynchronous
 ///                 callbacks.  It's the clients responsibility to ensure that the provided dispatch queue is running.
 ///
@@ -1917,16 +2462,38 @@ extern "C" fn objc2_ffi_dns_service_set_dispatch_queue(service : DNSService, que
 ///                 the application no longer requires that operation and terminates it using DNSServiceRefDeallocate.
 ///                 Note that the call to DNSServiceRefDeallocate() must be done on the same queue originally passed
 /// …
-pub fn dns_service_set_dispatch_queue(service : DNSService, queue : @Dispatch.DispatchQueue) -> Int32 {
+pub fn dns_service_set_dispatch_queue(
+  service : DNSService,
+  queue : @Dispatch.DispatchQueue,
+) -> Int32 {
   objc2_ffi_dns_service_set_dispatch_queue(service, queue.as_object())
 }
 
 ///|
 #borrow(call_back, context)
-extern "C" fn objc2_ffi_dns_service_sleep_keepalive(flags : Int32, fd : Int32, timeout : Int32, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService = "objc2_DNSServiceSleepKeepalive"
+extern "C" fn objc2_ffi_dns_service_sleep_keepalive(
+  flags : Int32,
+  fd : Int32,
+  timeout : Int32,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService = "objc2_DNSServiceSleepKeepalive"
 
-pub fn dns_service_sleep_keepalive(flags : DNSServiceFlags, fd : Int32, timeout : UInt, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService {
-  objc2_ffi_dns_service_sleep_keepalive(@Objc2Runtime.enum_to_i32(flags), fd, timeout.reinterpret_as_int(), call_back, context)
+///|
+pub fn dns_service_sleep_keepalive(
+  flags : DNSServiceFlags,
+  fd : Int32,
+  timeout : UInt32,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService {
+  objc2_ffi_dns_service_sleep_keepalive(
+    @Objc2Runtime.enum_to_i32(flags),
+    fd,
+    timeout.reinterpret_as_int(),
+    call_back,
+    context,
+  )
 }
 
 ///|
@@ -1934,61 +2501,193 @@ pub extern "C" fn dns_service_attribute_create() -> DNSServiceAttribute = "DNSSe
 
 ///|
 #borrow(attr)
-extern "C" fn objc2_ffi_dns_service_attribute_set_aaaa_policy(attr : DNSServiceAttribute, policy : Int32) -> Int32 = "DNSServiceAttributeSetAAAAPolicy"
+extern "C" fn objc2_ffi_dns_service_attribute_set_aaaa_policy(
+  attr : DNSServiceAttribute,
+  policy : Int32,
+) -> Int32 = "DNSServiceAttributeSetAAAAPolicy"
 
-pub fn dns_service_attribute_set_aaaa_policy(attr : DNSServiceAttribute, policy : DNSServiceAAAAPolicy) -> Int32 {
-  objc2_ffi_dns_service_attribute_set_aaaa_policy(attr, @Objc2Runtime.enum_to_i32(policy))
+///|
+pub fn dns_service_attribute_set_aaaa_policy(
+  attr : DNSServiceAttribute,
+  policy : DNSServiceAAAAPolicy,
+) -> Int32 {
+  objc2_ffi_dns_service_attribute_set_aaaa_policy(
+    attr,
+    @Objc2Runtime.enum_to_i32(policy),
+  )
 }
 
 ///|
 #borrow(attr)
-extern "C" fn objc2_ffi_dns_service_attribute_set_timestamp(attr : DNSServiceAttribute, timestamp : Int32) -> Int32 = "DNSServiceAttributeSetTimestamp"
+extern "C" fn objc2_ffi_dns_service_attribute_set_timestamp(
+  attr : DNSServiceAttribute,
+  timestamp : Int32,
+) -> Int32 = "DNSServiceAttributeSetTimestamp"
 
-pub fn dns_service_attribute_set_timestamp(attr : DNSServiceAttribute, timestamp : UInt) -> Int32 {
-  objc2_ffi_dns_service_attribute_set_timestamp(attr, timestamp.reinterpret_as_int())
+///|
+pub fn dns_service_attribute_set_timestamp(
+  attr : DNSServiceAttribute,
+  timestamp : UInt32,
+) -> Int32 {
+  objc2_ffi_dns_service_attribute_set_timestamp(
+    attr,
+    timestamp.reinterpret_as_int(),
+  )
 }
 
 ///|
 #borrow(attr)
-extern "C" fn objc2_ffi_dns_service_attribute_set_host_key_hash(attr : DNSServiceAttribute, hostkeyhash : Int32) -> Int32 = "objc2_DNSServiceAttributeSetHostKeyHash"
+extern "C" fn objc2_ffi_dns_service_attribute_set_host_key_hash(
+  attr : DNSServiceAttribute,
+  hostkeyhash : Int32,
+) -> Int32 = "objc2_DNSServiceAttributeSetHostKeyHash"
 
+///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn dns_service_attribute_set_host_key_hash(attr : DNSServiceAttribute, hostkeyhash : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("dns_service_attribute_set_host_key_hash", b"DNSServiceAttributeSetHostKeyHash")
-  @Objc2Runtime.require_os("dns_service_attribute_set_host_key_hash", 150000, 180000, 180000, 110000, 20000, 180000)
-  objc2_ffi_dns_service_attribute_set_host_key_hash(attr, hostkeyhash.reinterpret_as_int())
+pub fn dns_service_attribute_set_host_key_hash(
+  attr : DNSServiceAttribute,
+  hostkeyhash : UInt32,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "dns_service_attribute_set_host_key_hash", b"DNSServiceAttributeSetHostKeyHash",
+  )
+  @Objc2Runtime.require_os(
+    "dns_service_attribute_set_host_key_hash", 150000, 180000, 180000, 110000, 20000,
+    180000,
+  )
+  objc2_ffi_dns_service_attribute_set_host_key_hash(
+    attr,
+    hostkeyhash.reinterpret_as_int(),
+  )
 }
 
 ///|
 #borrow(attr)
-pub extern "C" fn dns_service_attribute_deallocate(attr : DNSServiceAttribute) -> Unit = "DNSServiceAttributeDeallocate"
+pub extern "C" fn dns_service_attribute_deallocate(
+  attr : DNSServiceAttribute,
+) -> Unit = "DNSServiceAttributeDeallocate"
 
 ///|
 #borrow(name, attr, callback, context)
-extern "C" fn objc2_ffi_dns_service_query_record_with_attribute(flags : Int32, ifindex : Int32, name : Bytes, rrtype : Int32, rrclass : Int32, attr : CFType, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService = "objc2_DNSServiceQueryRecordWithAttribute"
+extern "C" fn objc2_ffi_dns_service_query_record_with_attribute(
+  flags : Int32,
+  ifindex : Int32,
+  name : Bytes,
+  rrtype : Int32,
+  rrclass : Int32,
+  attr : CFType,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService = "objc2_DNSServiceQueryRecordWithAttribute"
 
-pub fn[S : @Objc2Runtime.IsCFType] dns_service_query_record_with_attribute(flags : DNSServiceFlags, ifindex : UInt, name : Bytes, rrtype : UInt16, rrclass : UInt16, attr : S, callback : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService {
+///|
+pub fn[S : @Objc2Runtime.IsCFType] dns_service_query_record_with_attribute(
+  flags : DNSServiceFlags,
+  ifindex : UInt32,
+  name : Bytes,
+  rrtype : UInt16,
+  rrclass : UInt16,
+  attr : S,
+  callback : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService {
   let attr = attr.as_cftype()
-  objc2_ffi_dns_service_query_record_with_attribute(@Objc2Runtime.enum_to_i32(flags), ifindex.reinterpret_as_int(), name, rrtype.to_int(), rrclass.to_int(), attr, callback, context)
+  objc2_ffi_dns_service_query_record_with_attribute(
+    @Objc2Runtime.enum_to_i32(flags),
+    ifindex.reinterpret_as_int(),
+    name,
+    rrtype.to_int(),
+    rrclass.to_int(),
+    attr,
+    callback,
+    context,
+  )
 }
 
 ///|
 #borrow(name, regtype, domain, host, txt_record, attr, call_back, context)
-extern "C" fn objc2_ffi_dns_service_register_with_attribute(flags : Int32, interface_index : Int32, name : Bytes, regtype : Bytes, domain : Bytes, host : Bytes, port_in_network_byte_order : Int32, txt_len : Int32, txt_record : @Objc2Runtime.Ptr, attr : DNSServiceAttribute, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService = "objc2_DNSServiceRegisterWithAttribute"
+extern "C" fn objc2_ffi_dns_service_register_with_attribute(
+  flags : Int32,
+  interface_index : Int32,
+  name : Bytes,
+  regtype : Bytes,
+  domain : Bytes,
+  host : Bytes,
+  port_in_network_byte_order : Int32,
+  txt_len : Int32,
+  txt_record : @Objc2Runtime.Ptr,
+  attr : DNSServiceAttribute,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService = "objc2_DNSServiceRegisterWithAttribute"
 
-pub fn dns_service_register_with_attribute(flags : DNSServiceFlags, interface_index : UInt, name : Bytes, regtype : Bytes, domain : Bytes, host : Bytes, port_in_network_byte_order : UInt16, txt_len : UInt16, txt_record : @Objc2Runtime.Ptr, attr : DNSServiceAttribute?, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSService {
+///|
+pub fn dns_service_register_with_attribute(
+  flags : DNSServiceFlags,
+  interface_index : UInt32,
+  name : Bytes,
+  regtype : Bytes,
+  domain : Bytes,
+  host : Bytes,
+  port_in_network_byte_order : UInt16,
+  txt_len : UInt16,
+  txt_record : @Objc2Runtime.Ptr,
+  attr : DNSServiceAttribute?,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSService {
   let objc2_attr_raw = match attr {
     Some(v) => v
     None => null_dnsserviceattribute()
   }
-  objc2_ffi_dns_service_register_with_attribute(@Objc2Runtime.enum_to_i32(flags), interface_index.reinterpret_as_int(), name, regtype, domain, host, port_in_network_byte_order.to_int(), txt_len.to_int(), txt_record, objc2_attr_raw, call_back, context)
+  objc2_ffi_dns_service_register_with_attribute(
+    @Objc2Runtime.enum_to_i32(flags),
+    interface_index.reinterpret_as_int(),
+    name,
+    regtype,
+    domain,
+    host,
+    port_in_network_byte_order.to_int(),
+    txt_len.to_int(),
+    txt_record,
+    objc2_attr_raw,
+    call_back,
+    context,
+  )
 }
 
 ///|
 #borrow(sd_ref, fullname, rdata, attr, call_back, context)
-extern "C" fn objc2_ffi_dns_service_register_record_with_attribute(sd_ref : DNSService, flags : Int32, interface_index : Int32, fullname : Bytes, rrtype : Int32, rrclass : Int32, rdlen : Int32, rdata : Bytes, ttl : Int32, attr : DNSServiceAttribute, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSRecord = "objc2_DNSServiceRegisterRecordWithAttribute"
+extern "C" fn objc2_ffi_dns_service_register_record_with_attribute(
+  sd_ref : DNSService,
+  flags : Int32,
+  interface_index : Int32,
+  fullname : Bytes,
+  rrtype : Int32,
+  rrclass : Int32,
+  rdlen : Int32,
+  rdata : Bytes,
+  ttl : Int32,
+  attr : DNSServiceAttribute,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSRecord = "objc2_DNSServiceRegisterRecordWithAttribute"
 
-pub fn dns_service_register_record_with_attribute(sd_ref : DNSService?, flags : DNSServiceFlags, interface_index : UInt, fullname : Bytes, rrtype : UInt16, rrclass : UInt16, rdlen : UInt16, rdata : Bytes, ttl : UInt, attr : DNSServiceAttribute?, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSRecord {
+///|
+pub fn dns_service_register_record_with_attribute(
+  sd_ref : DNSService?,
+  flags : DNSServiceFlags,
+  interface_index : UInt32,
+  fullname : Bytes,
+  rrtype : UInt16,
+  rrclass : UInt16,
+  rdlen : UInt16,
+  rdata : Bytes,
+  ttl : UInt32,
+  attr : DNSServiceAttribute?,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSRecord {
   let objc2_sd_ref_raw = match sd_ref {
     Some(v) => v
     None => null_dnsservice()
@@ -1997,13 +2696,29 @@ pub fn dns_service_register_record_with_attribute(sd_ref : DNSService?, flags : 
     Some(v) => v
     None => null_dnsserviceattribute()
   }
-  objc2_ffi_dns_service_register_record_with_attribute(objc2_sd_ref_raw, @Objc2Runtime.enum_to_i32(flags), interface_index.reinterpret_as_int(), fullname, rrtype.to_int(), rrclass.to_int(), rdlen.to_int(), rdata, ttl.reinterpret_as_int(), objc2_attr_raw, call_back, context)
+  objc2_ffi_dns_service_register_record_with_attribute(
+    objc2_sd_ref_raw,
+    @Objc2Runtime.enum_to_i32(flags),
+    interface_index.reinterpret_as_int(),
+    fullname,
+    rrtype.to_int(),
+    rrclass.to_int(),
+    rdlen.to_int(),
+    rdata,
+    ttl.reinterpret_as_int(),
+    objc2_attr_raw,
+    call_back,
+    context,
+  )
 }
 
 ///|
 #borrow(sd_ref)
-extern "C" fn objc2_ffi_dns_service_send_queued_requests(sd_ref : DNSService) -> Int32 = "DNSServiceSendQueuedRequests"
+extern "C" fn objc2_ffi_dns_service_send_queued_requests(
+  sd_ref : DNSService,
+) -> Int32 = "DNSServiceSendQueuedRequests"
 
+///|
 pub fn dns_service_send_queued_requests(sd_ref : DNSService?) -> Int32 {
   let objc2_sd_ref_raw = match sd_ref {
     Some(v) => v
@@ -2073,7 +2788,14 @@ pub fn DNSService::ref_deallocate(self : DNSService) -> Unit {
 ///                 Note that the DNSServiceAddRecord/UpdateRecord/RemoveRecord are *NOT* thread-safe
 ///                 with respect to a single DNSServiceRef. If you plan to have multiple threads
 /// …
-pub fn DNSService::add_record(self : DNSService, flags : DNSServiceFlags, rrtype : UInt16, rdlen : UInt16, rdata : Bytes, ttl : UInt) -> DNSRecord {
+pub fn DNSService::add_record(
+  self : DNSService,
+  flags : DNSServiceFlags,
+  rrtype : UInt16,
+  rdlen : UInt16,
+  rdata : Bytes,
+  ttl : UInt32,
+) -> DNSRecord {
   dns_service_add_record(self, flags, rrtype, rdlen, rdata, ttl)
 }
 
@@ -2112,14 +2834,37 @@ pub fn DNSService::add_record(self : DNSService, flags : DNSServiceFlags, rrtype
 /// Returns:
 ///                 Returns kDNSServiceErr_NoError on success, otherwise returns an
 ///                 error code indicating the error that occurred.
-pub fn DNSService::update_record(self : DNSService, record_ref : DNSRecord, flags : DNSServiceFlags, rdlen : UInt16, rdata : Bytes, ttl : UInt) -> Int32 {
+pub fn DNSService::update_record(
+  self : DNSService,
+  record_ref : DNSRecord,
+  flags : DNSServiceFlags,
+  rdlen : UInt16,
+  rdata : Bytes,
+  ttl : UInt32,
+) -> Int32 {
   dns_service_update_record(self, record_ref, flags, rdlen, rdata, ttl)
 }
 
 ///|
 /// Method form of `dns_service_update_record_with_attribute`.
-pub fn DNSService::update_record_with_attribute(self : DNSService, record_ref : DNSRecord?, flags : DNSServiceFlags, rdlen : UInt16, rdata : Bytes, ttl : UInt, attr : DNSServiceAttribute?) -> Int32 {
-  dns_service_update_record_with_attribute(Some(self), record_ref, flags, rdlen, rdata, ttl, attr)
+pub fn DNSService::update_record_with_attribute(
+  self : DNSService,
+  record_ref : DNSRecord?,
+  flags : DNSServiceFlags,
+  rdlen : UInt16,
+  rdata : Bytes,
+  ttl : UInt32,
+  attr : DNSServiceAttribute?,
+) -> Int32 {
+  dns_service_update_record_with_attribute(
+    Some(self),
+    record_ref,
+    flags,
+    rdlen,
+    rdata,
+    ttl,
+    attr,
+  )
 }
 
 ///|
@@ -2144,7 +2889,11 @@ pub fn DNSService::update_record_with_attribute(self : DNSService, record_ref : 
 /// Returns:
 ///                 Returns kDNSServiceErr_NoError on success, otherwise returns an
 ///                 error code indicating the error that occurred.
-pub fn DNSService::remove_record(self : DNSService, record_ref : DNSRecord, flags : DNSServiceFlags) -> Int32 {
+pub fn DNSService::remove_record(
+  self : DNSService,
+  record_ref : DNSRecord,
+  flags : DNSServiceFlags,
+) -> Int32 {
   dns_service_remove_record(self, record_ref, flags)
 }
 
@@ -2191,8 +2940,23 @@ pub fn DNSService::remove_record(self : DNSService, record_ref : DNSRecord, flag
 /// - `rdlen`
 ///   Length, in bytes, of the rdata.
 /// …
-pub fn DNSService::register_record(self : DNSService, flags : DNSServiceFlags, interface_index : UInt, fullname : String, rrtype : UInt16, rrclass : UInt16, rdlen : UInt16, rdata : Bytes, ttl : UInt, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSRecord {
-  dns_service_register_record(self, flags, interface_index, fullname, rrtype, rrclass, rdlen, rdata, ttl, call_back, context)
+pub fn DNSService::register_record(
+  self : DNSService,
+  flags : DNSServiceFlags,
+  interface_index : UInt32,
+  fullname : String,
+  rrtype : UInt16,
+  rrclass : UInt16,
+  rdlen : UInt16,
+  rdata : Bytes,
+  ttl : UInt32,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSRecord {
+  dns_service_register_record(
+    self, flags, interface_index, fullname, rrtype, rrclass, rdlen, rdata, ttl, call_back,
+    context,
+  )
 }
 
 ///|
@@ -2238,26 +3002,38 @@ pub fn DNSService::register_record(self : DNSService, flags : DNSServiceFlags, i
 ///                 the application no longer requires that operation and terminates it using DNSServiceRefDeallocate.
 ///                 Note that the call to DNSServiceRefDeallocate() must be done on the same queue originally passed
 /// …
-pub fn DNSService::set_dispatch_queue(self : DNSService, queue : @Dispatch.DispatchQueue) -> Int32 {
+pub fn DNSService::set_dispatch_queue(
+  self : DNSService,
+  queue : @Dispatch.DispatchQueue,
+) -> Int32 {
   dns_service_set_dispatch_queue(self, queue)
 }
 
 ///|
 /// Method form of `dns_service_attribute_set_aaaa_policy`.
-pub fn DNSServiceAttribute::set_aaaa_policy(self : DNSServiceAttribute, policy : DNSServiceAAAAPolicy) -> Int32 {
+pub fn DNSServiceAttribute::set_aaaa_policy(
+  self : DNSServiceAttribute,
+  policy : DNSServiceAAAAPolicy,
+) -> Int32 {
   dns_service_attribute_set_aaaa_policy(self, policy)
 }
 
 ///|
 /// Method form of `dns_service_attribute_set_timestamp`.
-pub fn DNSServiceAttribute::set_timestamp(self : DNSServiceAttribute, timestamp : UInt) -> Int32 {
+pub fn DNSServiceAttribute::set_timestamp(
+  self : DNSServiceAttribute,
+  timestamp : UInt32,
+) -> Int32 {
   dns_service_attribute_set_timestamp(self, timestamp)
 }
 
 ///|
 /// Method form of `dns_service_attribute_set_host_key_hash`.
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn DNSServiceAttribute::set_host_key_hash(self : DNSServiceAttribute, hostkeyhash : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn DNSServiceAttribute::set_host_key_hash(
+  self : DNSServiceAttribute,
+  hostkeyhash : UInt32,
+) -> Int32 raise @Objc2Runtime.CocoaError {
   dns_service_attribute_set_host_key_hash(self, hostkeyhash)
 }
 
@@ -2269,8 +3045,34 @@ pub fn DNSServiceAttribute::deallocate(self : DNSServiceAttribute) -> Unit {
 
 ///|
 /// Method form of `dns_service_register_record_with_attribute`.
-pub fn DNSService::register_record_with_attribute(self : DNSService, flags : DNSServiceFlags, interface_index : UInt, fullname : Bytes, rrtype : UInt16, rrclass : UInt16, rdlen : UInt16, rdata : Bytes, ttl : UInt, attr : DNSServiceAttribute?, call_back : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> DNSRecord {
-  dns_service_register_record_with_attribute(Some(self), flags, interface_index, fullname, rrtype, rrclass, rdlen, rdata, ttl, attr, call_back, context)
+pub fn DNSService::register_record_with_attribute(
+  self : DNSService,
+  flags : DNSServiceFlags,
+  interface_index : UInt32,
+  fullname : Bytes,
+  rrtype : UInt16,
+  rrclass : UInt16,
+  rdlen : UInt16,
+  rdata : Bytes,
+  ttl : UInt32,
+  attr : DNSServiceAttribute?,
+  call_back : @Objc2Runtime.Ptr,
+  context : @Objc2Runtime.Ptr,
+) -> DNSRecord {
+  dns_service_register_record_with_attribute(
+    Some(self),
+    flags,
+    interface_index,
+    fullname,
+    rrtype,
+    rrclass,
+    rdlen,
+    rdata,
+    ttl,
+    attr,
+    call_back,
+    context,
+  )
 }
 
 ///|
@@ -2282,5 +3084,6 @@ pub fn DNSService::send_queued_requests(self : DNSService) -> Int32 {
 ///|
 /// Whether `dns_service_attribute_set_host_key_hash` is available on the running OS.
 pub fn dns_service_attribute_set_host_key_hash_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"DNSServiceAttributeSetHostKeyHash")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
+  @Objc2Runtime.symbol_available(b"DNSServiceAttributeSetHostKeyHash")
 }

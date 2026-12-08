@@ -2,144 +2,220 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+///|
 /// The QLPreviewControllerDataSource protocol declares the methods that the Preview Controller uses to access the contents of its data source object.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontrollerdatasource
 pub struct QLPreviewControllerDataSource(Object)
 
-pub fn QLPreviewControllerDataSource::from_object(obj : Object) -> QLPreviewControllerDataSource {
+///|
+pub fn QLPreviewControllerDataSource::from_object(
+  obj : Object,
+) -> QLPreviewControllerDataSource {
   QLPreviewControllerDataSource(obj)
 }
 
-pub fn QLPreviewControllerDataSource::as_object(self : QLPreviewControllerDataSource) -> Object {
+///|
+pub fn QLPreviewControllerDataSource::as_object(
+  self : QLPreviewControllerDataSource,
+) -> Object {
   self.0
 }
 
-pub fn QLPreviewControllerDataSource::adopt(p : NullableObject) -> QLPreviewControllerDataSource? {
+///|
+pub fn QLPreviewControllerDataSource::adopt(
+  p : NullableObject,
+) -> QLPreviewControllerDataSource? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(QLPreviewControllerDataSource::from_object(o))
   }
 }
 
+///|
 pub fn QLPreviewControllerDataSource::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"QLPreviewControllerDataSource"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"QLPreviewControllerDataSource"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewControllerDataSource::cast(x : S) -> QLPreviewControllerDataSource? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewControllerDataSource::cast(
+  x : S,
+) -> QLPreviewControllerDataSource? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewControllerDataSource with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewControllerDataSource with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewControllerDataSource with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewControllerDataSource with fn from_object(
+  obj,
+) {
   QLPreviewControllerDataSource::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewControllerDataSource with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewControllerDataSource with fn static_class() {
   QLPreviewControllerDataSource::static_class()
 }
 
+///|
 pub extend QLPreviewControllerDataSource with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for QLPreviewControllerDataSource with equal(self, other) {
+///|
+pub impl Eq for QLPreviewControllerDataSource with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend QLPreviewControllerDataSource with Eq::{equal, not_equal}
 
-pub impl Hash for QLPreviewControllerDataSource with hash_combine(self, hasher) {
+///|
+pub impl Hash for QLPreviewControllerDataSource with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend QLPreviewControllerDataSource with Hash::{hash_combine, hash}
 
-pub impl Show for QLPreviewControllerDataSource with output(self, logger) {
+///|
+pub impl Show for QLPreviewControllerDataSource with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend QLPreviewControllerDataSource with Show::{output, to_string}
 
+///|
 pub(open) trait IsQLPreviewControllerDataSource {
-  as_qlpreviewcontrollerdatasource(Self) -> QLPreviewControllerDataSource
+  fn as_qlpreviewcontrollerdatasource(Self) -> QLPreviewControllerDataSource
 }
 
-pub impl IsQLPreviewControllerDataSource for QLPreviewControllerDataSource with as_qlpreviewcontrollerdatasource(self) {
+///|
+pub impl IsQLPreviewControllerDataSource for QLPreviewControllerDataSource with fn as_qlpreviewcontrollerdatasource(
+  self,
+) {
   self
 }
 
-pub extend QLPreviewControllerDataSource with IsQLPreviewControllerDataSource::{as_qlpreviewcontrollerdatasource}
+///|
+pub extend QLPreviewControllerDataSource with IsQLPreviewControllerDataSource::{
+  as_qlpreviewcontrollerdatasource,
+}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontrollerdelegate
 pub struct QLPreviewControllerDelegate(Object)
 
-pub fn QLPreviewControllerDelegate::from_object(obj : Object) -> QLPreviewControllerDelegate {
+///|
+pub fn QLPreviewControllerDelegate::from_object(
+  obj : Object,
+) -> QLPreviewControllerDelegate {
   QLPreviewControllerDelegate(obj)
 }
 
-pub fn QLPreviewControllerDelegate::as_object(self : QLPreviewControllerDelegate) -> Object {
+///|
+pub fn QLPreviewControllerDelegate::as_object(
+  self : QLPreviewControllerDelegate,
+) -> Object {
   self.0
 }
 
-pub fn QLPreviewControllerDelegate::adopt(p : NullableObject) -> QLPreviewControllerDelegate? {
+///|
+pub fn QLPreviewControllerDelegate::adopt(
+  p : NullableObject,
+) -> QLPreviewControllerDelegate? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(QLPreviewControllerDelegate::from_object(o))
   }
 }
 
+///|
 pub fn QLPreviewControllerDelegate::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"QLPreviewControllerDelegate"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"QLPreviewControllerDelegate"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewControllerDelegate::cast(x : S) -> QLPreviewControllerDelegate? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewControllerDelegate::cast(
+  x : S,
+) -> QLPreviewControllerDelegate? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewControllerDelegate with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewControllerDelegate with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewControllerDelegate with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewControllerDelegate with fn from_object(
+  obj,
+) {
   QLPreviewControllerDelegate::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewControllerDelegate with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewControllerDelegate with fn static_class() {
   QLPreviewControllerDelegate::static_class()
 }
 
+///|
 pub extend QLPreviewControllerDelegate with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for QLPreviewControllerDelegate with equal(self, other) {
+///|
+pub impl Eq for QLPreviewControllerDelegate with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend QLPreviewControllerDelegate with Eq::{equal, not_equal}
 
-pub impl Hash for QLPreviewControllerDelegate with hash_combine(self, hasher) {
+///|
+pub impl Hash for QLPreviewControllerDelegate with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend QLPreviewControllerDelegate with Hash::{hash_combine, hash}
 
-pub impl Show for QLPreviewControllerDelegate with output(self, logger) {
+///|
+pub impl Show for QLPreviewControllerDelegate with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend QLPreviewControllerDelegate with Show::{output, to_string}
 
+///|
 pub(open) trait IsQLPreviewControllerDelegate {
-  as_qlpreviewcontrollerdelegate(Self) -> QLPreviewControllerDelegate
+  fn as_qlpreviewcontrollerdelegate(Self) -> QLPreviewControllerDelegate
 }
 
-pub impl IsQLPreviewControllerDelegate for QLPreviewControllerDelegate with as_qlpreviewcontrollerdelegate(self) {
+///|
+pub impl IsQLPreviewControllerDelegate for QLPreviewControllerDelegate with fn as_qlpreviewcontrollerdelegate(
+  self,
+) {
   self
 }
 
-pub extend QLPreviewControllerDelegate with IsQLPreviewControllerDelegate::{as_qlpreviewcontrollerdelegate}
+///|
+pub extend QLPreviewControllerDelegate with IsQLPreviewControllerDelegate::{
+  as_qlpreviewcontrollerdelegate,
+}
 
 ///|
 /// The QLPreviewItem protocol declares the methods that a QLPreviewController instance uses to access the contents of a given item.
@@ -147,14 +223,17 @@ pub extend QLPreviewControllerDelegate with IsQLPreviewControllerDelegate::{as_q
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewitem
 pub struct QLPreviewItem(Object)
 
+///|
 pub fn QLPreviewItem::from_object(obj : Object) -> QLPreviewItem {
   QLPreviewItem(obj)
 }
 
+///|
 pub fn QLPreviewItem::as_object(self : QLPreviewItem) -> Object {
   self.0
 }
 
+///|
 pub fn QLPreviewItem::adopt(p : NullableObject) -> QLPreviewItem? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -162,54 +241,71 @@ pub fn QLPreviewItem::adopt(p : NullableObject) -> QLPreviewItem? {
   }
 }
 
+///|
 pub fn QLPreviewItem::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"QLPreviewItem"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewItem::cast(x : S) -> QLPreviewItem? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewItem::cast(
+  x : S,
+) -> QLPreviewItem? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewItem with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewItem with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewItem with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewItem with fn from_object(obj) {
   QLPreviewItem::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewItem with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewItem with fn static_class() {
   QLPreviewItem::static_class()
 }
 
+///|
 pub extend QLPreviewItem with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for QLPreviewItem with equal(self, other) {
+///|
+pub impl Eq for QLPreviewItem with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend QLPreviewItem with Eq::{equal, not_equal}
 
-pub impl Hash for QLPreviewItem with hash_combine(self, hasher) {
+///|
+pub impl Hash for QLPreviewItem with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend QLPreviewItem with Hash::{hash_combine, hash}
 
-pub impl Show for QLPreviewItem with output(self, logger) {
+///|
+pub impl Show for QLPreviewItem with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend QLPreviewItem with Show::{output, to_string}
 
+///|
 pub(open) trait IsQLPreviewItem {
-  as_qlpreviewitem(Self) -> QLPreviewItem
+  fn as_qlpreviewitem(Self) -> QLPreviewItem
 }
 
-pub impl IsQLPreviewItem for QLPreviewItem with as_qlpreviewitem(self) {
+///|
+pub impl IsQLPreviewItem for QLPreviewItem with fn as_qlpreviewitem(self) {
   self
 }
 
+///|
 pub extend QLPreviewItem with IsQLPreviewItem::{as_qlpreviewitem}
 
 ///|
@@ -227,95 +323,141 @@ pub extend QLPreviewItem with IsQLPreviewItem::{as_qlpreviewitem}
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewingcontroller
 pub struct QLPreviewingController(Object)
 
-pub fn QLPreviewingController::from_object(obj : Object) -> QLPreviewingController {
+///|
+pub fn QLPreviewingController::from_object(
+  obj : Object,
+) -> QLPreviewingController {
   QLPreviewingController(obj)
 }
 
-pub fn QLPreviewingController::as_object(self : QLPreviewingController) -> Object {
+///|
+pub fn QLPreviewingController::as_object(
+  self : QLPreviewingController,
+) -> Object {
   self.0
 }
 
-pub fn QLPreviewingController::adopt(p : NullableObject) -> QLPreviewingController? {
+///|
+pub fn QLPreviewingController::adopt(
+  p : NullableObject,
+) -> QLPreviewingController? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(QLPreviewingController::from_object(o))
   }
 }
 
+///|
 pub fn QLPreviewingController::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"QLPreviewingController"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewingController::cast(x : S) -> QLPreviewingController? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewingController::cast(
+  x : S,
+) -> QLPreviewingController? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewingController with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewingController with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewingController with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewingController with fn from_object(
+  obj,
+) {
   QLPreviewingController::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewingController with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewingController with fn static_class() {
   QLPreviewingController::static_class()
 }
 
+///|
 pub extend QLPreviewingController with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for QLPreviewingController with equal(self, other) {
+///|
+pub impl Eq for QLPreviewingController with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend QLPreviewingController with Eq::{equal, not_equal}
 
-pub impl Hash for QLPreviewingController with hash_combine(self, hasher) {
+///|
+pub impl Hash for QLPreviewingController with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend QLPreviewingController with Hash::{hash_combine, hash}
 
-pub impl Show for QLPreviewingController with output(self, logger) {
+///|
+pub impl Show for QLPreviewingController with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend QLPreviewingController with Show::{output, to_string}
 
+///|
 pub(open) trait IsQLPreviewingController {
-  as_qlpreviewingcontroller(Self) -> QLPreviewingController
+  fn as_qlpreviewingcontroller(Self) -> QLPreviewingController
 }
 
-pub impl IsQLPreviewingController for QLPreviewingController with as_qlpreviewingcontroller(self) {
+///|
+pub impl IsQLPreviewingController for QLPreviewingController with fn as_qlpreviewingcontroller(
+  self,
+) {
   self
 }
 
-pub extend QLPreviewingController with IsQLPreviewingController::{as_qlpreviewingcontroller}
+///|
+pub extend QLPreviewingController with IsQLPreviewingController::{
+  as_qlpreviewingcontroller,
+}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontroller
 pub struct QLPreviewController(Object)
 
+///|
 pub fn QLPreviewController::from_object(obj : Object) -> QLPreviewController {
   QLPreviewController(obj)
 }
 
+///|
 pub fn QLPreviewController::as_object(self : QLPreviewController) -> Object {
   self.0
 }
 
-pub fn QLPreviewController::as_uiviewcontroller(self : QLPreviewController) -> @UIKit.UIViewController {
+///|
+pub fn QLPreviewController::as_uiviewcontroller(
+  self : QLPreviewController,
+) -> @UIKit.UIViewController {
   @UIKit.UIViewController::from_object(self.0)
 }
 
-pub fn QLPreviewController::as_uiresponder(self : QLPreviewController) -> @UIKit.UIResponder {
+///|
+pub fn QLPreviewController::as_uiresponder(
+  self : QLPreviewController,
+) -> @UIKit.UIResponder {
   @UIKit.UIResponder::from_object(self.0)
 }
 
-pub fn QLPreviewController::as_nsobject(self : QLPreviewController) -> @Foundation.NSObject {
+///|
+pub fn QLPreviewController::as_nsobject(
+  self : QLPreviewController,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn QLPreviewController::adopt(p : NullableObject) -> QLPreviewController? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -323,79 +465,121 @@ pub fn QLPreviewController::adopt(p : NullableObject) -> QLPreviewController? {
   }
 }
 
+///|
 pub fn QLPreviewController::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"QLPreviewController"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewController::cast(x : S) -> QLPreviewController? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewController::cast(
+  x : S,
+) -> QLPreviewController? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewController with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewController with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewController with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewController with fn from_object(
+  obj,
+) {
   QLPreviewController::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewController with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewController with fn static_class() {
   QLPreviewController::static_class()
 }
 
+///|
 pub extend QLPreviewController with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for QLPreviewController with equal(self, other) {
+///|
+pub impl Eq for QLPreviewController with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend QLPreviewController with Eq::{equal, not_equal}
 
-pub impl Hash for QLPreviewController with hash_combine(self, hasher) {
+///|
+pub impl Hash for QLPreviewController with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend QLPreviewController with Hash::{hash_combine}
 
-pub impl Show for QLPreviewController with output(self, logger) {
+///|
+pub impl Show for QLPreviewController with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend QLPreviewController with Show::{output, to_string}
 
-pub impl @Objc2Runtime.MainThreadOnly for QLPreviewController with mtm(_self) {
+///|
+pub impl @Objc2Runtime.MainThreadOnly for QLPreviewController with fn mtm(_self) {
   @Objc2Runtime.MainThreadMarker::assert_main()
 }
 
+///|
 pub extend QLPreviewController with @Objc2Runtime.MainThreadOnly::{mtm}
 
-pub fn QLPreviewController::new_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> QLPreviewController {
+///|
+pub fn QLPreviewController::new_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> QLPreviewController {
   @Objc2Runtime.nonnull_result(mtm.new_instance(), "QLPreviewController::new")
 }
 
-pub fn QLPreviewController::alloc_on_main(mtm : @Objc2Runtime.MainThreadMarker) -> QLPreviewController {
+///|
+pub fn QLPreviewController::alloc_on_main(
+  mtm : @Objc2Runtime.MainThreadMarker,
+) -> QLPreviewController {
   @Objc2Runtime.nonnull_result(mtm.alloc(), "QLPreviewController::alloc")
 }
 
+///|
 pub(open) trait IsQLPreviewController {
-  as_qlpreviewcontroller(Self) -> QLPreviewController
+  fn as_qlpreviewcontroller(Self) -> QLPreviewController
 }
 
-pub impl IsQLPreviewController for QLPreviewController with as_qlpreviewcontroller(self) {
+///|
+pub impl IsQLPreviewController for QLPreviewController with fn as_qlpreviewcontroller(
+  self,
+) {
   self
 }
 
-pub extend QLPreviewController with IsQLPreviewController::{as_qlpreviewcontroller}
+///|
+pub extend QLPreviewController with IsQLPreviewController::{
+  as_qlpreviewcontroller,
+}
 
-pub impl @UIKit.IsUIViewController for QLPreviewController with as_uiviewcontroller(self) {
+///|
+pub impl @UIKit.IsUIViewController for QLPreviewController with fn as_uiviewcontroller(
+  self,
+) {
   self.as_uiviewcontroller()
 }
 
-pub impl @UIKit.IsUIResponder for QLPreviewController with as_uiresponder(self) {
+///|
+pub impl @UIKit.IsUIResponder for QLPreviewController with fn as_uiresponder(
+  self,
+) {
   self.as_uiresponder()
 }
 
-pub impl @Foundation.IsNSObject for QLPreviewController with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for QLPreviewController with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -403,80 +587,123 @@ pub impl @Foundation.IsNSObject for QLPreviewController with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/quicklook/arquicklookpreviewitem
 pub struct ARQuickLookPreviewItem(Object)
 
-pub fn ARQuickLookPreviewItem::from_object(obj : Object) -> ARQuickLookPreviewItem {
+///|
+pub fn ARQuickLookPreviewItem::from_object(
+  obj : Object,
+) -> ARQuickLookPreviewItem {
   ARQuickLookPreviewItem(obj)
 }
 
-pub fn ARQuickLookPreviewItem::as_object(self : ARQuickLookPreviewItem) -> Object {
+///|
+pub fn ARQuickLookPreviewItem::as_object(
+  self : ARQuickLookPreviewItem,
+) -> Object {
   self.0
 }
 
-pub fn ARQuickLookPreviewItem::as_nsobject(self : ARQuickLookPreviewItem) -> @Foundation.NSObject {
+///|
+pub fn ARQuickLookPreviewItem::as_nsobject(
+  self : ARQuickLookPreviewItem,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn ARQuickLookPreviewItem::as_qlpreviewitem(self : ARQuickLookPreviewItem) -> QLPreviewItem {
+///|
+pub fn ARQuickLookPreviewItem::as_qlpreviewitem(
+  self : ARQuickLookPreviewItem,
+) -> QLPreviewItem {
   QLPreviewItem::from_object(self.as_object())
 }
 
-pub fn ARQuickLookPreviewItem::adopt(p : NullableObject) -> ARQuickLookPreviewItem? {
+///|
+pub fn ARQuickLookPreviewItem::adopt(
+  p : NullableObject,
+) -> ARQuickLookPreviewItem? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(ARQuickLookPreviewItem::from_object(o))
   }
 }
 
+///|
 pub fn ARQuickLookPreviewItem::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] ARQuickLookPreviewItem::cast(x : S) -> ARQuickLookPreviewItem? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] ARQuickLookPreviewItem::cast(
+  x : S,
+) -> ARQuickLookPreviewItem? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ARQuickLookPreviewItem with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ARQuickLookPreviewItem with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for ARQuickLookPreviewItem with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for ARQuickLookPreviewItem with fn from_object(
+  obj,
+) {
   ARQuickLookPreviewItem::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for ARQuickLookPreviewItem with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for ARQuickLookPreviewItem with fn static_class() {
   ARQuickLookPreviewItem::static_class()
 }
 
+///|
 pub extend ARQuickLookPreviewItem with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for ARQuickLookPreviewItem with equal(self, other) {
+///|
+pub impl Eq for ARQuickLookPreviewItem with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend ARQuickLookPreviewItem with Eq::{equal, not_equal}
 
-pub impl Hash for ARQuickLookPreviewItem with hash_combine(self, hasher) {
+///|
+pub impl Hash for ARQuickLookPreviewItem with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend ARQuickLookPreviewItem with Hash::{hash_combine}
 
-pub impl Show for ARQuickLookPreviewItem with output(self, logger) {
+///|
+pub impl Show for ARQuickLookPreviewItem with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend ARQuickLookPreviewItem with Show::{output, to_string}
 
+///|
 pub(open) trait IsARQuickLookPreviewItem {
-  as_arquicklookpreviewitem(Self) -> ARQuickLookPreviewItem
+  fn as_arquicklookpreviewitem(Self) -> ARQuickLookPreviewItem
 }
 
-pub impl IsARQuickLookPreviewItem for ARQuickLookPreviewItem with as_arquicklookpreviewitem(self) {
+///|
+pub impl IsARQuickLookPreviewItem for ARQuickLookPreviewItem with fn as_arquicklookpreviewitem(
+  self,
+) {
   self
 }
 
-pub extend ARQuickLookPreviewItem with IsARQuickLookPreviewItem::{as_arquicklookpreviewitem}
+///|
+pub extend ARQuickLookPreviewItem with IsARQuickLookPreviewItem::{
+  as_arquicklookpreviewitem,
+}
 
-pub impl @Foundation.IsNSObject for ARQuickLookPreviewItem with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for ARQuickLookPreviewItem with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -486,22 +713,31 @@ pub impl @Foundation.IsNSObject for ARQuickLookPreviewItem with as_nsobject(self
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewprovider
 pub struct QLPreviewProvider(Object)
 
+///|
 pub fn QLPreviewProvider::from_object(obj : Object) -> QLPreviewProvider {
   QLPreviewProvider(obj)
 }
 
+///|
 pub fn QLPreviewProvider::as_object(self : QLPreviewProvider) -> Object {
   self.0
 }
 
-pub fn QLPreviewProvider::as_nsobject(self : QLPreviewProvider) -> @Foundation.NSObject {
+///|
+pub fn QLPreviewProvider::as_nsobject(
+  self : QLPreviewProvider,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn QLPreviewProvider::as_nsextensionrequesthandling(self : QLPreviewProvider) -> @Foundation.NSExtensionRequestHandling {
+///|
+pub fn QLPreviewProvider::as_nsextensionrequesthandling(
+  self : QLPreviewProvider,
+) -> @Foundation.NSExtensionRequestHandling {
   @Foundation.NSExtensionRequestHandling::from_object(self.as_object())
 }
 
+///|
 pub fn QLPreviewProvider::adopt(p : NullableObject) -> QLPreviewProvider? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -509,57 +745,77 @@ pub fn QLPreviewProvider::adopt(p : NullableObject) -> QLPreviewProvider? {
   }
 }
 
+///|
 pub fn QLPreviewProvider::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"QLPreviewProvider"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewProvider::cast(x : S) -> QLPreviewProvider? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewProvider::cast(
+  x : S,
+) -> QLPreviewProvider? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewProvider with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewProvider with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewProvider with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewProvider with fn from_object(obj) {
   QLPreviewProvider::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewProvider with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewProvider with fn static_class() {
   QLPreviewProvider::static_class()
 }
 
+///|
 pub extend QLPreviewProvider with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for QLPreviewProvider with equal(self, other) {
+///|
+pub impl Eq for QLPreviewProvider with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend QLPreviewProvider with Eq::{equal, not_equal}
 
-pub impl Hash for QLPreviewProvider with hash_combine(self, hasher) {
+///|
+pub impl Hash for QLPreviewProvider with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend QLPreviewProvider with Hash::{hash_combine}
 
-pub impl Show for QLPreviewProvider with output(self, logger) {
+///|
+pub impl Show for QLPreviewProvider with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend QLPreviewProvider with Show::{output, to_string}
 
+///|
 pub(open) trait IsQLPreviewProvider {
-  as_qlpreviewprovider(Self) -> QLPreviewProvider
+  fn as_qlpreviewprovider(Self) -> QLPreviewProvider
 }
 
-pub impl IsQLPreviewProvider for QLPreviewProvider with as_qlpreviewprovider(self) {
+///|
+pub impl IsQLPreviewProvider for QLPreviewProvider with fn as_qlpreviewprovider(
+  self,
+) {
   self
 }
 
+///|
 pub extend QLPreviewProvider with IsQLPreviewProvider::{as_qlpreviewprovider}
 
-pub impl @Foundation.IsNSObject for QLPreviewProvider with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for QLPreviewProvider with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -569,76 +825,118 @@ pub impl @Foundation.IsNSObject for QLPreviewProvider with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreplyattachment
 pub struct QLPreviewReplyAttachment(Object)
 
-pub fn QLPreviewReplyAttachment::from_object(obj : Object) -> QLPreviewReplyAttachment {
+///|
+pub fn QLPreviewReplyAttachment::from_object(
+  obj : Object,
+) -> QLPreviewReplyAttachment {
   QLPreviewReplyAttachment(obj)
 }
 
-pub fn QLPreviewReplyAttachment::as_object(self : QLPreviewReplyAttachment) -> Object {
+///|
+pub fn QLPreviewReplyAttachment::as_object(
+  self : QLPreviewReplyAttachment,
+) -> Object {
   self.0
 }
 
-pub fn QLPreviewReplyAttachment::as_nsobject(self : QLPreviewReplyAttachment) -> @Foundation.NSObject {
+///|
+pub fn QLPreviewReplyAttachment::as_nsobject(
+  self : QLPreviewReplyAttachment,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn QLPreviewReplyAttachment::adopt(p : NullableObject) -> QLPreviewReplyAttachment? {
+///|
+pub fn QLPreviewReplyAttachment::adopt(
+  p : NullableObject,
+) -> QLPreviewReplyAttachment? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(QLPreviewReplyAttachment::from_object(o))
   }
 }
 
+///|
 pub fn QLPreviewReplyAttachment::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewReplyAttachment::cast(x : S) -> QLPreviewReplyAttachment? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewReplyAttachment::cast(
+  x : S,
+) -> QLPreviewReplyAttachment? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewReplyAttachment with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewReplyAttachment with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewReplyAttachment with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewReplyAttachment with fn from_object(
+  obj,
+) {
   QLPreviewReplyAttachment::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewReplyAttachment with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewReplyAttachment with fn static_class() {
   QLPreviewReplyAttachment::static_class()
 }
 
+///|
 pub extend QLPreviewReplyAttachment with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for QLPreviewReplyAttachment with equal(self, other) {
+///|
+pub impl Eq for QLPreviewReplyAttachment with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend QLPreviewReplyAttachment with Eq::{equal, not_equal}
 
-pub impl Hash for QLPreviewReplyAttachment with hash_combine(self, hasher) {
+///|
+pub impl Hash for QLPreviewReplyAttachment with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend QLPreviewReplyAttachment with Hash::{hash_combine}
 
-pub impl Show for QLPreviewReplyAttachment with output(self, logger) {
+///|
+pub impl Show for QLPreviewReplyAttachment with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend QLPreviewReplyAttachment with Show::{output, to_string}
 
+///|
 pub(open) trait IsQLPreviewReplyAttachment {
-  as_qlpreviewreplyattachment(Self) -> QLPreviewReplyAttachment
+  fn as_qlpreviewreplyattachment(Self) -> QLPreviewReplyAttachment
 }
 
-pub impl IsQLPreviewReplyAttachment for QLPreviewReplyAttachment with as_qlpreviewreplyattachment(self) {
+///|
+pub impl IsQLPreviewReplyAttachment for QLPreviewReplyAttachment with fn as_qlpreviewreplyattachment(
+  self,
+) {
   self
 }
 
-pub extend QLPreviewReplyAttachment with IsQLPreviewReplyAttachment::{as_qlpreviewreplyattachment}
+///|
+pub extend QLPreviewReplyAttachment with IsQLPreviewReplyAttachment::{
+  as_qlpreviewreplyattachment,
+}
 
-pub impl @Foundation.IsNSObject for QLPreviewReplyAttachment with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for QLPreviewReplyAttachment with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -648,18 +946,24 @@ pub impl @Foundation.IsNSObject for QLPreviewReplyAttachment with as_nsobject(se
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreply
 pub struct QLPreviewReply(Object)
 
+///|
 pub fn QLPreviewReply::from_object(obj : Object) -> QLPreviewReply {
   QLPreviewReply(obj)
 }
 
+///|
 pub fn QLPreviewReply::as_object(self : QLPreviewReply) -> Object {
   self.0
 }
 
-pub fn QLPreviewReply::as_nsobject(self : QLPreviewReply) -> @Foundation.NSObject {
+///|
+pub fn QLPreviewReply::as_nsobject(
+  self : QLPreviewReply,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn QLPreviewReply::adopt(p : NullableObject) -> QLPreviewReply? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -667,57 +971,75 @@ pub fn QLPreviewReply::adopt(p : NullableObject) -> QLPreviewReply? {
   }
 }
 
+///|
 pub fn QLPreviewReply::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"QLPreviewReply"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewReply::cast(x : S) -> QLPreviewReply? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewReply::cast(
+  x : S,
+) -> QLPreviewReply? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewReply with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewReply with fn as_object(self) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewReply with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewReply with fn from_object(obj) {
   QLPreviewReply::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewReply with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewReply with fn static_class() {
   QLPreviewReply::static_class()
 }
 
+///|
 pub extend QLPreviewReply with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for QLPreviewReply with equal(self, other) {
+///|
+pub impl Eq for QLPreviewReply with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend QLPreviewReply with Eq::{equal, not_equal}
 
-pub impl Hash for QLPreviewReply with hash_combine(self, hasher) {
+///|
+pub impl Hash for QLPreviewReply with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend QLPreviewReply with Hash::{hash_combine}
 
-pub impl Show for QLPreviewReply with output(self, logger) {
+///|
+pub impl Show for QLPreviewReply with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend QLPreviewReply with Show::{output, to_string}
 
+///|
 pub(open) trait IsQLPreviewReply {
-  as_qlpreviewreply(Self) -> QLPreviewReply
+  fn as_qlpreviewreply(Self) -> QLPreviewReply
 }
 
-pub impl IsQLPreviewReply for QLPreviewReply with as_qlpreviewreply(self) {
+///|
+pub impl IsQLPreviewReply for QLPreviewReply with fn as_qlpreviewreply(self) {
   self
 }
 
+///|
 pub extend QLPreviewReply with IsQLPreviewReply::{as_qlpreviewreply}
 
-pub impl @Foundation.IsNSObject for QLPreviewReply with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for QLPreviewReply with fn as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -727,18 +1049,24 @@ pub impl @Foundation.IsNSObject for QLPreviewReply with as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/quicklook/qlfilepreviewrequest
 pub struct QLFilePreviewRequest(Object)
 
+///|
 pub fn QLFilePreviewRequest::from_object(obj : Object) -> QLFilePreviewRequest {
   QLFilePreviewRequest(obj)
 }
 
+///|
 pub fn QLFilePreviewRequest::as_object(self : QLFilePreviewRequest) -> Object {
   self.0
 }
 
-pub fn QLFilePreviewRequest::as_nsobject(self : QLFilePreviewRequest) -> @Foundation.NSObject {
+///|
+pub fn QLFilePreviewRequest::as_nsobject(
+  self : QLFilePreviewRequest,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
+///|
 pub fn QLFilePreviewRequest::adopt(p : NullableObject) -> QLFilePreviewRequest? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -746,57 +1074,85 @@ pub fn QLFilePreviewRequest::adopt(p : NullableObject) -> QLFilePreviewRequest? 
   }
 }
 
+///|
 pub fn QLFilePreviewRequest::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] QLFilePreviewRequest::cast(x : S) -> QLFilePreviewRequest? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] QLFilePreviewRequest::cast(
+  x : S,
+) -> QLFilePreviewRequest? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLFilePreviewRequest with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLFilePreviewRequest with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLFilePreviewRequest with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLFilePreviewRequest with fn from_object(
+  obj,
+) {
   QLFilePreviewRequest::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLFilePreviewRequest with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLFilePreviewRequest with fn static_class() {
   QLFilePreviewRequest::static_class()
 }
 
+///|
 pub extend QLFilePreviewRequest with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for QLFilePreviewRequest with equal(self, other) {
+///|
+pub impl Eq for QLFilePreviewRequest with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend QLFilePreviewRequest with Eq::{equal, not_equal}
 
-pub impl Hash for QLFilePreviewRequest with hash_combine(self, hasher) {
+///|
+pub impl Hash for QLFilePreviewRequest with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend QLFilePreviewRequest with Hash::{hash_combine}
 
-pub impl Show for QLFilePreviewRequest with output(self, logger) {
+///|
+pub impl Show for QLFilePreviewRequest with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend QLFilePreviewRequest with Show::{output, to_string}
 
+///|
 pub(open) trait IsQLFilePreviewRequest {
-  as_qlfilepreviewrequest(Self) -> QLFilePreviewRequest
+  fn as_qlfilepreviewrequest(Self) -> QLFilePreviewRequest
 }
 
-pub impl IsQLFilePreviewRequest for QLFilePreviewRequest with as_qlfilepreviewrequest(self) {
+///|
+pub impl IsQLFilePreviewRequest for QLFilePreviewRequest with fn as_qlfilepreviewrequest(
+  self,
+) {
   self
 }
 
-pub extend QLFilePreviewRequest with IsQLFilePreviewRequest::{as_qlfilepreviewrequest}
+///|
+pub extend QLFilePreviewRequest with IsQLFilePreviewRequest::{
+  as_qlfilepreviewrequest,
+}
 
-pub impl @Foundation.IsNSObject for QLFilePreviewRequest with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for QLFilePreviewRequest with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -804,76 +1160,114 @@ pub impl @Foundation.IsNSObject for QLFilePreviewRequest with as_nsobject(self) 
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewsceneactivationconfiguration/options
 pub struct QLPreviewSceneOptions(Object)
 
-pub fn QLPreviewSceneOptions::from_object(obj : Object) -> QLPreviewSceneOptions {
+///|
+pub fn QLPreviewSceneOptions::from_object(
+  obj : Object,
+) -> QLPreviewSceneOptions {
   QLPreviewSceneOptions(obj)
 }
 
+///|
 pub fn QLPreviewSceneOptions::as_object(self : QLPreviewSceneOptions) -> Object {
   self.0
 }
 
-pub fn QLPreviewSceneOptions::as_nsobject(self : QLPreviewSceneOptions) -> @Foundation.NSObject {
+///|
+pub fn QLPreviewSceneOptions::as_nsobject(
+  self : QLPreviewSceneOptions,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn QLPreviewSceneOptions::adopt(p : NullableObject) -> QLPreviewSceneOptions? {
+///|
+pub fn QLPreviewSceneOptions::adopt(
+  p : NullableObject,
+) -> QLPreviewSceneOptions? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(QLPreviewSceneOptions::from_object(o))
   }
 }
 
+///|
 pub fn QLPreviewSceneOptions::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"))
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewSceneOptions::cast(x : S) -> QLPreviewSceneOptions? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewSceneOptions::cast(
+  x : S,
+) -> QLPreviewSceneOptions? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewSceneOptions with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewSceneOptions with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewSceneOptions with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewSceneOptions with fn from_object(
+  obj,
+) {
   QLPreviewSceneOptions::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewSceneOptions with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewSceneOptions with fn static_class() {
   QLPreviewSceneOptions::static_class()
 }
 
+///|
 pub extend QLPreviewSceneOptions with @Objc2Runtime.ObjCObject::{tap}
 
-pub impl Eq for QLPreviewSceneOptions with equal(self, other) {
+///|
+pub impl Eq for QLPreviewSceneOptions with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend QLPreviewSceneOptions with Eq::{equal, not_equal}
 
-pub impl Hash for QLPreviewSceneOptions with hash_combine(self, hasher) {
+///|
+pub impl Hash for QLPreviewSceneOptions with fn hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend QLPreviewSceneOptions with Hash::{hash_combine}
 
-pub impl Show for QLPreviewSceneOptions with output(self, logger) {
+///|
+pub impl Show for QLPreviewSceneOptions with fn output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend QLPreviewSceneOptions with Show::{output, to_string}
 
+///|
 pub(open) trait IsQLPreviewSceneOptions {
-  as_qlpreviewsceneoptions(Self) -> QLPreviewSceneOptions
+  fn as_qlpreviewsceneoptions(Self) -> QLPreviewSceneOptions
 }
 
-pub impl IsQLPreviewSceneOptions for QLPreviewSceneOptions with as_qlpreviewsceneoptions(self) {
+///|
+pub impl IsQLPreviewSceneOptions for QLPreviewSceneOptions with fn as_qlpreviewsceneoptions(
+  self,
+) {
   self
 }
 
-pub extend QLPreviewSceneOptions with IsQLPreviewSceneOptions::{as_qlpreviewsceneoptions}
+///|
+pub extend QLPreviewSceneOptions with IsQLPreviewSceneOptions::{
+  as_qlpreviewsceneoptions,
+}
 
-pub impl @Foundation.IsNSObject for QLPreviewSceneOptions with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for QLPreviewSceneOptions with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -881,84 +1275,140 @@ pub impl @Foundation.IsNSObject for QLPreviewSceneOptions with as_nsobject(self)
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewsceneactivationconfiguration
 pub struct QLPreviewSceneActivationConfiguration(Object)
 
-pub fn QLPreviewSceneActivationConfiguration::from_object(obj : Object) -> QLPreviewSceneActivationConfiguration {
+///|
+pub fn QLPreviewSceneActivationConfiguration::from_object(
+  obj : Object,
+) -> QLPreviewSceneActivationConfiguration {
   QLPreviewSceneActivationConfiguration(obj)
 }
 
-pub fn QLPreviewSceneActivationConfiguration::as_object(self : QLPreviewSceneActivationConfiguration) -> Object {
+///|
+pub fn QLPreviewSceneActivationConfiguration::as_object(
+  self : QLPreviewSceneActivationConfiguration,
+) -> Object {
   self.0
 }
 
-pub fn QLPreviewSceneActivationConfiguration::as_uiwindowsceneactivationconfiguration(self : QLPreviewSceneActivationConfiguration) -> @UIKit.UIWindowSceneActivationConfiguration {
+///|
+pub fn QLPreviewSceneActivationConfiguration::as_uiwindowsceneactivationconfiguration(
+  self : QLPreviewSceneActivationConfiguration,
+) -> @UIKit.UIWindowSceneActivationConfiguration {
   @UIKit.UIWindowSceneActivationConfiguration::from_object(self.0)
 }
 
-pub fn QLPreviewSceneActivationConfiguration::as_nsobject(self : QLPreviewSceneActivationConfiguration) -> @Foundation.NSObject {
+///|
+pub fn QLPreviewSceneActivationConfiguration::as_nsobject(
+  self : QLPreviewSceneActivationConfiguration,
+) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-pub fn QLPreviewSceneActivationConfiguration::adopt(p : NullableObject) -> QLPreviewSceneActivationConfiguration? {
+///|
+pub fn QLPreviewSceneActivationConfiguration::adopt(
+  p : NullableObject,
+) -> QLPreviewSceneActivationConfiguration? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(QLPreviewSceneActivationConfiguration::from_object(o))
   }
 }
 
+///|
 pub fn QLPreviewSceneActivationConfiguration::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"))
+  @Objc2Runtime.adopt_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+  )
 }
 
-pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewSceneActivationConfiguration::cast(x : S) -> QLPreviewSceneActivationConfiguration? {
+///|
+pub fn[S : @Objc2Runtime.ObjCObject] QLPreviewSceneActivationConfiguration::cast(
+  x : S,
+) -> QLPreviewSceneActivationConfiguration? {
   @Objc2Runtime.cast(x)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewSceneActivationConfiguration with as_object(self) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewSceneActivationConfiguration with fn as_object(
+  self,
+) {
   self.as_object()
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewSceneActivationConfiguration with from_object(obj) {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewSceneActivationConfiguration with fn from_object(
+  obj,
+) {
   QLPreviewSceneActivationConfiguration::from_object(obj)
 }
 
-pub impl @Objc2Runtime.ObjCObject for QLPreviewSceneActivationConfiguration with static_class() {
+///|
+pub impl @Objc2Runtime.ObjCObject for QLPreviewSceneActivationConfiguration with fn static_class() {
   QLPreviewSceneActivationConfiguration::static_class()
 }
 
-pub extend QLPreviewSceneActivationConfiguration with @Objc2Runtime.ObjCObject::{tap}
+///|
+pub extend QLPreviewSceneActivationConfiguration with @Objc2Runtime.ObjCObject::{
+  tap,
+}
 
-pub impl Eq for QLPreviewSceneActivationConfiguration with equal(self, other) {
+///|
+pub impl Eq for QLPreviewSceneActivationConfiguration with fn equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
+///|
 pub extend QLPreviewSceneActivationConfiguration with Eq::{equal, not_equal}
 
-pub impl Hash for QLPreviewSceneActivationConfiguration with hash_combine(self, hasher) {
+///|
+pub impl Hash for QLPreviewSceneActivationConfiguration with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
+///|
 pub extend QLPreviewSceneActivationConfiguration with Hash::{hash_combine}
 
-pub impl Show for QLPreviewSceneActivationConfiguration with output(self, logger) {
+///|
+pub impl Show for QLPreviewSceneActivationConfiguration with fn output(
+  self,
+  logger,
+) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
+///|
 pub extend QLPreviewSceneActivationConfiguration with Show::{output, to_string}
 
+///|
 pub(open) trait IsQLPreviewSceneActivationConfiguration {
-  as_qlpreviewsceneactivationconfiguration(Self) -> QLPreviewSceneActivationConfiguration
+  fn as_qlpreviewsceneactivationconfiguration(Self) -> QLPreviewSceneActivationConfiguration
 }
 
-pub impl IsQLPreviewSceneActivationConfiguration for QLPreviewSceneActivationConfiguration with as_qlpreviewsceneactivationconfiguration(self) {
+///|
+pub impl IsQLPreviewSceneActivationConfiguration for QLPreviewSceneActivationConfiguration with fn as_qlpreviewsceneactivationconfiguration(
+  self,
+) {
   self
 }
 
-pub extend QLPreviewSceneActivationConfiguration with IsQLPreviewSceneActivationConfiguration::{as_qlpreviewsceneactivationconfiguration}
+///|
+pub extend QLPreviewSceneActivationConfiguration with IsQLPreviewSceneActivationConfiguration::{
+  as_qlpreviewsceneactivationconfiguration,
+}
 
-pub impl @UIKit.IsUIWindowSceneActivationConfiguration for QLPreviewSceneActivationConfiguration with as_uiwindowsceneactivationconfiguration(self) {
+///|
+pub impl @UIKit.IsUIWindowSceneActivationConfiguration for QLPreviewSceneActivationConfiguration with fn as_uiwindowsceneactivationconfiguration(
+  self,
+) {
   self.as_uiwindowsceneactivationconfiguration()
 }
 
-pub impl @Foundation.IsNSObject for QLPreviewSceneActivationConfiguration with as_nsobject(self) {
+///|
+pub impl @Foundation.IsNSObject for QLPreviewSceneActivationConfiguration with fn as_nsobject(
+  self,
+) {
   self.as_nsobject()
 }
 
@@ -971,8 +1421,15 @@ pub impl @Foundation.IsNSObject for QLPreviewSceneActivationConfiguration with a
 /// Returns: The number of items.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontrollerdatasource/numberofpreviewitems(in:)
-pub fn QLPreviewControllerDataSource::number_of_preview_items_in_preview_controller(self : QLPreviewControllerDataSource, controller : QLPreviewController) -> Int64 {
-  @Objc2Runtime.msg_send_i64_id(self.as_object(), @Objc2Runtime.sel_register(b"numberOfPreviewItemsInPreviewController:"), controller.as_object())
+pub fn QLPreviewControllerDataSource::number_of_preview_items_in_preview_controller(
+  self : QLPreviewControllerDataSource,
+  controller : QLPreviewController,
+) -> Int64 {
+  @Objc2Runtime.msg_send_i64_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"numberOfPreviewItemsInPreviewController:"),
+    controller.as_object(),
+  )
 }
 
 ///|
@@ -985,12 +1442,28 @@ pub fn QLPreviewControllerDataSource::number_of_preview_items_in_preview_control
 /// Returns: An item conforming to the QLPreviewItem protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontrollerdatasource/previewcontroller(_:previewitemat:)
-pub fn QLPreviewControllerDataSource::preview_controller(self : QLPreviewControllerDataSource, controller : QLPreviewController, preview_item_at_index~ : Int64) -> QLPreviewItem {
+pub fn QLPreviewControllerDataSource::preview_controller(
+  self : QLPreviewControllerDataSource,
+  controller : QLPreviewController,
+  preview_item_at_index~ : Int64,
+) -> QLPreviewItem {
   let index = preview_item_at_index
-  QLPreviewItem::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_i64(self.as_object(), @Objc2Runtime.sel_register(b"previewController:previewItemAtIndex:"), controller.as_object(), index, @Objc2Runtime.Other), "QLPreviewControllerDataSource::previewController:previewItemAtIndex:"))
+  QLPreviewItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_i64(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"previewController:previewItemAtIndex:"),
+        controller.as_object(),
+        index,
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewControllerDataSource::previewController:previewItemAtIndex:",
+    ),
+  )
 }
 
 ///|
+
 ///|
 /// Create an anonymous `NSObject` conforming to `QLPreviewControllerDataSource` configured with
 /// `QLPreviewControllerDataSource::on_*` hooks. Identical hook sets share one canonical Objective-C
@@ -998,51 +1471,94 @@ pub fn QLPreviewControllerDataSource::preview_controller(self : QLPreviewControl
 pub fn QLPreviewControllerDataSource::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> QLPreviewControllerDataSource {
-  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("QLPreviewControllerDataSource"))
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform(
+      "QLPreviewControllerDataSource",
+    ),
+  )
   QLPreviewControllerDataSource::from_object(
-    @Objc2Runtime.nonnull_result(decl.instance(), "QLPreviewControllerDataSource::implement"),
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "QLPreviewControllerDataSource::implement",
+    ),
   )
 }
+
 ///|
+
 ///|
 /// Implement `-numberOfPreviewItemsInPreviewController:` (protocol `QLPreviewControllerDataSource`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn QLPreviewControllerDataSource::on_number_of_preview_items_in_preview_controller(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewControllerDataSource, QLPreviewController) -> Int64) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewControllerDataSource").with_methods(fn(m) {
+pub fn QLPreviewControllerDataSource::on_number_of_preview_items_in_preview_controller(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (QLPreviewControllerDataSource, QLPreviewController) -> Int64,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewControllerDataSource")
+  .with_methods(fn(m) {
     m.add_i64_id("numberOfPreviewItemsInPreviewController:", fn(me, a0) {
       guard a0 is Some(a0) else { return 0L }
-      f(QLPreviewControllerDataSource::from_object(me), QLPreviewController::from_object(a0))
+      f(
+        QLPreviewControllerDataSource::from_object(me),
+        QLPreviewController::from_object(a0),
+      )
     })
   })
 }
+
 ///|
+
 ///|
 /// Implement `-previewController:previewItemAtIndex:` (protocol `QLPreviewControllerDataSource`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn QLPreviewControllerDataSource::on_preview_item_at_index(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewControllerDataSource, QLPreviewController, Int64) -> QLPreviewItem?) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewControllerDataSource").with_methods(fn(m) {
+pub fn QLPreviewControllerDataSource::on_preview_item_at_index(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (QLPreviewControllerDataSource, QLPreviewController, Int64) -> QLPreviewItem?,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewControllerDataSource")
+  .with_methods(fn(m) {
     m.add_id_id_i64("previewController:previewItemAtIndex:", fn(me, a0, a1) {
       guard a0 is Some(a0) else { return None }
-      f(QLPreviewControllerDataSource::from_object(me), QLPreviewController::from_object(a0), a1).map(fn(x) { x.as_object() })
+      f(
+        QLPreviewControllerDataSource::from_object(me),
+        QLPreviewController::from_object(a0),
+        a1,
+      ).map(fn(x) { x.as_object() })
     })
   })
 }
+
 ///|
 /// Invoked before the preview controller is closed.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontrollerdelegate/previewcontrollerwilldismiss(_:)
-pub fn QLPreviewControllerDelegate::preview_controller_will_dismiss(self : QLPreviewControllerDelegate, controller : QLPreviewController) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"previewControllerWillDismiss:"), controller.as_object())
+pub fn QLPreviewControllerDelegate::preview_controller_will_dismiss(
+  self : QLPreviewControllerDelegate,
+  controller : QLPreviewController,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"previewControllerWillDismiss:"),
+    controller.as_object(),
+  )
 }
 
 ///|
 /// Invoked after the preview controller is closed.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontrollerdelegate/previewcontrollerdiddismiss(_:)
-pub fn QLPreviewControllerDelegate::preview_controller_did_dismiss(self : QLPreviewControllerDelegate, controller : QLPreviewController) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"previewControllerDidDismiss:"), controller.as_object())
+pub fn QLPreviewControllerDelegate::preview_controller_did_dismiss(
+  self : QLPreviewControllerDelegate,
+  controller : QLPreviewController,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"previewControllerDidDismiss:"),
+    controller.as_object(),
+  )
 }
 
 ///|
@@ -1053,29 +1569,65 @@ pub fn QLPreviewControllerDelegate::preview_controller_did_dismiss(self : QLPrev
 /// If not implemented, defaults is YES.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontrollerdelegate/previewcontroller(_:shouldopen:for:)
-pub fn QLPreviewControllerDelegate::preview_controller_should_open_url(self : QLPreviewControllerDelegate, controller : QLPreviewController, url : @Foundation.NSURL, for_preview_item~ : QLPreviewItem) -> Bool {
+pub fn QLPreviewControllerDelegate::preview_controller_should_open_url(
+  self : QLPreviewControllerDelegate,
+  controller : QLPreviewController,
+  url : @Foundation.NSURL,
+  for_preview_item~ : QLPreviewItem,
+) -> Bool {
   let item = for_preview_item
-  @Objc2Runtime.msg_send_bool_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"previewController:shouldOpenURL:forPreviewItem:"), controller.as_object(), url.as_object(), item.as_object())
+  @Objc2Runtime.msg_send_bool_id_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(
+      b"previewController:shouldOpenURL:forPreviewItem:",
+    ),
+    controller.as_object(),
+    url.as_object(),
+    item.as_object(),
+  )
 }
 
 ///|
 #borrow(obj, controller, item, view)
-extern "C" fn qlpreviewcontrollerdelegate_previewController_frameForPreviewItem_inSourceView__pack(obj : Object, controller : Object, item : Object, view : Object) -> Double = "objc2_QLPreviewControllerDelegate_previewController_frameForPreviewItem_inSourceView__pack"
+extern "C" fn qlpreviewcontrollerdelegate_previewController_frameForPreviewItem_inSourceView__pack(
+  obj : Object,
+  controller : Object,
+  item : Object,
+  view : Object,
+) -> Double = "objc2_QLPreviewControllerDelegate_previewController_frameForPreviewItem_inSourceView__pack"
 
+///|
 /// Invoked when the preview controller is about to be presented full screen or dismissed from full screen, to provide a zoom effect.
 ///
 /// Return the origin of the zoom. It should be relative to view, or screen based if view is not set. The controller will fade in/out if the rect is CGRectZero.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontrollerdelegate/previewcontroller(_:framefor:insourceview:)
-pub fn QLPreviewControllerDelegate::preview_controller_frame_for_preview_item(self : QLPreviewControllerDelegate, controller : QLPreviewController, item : QLPreviewItem, in_source_view~ : @Objc2Runtime.Out[@UIKit.UIView]) -> @CoreFoundation.CGRect {
+pub fn QLPreviewControllerDelegate::preview_controller_frame_for_preview_item(
+  self : QLPreviewControllerDelegate,
+  controller : QLPreviewController,
+  item : QLPreviewItem,
+  in_source_view~ : @Objc2Runtime.Out[@UIKit.UIView],
+) -> @CoreFoundation.CGRect {
   let view = in_source_view
   let objc2_in_0 = match view.val {
     Some(v) => v.as_object()
     None => @Objc2Runtime.object_or_none(None)
   }
   let objc2_res = {
-  let objc2_v0 = qlpreviewcontrollerdelegate_previewController_frameForPreviewItem_inSourceView__pack(self.as_object(), controller.as_object(), item.as_object(), objc2_in_0)
-  ({ origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1) }, size: { width: @Objc2Runtime.lane_f64(2), height: @Objc2Runtime.lane_f64(3) } } : @CoreFoundation.CGRect)
+    let objc2_v0 = qlpreviewcontrollerdelegate_previewController_frameForPreviewItem_inSourceView__pack(
+      self.as_object(),
+      controller.as_object(),
+      item.as_object(),
+      objc2_in_0,
+    )
+    (
+      {
+        origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1), },
+        size: {
+          width: @Objc2Runtime.lane_f64(2),
+          height: @Objc2Runtime.lane_f64(3),
+        },
+      } : @CoreFoundation.CGRect)
   }
   view.val = @UIKit.UIView::adopt(@Objc2Runtime.take_out_id(0))
   objc2_res
@@ -1083,8 +1635,13 @@ pub fn QLPreviewControllerDelegate::preview_controller_frame_for_preview_item(se
 
 ///|
 #borrow(obj, controller, item)
-extern "C" fn qlpreviewcontrollerdelegate_previewController_transitionImageForPreviewItem_contentRect_(obj : Object, controller : Object, item : Object) -> NullableObject = "objc2_QLPreviewControllerDelegate_previewController_transitionImageForPreviewItem_contentRect_"
+extern "C" fn qlpreviewcontrollerdelegate_previewController_transitionImageForPreviewItem_contentRect_(
+  obj : Object,
+  controller : Object,
+  item : Object,
+) -> NullableObject = "objc2_QLPreviewControllerDelegate_previewController_transitionImageForPreviewItem_contentRect_"
 
+///|
 /// Invoked when the preview controller is about to be presented full screen or dismissed from full screen, to provide a smooth transition when zooming.
 ///
 /// Parameters:
@@ -1093,9 +1650,26 @@ extern "C" fn qlpreviewcontrollerdelegate_previewController_transitionImageForPr
 /// Return an image the controller will crossfade with when zooming. You can specify the actual "document" content rect in the image in contentRect.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontrollerdelegate/previewcontroller(_:transitionimagefor:contentrect:)
-pub fn QLPreviewControllerDelegate::preview_controller_transition_image_for_preview_item_content_rect(self : QLPreviewControllerDelegate, controller : QLPreviewController, item : QLPreviewItem) -> (@UIKit.UIImage?, @CoreFoundation.CGRect) {
-  let objc2_ret = @UIKit.UIImage::adopt(qlpreviewcontrollerdelegate_previewController_transitionImageForPreviewItem_contentRect_(self.as_object(), controller.as_object(), item.as_object()))
-  let objc2_so0 = ({ origin: { x: @Objc2Runtime.lane_f64(0), y: @Objc2Runtime.lane_f64(1) }, size: { width: @Objc2Runtime.lane_f64(2), height: @Objc2Runtime.lane_f64(3) } } : @CoreFoundation.CGRect)
+pub fn QLPreviewControllerDelegate::preview_controller_transition_image_for_preview_item_content_rect(
+  self : QLPreviewControllerDelegate,
+  controller : QLPreviewController,
+  item : QLPreviewItem,
+) -> (@UIKit.UIImage?, @CoreFoundation.CGRect) {
+  let objc2_ret = @UIKit.UIImage::adopt(
+    qlpreviewcontrollerdelegate_previewController_transitionImageForPreviewItem_contentRect_(
+      self.as_object(),
+      controller.as_object(),
+      item.as_object(),
+    ),
+  )
+  let objc2_so0 = (
+    {
+      origin: { x: @Objc2Runtime.lane_f64(0), y: @Objc2Runtime.lane_f64(1), },
+      size: {
+        width: @Objc2Runtime.lane_f64(2),
+        height: @Objc2Runtime.lane_f64(3),
+      },
+    } : @CoreFoundation.CGRect)
   (objc2_ret, objc2_so0)
 }
 
@@ -1105,8 +1679,21 @@ pub fn QLPreviewControllerDelegate::preview_controller_transition_image_for_prev
 /// Return the view that will crossfade with the preview.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontrollerdelegate/previewcontroller(_:transitionviewfor:)
-pub fn QLPreviewControllerDelegate::preview_controller_transition_view_for_preview_item(self : QLPreviewControllerDelegate, controller : QLPreviewController, item : QLPreviewItem) -> @UIKit.UIView? {
-  match @Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"previewController:transitionViewForPreviewItem:"), controller.as_object(), item.as_object(), @Objc2Runtime.Other) {
+pub fn QLPreviewControllerDelegate::preview_controller_transition_view_for_preview_item(
+  self : QLPreviewControllerDelegate,
+  controller : QLPreviewController,
+  item : QLPreviewItem,
+) -> @UIKit.UIView? {
+  match
+    @Objc2Runtime.msg_send_id_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(
+        b"previewController:transitionViewForPreviewItem:",
+      ),
+      controller.as_object(),
+      item.as_object(),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@UIKit.UIView::from_object(o))
   }
@@ -1124,8 +1711,22 @@ pub fn QLPreviewControllerDelegate::preview_controller_transition_view_for_previ
 /// Returns: A value indicating how the preview controller should handle edited versions of the preview item.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontrollerdelegate/previewcontroller(_:editingmodefor:)
-pub fn QLPreviewControllerDelegate::preview_controller_editing_mode_for_preview_item(self : QLPreviewControllerDelegate, controller : QLPreviewController, preview_item : QLPreviewItem) -> QLPreviewItemEditingMode {
-  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64_id_id(self.as_object(), @Objc2Runtime.sel_register(b"previewController:editingModeForPreviewItem:"), controller.as_object(), preview_item.as_object())) : QLPreviewItemEditingMode)
+pub fn QLPreviewControllerDelegate::preview_controller_editing_mode_for_preview_item(
+  self : QLPreviewControllerDelegate,
+  controller : QLPreviewController,
+  preview_item : QLPreviewItem,
+) -> QLPreviewItemEditingMode {
+  (
+    @Objc2Runtime.enum_from_i64(
+      @Objc2Runtime.msg_send_i64_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(
+          b"previewController:editingModeForPreviewItem:",
+        ),
+        controller.as_object(),
+        preview_item.as_object(),
+      ),
+    ) : QLPreviewItemEditingMode)
 }
 
 ///|
@@ -1134,8 +1735,19 @@ pub fn QLPreviewControllerDelegate::preview_controller_editing_mode_for_preview_
 /// May be called multiple times in a row when overwriting the preview item with the successive edited versions of the preview item (whenever the users save the changes).
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontrollerdelegate/previewcontroller(_:didupdatecontentsof:)
-pub fn QLPreviewControllerDelegate::preview_controller_did_update_contents_of_preview_item(self : QLPreviewControllerDelegate, controller : QLPreviewController, preview_item : QLPreviewItem) -> Unit {
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"previewController:didUpdateContentsOfPreviewItem:"), controller.as_object(), preview_item.as_object())
+pub fn QLPreviewControllerDelegate::preview_controller_did_update_contents_of_preview_item(
+  self : QLPreviewControllerDelegate,
+  controller : QLPreviewController,
+  preview_item : QLPreviewItem,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(
+      b"previewController:didUpdateContentsOfPreviewItem:",
+    ),
+    controller.as_object(),
+    preview_item.as_object(),
+  )
 }
 
 ///|
@@ -1156,12 +1768,26 @@ pub fn QLPreviewControllerDelegate::preview_controller_did_update_contents_of_pr
 /// - `modifiedContentsURL`: NSURL of a temporary file on disk containing the edited copy of the preview item.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontrollerdelegate/previewcontroller(_:didsaveeditedcopyof:at:)
-pub fn QLPreviewControllerDelegate::preview_controller_did_save_edited_copy_of_preview_item(self : QLPreviewControllerDelegate, controller : QLPreviewController, preview_item : QLPreviewItem, at_url~ : @Foundation.NSURL) -> Unit {
+pub fn QLPreviewControllerDelegate::preview_controller_did_save_edited_copy_of_preview_item(
+  self : QLPreviewControllerDelegate,
+  controller : QLPreviewController,
+  preview_item : QLPreviewItem,
+  at_url~ : @Foundation.NSURL,
+) -> Unit {
   let modified_contents_url = at_url
-  @Objc2Runtime.msg_send_void_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"previewController:didSaveEditedCopyOfPreviewItem:atURL:"), controller.as_object(), preview_item.as_object(), modified_contents_url.as_object())
+  @Objc2Runtime.msg_send_void_id_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(
+      b"previewController:didSaveEditedCopyOfPreviewItem:atURL:",
+    ),
+    controller.as_object(),
+    preview_item.as_object(),
+    modified_contents_url.as_object(),
+  )
 }
 
 ///|
+
 ///|
 /// Create an anonymous `NSObject` conforming to `QLPreviewControllerDelegate` configured with
 /// `QLPreviewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
@@ -1169,111 +1795,226 @@ pub fn QLPreviewControllerDelegate::preview_controller_did_save_edited_copy_of_p
 pub fn QLPreviewControllerDelegate::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> QLPreviewControllerDelegate {
-  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("QLPreviewControllerDelegate"))
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("QLPreviewControllerDelegate"),
+  )
   QLPreviewControllerDelegate::from_object(
-    @Objc2Runtime.nonnull_result(decl.instance(), "QLPreviewControllerDelegate::implement"),
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "QLPreviewControllerDelegate::implement",
+    ),
   )
 }
+
 ///|
+
 ///|
 /// Implement `-previewControllerWillDismiss:` (protocol `QLPreviewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn QLPreviewControllerDelegate::on_preview_controller_will_dismiss(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewControllerDelegate, QLPreviewController) -> Unit) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewControllerDelegate").with_methods(fn(m) {
+pub fn QLPreviewControllerDelegate::on_preview_controller_will_dismiss(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (QLPreviewControllerDelegate, QLPreviewController) -> Unit,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewControllerDelegate")
+  .with_methods(fn(m) {
     m.add_void_id("previewControllerWillDismiss:", fn(me, a0) {
       guard a0 is Some(a0) else { return }
-      f(QLPreviewControllerDelegate::from_object(me), QLPreviewController::from_object(a0))
+      f(
+        QLPreviewControllerDelegate::from_object(me),
+        QLPreviewController::from_object(a0),
+      )
     })
   })
 }
+
 ///|
+
 ///|
 /// Implement `-previewControllerDidDismiss:` (protocol `QLPreviewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn QLPreviewControllerDelegate::on_preview_controller_did_dismiss(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewControllerDelegate, QLPreviewController) -> Unit) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewControllerDelegate").with_methods(fn(m) {
+pub fn QLPreviewControllerDelegate::on_preview_controller_did_dismiss(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (QLPreviewControllerDelegate, QLPreviewController) -> Unit,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewControllerDelegate")
+  .with_methods(fn(m) {
     m.add_void_id("previewControllerDidDismiss:", fn(me, a0) {
       guard a0 is Some(a0) else { return }
-      f(QLPreviewControllerDelegate::from_object(me), QLPreviewController::from_object(a0))
+      f(
+        QLPreviewControllerDelegate::from_object(me),
+        QLPreviewController::from_object(a0),
+      )
     })
   })
 }
+
 ///|
+
 ///|
 /// Implement `-previewController:shouldOpenURL:forPreviewItem:` (protocol `QLPreviewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`B@:@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
-pub fn QLPreviewControllerDelegate::on_should_open_url(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewControllerDelegate, QLPreviewController, @Foundation.NSURL, QLPreviewItem) -> Bool) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewControllerDelegate").with_methods(fn(m) {
-    m.add_invocation("previewController:shouldOpenURL:forPreviewItem:", b"B@:@@@", fn(me, inv) {
-      guard inv.arg_object(0) is Some(a0) else { return }
-      let a0 = QLPreviewController::from_object(a0)
-      guard inv.arg_object(1) is Some(a1) else { return }
-      let a1 = @Foundation.NSURL::from_object(a1)
-      guard inv.arg_object(2) is Some(a2) else { return }
-      let a2 = QLPreviewItem::from_object(a2)
-      let r = f(QLPreviewControllerDelegate::from_object(me), a0, a1, a2)
-      inv.set_return_int(if r { 1L } else { 0L })
-    })
+pub fn QLPreviewControllerDelegate::on_should_open_url(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (
+    QLPreviewControllerDelegate,
+    QLPreviewController,
+    @Foundation.NSURL,
+    QLPreviewItem,
+  ) -> Bool,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewControllerDelegate")
+  .with_methods(fn(m) {
+    m.add_invocation(
+      "previewController:shouldOpenURL:forPreviewItem:",
+      b"B@:@@@",
+      fn(me, inv) {
+        guard inv.arg_object(0) is Some(a0) else { return }
+        let a0 = QLPreviewController::from_object(a0)
+        guard inv.arg_object(1) is Some(a1) else { return }
+        let a1 = @Foundation.NSURL::from_object(a1)
+        guard inv.arg_object(2) is Some(a2) else { return }
+        let a2 = QLPreviewItem::from_object(a2)
+        let r = f(QLPreviewControllerDelegate::from_object(me), a0, a1, a2)
+        inv.set_return_int(if r { 1L } else { 0L })
+      },
+    )
   })
 }
+
 ///|
+
 ///|
 /// Implement `-previewController:frameForPreviewItem:inSourceView:` (protocol `QLPreviewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`{CGRect={CGPoint=dd}{CGSize=dd}}@:@@^@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
-pub fn QLPreviewControllerDelegate::on_frame_for_preview_item(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewControllerDelegate, QLPreviewController, QLPreviewItem, @Objc2Runtime.Ptr) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewControllerDelegate").with_methods(fn(m) {
-    m.add_invocation("previewController:frameForPreviewItem:inSourceView:", b"{CGRect={CGPoint=dd}{CGSize=dd}}@:@@^@", fn(me, inv) {
-      guard inv.arg_object(0) is Some(a0) else { return }
-      let a0 = QLPreviewController::from_object(a0)
-      guard inv.arg_object(1) is Some(a1) else { return }
-      let a1 = QLPreviewItem::from_object(a1)
-      let r = f(QLPreviewControllerDelegate::from_object(me), a0, a1, inv.arg_ptr(2))
-      inv.set_return_doubles([r.origin.x, r.origin.y, r.size.width, r.size.height])
-    })
+pub fn QLPreviewControllerDelegate::on_frame_for_preview_item(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (
+    QLPreviewControllerDelegate,
+    QLPreviewController,
+    QLPreviewItem,
+    @Objc2Runtime.Ptr,
+  ) -> @CoreFoundation.CGRect,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewControllerDelegate")
+  .with_methods(fn(m) {
+    m.add_invocation(
+      "previewController:frameForPreviewItem:inSourceView:",
+      b"{CGRect={CGPoint=dd}{CGSize=dd}}@:@@^@",
+      fn(me, inv) {
+        guard inv.arg_object(0) is Some(a0) else { return }
+        let a0 = QLPreviewController::from_object(a0)
+        guard inv.arg_object(1) is Some(a1) else { return }
+        let a1 = QLPreviewItem::from_object(a1)
+        let r = f(
+          QLPreviewControllerDelegate::from_object(me),
+          a0,
+          a1,
+          inv.arg_ptr(2),
+        )
+        inv.set_return_doubles([
+          r.origin.x,
+          r.origin.y,
+          r.size.width,
+          r.size.height,
+        ])
+      },
+    )
   })
 }
+
 ///|
+
 ///|
 /// Implement `-previewController:transitionImageForPreviewItem:contentRect:` (protocol `QLPreviewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`@@:@@^{CGRect={CGPoint=dd}{CGSize=dd}}`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
-pub fn QLPreviewControllerDelegate::on_transition_image_for_preview_item(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewControllerDelegate, QLPreviewController, QLPreviewItem, @Objc2Runtime.Ptr) -> @UIKit.UIImage?) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewControllerDelegate").with_methods(fn(m) {
-    m.add_invocation("previewController:transitionImageForPreviewItem:contentRect:", b"@@:@@^{CGRect={CGPoint=dd}{CGSize=dd}}", fn(me, inv) {
-      guard inv.arg_object(0) is Some(a0) else { return }
-      let a0 = QLPreviewController::from_object(a0)
-      guard inv.arg_object(1) is Some(a1) else { return }
-      let a1 = QLPreviewItem::from_object(a1)
-      inv.set_return_object(f(QLPreviewControllerDelegate::from_object(me), a0, a1, inv.arg_ptr(2)).map(fn(x) { x.as_object() }))
-    })
+pub fn QLPreviewControllerDelegate::on_transition_image_for_preview_item(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (
+    QLPreviewControllerDelegate,
+    QLPreviewController,
+    QLPreviewItem,
+    @Objc2Runtime.Ptr,
+  ) -> @UIKit.UIImage?,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewControllerDelegate")
+  .with_methods(fn(m) {
+    m.add_invocation(
+      "previewController:transitionImageForPreviewItem:contentRect:",
+      b"@@:@@^{CGRect={CGPoint=dd}{CGSize=dd}}",
+      fn(me, inv) {
+        guard inv.arg_object(0) is Some(a0) else { return }
+        let a0 = QLPreviewController::from_object(a0)
+        guard inv.arg_object(1) is Some(a1) else { return }
+        let a1 = QLPreviewItem::from_object(a1)
+        inv.set_return_object(
+          f(
+            QLPreviewControllerDelegate::from_object(me),
+            a0,
+            a1,
+            inv.arg_ptr(2),
+          ).map(fn(x) { x.as_object() }),
+        )
+      },
+    )
   })
 }
+
 ///|
+
 ///|
 /// Implement `-previewController:transitionViewForPreviewItem:` (protocol `QLPreviewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn QLPreviewControllerDelegate::on_transition_view_for_preview_item(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewControllerDelegate, QLPreviewController, QLPreviewItem) -> @UIKit.UIView?) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewControllerDelegate").with_methods(fn(m) {
-    m.add_id_id_id("previewController:transitionViewForPreviewItem:", fn(me, a0, a1) {
+pub fn QLPreviewControllerDelegate::on_transition_view_for_preview_item(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (QLPreviewControllerDelegate, QLPreviewController, QLPreviewItem) -> @UIKit.UIView?,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewControllerDelegate")
+  .with_methods(fn(m) {
+    m.add_id_id_id("previewController:transitionViewForPreviewItem:", fn(
+      me,
+      a0,
+      a1,
+    ) {
       guard a0 is Some(a0) else { return None }
       guard a1 is Some(a1) else { return None }
-      f(QLPreviewControllerDelegate::from_object(me), QLPreviewController::from_object(a0), QLPreviewItem::from_object(a1)).map(fn(x) { x.as_object() })
+      f(
+        QLPreviewControllerDelegate::from_object(me),
+        QLPreviewController::from_object(a0),
+        QLPreviewItem::from_object(a1),
+      ).map(fn(x) { x.as_object() })
     })
   })
 }
+
 ///|
+
 ///|
 /// Implement `-previewController:editingModeForPreviewItem:` (protocol `QLPreviewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`q@:@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
-pub fn QLPreviewControllerDelegate::on_editing_mode_for_preview_item(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewControllerDelegate, QLPreviewController, QLPreviewItem) -> QLPreviewItemEditingMode) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewControllerDelegate").with_methods(fn(m) {
-    m.add_invocation("previewController:editingModeForPreviewItem:", b"q@:@@", fn(me, inv) {
+pub fn QLPreviewControllerDelegate::on_editing_mode_for_preview_item(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (QLPreviewControllerDelegate, QLPreviewController, QLPreviewItem) -> QLPreviewItemEditingMode,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewControllerDelegate")
+  .with_methods(fn(m) {
+    m.add_invocation("previewController:editingModeForPreviewItem:", b"q@:@@", fn(
+      me,
+      inv,
+    ) {
       guard inv.arg_object(0) is Some(a0) else { return }
       let a0 = QLPreviewController::from_object(a0)
       guard inv.arg_object(1) is Some(a1) else { return }
@@ -1283,43 +2024,86 @@ pub fn QLPreviewControllerDelegate::on_editing_mode_for_preview_item(decl : @Obj
     })
   })
 }
+
 ///|
+
 ///|
 /// Implement `-previewController:didUpdateContentsOfPreviewItem:` (protocol `QLPreviewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn QLPreviewControllerDelegate::on_did_update_contents_of_preview_item(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewControllerDelegate, QLPreviewController, QLPreviewItem) -> Unit) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewControllerDelegate").with_methods(fn(m) {
-    m.add_void_id_id("previewController:didUpdateContentsOfPreviewItem:", fn(me, a0, a1) {
+pub fn QLPreviewControllerDelegate::on_did_update_contents_of_preview_item(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (QLPreviewControllerDelegate, QLPreviewController, QLPreviewItem) -> Unit,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewControllerDelegate")
+  .with_methods(fn(m) {
+    m.add_void_id_id("previewController:didUpdateContentsOfPreviewItem:", fn(
+      me,
+      a0,
+      a1,
+    ) {
       guard a0 is Some(a0) else { return }
       guard a1 is Some(a1) else { return }
-      f(QLPreviewControllerDelegate::from_object(me), QLPreviewController::from_object(a0), QLPreviewItem::from_object(a1))
+      f(
+        QLPreviewControllerDelegate::from_object(me),
+        QLPreviewController::from_object(a0),
+        QLPreviewItem::from_object(a1),
+      )
     })
   })
 }
+
 ///|
+
 ///|
 /// Implement `-previewController:didSaveEditedCopyOfPreviewItem:atURL:` (protocol `QLPreviewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn QLPreviewControllerDelegate::on_did_save_edited_copy_of_preview_item(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewControllerDelegate, QLPreviewController, QLPreviewItem, @Foundation.NSURL) -> Unit) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewControllerDelegate").with_methods(fn(m) {
-    m.add_void_id_id_id("previewController:didSaveEditedCopyOfPreviewItem:atURL:", fn(me, a0, a1, a2) {
-      guard a0 is Some(a0) else { return }
-      guard a1 is Some(a1) else { return }
-      guard a2 is Some(a2) else { return }
-      f(QLPreviewControllerDelegate::from_object(me), QLPreviewController::from_object(a0), QLPreviewItem::from_object(a1), @Foundation.NSURL::from_object(a2))
-    })
+pub fn QLPreviewControllerDelegate::on_did_save_edited_copy_of_preview_item(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (
+    QLPreviewControllerDelegate,
+    QLPreviewController,
+    QLPreviewItem,
+    @Foundation.NSURL,
+  ) -> Unit,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewControllerDelegate")
+  .with_methods(fn(m) {
+    m.add_void_id_id_id(
+      "previewController:didSaveEditedCopyOfPreviewItem:atURL:",
+      fn(me, a0, a1, a2) {
+        guard a0 is Some(a0) else { return }
+        guard a1 is Some(a1) else { return }
+        guard a2 is Some(a2) else { return }
+        f(
+          QLPreviewControllerDelegate::from_object(me),
+          QLPreviewController::from_object(a0),
+          QLPreviewItem::from_object(a1),
+          @Foundation.NSURL::from_object(a2),
+        )
+      },
+    )
   })
 }
+
 ///|
 /// The URL of the item to preview.
 ///
 /// The URL must be a file URL.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewitem/previewitemurl
-pub fn QLPreviewItem::preview_item_url(self : QLPreviewItem) -> @Foundation.NSURL? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"previewItemURL"), @Objc2Runtime.Other) {
+pub fn QLPreviewItem::preview_item_url(
+  self : QLPreviewItem,
+) -> @Foundation.NSURL? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"previewItemURL"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSURL::from_object(o))
   }
@@ -1332,10 +2116,15 @@ pub fn QLPreviewItem::preview_item_url(self : QLPreviewItem) -> @Foundation.NSUR
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewitem/previewitemtitle
 pub fn QLPreviewItem::preview_item_title(self : QLPreviewItem) -> String? {
-  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"previewItemTitle"), @Objc2Runtime.Other)
+  @Objc2Runtime.msg_send_str(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"previewItemTitle"),
+    @Objc2Runtime.Other,
+  )
 }
 
 ///|
+
 ///|
 /// Create an anonymous `NSObject` conforming to `QLPreviewItem` configured with
 /// `QLPreviewItem::on_*` hooks. Identical hook sets share one canonical Objective-C
@@ -1343,35 +2132,52 @@ pub fn QLPreviewItem::preview_item_title(self : QLPreviewItem) -> String? {
 pub fn QLPreviewItem::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> QLPreviewItem {
-  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("QLPreviewItem"))
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("QLPreviewItem"),
+  )
   QLPreviewItem::from_object(
     @Objc2Runtime.nonnull_result(decl.instance(), "QLPreviewItem::implement"),
   )
 }
+
 ///|
+
 ///|
 /// Implement `-previewItemURL` (protocol `QLPreviewItem`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn QLPreviewItem::on_preview_item_url(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewItem) -> @Foundation.NSURL?) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewItem").with_methods(fn(m) {
+pub fn QLPreviewItem::on_preview_item_url(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (QLPreviewItem) -> @Foundation.NSURL?,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewItem")
+  .with_methods(fn(m) {
     m.add_id("previewItemURL", fn(me) {
       f(QLPreviewItem::from_object(me)).map(fn(x) { x.as_object() })
     })
   })
 }
+
 ///|
+
 ///|
 /// Implement `-previewItemTitle` (protocol `QLPreviewItem`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn QLPreviewItem::on_preview_item_title(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewItem) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewItem").with_methods(fn(m) {
+pub fn QLPreviewItem::on_preview_item_title(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (QLPreviewItem) -> @Foundation.NSString?,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewItem")
+  .with_methods(fn(m) {
     m.add_id("previewItemTitle", fn(me) {
       f(QLPreviewItem::from_object(me)).map(fn(x) { x.as_object() })
     })
   })
 }
+
 ///|
 /// Use this method to prepare the content of the view controller with the data that the searchable item represents.
 ///
@@ -1385,22 +2191,49 @@ pub fn QLPreviewItem::on_preview_item_title(decl : @Objc2Runtime.ClassDecl, f : 
 ///   It can be called asynchronously after the method has returned.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewingcontroller/preparepreviewofsearchableitem(identifier:querystring:completionhandler:)
-pub fn[S : @Foundation.ToNSString] QLPreviewingController::prepare_preview_of_searchable_item_with_identifier(self : QLPreviewingController, identifier : S, query_string~ : @Foundation.NSString?, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit {
+pub fn[S : @Foundation.ToNSString] QLPreviewingController::prepare_preview_of_searchable_item_with_identifier(
+  self : QLPreviewingController,
+  identifier : S,
+  query_string~ : @Foundation.NSString?,
+  completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit,
+) -> Unit {
   let identifier = identifier.to_nsstring()
   let handler = completion_handler
-  QLPreviewingController::prepare_preview_of_searchable_item_with_identifier_raw(self, identifier, query_string=query_string, completion_handler=@Objc2Runtime.block_main_id(fn(objc2_b0) { handler(@Objc2Runtime.CocoaError::from_object(objc2_b0)) }).unwrap())
+  QLPreviewingController::prepare_preview_of_searchable_item_with_identifier_raw(
+    self,
+    identifier,
+    query_string~,
+    completion_handler=@Objc2Runtime.block_main_id(fn(objc2_b0) {
+      handler(@Objc2Runtime.CocoaError::from_object(objc2_b0))
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `prepare_preview_of_searchable_item_with_identifier_query_string_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @Foundation.ToNSString] QLPreviewingController::prepare_preview_of_searchable_item_with_identifier_raw(self : QLPreviewingController, identifier : S, query_string~ : @Foundation.NSString?, completion_handler~ : @Objc2Runtime.Block) -> Unit {
+pub fn[S : @Foundation.ToNSString] QLPreviewingController::prepare_preview_of_searchable_item_with_identifier_raw(
+  self : QLPreviewingController,
+  identifier : S,
+  query_string~ : @Foundation.NSString?,
+  completion_handler~ : @Objc2Runtime.Block,
+) -> Unit {
   let identifier = identifier.to_nsstring()
   let handler = completion_handler
-  @Objc2Runtime.msg_send_void_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"preparePreviewOfSearchableItemWithIdentifier:queryString:completionHandler:"), identifier.as_object(), @Objc2Runtime.object_or_none(match query_string {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.block_as_object(handler))
+  @Objc2Runtime.msg_send_void_id_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(
+      b"preparePreviewOfSearchableItemWithIdentifier:queryString:completionHandler:",
+    ),
+    identifier.as_object(),
+    @Objc2Runtime.object_or_none(
+      match query_string {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+    @Objc2Runtime.block_as_object(handler),
+  )
 }
 
 ///|
@@ -1415,15 +2248,34 @@ pub fn[S : @Foundation.ToNSString] QLPreviewingController::prepare_preview_of_se
 ///   It can be called asynchronously after the method has returned.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewingcontroller/preparepreviewoffile(at:completionhandler:)
-pub fn QLPreviewingController::prepare_preview_of_file_at_url(self : QLPreviewingController, url : @Foundation.NSURL, handler : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit {
-  QLPreviewingController::prepare_preview_of_file_at_url_raw(self, url, @Objc2Runtime.block_main_id(fn(objc2_b0) { handler(@Objc2Runtime.CocoaError::from_object(objc2_b0)) }).unwrap())
+pub fn QLPreviewingController::prepare_preview_of_file_at_url(
+  self : QLPreviewingController,
+  url : @Foundation.NSURL,
+  handler : (@Objc2Runtime.CocoaError?) -> Unit,
+) -> Unit {
+  QLPreviewingController::prepare_preview_of_file_at_url_raw(
+    self,
+    url,
+    @Objc2Runtime.block_main_id(fn(objc2_b0) {
+      handler(@Objc2Runtime.CocoaError::from_object(objc2_b0))
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `prepare_preview_of_file_at_url_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn QLPreviewingController::prepare_preview_of_file_at_url_raw(self : QLPreviewingController, url : @Foundation.NSURL, handler : @Objc2Runtime.Block) -> Unit {
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"preparePreviewOfFileAtURL:completionHandler:"), url.as_object(), @Objc2Runtime.block_as_object(handler))
+pub fn QLPreviewingController::prepare_preview_of_file_at_url_raw(
+  self : QLPreviewingController,
+  url : @Foundation.NSURL,
+  handler : @Objc2Runtime.Block,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"preparePreviewOfFileAtURL:completionHandler:"),
+    url.as_object(),
+    @Objc2Runtime.block_as_object(handler),
+  )
 }
 
 ///|
@@ -1434,15 +2286,39 @@ pub fn QLPreviewingController::prepare_preview_of_file_at_url_raw(self : QLPrevi
 /// - `handler`: Call the completion handler with a QLPreviewReply if you can provide a preview, or with an NSError if you cannot. If an error is passed or reply is nil, a generic preview will be provided instead. The handler can be called asynchronously after the method has returned.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewingcontroller/providepreview(for:completionhandler:)
-pub fn QLPreviewingController::provide_preview_for_file_request(self : QLPreviewingController, request : QLFilePreviewRequest, handler : (QLPreviewReply?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit {
-  QLPreviewingController::provide_preview_for_file_request_raw(self, request, @Objc2Runtime.block_main_id_id(fn(objc2_b0, objc2_b1) { handler(objc2_b0.map(fn(o) { QLPreviewReply::from_object(o) }), @Objc2Runtime.CocoaError::from_object(objc2_b1)) }).unwrap())
+pub fn QLPreviewingController::provide_preview_for_file_request(
+  self : QLPreviewingController,
+  request : QLFilePreviewRequest,
+  handler : (QLPreviewReply?, @Objc2Runtime.CocoaError?) -> Unit,
+) -> Unit {
+  QLPreviewingController::provide_preview_for_file_request_raw(
+    self,
+    request,
+    @Objc2Runtime.block_main_id_id(fn(objc2_b0, objc2_b1) {
+      handler(
+        objc2_b0.map(fn(o) { QLPreviewReply::from_object(o) }),
+        @Objc2Runtime.CocoaError::from_object(objc2_b1),
+      )
+    }).unwrap(),
+  )
 }
 
 ///|
 /// Raw form of `provide_preview_for_file_request_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn QLPreviewingController::provide_preview_for_file_request_raw(self : QLPreviewingController, request : QLFilePreviewRequest, handler : @Objc2Runtime.Block) -> Unit {
-  @Objc2Runtime.msg_send_void_id_id(self.as_object(), @Objc2Runtime.sel_register(b"providePreviewForFileRequest:completionHandler:"), request.as_object(), @Objc2Runtime.block_as_object(handler))
+pub fn QLPreviewingController::provide_preview_for_file_request_raw(
+  self : QLPreviewingController,
+  request : QLFilePreviewRequest,
+  handler : @Objc2Runtime.Block,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(
+      b"providePreviewForFileRequest:completionHandler:",
+    ),
+    request.as_object(),
+    @Objc2Runtime.block_as_object(handler),
+  )
 }
 
 ///|
@@ -1458,10 +2334,19 @@ pub fn QLPreviewingController::provide_preview_for_file_request_raw(self : QLPre
 ///   It can be called asynchronously after the method has returned.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewingcontroller/preparepreviewofsearchableitem(identifier:querystring:completionhandler:)
-pub async fn[S : @Foundation.ToNSString] QLPreviewingController::prepare_preview_of_searchable_item_with_identifier_async(self : QLPreviewingController, identifier : S, query_string? : @Foundation.NSString) -> Unit raise @Objc2Runtime.CocoaError {
+pub async fn[S : @Foundation.ToNSString] QLPreviewingController::prepare_preview_of_searchable_item_with_identifier_async(
+  self : QLPreviewingController,
+  identifier : S,
+  query_string? : @Foundation.NSString,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let identifier = identifier.to_nsstring()
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  QLPreviewingController::prepare_preview_of_searchable_item_with_identifier_raw(self, identifier, query_string=query_string, completion_handler=objc2_box.block_error())
+  QLPreviewingController::prepare_preview_of_searchable_item_with_identifier_raw(
+    self,
+    identifier,
+    query_string~,
+    completion_handler=objc2_box.block_error(),
+  )
   objc2_box.raise_if_thrown()
   objc2_box.wait_error()
 }
@@ -1478,9 +2363,16 @@ pub async fn[S : @Foundation.ToNSString] QLPreviewingController::prepare_preview
 ///   It can be called asynchronously after the method has returned.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewingcontroller/preparepreviewoffile(at:completionhandler:)
-pub async fn QLPreviewingController::prepare_preview_of_file_at_url_async(self : QLPreviewingController, url : @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError {
+pub async fn QLPreviewingController::prepare_preview_of_file_at_url_async(
+  self : QLPreviewingController,
+  url : @Foundation.NSURL,
+) -> Unit raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  QLPreviewingController::prepare_preview_of_file_at_url_raw(self, url, objc2_box.block_error())
+  QLPreviewingController::prepare_preview_of_file_at_url_raw(
+    self,
+    url,
+    objc2_box.block_error(),
+  )
   objc2_box.raise_if_thrown()
   objc2_box.wait_error()
 }
@@ -1493,9 +2385,16 @@ pub async fn QLPreviewingController::prepare_preview_of_file_at_url_async(self :
 /// - `handler`: Call the completion handler with a QLPreviewReply if you can provide a preview, or with an NSError if you cannot. If an error is passed or reply is nil, a generic preview will be provided instead. The handler can be called asynchronously after the method has returned.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewingcontroller/providepreview(for:completionhandler:)
-pub async fn QLPreviewingController::provide_preview_for_file_request_async(self : QLPreviewingController, request : QLFilePreviewRequest) -> QLPreviewReply? raise @Objc2Runtime.CocoaError {
+pub async fn QLPreviewingController::provide_preview_for_file_request_async(
+  self : QLPreviewingController,
+  request : QLFilePreviewRequest,
+) -> QLPreviewReply? raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
-  QLPreviewingController::provide_preview_for_file_request_raw(self, request, objc2_box.block_id_error())
+  QLPreviewingController::provide_preview_for_file_request_raw(
+    self,
+    request,
+    objc2_box.block_id_error(),
+  )
   objc2_box.raise_if_thrown()
   match objc2_box.wait_id_error() {
     None => None
@@ -1504,6 +2403,7 @@ pub async fn QLPreviewingController::provide_preview_for_file_request_async(self
 }
 
 ///|
+
 ///|
 /// Create an anonymous `NSObject` conforming to `QLPreviewingController` configured with
 /// `QLPreviewingController::on_*` hooks. Identical hook sets share one canonical Objective-C
@@ -1511,71 +2411,146 @@ pub async fn QLPreviewingController::provide_preview_for_file_request_async(self
 pub fn QLPreviewingController::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> QLPreviewingController {
-  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("QLPreviewingController"))
+  let decl = configure(
+    @Objc2Runtime.ClassDecl::anonymous().conform("QLPreviewingController"),
+  )
   QLPreviewingController::from_object(
-    @Objc2Runtime.nonnull_result(decl.instance(), "QLPreviewingController::implement"),
+    @Objc2Runtime.nonnull_result(
+      decl.instance(),
+      "QLPreviewingController::implement",
+    ),
   )
 }
+
 ///|
+
 ///|
 /// Implement `-preparePreviewOfSearchableItemWithIdentifier:queryString:completionHandler:` (protocol `QLPreviewingController`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
-pub fn QLPreviewingController::on_prepare_preview_of_searchable_item_with_identifier(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewingController, @Foundation.NSString, @Foundation.NSString?, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewingController").with_methods(fn(m) {
-    m.add_invocation("preparePreviewOfSearchableItemWithIdentifier:queryString:completionHandler:", b"v@:@@@?", fn(me, inv) {
-      guard inv.arg_object(0) is Some(a0) else { return }
-      let a0 = @Foundation.NSString::from_object(a0)
-      let a1 = inv.arg_object(1).map(fn(x) { @Foundation.NSString::from_object(x) })
-      guard inv.arg_block(2) is Some(a2) else { return }
-      f(QLPreviewingController::from_object(me), a0, a1, fn(x0) { @Objc2Runtime.block_call_id(a2, x0.map(fn(o) { o.as_object() })) })
-    })
+pub fn QLPreviewingController::on_prepare_preview_of_searchable_item_with_identifier(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (
+    QLPreviewingController,
+    @Foundation.NSString,
+    @Foundation.NSString?,
+    (@Foundation.NSError?) -> Unit,
+  ) -> Unit,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewingController")
+  .with_methods(fn(m) {
+    m.add_invocation(
+      "preparePreviewOfSearchableItemWithIdentifier:queryString:completionHandler:",
+      b"v@:@@@?",
+      fn(me, inv) {
+        guard inv.arg_object(0) is Some(a0) else { return }
+        let a0 = @Foundation.NSString::from_object(a0)
+        let a1 = inv
+          .arg_object(1)
+          .map(fn(x) { @Foundation.NSString::from_object(x) })
+        guard inv.arg_block(2) is Some(a2) else { return }
+        f(QLPreviewingController::from_object(me), a0, a1, fn(x0) {
+          @Objc2Runtime.block_call_id(a2, x0.map(fn(o) { o.as_object() }))
+        })
+      },
+    )
   })
 }
+
 ///|
+
 ///|
 /// Implement `-preparePreviewOfFileAtURL:completionHandler:` (protocol `QLPreviewingController`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
-pub fn QLPreviewingController::on_prepare_preview_of_file_at_url(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewingController, @Foundation.NSURL, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewingController").with_methods(fn(m) {
-    m.add_invocation("preparePreviewOfFileAtURL:completionHandler:", b"v@:@@?", fn(me, inv) {
-      guard inv.arg_object(0) is Some(a0) else { return }
-      let a0 = @Foundation.NSURL::from_object(a0)
-      guard inv.arg_block(1) is Some(a1) else { return }
-      f(QLPreviewingController::from_object(me), a0, fn(x0) { @Objc2Runtime.block_call_id(a1, x0.map(fn(o) { o.as_object() })) })
-    })
+pub fn QLPreviewingController::on_prepare_preview_of_file_at_url(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (
+    QLPreviewingController,
+    @Foundation.NSURL,
+    (@Foundation.NSError?) -> Unit,
+  ) -> Unit,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewingController")
+  .with_methods(fn(m) {
+    m.add_invocation(
+      "preparePreviewOfFileAtURL:completionHandler:",
+      b"v@:@@?",
+      fn(me, inv) {
+        guard inv.arg_object(0) is Some(a0) else { return }
+        let a0 = @Foundation.NSURL::from_object(a0)
+        guard inv.arg_block(1) is Some(a1) else { return }
+        f(QLPreviewingController::from_object(me), a0, fn(x0) {
+          @Objc2Runtime.block_call_id(a1, x0.map(fn(o) { o.as_object() }))
+        })
+      },
+    )
   })
 }
+
 ///|
+
 ///|
 /// Implement `-providePreviewForFileRequest:completionHandler:` (protocol `QLPreviewingController`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
-pub fn QLPreviewingController::on_provide_preview_for_file_request(decl : @Objc2Runtime.ClassDecl, f : (QLPreviewingController, QLFilePreviewRequest, (QLPreviewReply?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl {
-  decl.conform("QLPreviewingController").with_methods(fn(m) {
-    m.add_invocation("providePreviewForFileRequest:completionHandler:", b"v@:@@?", fn(me, inv) {
-      guard inv.arg_object(0) is Some(a0) else { return }
-      let a0 = QLFilePreviewRequest::from_object(a0)
-      guard inv.arg_block(1) is Some(a1) else { return }
-      f(QLPreviewingController::from_object(me), a0, fn(x0, x1) { @Objc2Runtime.block_call_id_id(a1, x0.map(fn(o) { o.as_object() }), x1.map(fn(o) { o.as_object() })) })
-    })
+pub fn QLPreviewingController::on_provide_preview_for_file_request(
+  decl : @Objc2Runtime.ClassDecl,
+  f : (
+    QLPreviewingController,
+    QLFilePreviewRequest,
+    (QLPreviewReply?, @Foundation.NSError?) -> Unit,
+  ) -> Unit,
+) -> @Objc2Runtime.ClassDecl {
+  decl
+  .conform("QLPreviewingController")
+  .with_methods(fn(m) {
+    m.add_invocation(
+      "providePreviewForFileRequest:completionHandler:",
+      b"v@:@@?",
+      fn(me, inv) {
+        guard inv.arg_object(0) is Some(a0) else { return }
+        let a0 = QLFilePreviewRequest::from_object(a0)
+        guard inv.arg_block(1) is Some(a1) else { return }
+        f(QLPreviewingController::from_object(me), a0, fn(x0, x1) {
+          @Objc2Runtime.block_call_id_id(
+            a1,
+            x0.map(fn(o) { o.as_object() }),
+            x1.map(fn(o) { o.as_object() }),
+          )
+        })
+      },
+    )
   })
 }
+
 ///|
 /// Returns YES if QLPreviewController can display this preview item.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontroller/canpreview(_:)
 pub fn QLPreviewController::can_preview_item(item : QLPreviewItem) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"canPreviewItem:"), item.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"canPreviewItem:"),
+    item.as_object(),
+  )
 }
 
 ///|
 /// The Preview Panel data source.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontroller/datasource
-pub fn QLPreviewController::data_source(self : QLPreviewController) -> QLPreviewControllerDataSource? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"dataSource"), @Objc2Runtime.Other) {
+pub fn QLPreviewController::data_source(
+  self : QLPreviewController,
+) -> QLPreviewControllerDataSource? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"dataSource"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(QLPreviewControllerDataSource::from_object(o))
   }
@@ -1585,11 +2560,20 @@ pub fn QLPreviewController::data_source(self : QLPreviewController) -> QLPreview
 /// The Preview Panel data source.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontroller/datasource
-pub fn QLPreviewController::set_data_source(self : QLPreviewController, value : QLPreviewControllerDataSource?) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setDataSource:"), @Objc2Runtime.object_or_none(match value {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+pub fn QLPreviewController::set_data_source(
+  self : QLPreviewController,
+  value : QLPreviewControllerDataSource?,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDataSource:"),
+    @Objc2Runtime.object_or_none(
+      match value {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
@@ -1599,39 +2583,66 @@ pub fn QLPreviewController::set_data_source(self : QLPreviewController, value : 
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontroller/reloaddata()
 pub fn QLPreviewController::reload_data(self : QLPreviewController) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"reloadData"))
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"reloadData"),
+  )
 }
 
 ///|
 /// Asks the Preview Controller to recompute the preview of the currently previewed item.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontroller/refreshcurrentpreviewitem()
-pub fn QLPreviewController::refresh_current_preview_item(self : QLPreviewController) -> Unit {
-  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"refreshCurrentPreviewItem"))
+pub fn QLPreviewController::refresh_current_preview_item(
+  self : QLPreviewController,
+) -> Unit {
+  @Objc2Runtime.msg_send_void(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"refreshCurrentPreviewItem"),
+  )
 }
 
 ///|
 /// The index of the currently previewed item in the preview panel or NSNotFound if there is none.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontroller/currentpreviewitemindex
-pub fn QLPreviewController::current_preview_item_index(self : QLPreviewController) -> Int64 {
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"currentPreviewItemIndex"))
+pub fn QLPreviewController::current_preview_item_index(
+  self : QLPreviewController,
+) -> Int64 {
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"currentPreviewItemIndex"),
+  )
 }
 
 ///|
 /// The index of the currently previewed item in the preview panel or NSNotFound if there is none.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontroller/currentpreviewitemindex
-pub fn QLPreviewController::set_current_preview_item_index(self : QLPreviewController, value : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64(self.as_object(), @Objc2Runtime.sel_register(b"setCurrentPreviewItemIndex:"), value)
+pub fn QLPreviewController::set_current_preview_item_index(
+  self : QLPreviewController,
+  value : Int64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setCurrentPreviewItemIndex:"),
+    value,
+  )
 }
 
 ///|
 /// The currently previewed item in the preview panel or nil if there is none.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontroller/currentpreviewitem
-pub fn QLPreviewController::current_preview_item(self : QLPreviewController) -> QLPreviewItem? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"currentPreviewItem"), @Objc2Runtime.Other) {
+pub fn QLPreviewController::current_preview_item(
+  self : QLPreviewController,
+) -> QLPreviewItem? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"currentPreviewItem"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(QLPreviewItem::from_object(o))
   }
@@ -1643,8 +2654,15 @@ pub fn QLPreviewController::current_preview_item(self : QLPreviewController) -> 
 /// Should implement the <QLPreviewControllerDelegate> protocol
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontroller/delegate
-pub fn QLPreviewController::delegate(self : QLPreviewController) -> QLPreviewControllerDelegate? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"delegate"), @Objc2Runtime.Other) {
+pub fn QLPreviewController::delegate(
+  self : QLPreviewController,
+) -> QLPreviewControllerDelegate? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"delegate"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(QLPreviewControllerDelegate::from_object(o))
   }
@@ -1656,30 +2674,67 @@ pub fn QLPreviewController::delegate(self : QLPreviewController) -> QLPreviewCon
 /// Should implement the <QLPreviewControllerDelegate> protocol
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewcontroller/delegate
-pub fn QLPreviewController::set_delegate(self : QLPreviewController, value : QLPreviewControllerDelegate?) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setDelegate:"), @Objc2Runtime.object_or_none(match value {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+pub fn QLPreviewController::set_delegate(
+  self : QLPreviewController,
+  value : QLPreviewControllerDelegate?,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setDelegate:"),
+    @Objc2Runtime.object_or_none(
+      match value {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(nibname:bundle:)
-pub fn QLPreviewController::init_with_nib_name(self : QLPreviewController, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> QLPreviewController {
+pub fn QLPreviewController::init_with_nib_name(
+  self : QLPreviewController,
+  nib_name_or_nil? : @Foundation.NSString,
+  bundle? : @Foundation.NSBundle,
+) -> QLPreviewController {
   let nib_bundle_or_nil = bundle
-  QLPreviewController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithNibName:bundle:"), @Objc2Runtime.object_or_none(match nib_name_or_nil {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.object_or_none(match nib_bundle_or_nil {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Init), "QLPreviewController::initWithNibName:bundle:"))
+  QLPreviewController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithNibName:bundle:"),
+        @Objc2Runtime.object_or_none(
+          match nib_name_or_nil {
+            None => None
+            Some(v) => Some(v.as_object())
+          },
+        ),
+        @Objc2Runtime.object_or_none(
+          match nib_bundle_or_nil {
+            None => None
+            Some(v) => Some(v.as_object())
+          },
+        ),
+        @Objc2Runtime.Init,
+      ),
+      "QLPreviewController::initWithNibName:bundle:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(coder:)
-pub fn QLPreviewController::init_with_coder(self : QLPreviewController, coder : @Foundation.NSCoder) -> QLPreviewController? {
-  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithCoder:"), coder.as_object(), @Objc2Runtime.Init) {
+pub fn QLPreviewController::init_with_coder(
+  self : QLPreviewController,
+  coder : @Foundation.NSCoder,
+) -> QLPreviewController? {
+  match
+    @Objc2Runtime.msg_send_id_id(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"initWithCoder:"),
+      coder.as_object(),
+      @Objc2Runtime.Init,
+    ) {
     None => None
     Some(o) => Some(QLPreviewController::from_object(o))
   }
@@ -1688,62 +2743,126 @@ pub fn QLPreviewController::init_with_coder(self : QLPreviewController, coder : 
 ///|
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/attemptrotationtodeviceorientation()
 pub fn QLPreviewController::attempt_rotation_to_device_orientation() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"attemptRotationToDeviceOrientation"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"attemptRotationToDeviceOrientation"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
-pub fn[S : @Foundation.ToNSString] QLPreviewController::clear_text_input_context_identifier(identifier : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] QLPreviewController::clear_text_input_context_identifier(
+  identifier : S,
+) -> Unit {
   let identifier = identifier.to_nsstring()
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"clearTextInputContextIdentifier:"), identifier.as_object())
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"clearTextInputContextIdentifier:"),
+    identifier.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn QLPreviewController::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn QLPreviewController::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn QLPreviewController::init(self : QLPreviewController) -> QLPreviewController {
-  QLPreviewController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "QLPreviewController::init"))
+pub fn QLPreviewController::init(
+  self : QLPreviewController,
+) -> QLPreviewController {
+  QLPreviewController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "QLPreviewController::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn QLPreviewController::new() -> QLPreviewController {
-  QLPreviewController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "QLPreviewController::new"))
+  QLPreviewController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewController"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "QLPreviewController::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn QLPreviewController::alloc() -> QLPreviewController {
-  QLPreviewController::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "QLPreviewController::alloc"))
+  QLPreviewController::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewController"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "QLPreviewController::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn QLPreviewController::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn QLPreviewController::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn QLPreviewController::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn QLPreviewController::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn QLPreviewController::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn QLPreviewController::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"QLPreviewController"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -1752,153 +2871,262 @@ pub fn QLPreviewController::instance_method_signature_for_selector(a_selector : 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn QLPreviewController::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn QLPreviewController::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn QLPreviewController::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn QLPreviewController::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn QLPreviewController::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn QLPreviewController::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn QLPreviewController::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"QLPreviewController"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn QLPreviewController::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"QLPreviewController"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn QLPreviewController::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn QLPreviewController::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn QLPreviewController::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn QLPreviewController::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn QLPreviewController::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn QLPreviewController::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn QLPreviewController::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn QLPreviewController::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] QLPreviewController::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] QLPreviewController::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "QLPreviewController::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"QLPreviewController"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewController::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] QLPreviewController::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] QLPreviewController::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] QLPreviewController::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] QLPreviewController::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn QLPreviewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "QLPreviewController::classFallbacksForKeyedArchiver"))
-  }
+pub fn QLPreviewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewController"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewController::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn QLPreviewController::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewController"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewController"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `QLPreviewController::alloc()` then `QLPreviewController::init_with_nib_name_bundle`.
-pub fn QLPreviewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> QLPreviewController {
+pub fn QLPreviewController::new_with_nib_name(
+  nib_name_or_nil? : @Foundation.NSString,
+  bundle? : @Foundation.NSBundle,
+) -> QLPreviewController {
   let nib_bundle_or_nil = bundle
-  QLPreviewController::init_with_nib_name(QLPreviewController::alloc(), nib_name_or_nil?=nib_name_or_nil, bundle?=nib_bundle_or_nil)
+  QLPreviewController::init_with_nib_name(
+    QLPreviewController::alloc(),
+    nib_name_or_nil?,
+    bundle?=nib_bundle_or_nil,
+  )
 }
 
 ///|
+
 ///|
 /// `QLPreviewController::alloc()` then `QLPreviewController::init_with_coder`.
-pub fn QLPreviewController::new_with_coder(coder : @Foundation.NSCoder) -> QLPreviewController? {
+pub fn QLPreviewController::new_with_coder(
+  coder : @Foundation.NSCoder,
+) -> QLPreviewController? {
   QLPreviewController::init_with_coder(QLPreviewController::alloc(), coder)
 }
 
@@ -1922,8 +3150,21 @@ pub fn QLPreviewController::new_with_coder(coder : @Foundation.NSCoder) -> QLPre
 /// Returns: The preview object to display in AR Quick Look.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/arquicklookpreviewitem/init(fileat:)
-pub fn ARQuickLookPreviewItem::init_with_file_at_url(self : ARQuickLookPreviewItem, url : @Foundation.NSURL) -> ARQuickLookPreviewItem {
-  ARQuickLookPreviewItem::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithFileAtURL:"), url.as_object(), @Objc2Runtime.Init), "ARQuickLookPreviewItem::initWithFileAtURL:"))
+pub fn ARQuickLookPreviewItem::init_with_file_at_url(
+  self : ARQuickLookPreviewItem,
+  url : @Foundation.NSURL,
+) -> ARQuickLookPreviewItem {
+  ARQuickLookPreviewItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithFileAtURL:"),
+        url.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "ARQuickLookPreviewItem::initWithFileAtURL:",
+    ),
+  )
 }
 
 ///|
@@ -1933,8 +3174,15 @@ pub fn ARQuickLookPreviewItem::init_with_file_at_url(self : ARQuickLookPreviewIt
 /// For example, providing https://developer.apple.com/arkit/gallery/ as the canonical web page URL string will be shared via the Share button. If the web page URL string is malformed or not provided, then AR Quick Look will default to sharing the 3D content.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/arquicklookpreviewitem/canonicalwebpageurl
-pub fn ARQuickLookPreviewItem::canonical_web_page_url(self : ARQuickLookPreviewItem) -> @Foundation.NSURL? {
-  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"canonicalWebPageURL"), @Objc2Runtime.Other) {
+pub fn ARQuickLookPreviewItem::canonical_web_page_url(
+  self : ARQuickLookPreviewItem,
+) -> @Foundation.NSURL? {
+  match
+    @Objc2Runtime.msg_send_id_object(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"canonicalWebPageURL"),
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSURL::from_object(o))
   }
@@ -1947,11 +3195,20 @@ pub fn ARQuickLookPreviewItem::canonical_web_page_url(self : ARQuickLookPreviewI
 /// For example, providing https://developer.apple.com/arkit/gallery/ as the canonical web page URL string will be shared via the Share button. If the web page URL string is malformed or not provided, then AR Quick Look will default to sharing the 3D content.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/arquicklookpreviewitem/canonicalwebpageurl
-pub fn ARQuickLookPreviewItem::set_canonical_web_page_url(self : ARQuickLookPreviewItem, value : @Foundation.NSURL?) -> Unit {
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setCanonicalWebPageURL:"), @Objc2Runtime.object_or_none(match value {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+pub fn ARQuickLookPreviewItem::set_canonical_web_page_url(
+  self : ARQuickLookPreviewItem,
+  value : @Foundation.NSURL?,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setCanonicalWebPageURL:"),
+    @Objc2Runtime.object_or_none(
+      match value {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
@@ -1959,8 +3216,13 @@ pub fn ARQuickLookPreviewItem::set_canonical_web_page_url(self : ARQuickLookPrev
 /// Defaults to `YES` which allows scaling content in AR mode.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/arquicklookpreviewitem/allowscontentscaling
-pub fn ARQuickLookPreviewItem::allows_content_scaling(self : ARQuickLookPreviewItem) -> Bool {
-  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"allowsContentScaling"))
+pub fn ARQuickLookPreviewItem::allows_content_scaling(
+  self : ARQuickLookPreviewItem,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"allowsContentScaling"),
+  )
 }
 
 ///|
@@ -1968,44 +3230,86 @@ pub fn ARQuickLookPreviewItem::allows_content_scaling(self : ARQuickLookPreviewI
 /// Defaults to `YES` which allows scaling content in AR mode.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/arquicklookpreviewitem/allowscontentscaling
-pub fn ARQuickLookPreviewItem::set_allows_content_scaling(self : ARQuickLookPreviewItem, value : Bool) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setAllowsContentScaling:"), value)
+pub fn ARQuickLookPreviewItem::set_allows_content_scaling(
+  self : ARQuickLookPreviewItem,
+  value : Bool,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setAllowsContentScaling:"),
+    value,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn ARQuickLookPreviewItem::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn ARQuickLookPreviewItem::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn ARQuickLookPreviewItem::alloc() -> ARQuickLookPreviewItem {
-  ARQuickLookPreviewItem::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "ARQuickLookPreviewItem::alloc"))
+  ARQuickLookPreviewItem::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "ARQuickLookPreviewItem::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn ARQuickLookPreviewItem::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn ARQuickLookPreviewItem::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn ARQuickLookPreviewItem::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn ARQuickLookPreviewItem::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn ARQuickLookPreviewItem::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn ARQuickLookPreviewItem::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2014,194 +3318,351 @@ pub fn ARQuickLookPreviewItem::instance_method_signature_for_selector(a_selector
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn ARQuickLookPreviewItem::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn ARQuickLookPreviewItem::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn ARQuickLookPreviewItem::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn ARQuickLookPreviewItem::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn ARQuickLookPreviewItem::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn ARQuickLookPreviewItem::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn ARQuickLookPreviewItem::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn ARQuickLookPreviewItem::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn ARQuickLookPreviewItem::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn ARQuickLookPreviewItem::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn ARQuickLookPreviewItem::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn ARQuickLookPreviewItem::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn ARQuickLookPreviewItem::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn ARQuickLookPreviewItem::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn ARQuickLookPreviewItem::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn ARQuickLookPreviewItem::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] ARQuickLookPreviewItem::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] ARQuickLookPreviewItem::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "ARQuickLookPreviewItem::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "ARQuickLookPreviewItem::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] ARQuickLookPreviewItem::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] ARQuickLookPreviewItem::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] ARQuickLookPreviewItem::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] ARQuickLookPreviewItem::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn ARQuickLookPreviewItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "ARQuickLookPreviewItem::classFallbacksForKeyedArchiver"))
-  }
+pub fn ARQuickLookPreviewItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "ARQuickLookPreviewItem::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn ARQuickLookPreviewItem::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"ARQuickLookPreviewItem"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"ARQuickLookPreviewItem"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `ARQuickLookPreviewItem::alloc()` then `ARQuickLookPreviewItem::init_with_file_at_url`.
-pub fn ARQuickLookPreviewItem::new_with_file_at_url(url : @Foundation.NSURL) -> ARQuickLookPreviewItem {
-  ARQuickLookPreviewItem::init_with_file_at_url(ARQuickLookPreviewItem::alloc(), url)
+pub fn ARQuickLookPreviewItem::new_with_file_at_url(
+  url : @Foundation.NSURL,
+) -> ARQuickLookPreviewItem {
+  ARQuickLookPreviewItem::init_with_file_at_url(
+    ARQuickLookPreviewItem::alloc(),
+    url,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn QLPreviewProvider::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn QLPreviewProvider::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn QLPreviewProvider::init(self : QLPreviewProvider) -> QLPreviewProvider {
-  QLPreviewProvider::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "QLPreviewProvider::init"))
+  QLPreviewProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "QLPreviewProvider::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn QLPreviewProvider::new() -> QLPreviewProvider {
-  QLPreviewProvider::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "QLPreviewProvider::new"))
+  QLPreviewProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewProvider"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "QLPreviewProvider::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn QLPreviewProvider::alloc() -> QLPreviewProvider {
-  QLPreviewProvider::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "QLPreviewProvider::alloc"))
+  QLPreviewProvider::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewProvider"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "QLPreviewProvider::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn QLPreviewProvider::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn QLPreviewProvider::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn QLPreviewProvider::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn QLPreviewProvider::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn QLPreviewProvider::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn QLPreviewProvider::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"QLPreviewProvider"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2210,155 +3671,275 @@ pub fn QLPreviewProvider::instance_method_signature_for_selector(a_selector : Se
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn QLPreviewProvider::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn QLPreviewProvider::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn QLPreviewProvider::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn QLPreviewProvider::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn QLPreviewProvider::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn QLPreviewProvider::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn QLPreviewProvider::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"QLPreviewProvider"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn QLPreviewProvider::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"QLPreviewProvider"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn QLPreviewProvider::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn QLPreviewProvider::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn QLPreviewProvider::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn QLPreviewProvider::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn QLPreviewProvider::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn QLPreviewProvider::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn QLPreviewProvider::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn QLPreviewProvider::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] QLPreviewProvider::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] QLPreviewProvider::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "QLPreviewProvider::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"QLPreviewProvider"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewProvider::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] QLPreviewProvider::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] QLPreviewProvider::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] QLPreviewProvider::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] QLPreviewProvider::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn QLPreviewProvider::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "QLPreviewProvider::classFallbacksForKeyedArchiver"))
-  }
+pub fn QLPreviewProvider::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewProvider"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewProvider::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn QLPreviewProvider::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewProvider"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewProvider"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// The data content of an html preview
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreplyattachment/data
-pub fn QLPreviewReplyAttachment::data(self : QLPreviewReplyAttachment) -> @Foundation.NSData {
-  @Foundation.NSData::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"data"), @Objc2Runtime.Other), "QLPreviewReplyAttachment::data"))
+pub fn QLPreviewReplyAttachment::data(
+  self : QLPreviewReplyAttachment,
+) -> @Foundation.NSData {
+  @Foundation.NSData::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"data"),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewReplyAttachment::data",
+    ),
+  )
 }
 
 ///|
 /// The content type of the attachment for an html preview
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreplyattachment/contenttype
-pub fn QLPreviewReplyAttachment::content_type(self : QLPreviewReplyAttachment) -> @UniformTypeIdentifiers.UTType {
-  @UniformTypeIdentifiers.UTType::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"contentType"), @Objc2Runtime.Other), "QLPreviewReplyAttachment::contentType"))
+pub fn QLPreviewReplyAttachment::content_type(
+  self : QLPreviewReplyAttachment,
+) -> @UniformTypeIdentifiers.UTType {
+  @UniformTypeIdentifiers.UTType::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"contentType"),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewReplyAttachment::contentType",
+    ),
+  )
 }
 
 ///|
@@ -2369,56 +3950,126 @@ pub fn QLPreviewReplyAttachment::content_type(self : QLPreviewReplyAttachment) -
 /// - `contentType`: The UTType of the attachment for an html preview
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreplyattachment/init(data:contenttype:)
-pub fn QLPreviewReplyAttachment::init_with_data(self : QLPreviewReplyAttachment, data : @Foundation.NSData, content_type~ : @UniformTypeIdentifiers.UTType) -> QLPreviewReplyAttachment {
-  QLPreviewReplyAttachment::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithData:contentType:"), data.as_object(), content_type.as_object(), @Objc2Runtime.Init), "QLPreviewReplyAttachment::initWithData:contentType:"))
+pub fn QLPreviewReplyAttachment::init_with_data(
+  self : QLPreviewReplyAttachment,
+  data : @Foundation.NSData,
+  content_type~ : @UniformTypeIdentifiers.UTType,
+) -> QLPreviewReplyAttachment {
+  QLPreviewReplyAttachment::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithData:contentType:"),
+        data.as_object(),
+        content_type.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "QLPreviewReplyAttachment::initWithData:contentType:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn QLPreviewReplyAttachment::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn QLPreviewReplyAttachment::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn QLPreviewReplyAttachment::init(self : QLPreviewReplyAttachment) -> QLPreviewReplyAttachment {
-  QLPreviewReplyAttachment::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "QLPreviewReplyAttachment::init"))
+pub fn QLPreviewReplyAttachment::init(
+  self : QLPreviewReplyAttachment,
+) -> QLPreviewReplyAttachment {
+  QLPreviewReplyAttachment::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "QLPreviewReplyAttachment::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn QLPreviewReplyAttachment::new() -> QLPreviewReplyAttachment {
-  QLPreviewReplyAttachment::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "QLPreviewReplyAttachment::new"))
+  QLPreviewReplyAttachment::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "QLPreviewReplyAttachment::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn QLPreviewReplyAttachment::alloc() -> QLPreviewReplyAttachment {
-  QLPreviewReplyAttachment::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "QLPreviewReplyAttachment::alloc"))
+  QLPreviewReplyAttachment::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "QLPreviewReplyAttachment::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn QLPreviewReplyAttachment::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn QLPreviewReplyAttachment::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn QLPreviewReplyAttachment::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn QLPreviewReplyAttachment::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn QLPreviewReplyAttachment::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn QLPreviewReplyAttachment::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2427,146 +4078,252 @@ pub fn QLPreviewReplyAttachment::instance_method_signature_for_selector(a_select
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn QLPreviewReplyAttachment::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn QLPreviewReplyAttachment::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn QLPreviewReplyAttachment::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn QLPreviewReplyAttachment::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn QLPreviewReplyAttachment::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn QLPreviewReplyAttachment::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn QLPreviewReplyAttachment::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn QLPreviewReplyAttachment::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn QLPreviewReplyAttachment::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn QLPreviewReplyAttachment::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn QLPreviewReplyAttachment::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn QLPreviewReplyAttachment::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn QLPreviewReplyAttachment::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn QLPreviewReplyAttachment::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn QLPreviewReplyAttachment::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn QLPreviewReplyAttachment::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] QLPreviewReplyAttachment::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] QLPreviewReplyAttachment::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "QLPreviewReplyAttachment::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewReplyAttachment::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] QLPreviewReplyAttachment::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] QLPreviewReplyAttachment::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] QLPreviewReplyAttachment::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] QLPreviewReplyAttachment::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn QLPreviewReplyAttachment::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "QLPreviewReplyAttachment::classFallbacksForKeyedArchiver"))
-  }
+pub fn QLPreviewReplyAttachment::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewReplyAttachment::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn QLPreviewReplyAttachment::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewReplyAttachment"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewReplyAttachment"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `QLPreviewReplyAttachment::alloc()` then `QLPreviewReplyAttachment::init_with_data_content_type`.
-pub fn QLPreviewReplyAttachment::new_with_data(data : @Foundation.NSData, content_type~ : @UniformTypeIdentifiers.UTType) -> QLPreviewReplyAttachment {
-  QLPreviewReplyAttachment::init_with_data(QLPreviewReplyAttachment::alloc(), data, content_type=content_type)
+pub fn QLPreviewReplyAttachment::new_with_data(
+  data : @Foundation.NSData,
+  content_type~ : @UniformTypeIdentifiers.UTType,
+) -> QLPreviewReplyAttachment {
+  QLPreviewReplyAttachment::init_with_data(
+    QLPreviewReplyAttachment::alloc(),
+    data,
+    content_type~,
+  )
 }
 
 ///|
@@ -2574,25 +4331,44 @@ pub fn QLPreviewReplyAttachment::new_with_data(data : @Foundation.NSData, conten
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreply/stringencoding-1k9kb
 pub fn QLPreviewReply::string_encoding(self : QLPreviewReply) -> UInt64 {
-  (@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"stringEncoding"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"stringEncoding"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// String encoding for text or html based previews. Defaults to NSUTF8StringEncoding.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreply/stringencoding-1k9kb
-pub fn QLPreviewReply::set_string_encoding(self : QLPreviewReply, value : UInt64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64(self.as_object(), @Objc2Runtime.sel_register(b"setStringEncoding:"), value.reinterpret_as_int64())
+pub fn QLPreviewReply::set_string_encoding(
+  self : QLPreviewReply,
+  value : UInt64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setStringEncoding:"),
+    value.reinterpret_as_int64(),
+  )
 }
 
 ///|
 /// Attachments for HTML data previews. The keys of the dictionary are the attachment identifiers (eg foo) that can be referenced with the cid:id URL (eg cid:foo).
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreply/attachments
-pub fn QLPreviewReply::attachments(self : QLPreviewReply) -> @Foundation.NSDictionaryOf[@Foundation.NSString, QLPreviewReplyAttachment] {
-  let objc2_untyped : @Foundation.NSDictionary = {
-    @Foundation.NSDictionary::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"attachments"), @Objc2Runtime.Other), "QLPreviewReply::attachments"))
-  }
+pub fn QLPreviewReply::attachments(
+  self : QLPreviewReply,
+) -> @Foundation.NSDictionaryOf[@Foundation.NSString, QLPreviewReplyAttachment] {
+  let objc2_untyped : @Foundation.NSDictionary = @Foundation.NSDictionary::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"attachments"),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewReply::attachments",
+    ),
+  )
   @Foundation.NSDictionaryOf::from_nsdictionary(objc2_untyped)
 }
 
@@ -2600,9 +4376,19 @@ pub fn QLPreviewReply::attachments(self : QLPreviewReply) -> @Foundation.NSDicti
 /// Attachments for HTML data previews. The keys of the dictionary are the attachment identifiers (eg foo) that can be referenced with the cid:id URL (eg cid:foo).
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreply/attachments
-pub fn QLPreviewReply::set_attachments(self : QLPreviewReply, value : @Foundation.NSDictionaryOf[@Foundation.NSString, QLPreviewReplyAttachment]) -> Unit {
+pub fn QLPreviewReply::set_attachments(
+  self : QLPreviewReply,
+  value : @Foundation.NSDictionaryOf[
+    @Foundation.NSString,
+    QLPreviewReplyAttachment,
+  ],
+) -> Unit {
   let value : @Foundation.NSDictionary = value.as_nsdictionary()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setAttachments:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setAttachments:"),
+    value.as_object(),
+  )
 }
 
 ///|
@@ -2610,16 +4396,28 @@ pub fn QLPreviewReply::set_attachments(self : QLPreviewReply, value : @Foundatio
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreply/title
 pub fn QLPreviewReply::title(self : QLPreviewReply) -> String {
-  @Objc2Runtime.msg_send_str_nonnull(self.as_object(), @Objc2Runtime.sel_register(b"title"), @Objc2Runtime.Other, "QLPreviewReply::title")
+  @Objc2Runtime.msg_send_str_nonnull(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"title"),
+    @Objc2Runtime.Other,
+    "QLPreviewReply::title",
+  )
 }
 
 ///|
 /// Custom display title for the preview. If left as the empty string, QuickLook will use the file name.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreply/title
-pub fn[S : @Foundation.ToNSString] QLPreviewReply::set_title(self : QLPreviewReply, value : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] QLPreviewReply::set_title(
+  self : QLPreviewReply,
+  value : S,
+) -> Unit {
   let value = value.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setTitle:"), value.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setTitle:"),
+    value.as_object(),
+  )
 }
 
 ///|
@@ -2631,18 +4429,56 @@ pub fn[S : @Foundation.ToNSString] QLPreviewReply::set_title(self : QLPreviewRep
 /// - `drawingBlock`: The preview should be drawn into the context passed to this block. The QLPreviewReply passed into this block is the same as the one created by this method and is provided for convenience for any further updates to its properties during the drawing block. Return YES if the preview was successfully drawn into the context. Return NO and populate error otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreply/initwithcontextsize:isbitmap:drawingblock:
-pub fn QLPreviewReply::init_with_context_size(self : QLPreviewReply, context_size : @CoreFoundation.CGSize, is_bitmap~ : Bool, drawing_block~ : (@CoreGraphics.CGContext, QLPreviewReply) -> Bool raise @Objc2Runtime.CocoaError) -> QLPreviewReply {
-  QLPreviewReply::init_with_context_size_raw(self, context_size, is_bitmap=is_bitmap, drawing_block=objc2_blk_bool_of_oCGContext_id_err(fn(objc2_b0, objc2_b1) raise @Objc2Runtime.CocoaError { drawing_block(objc2_b0, QLPreviewReply::from_object(objc2_b1.unwrap())) }).unwrap())
+pub fn QLPreviewReply::init_with_context_size(
+  self : QLPreviewReply,
+  context_size : @CoreFoundation.CGSize,
+  is_bitmap~ : Bool,
+  drawing_block~ : (@CoreGraphics.CGContext, QLPreviewReply) -> Bool raise @Objc2Runtime.CocoaError,
+) -> QLPreviewReply {
+  QLPreviewReply::init_with_context_size_raw(
+    self,
+    context_size,
+    is_bitmap~,
+    drawing_block=objc2_blk_bool_of_oCGContext_id_err(fn(
+      objc2_b0,
+      objc2_b1,
+    ) raise @Objc2Runtime.CocoaError {
+      drawing_block(objc2_b0, QLPreviewReply::from_object(objc2_b1.unwrap()))
+    }).unwrap(),
+  )
 }
 
 ///|
 #borrow(obj, drawing_block)
-extern "C" fn qlpreviewreply_initWithContextSize_isBitmap_drawingBlock_(obj : Object, context_size_f0 : Double, context_size_f1 : Double, is_bitmap : Bool, drawing_block : @Objc2Runtime.Block) -> NullableObject = "objc2_QLPreviewReply_initWithContextSize_isBitmap_drawingBlock_"
+extern "C" fn qlpreviewreply_initWithContextSize_isBitmap_drawingBlock_(
+  obj : Object,
+  context_size_f0 : Double,
+  context_size_f1 : Double,
+  is_bitmap : Bool,
+  drawing_block : @Objc2Runtime.Block,
+) -> NullableObject = "objc2_QLPreviewReply_initWithContextSize_isBitmap_drawingBlock_"
 
+///|
 /// Raw form of `init_with_context_size_is_bitmap_drawing_block`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn QLPreviewReply::init_with_context_size_raw(self : QLPreviewReply, context_size : @CoreFoundation.CGSize, is_bitmap~ : Bool, drawing_block~ : @Objc2Runtime.Block) -> QLPreviewReply {
-  QLPreviewReply::from_object(@Objc2Runtime.nonnull_object(qlpreviewreply_initWithContextSize_isBitmap_drawingBlock_(self.as_object(), context_size.width, context_size.height, is_bitmap, drawing_block), "QLPreviewReply::initWithContextSize:isBitmap:drawingBlock:"))
+pub fn QLPreviewReply::init_with_context_size_raw(
+  self : QLPreviewReply,
+  context_size : @CoreFoundation.CGSize,
+  is_bitmap~ : Bool,
+  drawing_block~ : @Objc2Runtime.Block,
+) -> QLPreviewReply {
+  QLPreviewReply::from_object(
+    @Objc2Runtime.nonnull_object(
+      qlpreviewreply_initWithContextSize_isBitmap_drawingBlock_(
+        self.as_object(),
+        context_size.width,
+        context_size.height,
+        is_bitmap,
+        drawing_block,
+      ),
+      "QLPreviewReply::initWithContextSize:isBitmap:drawingBlock:",
+    ),
+  )
 }
 
 ///|
@@ -2652,8 +4488,21 @@ pub fn QLPreviewReply::init_with_context_size_raw(self : QLPreviewReply, context
 /// - `fileURL`: A file URL representing a preview of the previewed URL. Currently supported types include: UTTypeImage, UTTypePDF, UTTypeHTML, UTTypeXML, UTTypePlainText, UTTypeRTF, UTTypeRTFD, UTTypeMovie, UTTypeAudio
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreply/init(fileurl:)
-pub fn QLPreviewReply::init_with_file_url(self : QLPreviewReply, file_url : @Foundation.NSURL) -> QLPreviewReply {
-  QLPreviewReply::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithFileURL:"), file_url.as_object(), @Objc2Runtime.Init), "QLPreviewReply::initWithFileURL:"))
+pub fn QLPreviewReply::init_with_file_url(
+  self : QLPreviewReply,
+  file_url : @Foundation.NSURL,
+) -> QLPreviewReply {
+  QLPreviewReply::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithFileURL:"),
+        file_url.as_object(),
+        @Objc2Runtime.Init,
+      ),
+      "QLPreviewReply::initWithFileURL:",
+    ),
+  )
 }
 
 ///|
@@ -2665,18 +4514,59 @@ pub fn QLPreviewReply::init_with_file_url(self : QLPreviewReply, file_url : @Fou
 /// - `dataCreationBlock`: Create and return data representing the file preview. Supported types include: UTTypeImage, UTTypePDF, UTTypeHTML, UTTypeXML, UTTypePlainText, UTTypeRTF. Heavy lifting should be done inside of the dataCreationBlock instead of when creating the QLPreviewReply. The QLPreviewReply passed into this block is the same as the one created by this method and is provided for convenience for any further updates to its properties, such as attachments, during the data generation. Return the data if successful. Populate error if unsuccessful.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreply/initwithdataofcontenttype:contentsize:datacreationblock:
-pub fn QLPreviewReply::init_with_data_of_content_type(self : QLPreviewReply, content_type : @UniformTypeIdentifiers.UTType, content_size~ : @CoreFoundation.CGSize, data_creation_block~ : (QLPreviewReply) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError) -> QLPreviewReply {
-  QLPreviewReply::init_with_data_of_content_type_raw(self, content_type, content_size=content_size, data_creation_block=objc2_blk_id_of_id_err(fn(objc2_b0) raise @Objc2Runtime.CocoaError { (data_creation_block(QLPreviewReply::from_object(objc2_b0.unwrap()))).map(fn(r) { r.as_object() }) }).unwrap())
+pub fn QLPreviewReply::init_with_data_of_content_type(
+  self : QLPreviewReply,
+  content_type : @UniformTypeIdentifiers.UTType,
+  content_size~ : @CoreFoundation.CGSize,
+  data_creation_block~ : (QLPreviewReply) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError,
+) -> QLPreviewReply {
+  QLPreviewReply::init_with_data_of_content_type_raw(
+    self,
+    content_type,
+    content_size~,
+    data_creation_block=objc2_blk_id_of_id_err(fn(
+      objc2_b0,
+    ) raise @Objc2Runtime.CocoaError {
+      data_creation_block(QLPreviewReply::from_object(objc2_b0.unwrap())).map(fn(
+        r,
+      ) {
+        r.as_object()
+      })
+    }).unwrap(),
+  )
 }
 
 ///|
 #borrow(obj, content_type, data_creation_block)
-extern "C" fn qlpreviewreply_initWithDataOfContentType_contentSize_dataCreationBlock_(obj : Object, content_type : Object, content_size_f0 : Double, content_size_f1 : Double, data_creation_block : @Objc2Runtime.Block) -> NullableObject = "objc2_QLPreviewReply_initWithDataOfContentType_contentSize_dataCreationBlock_"
+extern "C" fn qlpreviewreply_initWithDataOfContentType_contentSize_dataCreationBlock_(
+  obj : Object,
+  content_type : Object,
+  content_size_f0 : Double,
+  content_size_f1 : Double,
+  data_creation_block : @Objc2Runtime.Block,
+) -> NullableObject = "objc2_QLPreviewReply_initWithDataOfContentType_contentSize_dataCreationBlock_"
 
+///|
 /// Raw form of `init_with_data_of_content_type_content_size_data_creation_block`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn QLPreviewReply::init_with_data_of_content_type_raw(self : QLPreviewReply, content_type : @UniformTypeIdentifiers.UTType, content_size~ : @CoreFoundation.CGSize, data_creation_block~ : @Objc2Runtime.Block) -> QLPreviewReply {
-  QLPreviewReply::from_object(@Objc2Runtime.nonnull_object(qlpreviewreply_initWithDataOfContentType_contentSize_dataCreationBlock_(self.as_object(), content_type.as_object(), content_size.width, content_size.height, data_creation_block), "QLPreviewReply::initWithDataOfContentType:contentSize:dataCreationBlock:"))
+pub fn QLPreviewReply::init_with_data_of_content_type_raw(
+  self : QLPreviewReply,
+  content_type : @UniformTypeIdentifiers.UTType,
+  content_size~ : @CoreFoundation.CGSize,
+  data_creation_block~ : @Objc2Runtime.Block,
+) -> QLPreviewReply {
+  QLPreviewReply::from_object(
+    @Objc2Runtime.nonnull_object(
+      qlpreviewreply_initWithDataOfContentType_contentSize_dataCreationBlock_(
+        self.as_object(),
+        content_type.as_object(),
+        content_size.width,
+        content_size.height,
+        data_creation_block,
+      ),
+      "QLPreviewReply::initWithDataOfContentType:contentSize:dataCreationBlock:",
+    ),
+  )
 }
 
 ///|
@@ -2687,66 +4577,149 @@ pub fn QLPreviewReply::init_with_data_of_content_type_raw(self : QLPreviewReply,
 /// - `documentCreationBlock`: Create and return the PDFDocument. Heavy lifting should be done inside of the documentCreationBlock instead of when creating the QLPreviewReply. The QLPreviewReply passed into this block is the same as the one created by this method and is provided for convenience for any further updates to its properties during document creation. Return the PDFDocument if successfully created. Populate error if unsuccessful.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewreply/initforpdfwithpagesize:documentcreationblock:
-pub fn QLPreviewReply::init_for_pdf_with_page_size(self : QLPreviewReply, default_page_size : @CoreFoundation.CGSize, document_creation_block~ : (QLPreviewReply) -> Object? raise @Objc2Runtime.CocoaError) -> QLPreviewReply {
-  QLPreviewReply::init_for_pdf_with_page_size_raw(self, default_page_size, document_creation_block=objc2_blk_id_of_id_err(fn(objc2_b0) raise @Objc2Runtime.CocoaError { document_creation_block(QLPreviewReply::from_object(objc2_b0.unwrap())) }).unwrap())
+pub fn QLPreviewReply::init_for_pdf_with_page_size(
+  self : QLPreviewReply,
+  default_page_size : @CoreFoundation.CGSize,
+  document_creation_block~ : (QLPreviewReply) -> Object? raise @Objc2Runtime.CocoaError,
+) -> QLPreviewReply {
+  QLPreviewReply::init_for_pdf_with_page_size_raw(
+    self,
+    default_page_size,
+    document_creation_block=objc2_blk_id_of_id_err(fn(
+      objc2_b0,
+    ) raise @Objc2Runtime.CocoaError {
+      document_creation_block(QLPreviewReply::from_object(objc2_b0.unwrap()))
+    }).unwrap(),
+  )
 }
 
 ///|
 #borrow(obj, document_creation_block)
-extern "C" fn qlpreviewreply_initForPDFWithPageSize_documentCreationBlock_(obj : Object, default_page_size_f0 : Double, default_page_size_f1 : Double, document_creation_block : @Objc2Runtime.Block) -> NullableObject = "objc2_QLPreviewReply_initForPDFWithPageSize_documentCreationBlock_"
+extern "C" fn qlpreviewreply_initForPDFWithPageSize_documentCreationBlock_(
+  obj : Object,
+  default_page_size_f0 : Double,
+  default_page_size_f1 : Double,
+  document_creation_block : @Objc2Runtime.Block,
+) -> NullableObject = "objc2_QLPreviewReply_initForPDFWithPageSize_documentCreationBlock_"
 
+///|
 /// Raw form of `init_for_pdf_with_page_size_document_creation_block`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn QLPreviewReply::init_for_pdf_with_page_size_raw(self : QLPreviewReply, default_page_size : @CoreFoundation.CGSize, document_creation_block~ : @Objc2Runtime.Block) -> QLPreviewReply {
-  QLPreviewReply::from_object(@Objc2Runtime.nonnull_object(qlpreviewreply_initForPDFWithPageSize_documentCreationBlock_(self.as_object(), default_page_size.width, default_page_size.height, document_creation_block), "QLPreviewReply::initForPDFWithPageSize:documentCreationBlock:"))
+pub fn QLPreviewReply::init_for_pdf_with_page_size_raw(
+  self : QLPreviewReply,
+  default_page_size : @CoreFoundation.CGSize,
+  document_creation_block~ : @Objc2Runtime.Block,
+) -> QLPreviewReply {
+  QLPreviewReply::from_object(
+    @Objc2Runtime.nonnull_object(
+      qlpreviewreply_initForPDFWithPageSize_documentCreationBlock_(
+        self.as_object(),
+        default_page_size.width,
+        default_page_size.height,
+        document_creation_block,
+      ),
+      "QLPreviewReply::initForPDFWithPageSize:documentCreationBlock:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn QLPreviewReply::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn QLPreviewReply::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn QLPreviewReply::init(self : QLPreviewReply) -> QLPreviewReply {
-  QLPreviewReply::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "QLPreviewReply::init"))
+  QLPreviewReply::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "QLPreviewReply::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn QLPreviewReply::new() -> QLPreviewReply {
-  QLPreviewReply::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "QLPreviewReply::new"))
+  QLPreviewReply::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewReply"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "QLPreviewReply::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn QLPreviewReply::alloc() -> QLPreviewReply {
-  QLPreviewReply::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "QLPreviewReply::alloc"))
+  QLPreviewReply::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewReply"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "QLPreviewReply::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn QLPreviewReply::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn QLPreviewReply::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn QLPreviewReply::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn QLPreviewReply::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn QLPreviewReply::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"QLPreviewReply"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2755,244 +4728,467 @@ pub fn QLPreviewReply::instance_method_signature_for_selector(a_selector : Sel) 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn QLPreviewReply::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn QLPreviewReply::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn QLPreviewReply::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn QLPreviewReply::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn QLPreviewReply::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn QLPreviewReply::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn QLPreviewReply::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"QLPreviewReply"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn QLPreviewReply::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"QLPreviewReply"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn QLPreviewReply::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn QLPreviewReply::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn QLPreviewReply::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn QLPreviewReply::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn QLPreviewReply::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn QLPreviewReply::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn QLPreviewReply::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn QLPreviewReply::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] QLPreviewReply::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] QLPreviewReply::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "QLPreviewReply::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"QLPreviewReply"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewReply::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] QLPreviewReply::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] QLPreviewReply::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] QLPreviewReply::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] QLPreviewReply::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn QLPreviewReply::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "QLPreviewReply::classFallbacksForKeyedArchiver"))
-  }
+pub fn QLPreviewReply::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewReply"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewReply::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn QLPreviewReply::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewReply"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewReply"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `QLPreviewReply::alloc()` then `QLPreviewReply::init_with_context_size_is_bitmap_drawing_block`.
-pub fn QLPreviewReply::new_with_context_size(context_size : @CoreFoundation.CGSize, is_bitmap~ : Bool, drawing_block~ : (@CoreGraphics.CGContext, QLPreviewReply) -> Bool raise @Objc2Runtime.CocoaError) -> QLPreviewReply {
-  QLPreviewReply::init_with_context_size(QLPreviewReply::alloc(), context_size, is_bitmap=is_bitmap, drawing_block=drawing_block)
+pub fn QLPreviewReply::new_with_context_size(
+  context_size : @CoreFoundation.CGSize,
+  is_bitmap~ : Bool,
+  drawing_block~ : (@CoreGraphics.CGContext, QLPreviewReply) -> Bool raise @Objc2Runtime.CocoaError,
+) -> QLPreviewReply {
+  QLPreviewReply::init_with_context_size(
+    QLPreviewReply::alloc(),
+    context_size,
+    is_bitmap~,
+    drawing_block~,
+  )
 }
 
 ///|
+
 ///|
 /// `QLPreviewReply::alloc()` then `QLPreviewReply::init_with_context_size_is_bitmap_drawing_block_raw`.
-pub fn QLPreviewReply::new_with_context_size_is_bitmap_drawing_block_raw(context_size : @CoreFoundation.CGSize, is_bitmap : Bool, drawing_block : @Objc2Runtime.Block) -> QLPreviewReply {
-  QLPreviewReply::init_with_context_size_raw(QLPreviewReply::alloc(), context_size, is_bitmap=is_bitmap, drawing_block=drawing_block)
+pub fn QLPreviewReply::new_with_context_size_is_bitmap_drawing_block_raw(
+  context_size : @CoreFoundation.CGSize,
+  is_bitmap : Bool,
+  drawing_block : @Objc2Runtime.Block,
+) -> QLPreviewReply {
+  QLPreviewReply::init_with_context_size_raw(
+    QLPreviewReply::alloc(),
+    context_size,
+    is_bitmap~,
+    drawing_block~,
+  )
 }
 
 ///|
+
 ///|
 /// `QLPreviewReply::alloc()` then `QLPreviewReply::init_with_file_url`.
-pub fn QLPreviewReply::new_with_file_url(file_url : @Foundation.NSURL) -> QLPreviewReply {
+pub fn QLPreviewReply::new_with_file_url(
+  file_url : @Foundation.NSURL,
+) -> QLPreviewReply {
   QLPreviewReply::init_with_file_url(QLPreviewReply::alloc(), file_url)
 }
 
 ///|
+
 ///|
 /// `QLPreviewReply::alloc()` then `QLPreviewReply::init_with_data_of_content_type_content_size_data_creation_block`.
-pub fn QLPreviewReply::new_with_data_of_content_type(content_type : @UniformTypeIdentifiers.UTType, content_size~ : @CoreFoundation.CGSize, data_creation_block~ : (QLPreviewReply) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError) -> QLPreviewReply {
-  QLPreviewReply::init_with_data_of_content_type(QLPreviewReply::alloc(), content_type, content_size=content_size, data_creation_block=data_creation_block)
+pub fn QLPreviewReply::new_with_data_of_content_type(
+  content_type : @UniformTypeIdentifiers.UTType,
+  content_size~ : @CoreFoundation.CGSize,
+  data_creation_block~ : (QLPreviewReply) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError,
+) -> QLPreviewReply {
+  QLPreviewReply::init_with_data_of_content_type(
+    QLPreviewReply::alloc(),
+    content_type,
+    content_size~,
+    data_creation_block~,
+  )
 }
 
 ///|
+
 ///|
 /// `QLPreviewReply::alloc()` then `QLPreviewReply::init_with_data_of_content_type_content_size_data_creation_block_raw`.
-pub fn QLPreviewReply::new_with_data_of_content_type_content_size_data_creation_block_raw(content_type : @UniformTypeIdentifiers.UTType, content_size : @CoreFoundation.CGSize, data_creation_block : @Objc2Runtime.Block) -> QLPreviewReply {
-  QLPreviewReply::init_with_data_of_content_type_raw(QLPreviewReply::alloc(), content_type, content_size=content_size, data_creation_block=data_creation_block)
+pub fn QLPreviewReply::new_with_data_of_content_type_content_size_data_creation_block_raw(
+  content_type : @UniformTypeIdentifiers.UTType,
+  content_size : @CoreFoundation.CGSize,
+  data_creation_block : @Objc2Runtime.Block,
+) -> QLPreviewReply {
+  QLPreviewReply::init_with_data_of_content_type_raw(
+    QLPreviewReply::alloc(),
+    content_type,
+    content_size~,
+    data_creation_block~,
+  )
 }
 
 ///|
+
 ///|
 /// `QLPreviewReply::alloc()` then `QLPreviewReply::init_for_pdf_with_page_size_document_creation_block`.
-pub fn QLPreviewReply::new_for_pdf_with_page_size_document_creation_block(default_page_size : @CoreFoundation.CGSize, document_creation_block : (QLPreviewReply) -> Object? raise @Objc2Runtime.CocoaError) -> QLPreviewReply {
-  QLPreviewReply::init_for_pdf_with_page_size(QLPreviewReply::alloc(), default_page_size, document_creation_block=document_creation_block)
+pub fn QLPreviewReply::new_for_pdf_with_page_size_document_creation_block(
+  default_page_size : @CoreFoundation.CGSize,
+  document_creation_block : (QLPreviewReply) -> Object? raise @Objc2Runtime.CocoaError,
+) -> QLPreviewReply {
+  QLPreviewReply::init_for_pdf_with_page_size(
+    QLPreviewReply::alloc(),
+    default_page_size,
+    document_creation_block~,
+  )
 }
 
 ///|
+
 ///|
 /// `QLPreviewReply::alloc()` then `QLPreviewReply::init_for_pdf_with_page_size_document_creation_block_raw`.
-pub fn QLPreviewReply::new_for_pdf_with_page_size_document_creation_block_raw(default_page_size : @CoreFoundation.CGSize, document_creation_block : @Objc2Runtime.Block) -> QLPreviewReply {
-  QLPreviewReply::init_for_pdf_with_page_size_raw(QLPreviewReply::alloc(), default_page_size, document_creation_block=document_creation_block)
+pub fn QLPreviewReply::new_for_pdf_with_page_size_document_creation_block_raw(
+  default_page_size : @CoreFoundation.CGSize,
+  document_creation_block : @Objc2Runtime.Block,
+) -> QLPreviewReply {
+  QLPreviewReply::init_for_pdf_with_page_size_raw(
+    QLPreviewReply::alloc(),
+    default_page_size,
+    document_creation_block~,
+  )
 }
 
 ///|
 /// The url of the file for which a preview is being requested.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlfilepreviewrequest/fileurl
-pub fn QLFilePreviewRequest::file_url(self : QLFilePreviewRequest) -> @Foundation.NSURL {
-  @Foundation.NSURL::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"fileURL"), @Objc2Runtime.Other), "QLFilePreviewRequest::fileURL"))
+pub fn QLFilePreviewRequest::file_url(
+  self : QLFilePreviewRequest,
+) -> @Foundation.NSURL {
+  @Foundation.NSURL::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"fileURL"),
+        @Objc2Runtime.Other,
+      ),
+      "QLFilePreviewRequest::fileURL",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn QLFilePreviewRequest::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn QLFilePreviewRequest::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn QLFilePreviewRequest::init(self : QLFilePreviewRequest) -> QLFilePreviewRequest {
-  QLFilePreviewRequest::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "QLFilePreviewRequest::init"))
+pub fn QLFilePreviewRequest::init(
+  self : QLFilePreviewRequest,
+) -> QLFilePreviewRequest {
+  QLFilePreviewRequest::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "QLFilePreviewRequest::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn QLFilePreviewRequest::new() -> QLFilePreviewRequest {
-  QLFilePreviewRequest::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "QLFilePreviewRequest::new"))
+  QLFilePreviewRequest::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "QLFilePreviewRequest::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn QLFilePreviewRequest::alloc() -> QLFilePreviewRequest {
-  QLFilePreviewRequest::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "QLFilePreviewRequest::alloc"))
+  QLFilePreviewRequest::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "QLFilePreviewRequest::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn QLFilePreviewRequest::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn QLFilePreviewRequest::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn QLFilePreviewRequest::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn QLFilePreviewRequest::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn QLFilePreviewRequest::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn QLFilePreviewRequest::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3001,203 +5197,368 @@ pub fn QLFilePreviewRequest::instance_method_signature_for_selector(a_selector :
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn QLFilePreviewRequest::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn QLFilePreviewRequest::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn QLFilePreviewRequest::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn QLFilePreviewRequest::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn QLFilePreviewRequest::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn QLFilePreviewRequest::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn QLFilePreviewRequest::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn QLFilePreviewRequest::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn QLFilePreviewRequest::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn QLFilePreviewRequest::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn QLFilePreviewRequest::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn QLFilePreviewRequest::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn QLFilePreviewRequest::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn QLFilePreviewRequest::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn QLFilePreviewRequest::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn QLFilePreviewRequest::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] QLFilePreviewRequest::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] QLFilePreviewRequest::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "QLFilePreviewRequest::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "QLFilePreviewRequest::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] QLFilePreviewRequest::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] QLFilePreviewRequest::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] QLFilePreviewRequest::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] QLFilePreviewRequest::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn QLFilePreviewRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "QLFilePreviewRequest::classFallbacksForKeyedArchiver"))
-  }
+pub fn QLFilePreviewRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "QLFilePreviewRequest::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn QLFilePreviewRequest::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLFilePreviewRequest"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLFilePreviewRequest"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
 /// The index of the item to preview initially .
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewsceneactivationconfiguration/options/initialpreviewindex
-pub fn QLPreviewSceneOptions::initial_preview_index(self : QLPreviewSceneOptions) -> Int64 {
-  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"initialPreviewIndex"))
+pub fn QLPreviewSceneOptions::initial_preview_index(
+  self : QLPreviewSceneOptions,
+) -> Int64 {
+  @Objc2Runtime.msg_send_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"initialPreviewIndex"),
+  )
 }
 
 ///|
 /// The index of the item to preview initially .
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewsceneactivationconfiguration/options/initialpreviewindex
-pub fn QLPreviewSceneOptions::set_initial_preview_index(self : QLPreviewSceneOptions, value : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64(self.as_object(), @Objc2Runtime.sel_register(b"setInitialPreviewIndex:"), value)
+pub fn QLPreviewSceneOptions::set_initial_preview_index(
+  self : QLPreviewSceneOptions,
+  value : Int64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64(
+    self.as_object(),
+    @Objc2Runtime.sel_register(b"setInitialPreviewIndex:"),
+    value,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn QLPreviewSceneOptions::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn QLPreviewSceneOptions::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn QLPreviewSceneOptions::init(self : QLPreviewSceneOptions) -> QLPreviewSceneOptions {
-  QLPreviewSceneOptions::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "QLPreviewSceneOptions::init"))
+pub fn QLPreviewSceneOptions::init(
+  self : QLPreviewSceneOptions,
+) -> QLPreviewSceneOptions {
+  QLPreviewSceneOptions::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "QLPreviewSceneOptions::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn QLPreviewSceneOptions::new() -> QLPreviewSceneOptions {
-  QLPreviewSceneOptions::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "QLPreviewSceneOptions::new"))
+  QLPreviewSceneOptions::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "QLPreviewSceneOptions::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn QLPreviewSceneOptions::alloc() -> QLPreviewSceneOptions {
-  QLPreviewSceneOptions::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "QLPreviewSceneOptions::alloc"))
+  QLPreviewSceneOptions::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "QLPreviewSceneOptions::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn QLPreviewSceneOptions::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn QLPreviewSceneOptions::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn QLPreviewSceneOptions::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn QLPreviewSceneOptions::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn QLPreviewSceneOptions::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn QLPreviewSceneOptions::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3206,139 +5567,237 @@ pub fn QLPreviewSceneOptions::instance_method_signature_for_selector(a_selector 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn QLPreviewSceneOptions::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn QLPreviewSceneOptions::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn QLPreviewSceneOptions::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn QLPreviewSceneOptions::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn QLPreviewSceneOptions::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn QLPreviewSceneOptions::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn QLPreviewSceneOptions::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn QLPreviewSceneOptions::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn QLPreviewSceneOptions::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn QLPreviewSceneOptions::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn QLPreviewSceneOptions::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn QLPreviewSceneOptions::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn QLPreviewSceneOptions::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn QLPreviewSceneOptions::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn QLPreviewSceneOptions::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn QLPreviewSceneOptions::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] QLPreviewSceneOptions::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] QLPreviewSceneOptions::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "QLPreviewSceneOptions::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewSceneOptions::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] QLPreviewSceneOptions::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] QLPreviewSceneOptions::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] QLPreviewSceneOptions::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] QLPreviewSceneOptions::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn QLPreviewSceneOptions::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "QLPreviewSceneOptions::classFallbacksForKeyedArchiver"))
-  }
+pub fn QLPreviewSceneOptions::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewSceneOptions::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn QLPreviewSceneOptions::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewSceneOptions"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneOptions"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
@@ -3349,60 +5808,132 @@ pub fn QLPreviewSceneOptions::class_for_keyed_unarchiver() -> Class {
 /// - `options`: Additional information to preview the items.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewsceneactivationconfiguration/init(itemsat:options:)
-pub fn QLPreviewSceneActivationConfiguration::init_with_items_at_urls(self : QLPreviewSceneActivationConfiguration, urls : @Foundation.NSArrayOf[@Foundation.NSURL], options? : QLPreviewSceneOptions) -> QLPreviewSceneActivationConfiguration {
+pub fn QLPreviewSceneActivationConfiguration::init_with_items_at_urls(
+  self : QLPreviewSceneActivationConfiguration,
+  urls : @Foundation.NSArrayOf[@Foundation.NSURL],
+  options? : QLPreviewSceneOptions,
+) -> QLPreviewSceneActivationConfiguration {
   let urls : @Foundation.NSArray = urls.as_nsarray()
-  QLPreviewSceneActivationConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithItemsAtURLs:options:"), urls.as_object(), @Objc2Runtime.object_or_none(match options {
-    None => None
-    Some(v) => Some(v.as_object())
-  }), @Objc2Runtime.Init), "QLPreviewSceneActivationConfiguration::initWithItemsAtURLs:options:"))
+  QLPreviewSceneActivationConfiguration::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_id(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"initWithItemsAtURLs:options:"),
+        urls.as_object(),
+        @Objc2Runtime.object_or_none(
+          match options {
+            None => None
+            Some(v) => Some(v.as_object())
+          },
+        ),
+        @Objc2Runtime.Init,
+      ),
+      "QLPreviewSceneActivationConfiguration::initWithItemsAtURLs:options:",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn QLPreviewSceneActivationConfiguration::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"load"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"load"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn QLPreviewSceneActivationConfiguration::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"initialize"))
+  @Objc2Runtime.msg_send_void_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"initialize"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn QLPreviewSceneActivationConfiguration::init(self : QLPreviewSceneActivationConfiguration) -> QLPreviewSceneActivationConfiguration {
-  QLPreviewSceneActivationConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "QLPreviewSceneActivationConfiguration::init"))
+pub fn QLPreviewSceneActivationConfiguration::init(
+  self : QLPreviewSceneActivationConfiguration,
+) -> QLPreviewSceneActivationConfiguration {
+  QLPreviewSceneActivationConfiguration::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_object(
+        self.as_object(),
+        @Objc2Runtime.sel_register(b"init"),
+        @Objc2Runtime.Init,
+      ),
+      "QLPreviewSceneActivationConfiguration::init",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn QLPreviewSceneActivationConfiguration::new() -> QLPreviewSceneActivationConfiguration {
-  QLPreviewSceneActivationConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "QLPreviewSceneActivationConfiguration::new"))
+  QLPreviewSceneActivationConfiguration::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+        @Objc2Runtime.sel_register(b"new"),
+        @Objc2Runtime.New,
+      ),
+      "QLPreviewSceneActivationConfiguration::new",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn QLPreviewSceneActivationConfiguration::alloc() -> QLPreviewSceneActivationConfiguration {
-  QLPreviewSceneActivationConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "QLPreviewSceneActivationConfiguration::alloc"))
+  QLPreviewSceneActivationConfiguration::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+        @Objc2Runtime.sel_register(b"alloc"),
+        @Objc2Runtime.Alloc,
+      ),
+      "QLPreviewSceneActivationConfiguration::alloc",
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn QLPreviewSceneActivationConfiguration::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
+pub fn QLPreviewSceneActivationConfiguration::instances_respond_to_selector(
+  a_selector : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
+    a_selector,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn QLPreviewSceneActivationConfiguration::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
+pub fn QLPreviewSceneActivationConfiguration::conforms_to_protocol(
+  protocol : @Foundation.NSObject,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
+    protocol.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn QLPreviewSceneActivationConfiguration::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
-  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
+pub fn QLPreviewSceneActivationConfiguration::instance_method_signature_for_selector(
+  a_selector : Sel,
+) -> @Foundation.NSMethodSignature? {
+  match
+    @Objc2Runtime.msg_send_id_sel_class(
+      @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
+      a_selector,
+      @Objc2Runtime.Other,
+    ) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3410,179 +5941,302 @@ pub fn QLPreviewSceneActivationConfiguration::instance_method_signature_for_sele
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn QLPreviewSceneActivationConfiguration::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
+pub fn QLPreviewSceneActivationConfiguration::is_subclass_of_class(
+  a_class : Class,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
+    a_class,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn QLPreviewSceneActivationConfiguration::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
+pub fn QLPreviewSceneActivationConfiguration::resolve_class_method(
+  sel : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn QLPreviewSceneActivationConfiguration::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
+pub fn QLPreviewSceneActivationConfiguration::resolve_instance_method(
+  sel : Sel,
+) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
+    sel,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn QLPreviewSceneActivationConfiguration::hash() -> UInt64 {
-  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"hash"),
+  ).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn QLPreviewSceneActivationConfiguration::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"superclass"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"superclass"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn QLPreviewSceneActivationConfiguration::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"class"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"class"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn QLPreviewSceneActivationConfiguration::description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+      @Objc2Runtime.sel_register(b"description"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn QLPreviewSceneActivationConfiguration::debug_description() -> String? {
-  ({
-    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
-      None => None
-      Some(o) => Some(@Foundation.NSString::from_object(o))
-    }
+  (match
+    @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+      @Objc2Runtime.sel_register(b"debugDescription"),
+      @Objc2Runtime.Other,
+    ) {
+    None => None
+    Some(o) => Some(@Foundation.NSString::from_object(o))
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn QLPreviewSceneActivationConfiguration::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"version"))
+  @Objc2Runtime.msg_send_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"version"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn QLPreviewSceneActivationConfiguration::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
+pub fn QLPreviewSceneActivationConfiguration::set_version(
+  a_version : Int64,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_i64_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"setVersion:"),
+    a_version,
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn QLPreviewSceneActivationConfiguration::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
+pub fn QLPreviewSceneActivationConfiguration::cancel_previous_perform_requests_with_target_selector(
+  a_target : @Foundation.NSObject,
+  a_selector : Sel,
+  object? : @Foundation.NSObject,
+) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
-    None => None
-    Some(v) => Some(v.as_object())
-  }))
+  @Objc2Runtime.msg_send_void_id_sel_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(
+      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
+    ),
+    a_target.as_object(),
+    a_selector,
+    @Objc2Runtime.object_or_none(
+      match an_argument {
+        None => None
+        Some(v) => Some(v.as_object())
+      },
+    ),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn QLPreviewSceneActivationConfiguration::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
+pub fn QLPreviewSceneActivationConfiguration::cancel_previous_perform_requests_with_target(
+  a_target : @Foundation.NSObject,
+) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
+    a_target.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn QLPreviewSceneActivationConfiguration::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn QLPreviewSceneActivationConfiguration::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
+  @Objc2Runtime.msg_send_bool_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"useStoredAccessor"),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] QLPreviewSceneActivationConfiguration::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] QLPreviewSceneActivationConfiguration::key_paths_for_values_affecting_value_for_key(
+  key : S,
+) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = {
-    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "QLPreviewSceneActivationConfiguration::keyPathsForValuesAffectingValueForKey:"))
-  }
+  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id_id_class(
+        @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
+        key.as_object(),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewSceneActivationConfiguration::keyPathsForValuesAffectingValueForKey:",
+    ),
+  )
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] QLPreviewSceneActivationConfiguration::automatically_notifies_observers_for_key(key : S) -> Bool {
+pub fn[S : @Foundation.ToNSString] QLPreviewSceneActivationConfiguration::automatically_notifies_observers_for_key(
+  key : S,
+) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
+  @Objc2Runtime.msg_send_bool_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
+    key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] QLPreviewSceneActivationConfiguration::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
+pub fn[S : @Foundation.ToNSString] QLPreviewSceneActivationConfiguration::set_keys(
+  keys : @Foundation.NSArray,
+  trigger_change_notifications_for_dependent_key~ : S,
+) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
+  @Objc2Runtime.msg_send_void_id_id_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(
+      b"setKeys:triggerChangeNotificationsForDependentKey:",
+    ),
+    keys.as_object(),
+    dependent_key.as_object(),
+  )
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn QLPreviewSceneActivationConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
-  let objc2_untyped : @Foundation.NSArray = {
-    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "QLPreviewSceneActivationConfiguration::classFallbacksForKeyedArchiver"))
-  }
+pub fn QLPreviewSceneActivationConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
+  @Foundation.NSString,
+] {
+  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
+    @Objc2Runtime.nonnull_result(
+      @Objc2Runtime.msg_send_id(
+        @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
+        @Objc2Runtime.Other,
+      ),
+      "QLPreviewSceneActivationConfiguration::classFallbacksForKeyedArchiver",
+    ),
+  )
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn QLPreviewSceneActivationConfiguration::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
+  @Objc2Runtime.msg_send_cls_class(
+    @Objc2Runtime.class_get(b"QLPreviewSceneActivationConfiguration"),
+    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
+  )
 }
 
 ///|
+
 ///|
 /// `QLPreviewSceneActivationConfiguration::alloc()` then `QLPreviewSceneActivationConfiguration::init_with_items_at_urls_options`.
-pub fn QLPreviewSceneActivationConfiguration::new_with_items_at_urls(urls : @Foundation.NSArrayOf[@Foundation.NSURL], options? : QLPreviewSceneOptions) -> QLPreviewSceneActivationConfiguration {
-  QLPreviewSceneActivationConfiguration::init_with_items_at_urls(QLPreviewSceneActivationConfiguration::alloc(), urls, options?=options)
+pub fn QLPreviewSceneActivationConfiguration::new_with_items_at_urls(
+  urls : @Foundation.NSArrayOf[@Foundation.NSURL],
+  options? : QLPreviewSceneOptions,
+) -> QLPreviewSceneActivationConfiguration {
+  QLPreviewSceneActivationConfiguration::init_with_items_at_urls(
+    QLPreviewSceneActivationConfiguration::alloc(),
+    urls,
+    options?,
+  )
 }
 
 ///|
 /// C enum `QLPreviewPDFStyle`. Cases are `QLPreviewPDFStyle::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct QLPreviewPDFStyle(UInt)
+pub(all) struct QLPreviewPDFStyle(UInt32)
 
+///|
 pub extend QLPreviewPDFStyle with Eq::{equal, not_equal}
 
+///|
 pub extend QLPreviewPDFStyle with Hash::{hash, hash_combine}
 
+///|
 pub extend QLPreviewPDFStyle with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
+///|
 pub extend QLPreviewPDFStyle with @debug.Debug::{to_repr}
 
-pub impl Show for QLPreviewPDFStyle with output(self, logger) {
+///|
+pub impl Show for QLPreviewPDFStyle with fn output(self, logger) {
   logger.write_string("QLPreviewPDFStyle(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend QLPreviewPDFStyle with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for QLPreviewPDFStyle with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for QLPreviewPDFStyle with fn to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-pub impl @Objc2Runtime.CEnum for QLPreviewPDFStyle with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for QLPreviewPDFStyle with fn from_raw(raw) {
   QLPreviewPDFStyle(raw.to_int().reinterpret_as_uint())
 }
 
+///|
 pub extend QLPreviewPDFStyle with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -3591,30 +6245,45 @@ pub extend QLPreviewPDFStyle with @Objc2Runtime.CEnum::{to_raw, from_raw}
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct QLPreviewItemEditingMode(Int64)
 
+///|
 pub extend QLPreviewItemEditingMode with Eq::{equal, not_equal}
 
+///|
 pub extend QLPreviewItemEditingMode with Hash::{hash, hash_combine}
 
-pub extend QLPreviewItemEditingMode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+///|
+pub extend QLPreviewItemEditingMode with Compare::{
+  compare,
+  op_lt,
+  op_le,
+  op_ge,
+  op_gt,
+}
 
+///|
 pub extend QLPreviewItemEditingMode with @debug.Debug::{to_repr}
 
-pub impl Show for QLPreviewItemEditingMode with output(self, logger) {
+///|
+pub impl Show for QLPreviewItemEditingMode with fn output(self, logger) {
   logger.write_string("QLPreviewItemEditingMode(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
+///|
 pub extend QLPreviewItemEditingMode with Show::{output, to_string}
 
-pub impl @Objc2Runtime.CEnum for QLPreviewItemEditingMode with to_raw(self) {
+///|
+pub impl @Objc2Runtime.CEnum for QLPreviewItemEditingMode with fn to_raw(self) {
   self.0
 }
 
-pub impl @Objc2Runtime.CEnum for QLPreviewItemEditingMode with from_raw(raw) {
+///|
+pub impl @Objc2Runtime.CEnum for QLPreviewItemEditingMode with fn from_raw(raw) {
   QLPreviewItemEditingMode(raw)
 }
 
+///|
 pub extend QLPreviewItemEditingMode with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -3631,8 +6300,9 @@ pub fn QLPreviewPDFStyle::standard_style() -> QLPreviewPDFStyle {
   QLPreviewPDFStyle(kQLPreviewPDFStandardStyle)
 }
 
+///|
 /// Raw value of `QLPreviewPDFStyle::standard_style()` (usable as a `match` pattern on `.0`).
-pub let kQLPreviewPDFStandardStyle : UInt = 0U
+pub let kQLPreviewPDFStandardStyle : UInt32 = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewpdfpageswiththumbnailsonrightstyle
@@ -3640,8 +6310,9 @@ pub fn QLPreviewPDFStyle::pages_with_thumbnails_on_right_style() -> QLPreviewPDF
   QLPreviewPDFStyle(kQLPreviewPDFPagesWithThumbnailsOnRightStyle)
 }
 
+///|
 /// Raw value of `QLPreviewPDFStyle::pages_with_thumbnails_on_right_style()` (usable as a `match` pattern on `.0`).
-pub let kQLPreviewPDFPagesWithThumbnailsOnRightStyle : UInt = 3U
+pub let kQLPreviewPDFPagesWithThumbnailsOnRightStyle : UInt32 = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewpdfpageswiththumbnailsonleftstyle
@@ -3649,8 +6320,9 @@ pub fn QLPreviewPDFStyle::pages_with_thumbnails_on_left_style() -> QLPreviewPDFS
   QLPreviewPDFStyle(kQLPreviewPDFPagesWithThumbnailsOnLeftStyle)
 }
 
+///|
 /// Raw value of `QLPreviewPDFStyle::pages_with_thumbnails_on_left_style()` (usable as a `match` pattern on `.0`).
-pub let kQLPreviewPDFPagesWithThumbnailsOnLeftStyle : UInt = 4U
+pub let kQLPreviewPDFPagesWithThumbnailsOnLeftStyle : UInt32 = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewitemeditingmode/disabled
@@ -3658,6 +6330,7 @@ pub fn QLPreviewItemEditingMode::disabled() -> QLPreviewItemEditingMode {
   QLPreviewItemEditingMode(QLPreviewItemEditingModeDisabled)
 }
 
+///|
 /// Raw value of `QLPreviewItemEditingMode::disabled()` (usable as a `match` pattern on `.0`).
 pub const QLPreviewItemEditingModeDisabled : Int64 = 0L
 
@@ -3667,6 +6340,7 @@ pub fn QLPreviewItemEditingMode::update_contents() -> QLPreviewItemEditingMode {
   QLPreviewItemEditingMode(QLPreviewItemEditingModeUpdateContents)
 }
 
+///|
 /// Raw value of `QLPreviewItemEditingMode::update_contents()` (usable as a `match` pattern on `.0`).
 pub const QLPreviewItemEditingModeUpdateContents : Int64 = 1L
 
@@ -3676,12 +6350,14 @@ pub fn QLPreviewItemEditingMode::create_copy() -> QLPreviewItemEditingMode {
   QLPreviewItemEditingMode(QLPreviewItemEditingModeCreateCopy)
 }
 
+///|
 /// Raw value of `QLPreviewItemEditingMode::create_copy()` (usable as a `match` pattern on `.0`).
 pub const QLPreviewItemEditingModeCreateCopy : Int64 = 2L
 
 ///|
 extern "C" fn objc2_ffi_ql_thumbnail_request_get_type_id() -> Int64 = "objc2_QLThumbnailRequestGetTypeID"
 
+///|
 /// Returns the CoreFoundation type ID for QLThumbnailRequests.
 ///
 /// Deprecated (SDK): macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.
@@ -3689,14 +6365,19 @@ extern "C" fn objc2_ffi_ql_thumbnail_request_get_type_id() -> Int64 = "objc2_QLT
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestgettypeid()
 #deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn ql_thumbnail_request_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_thumbnail_request_get_type_id", b"QLThumbnailRequestGetTypeID")
-  (objc2_ffi_ql_thumbnail_request_get_type_id()).reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_request_get_type_id", b"QLThumbnailRequestGetTypeID",
+  )
+  objc2_ffi_ql_thumbnail_request_get_type_id().reinterpret_as_uint64()
 }
 
 ///|
 #borrow(thumbnail)
-extern "C" fn objc2_ffi_ql_thumbnail_request_copy_url(thumbnail : QLThumbnailRequest) -> @CoreFoundation.CFURL = "objc2_QLThumbnailRequestCopyURL"
+extern "C" fn objc2_ffi_ql_thumbnail_request_copy_url(
+  thumbnail : QLThumbnailRequest,
+) -> @CoreFoundation.CFURL = "objc2_QLThumbnailRequestCopyURL"
 
+///|
 /// Returns the url of the file for the thumbnail request.
 ///
 /// Parameters:
@@ -3708,15 +6389,24 @@ extern "C" fn objc2_ffi_ql_thumbnail_request_copy_url(thumbnail : QLThumbnailReq
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcopyurl(_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn ql_thumbnail_request_copy_url(thumbnail : QLThumbnailRequest) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_thumbnail_request_copy_url", b"QLThumbnailRequestCopyURL")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ql_thumbnail_request_copy_url(thumbnail))
+pub fn ql_thumbnail_request_copy_url(
+  thumbnail : QLThumbnailRequest,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_request_copy_url", b"QLThumbnailRequestCopyURL",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ql_thumbnail_request_copy_url(thumbnail),
+  )
 }
 
 ///|
 #borrow(thumbnail)
-extern "C" fn objc2_ffi_ql_thumbnail_request_copy_options(thumbnail : QLThumbnailRequest) -> @CoreFoundation.CFDictionary = "objc2_QLThumbnailRequestCopyOptions"
+extern "C" fn objc2_ffi_ql_thumbnail_request_copy_options(
+  thumbnail : QLThumbnailRequest,
+) -> @CoreFoundation.CFDictionary = "objc2_QLThumbnailRequestCopyOptions"
 
+///|
 /// Returns the desired options for the thumbnail request.
 ///
 /// Parameters:
@@ -3728,15 +6418,24 @@ extern "C" fn objc2_ffi_ql_thumbnail_request_copy_options(thumbnail : QLThumbnai
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcopyoptions(_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn ql_thumbnail_request_copy_options(thumbnail : QLThumbnailRequest) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_thumbnail_request_copy_options", b"QLThumbnailRequestCopyOptions")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ql_thumbnail_request_copy_options(thumbnail))
+pub fn ql_thumbnail_request_copy_options(
+  thumbnail : QLThumbnailRequest,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_request_copy_options", b"QLThumbnailRequestCopyOptions",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ql_thumbnail_request_copy_options(thumbnail),
+  )
 }
 
 ///|
 #borrow(thumbnail)
-extern "C" fn objc2_ffi_ql_thumbnail_request_copy_content_uti(thumbnail : QLThumbnailRequest) -> @CoreFoundation.CFString = "objc2_QLThumbnailRequestCopyContentUTI"
+extern "C" fn objc2_ffi_ql_thumbnail_request_copy_content_uti(
+  thumbnail : QLThumbnailRequest,
+) -> @CoreFoundation.CFString = "objc2_QLThumbnailRequestCopyContentUTI"
 
+///|
 /// Returns the UTI for the thumbnail request.
 ///
 /// Parameters:
@@ -3748,16 +6447,24 @@ extern "C" fn objc2_ffi_ql_thumbnail_request_copy_content_uti(thumbnail : QLThum
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcopycontentuti(_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn ql_thumbnail_request_copy_content_uti(thumbnail : QLThumbnailRequest) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_thumbnail_request_copy_content_uti", b"QLThumbnailRequestCopyContentUTI")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ql_thumbnail_request_copy_content_uti(thumbnail))
+pub fn ql_thumbnail_request_copy_content_uti(
+  thumbnail : QLThumbnailRequest,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_request_copy_content_uti", b"QLThumbnailRequestCopyContentUTI",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ql_thumbnail_request_copy_content_uti(thumbnail),
+  )
 }
 
 ///|
-
 #borrow(thumbnail)
-extern "C" fn objc2_pack_ql_thumbnail_request_get_maximum_size(thumbnail : QLThumbnailRequest) -> Double = "objc2_QLThumbnailRequestGetMaximumSize_pack"
+extern "C" fn objc2_pack_ql_thumbnail_request_get_maximum_size(
+  thumbnail : QLThumbnailRequest,
+) -> Double = "objc2_QLThumbnailRequestGetMaximumSize_pack"
 
+///|
 /// Returns the maximum desired size (in points) for the thumbnail request.
 ///
 /// Parameters:
@@ -3769,10 +6476,16 @@ extern "C" fn objc2_pack_ql_thumbnail_request_get_maximum_size(thumbnail : QLThu
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestgetmaximumsize(_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn ql_thumbnail_request_get_maximum_size(thumbnail : QLThumbnailRequest) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_thumbnail_request_get_maximum_size", b"QLThumbnailRequestGetMaximumSize")
+pub fn ql_thumbnail_request_get_maximum_size(
+  thumbnail : QLThumbnailRequest,
+) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_request_get_maximum_size", b"QLThumbnailRequestGetMaximumSize",
+  )
   let objc2_v0 = objc2_pack_ql_thumbnail_request_get_maximum_size(thumbnail)
-  ({ width: objc2_v0, height: @Objc2Runtime.lane_f64(1) } : @CoreFoundation.CGSize)
+  (
+    { width: objc2_v0, height: @Objc2Runtime.lane_f64(1), } :
+    @CoreFoundation.CGSize)
 }
 
 ///|
@@ -3786,7 +6499,9 @@ pub fn ql_thumbnail_request_get_maximum_size(thumbnail : QLThumbnailRequest) -> 
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestgetgeneratorbundle(_:)
 #borrow(thumbnail)
 #deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
-pub extern "C" fn ql_thumbnail_request_get_generator_bundle(thumbnail : QLThumbnailRequest) -> @CoreFoundation.CFBundle = "objc2_QLThumbnailRequestGetGeneratorBundle"
+pub extern "C" fn ql_thumbnail_request_get_generator_bundle(
+  thumbnail : QLThumbnailRequest,
+) -> @CoreFoundation.CFBundle = "objc2_QLThumbnailRequestGetGeneratorBundle"
 
 ///|
 /// Store some object in thumbnail request.
@@ -3803,7 +6518,11 @@ pub extern "C" fn ql_thumbnail_request_get_generator_bundle(thumbnail : QLThumbn
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestsetdocumentobject(_:_:_:)
 #borrow(thumbnail, object, callbacks)
 #deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
-pub extern "C" fn ql_thumbnail_request_set_document_object(thumbnail : QLThumbnailRequest, object : @Objc2Runtime.Ptr, callbacks : @Objc2Runtime.Ptr) -> Unit = "objc2_QLThumbnailRequestSetDocumentObject"
+pub extern "C" fn ql_thumbnail_request_set_document_object(
+  thumbnail : QLThumbnailRequest,
+  object : @Objc2Runtime.Ptr,
+  callbacks : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_QLThumbnailRequestSetDocumentObject"
 
 ///|
 /// Get the object previously stored with QLThumbnailRequestSetDocumentObject.
@@ -3818,11 +6537,17 @@ pub extern "C" fn ql_thumbnail_request_set_document_object(thumbnail : QLThumbna
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestgetdocumentobject(_:)
 #borrow(thumbnail)
 #deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
-pub extern "C" fn ql_thumbnail_request_get_document_object(thumbnail : QLThumbnailRequest) -> @Objc2Runtime.Ptr = "objc2_QLThumbnailRequestGetDocumentObject"
+pub extern "C" fn ql_thumbnail_request_get_document_object(
+  thumbnail : QLThumbnailRequest,
+) -> @Objc2Runtime.Ptr = "objc2_QLThumbnailRequestGetDocumentObject"
 
 ///|
 #borrow(thumbnail, image, properties)
-extern "C" fn objc2_cfp_ql_thumbnail_request_set_image(thumbnail : QLThumbnailRequest, image : @CoreGraphics.CGImage, properties : @CoreFoundation.CFDictionary) -> Unit = "objc2_QLThumbnailRequestSetImage"
+extern "C" fn objc2_cfp_ql_thumbnail_request_set_image(
+  thumbnail : QLThumbnailRequest,
+  image : @CoreGraphics.CGImage,
+  properties : @CoreFoundation.CFDictionary,
+) -> Unit = "objc2_QLThumbnailRequestSetImage"
 
 ///|
 /// Sets the thumbnail request response to image.
@@ -3836,14 +6561,22 @@ extern "C" fn objc2_cfp_ql_thumbnail_request_set_image(thumbnail : QLThumbnailRe
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestsetimage(_:_:_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_set_image(thumbnail : QLThumbnailRequest, image : @CoreGraphics.CGImage, properties : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_set_image(
+  thumbnail : QLThumbnailRequest,
+  image : @CoreGraphics.CGImage,
+  properties : S,
+) -> Unit {
   let properties = properties.as_cfdictionary()
   objc2_cfp_ql_thumbnail_request_set_image(thumbnail, image, properties)
 }
 
 ///|
 #borrow(thumbnail, data, properties)
-extern "C" fn objc2_cfp_ql_thumbnail_request_set_image_with_data(thumbnail : QLThumbnailRequest, data : @CoreFoundation.CFData, properties : @CoreFoundation.CFDictionary) -> Unit = "objc2_QLThumbnailRequestSetImageWithData"
+extern "C" fn objc2_cfp_ql_thumbnail_request_set_image_with_data(
+  thumbnail : QLThumbnailRequest,
+  data : @CoreFoundation.CFData,
+  properties : @CoreFoundation.CFDictionary,
+) -> Unit = "objc2_QLThumbnailRequestSetImageWithData"
 
 ///|
 /// Sets the thumbnail request response to image data.
@@ -3857,16 +6590,29 @@ extern "C" fn objc2_cfp_ql_thumbnail_request_set_image_with_data(thumbnail : QLT
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestsetimagewithdata(_:_:_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_set_image_with_data(thumbnail : QLThumbnailRequest, data : S, properties : S2) -> Unit {
+pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_set_image_with_data(
+  thumbnail : QLThumbnailRequest,
+  data : S,
+  properties : S2,
+) -> Unit {
   let data = data.as_cfdata()
   let properties = properties.as_cfdictionary()
-  objc2_cfp_ql_thumbnail_request_set_image_with_data(thumbnail, data, properties)
+  objc2_cfp_ql_thumbnail_request_set_image_with_data(
+    thumbnail, data, properties,
+  )
 }
 
 ///|
 #borrow(thumbnail, properties)
-extern "C" fn objc2_ffi_ql_thumbnail_request_create_context(thumbnail : QLThumbnailRequest, size_f0 : Double, size_f1 : Double, is_bitmap : Bool, properties : @CoreFoundation.CFDictionary) -> @CoreGraphics.CGContext = "objc2_QLThumbnailRequestCreateContext"
+extern "C" fn objc2_ffi_ql_thumbnail_request_create_context(
+  thumbnail : QLThumbnailRequest,
+  size_f0 : Double,
+  size_f1 : Double,
+  is_bitmap : Bool,
+  properties : @CoreFoundation.CFDictionary,
+) -> @CoreGraphics.CGContext = "objc2_QLThumbnailRequestCreateContext"
 
+///|
 /// Creates a graphic context to draw the thumbnail response in.
 ///
 /// Parameters:
@@ -3883,10 +6629,25 @@ extern "C" fn objc2_ffi_ql_thumbnail_request_create_context(thumbnail : QLThumbn
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcreatecontext(_:_:_:_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_create_context(thumbnail : QLThumbnailRequest, size : @CoreFoundation.CGSize, is_bitmap : Bool, properties : S) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGContext]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_create_context(
+  thumbnail : QLThumbnailRequest,
+  size : @CoreFoundation.CGSize,
+  is_bitmap : Bool,
+  properties : S,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGContext]? raise @Objc2Runtime.CocoaError {
   let properties = properties.as_cfdictionary()
-  @Objc2Runtime.require_symbol("ql_thumbnail_request_create_context", b"QLThumbnailRequestCreateContext")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ql_thumbnail_request_create_context(thumbnail, size.width, size.height, is_bitmap, properties))
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_request_create_context", b"QLThumbnailRequestCreateContext",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ql_thumbnail_request_create_context(
+      thumbnail,
+      size.width,
+      size.height,
+      is_bitmap,
+      properties,
+    ),
+  )
 }
 
 ///|
@@ -3901,11 +6662,18 @@ pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_create_context(t
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestflushcontext(_:_:)
 #borrow(thumbnail, context)
 #deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
-pub extern "C" fn ql_thumbnail_request_flush_context(thumbnail : QLThumbnailRequest, context : @CoreGraphics.CGContext) -> Unit = "objc2_QLThumbnailRequestFlushContext"
+pub extern "C" fn ql_thumbnail_request_flush_context(
+  thumbnail : QLThumbnailRequest,
+  context : @CoreGraphics.CGContext,
+) -> Unit = "objc2_QLThumbnailRequestFlushContext"
 
 ///|
 #borrow(thumbnail, url, properties)
-extern "C" fn objc2_cfp_ql_thumbnail_request_set_image_at_url(thumbnail : QLThumbnailRequest, url : @CoreFoundation.CFURL, properties : @CoreFoundation.CFDictionary) -> Unit = "objc2_QLThumbnailRequestSetImageAtURL"
+extern "C" fn objc2_cfp_ql_thumbnail_request_set_image_at_url(
+  thumbnail : QLThumbnailRequest,
+  url : @CoreFoundation.CFURL,
+  properties : @CoreFoundation.CFDictionary,
+) -> Unit = "objc2_QLThumbnailRequestSetImageAtURL"
 
 ///|
 /// Sets the thumbnail request response to the image contained at url.
@@ -3919,14 +6687,24 @@ extern "C" fn objc2_cfp_ql_thumbnail_request_set_image_at_url(thumbnail : QLThum
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestsetimageaturl(_:_:_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_set_image_at_url(thumbnail : QLThumbnailRequest, url : @CoreFoundation.CFURL, properties : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_set_image_at_url(
+  thumbnail : QLThumbnailRequest,
+  url : @CoreFoundation.CFURL,
+  properties : S,
+) -> Unit {
   let properties = properties.as_cfdictionary()
   objc2_cfp_ql_thumbnail_request_set_image_at_url(thumbnail, url, properties)
 }
 
 ///|
 #borrow(thumbnail, data, content_type_uti, preview_properties, properties)
-extern "C" fn objc2_cfp_ql_thumbnail_request_set_thumbnail_with_data_representation(thumbnail : QLThumbnailRequest, data : @CoreFoundation.CFData, content_type_uti : @CoreFoundation.CFString, preview_properties : @CoreFoundation.CFDictionary, properties : @CoreFoundation.CFDictionary) -> Unit = "objc2_QLThumbnailRequestSetThumbnailWithDataRepresentation"
+extern "C" fn objc2_cfp_ql_thumbnail_request_set_thumbnail_with_data_representation(
+  thumbnail : QLThumbnailRequest,
+  data : @CoreFoundation.CFData,
+  content_type_uti : @CoreFoundation.CFString,
+  preview_properties : @CoreFoundation.CFDictionary,
+  properties : @CoreFoundation.CFDictionary,
+) -> Unit = "objc2_QLThumbnailRequestSetThumbnailWithDataRepresentation"
 
 ///|
 /// Sets the thumbnail request response to the image produced by the equivalent preview representation.
@@ -3944,17 +6722,36 @@ extern "C" fn objc2_cfp_ql_thumbnail_request_set_thumbnail_with_data_representat
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestsetthumbnailwithdatarepresentation(_:_:_:_:_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFDictionary, S4 : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_set_thumbnail_with_data_representation(thumbnail : QLThumbnailRequest, data : S, content_type_uti : S2, preview_properties : S3, properties : S4) -> Unit {
+pub fn[
+  S : @CoreFoundation.AsCFData,
+  S2 : @CoreFoundation.AsCFString,
+  S3 : @CoreFoundation.AsCFDictionary,
+  S4 : @CoreFoundation.AsCFDictionary,
+] ql_thumbnail_request_set_thumbnail_with_data_representation(
+  thumbnail : QLThumbnailRequest,
+  data : S,
+  content_type_uti : S2,
+  preview_properties : S3,
+  properties : S4,
+) -> Unit {
   let data = data.as_cfdata()
   let content_type_uti = content_type_uti.as_cfstring()
   let preview_properties = preview_properties.as_cfdictionary()
   let properties = properties.as_cfdictionary()
-  objc2_cfp_ql_thumbnail_request_set_thumbnail_with_data_representation(thumbnail, data, content_type_uti, preview_properties, properties)
+  objc2_cfp_ql_thumbnail_request_set_thumbnail_with_data_representation(
+    thumbnail, data, content_type_uti, preview_properties, properties,
+  )
 }
 
 ///|
 #borrow(thumbnail, url, content_type_uti, preview_properties, properties)
-extern "C" fn objc2_cfp_ql_thumbnail_request_set_thumbnail_with_url_representation(thumbnail : QLThumbnailRequest, url : @CoreFoundation.CFURL, content_type_uti : @CoreFoundation.CFString, preview_properties : @CoreFoundation.CFDictionary, properties : @CoreFoundation.CFDictionary) -> Unit = "objc2_QLThumbnailRequestSetThumbnailWithURLRepresentation"
+extern "C" fn objc2_cfp_ql_thumbnail_request_set_thumbnail_with_url_representation(
+  thumbnail : QLThumbnailRequest,
+  url : @CoreFoundation.CFURL,
+  content_type_uti : @CoreFoundation.CFString,
+  preview_properties : @CoreFoundation.CFDictionary,
+  properties : @CoreFoundation.CFDictionary,
+) -> Unit = "objc2_QLThumbnailRequestSetThumbnailWithURLRepresentation"
 
 ///|
 /// Sets the thumbnail request response to the image produced by the equivalent preview representation.
@@ -3971,11 +6768,23 @@ extern "C" fn objc2_cfp_ql_thumbnail_request_set_thumbnail_with_url_representati
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestsetthumbnailwithurlrepresentation(_:_:_:_:_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary, S3 : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_set_thumbnail_with_url_representation(thumbnail : QLThumbnailRequest, url : @CoreFoundation.CFURL, content_type_uti : S, preview_properties : S2, properties : S3) -> Unit {
+pub fn[
+  S : @CoreFoundation.AsCFString,
+  S2 : @CoreFoundation.AsCFDictionary,
+  S3 : @CoreFoundation.AsCFDictionary,
+] ql_thumbnail_request_set_thumbnail_with_url_representation(
+  thumbnail : QLThumbnailRequest,
+  url : @CoreFoundation.CFURL,
+  content_type_uti : S,
+  preview_properties : S2,
+  properties : S3,
+) -> Unit {
   let content_type_uti = content_type_uti.as_cfstring()
   let preview_properties = preview_properties.as_cfdictionary()
   let properties = properties.as_cfdictionary()
-  objc2_cfp_ql_thumbnail_request_set_thumbnail_with_url_representation(thumbnail, url, content_type_uti, preview_properties, properties)
+  objc2_cfp_ql_thumbnail_request_set_thumbnail_with_url_representation(
+    thumbnail, url, content_type_uti, preview_properties, properties,
+  )
 }
 
 ///|
@@ -3991,11 +6800,14 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary, S3 :
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestiscancelled(_:)
 #borrow(thumbnail)
 #deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
-pub extern "C" fn ql_thumbnail_request_is_cancelled(thumbnail : QLThumbnailRequest) -> Bool = "objc2_QLThumbnailRequestIsCancelled"
+pub extern "C" fn ql_thumbnail_request_is_cancelled(
+  thumbnail : QLThumbnailRequest,
+) -> Bool = "objc2_QLThumbnailRequestIsCancelled"
 
 ///|
 extern "C" fn objc2_ffi_ql_preview_request_get_type_id() -> Int64 = "objc2_QLPreviewRequestGetTypeID"
 
+///|
 /// Returns the CoreFoundation type ID for QLPreviewRequests.
 ///
 /// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
@@ -4003,14 +6815,19 @@ extern "C" fn objc2_ffi_ql_preview_request_get_type_id() -> Int64 = "objc2_QLPre
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestgettypeid()
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub fn ql_preview_request_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_preview_request_get_type_id", b"QLPreviewRequestGetTypeID")
-  (objc2_ffi_ql_preview_request_get_type_id()).reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol(
+    "ql_preview_request_get_type_id", b"QLPreviewRequestGetTypeID",
+  )
+  objc2_ffi_ql_preview_request_get_type_id().reinterpret_as_uint64()
 }
 
 ///|
 #borrow(preview)
-extern "C" fn objc2_ffi_ql_preview_request_copy_url(preview : QLPreviewRequest) -> @CoreFoundation.CFURL = "objc2_QLPreviewRequestCopyURL"
+extern "C" fn objc2_ffi_ql_preview_request_copy_url(
+  preview : QLPreviewRequest,
+) -> @CoreFoundation.CFURL = "objc2_QLPreviewRequestCopyURL"
 
+///|
 /// Returns the url of the file for the preview request.
 ///
 /// Parameters:
@@ -4022,15 +6839,24 @@ extern "C" fn objc2_ffi_ql_preview_request_copy_url(preview : QLPreviewRequest) 
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcopyurl(_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub fn ql_preview_request_copy_url(preview : QLPreviewRequest) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_preview_request_copy_url", b"QLPreviewRequestCopyURL")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ql_preview_request_copy_url(preview))
+pub fn ql_preview_request_copy_url(
+  preview : QLPreviewRequest,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ql_preview_request_copy_url", b"QLPreviewRequestCopyURL",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ql_preview_request_copy_url(preview),
+  )
 }
 
 ///|
 #borrow(preview)
-extern "C" fn objc2_ffi_ql_preview_request_copy_options(preview : QLPreviewRequest) -> @CoreFoundation.CFDictionary = "objc2_QLPreviewRequestCopyOptions"
+extern "C" fn objc2_ffi_ql_preview_request_copy_options(
+  preview : QLPreviewRequest,
+) -> @CoreFoundation.CFDictionary = "objc2_QLPreviewRequestCopyOptions"
 
+///|
 /// Returns the desired options for the preview request.
 ///
 /// Parameters:
@@ -4042,15 +6868,24 @@ extern "C" fn objc2_ffi_ql_preview_request_copy_options(preview : QLPreviewReque
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcopyoptions(_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub fn ql_preview_request_copy_options(preview : QLPreviewRequest) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_preview_request_copy_options", b"QLPreviewRequestCopyOptions")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ql_preview_request_copy_options(preview))
+pub fn ql_preview_request_copy_options(
+  preview : QLPreviewRequest,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ql_preview_request_copy_options", b"QLPreviewRequestCopyOptions",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ql_preview_request_copy_options(preview),
+  )
 }
 
 ///|
 #borrow(preview)
-extern "C" fn objc2_ffi_ql_preview_request_copy_content_uti(preview : QLPreviewRequest) -> @CoreFoundation.CFString = "objc2_QLPreviewRequestCopyContentUTI"
+extern "C" fn objc2_ffi_ql_preview_request_copy_content_uti(
+  preview : QLPreviewRequest,
+) -> @CoreFoundation.CFString = "objc2_QLPreviewRequestCopyContentUTI"
 
+///|
 /// Returns the UTI for the preview request.
 ///
 /// Parameters:
@@ -4062,9 +6897,15 @@ extern "C" fn objc2_ffi_ql_preview_request_copy_content_uti(preview : QLPreviewR
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcopycontentuti(_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub fn ql_preview_request_copy_content_uti(preview : QLPreviewRequest) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_preview_request_copy_content_uti", b"QLPreviewRequestCopyContentUTI")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ql_preview_request_copy_content_uti(preview))
+pub fn ql_preview_request_copy_content_uti(
+  preview : QLPreviewRequest,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ql_preview_request_copy_content_uti", b"QLPreviewRequestCopyContentUTI",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ql_preview_request_copy_content_uti(preview),
+  )
 }
 
 ///|
@@ -4078,7 +6919,9 @@ pub fn ql_preview_request_copy_content_uti(preview : QLPreviewRequest) -> @Objc2
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestgetgeneratorbundle(_:)
 #borrow(preview)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub extern "C" fn ql_preview_request_get_generator_bundle(preview : QLPreviewRequest) -> @CoreFoundation.CFBundle = "objc2_QLPreviewRequestGetGeneratorBundle"
+pub extern "C" fn ql_preview_request_get_generator_bundle(
+  preview : QLPreviewRequest,
+) -> @CoreFoundation.CFBundle = "objc2_QLPreviewRequestGetGeneratorBundle"
 
 ///|
 /// Store some object in preview request.
@@ -4095,7 +6938,11 @@ pub extern "C" fn ql_preview_request_get_generator_bundle(preview : QLPreviewReq
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestsetdocumentobject(_:_:_:)
 #borrow(preview, object, callbacks)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub extern "C" fn ql_preview_request_set_document_object(preview : QLPreviewRequest, object : @Objc2Runtime.Ptr, callbacks : @Objc2Runtime.Ptr) -> Unit = "objc2_QLPreviewRequestSetDocumentObject"
+pub extern "C" fn ql_preview_request_set_document_object(
+  preview : QLPreviewRequest,
+  object : @Objc2Runtime.Ptr,
+  callbacks : @Objc2Runtime.Ptr,
+) -> Unit = "objc2_QLPreviewRequestSetDocumentObject"
 
 ///|
 /// Get the object previously stored with QLPreviewRequestSetDocumentObject.
@@ -4110,7 +6957,9 @@ pub extern "C" fn ql_preview_request_set_document_object(preview : QLPreviewRequ
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestgetdocumentobject(_:)
 #borrow(preview)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub extern "C" fn ql_preview_request_get_document_object(preview : QLPreviewRequest) -> @Objc2Runtime.Ptr = "objc2_QLPreviewRequestGetDocumentObject"
+pub extern "C" fn ql_preview_request_get_document_object(
+  preview : QLPreviewRequest,
+) -> @Objc2Runtime.Ptr = "objc2_QLPreviewRequestGetDocumentObject"
 
 ///|
 /// Returns wether the preview request was cancelled or not.
@@ -4125,11 +6974,18 @@ pub extern "C" fn ql_preview_request_get_document_object(preview : QLPreviewRequ
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestiscancelled(_:)
 #borrow(preview)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub extern "C" fn ql_preview_request_is_cancelled(preview : QLPreviewRequest) -> Bool = "objc2_QLPreviewRequestIsCancelled"
+pub extern "C" fn ql_preview_request_is_cancelled(
+  preview : QLPreviewRequest,
+) -> Bool = "objc2_QLPreviewRequestIsCancelled"
 
 ///|
 #borrow(preview, data, content_type_uti, properties)
-extern "C" fn objc2_cfp_ql_preview_request_set_data_representation(preview : QLPreviewRequest, data : @CoreFoundation.CFData, content_type_uti : @CoreFoundation.CFString, properties : @CoreFoundation.CFDictionary) -> Unit = "objc2_QLPreviewRequestSetDataRepresentation"
+extern "C" fn objc2_cfp_ql_preview_request_set_data_representation(
+  preview : QLPreviewRequest,
+  data : @CoreFoundation.CFData,
+  content_type_uti : @CoreFoundation.CFString,
+  properties : @CoreFoundation.CFDictionary,
+) -> Unit = "objc2_QLPreviewRequestSetDataRepresentation"
 
 ///|
 /// Sets the preview response with the provided data.
@@ -4148,16 +7004,32 @@ extern "C" fn objc2_cfp_ql_preview_request_set_data_representation(preview : QLP
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestsetdatarepresentation(_:_:_:_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFDictionary] ql_preview_request_set_data_representation(preview : QLPreviewRequest, data : S, content_type_uti : S2, properties : S3) -> Unit {
+pub fn[
+  S : @CoreFoundation.AsCFData,
+  S2 : @CoreFoundation.AsCFString,
+  S3 : @CoreFoundation.AsCFDictionary,
+] ql_preview_request_set_data_representation(
+  preview : QLPreviewRequest,
+  data : S,
+  content_type_uti : S2,
+  properties : S3,
+) -> Unit {
   let data = data.as_cfdata()
   let content_type_uti = content_type_uti.as_cfstring()
   let properties = properties.as_cfdictionary()
-  objc2_cfp_ql_preview_request_set_data_representation(preview, data, content_type_uti, properties)
+  objc2_cfp_ql_preview_request_set_data_representation(
+    preview, data, content_type_uti, properties,
+  )
 }
 
 ///|
 #borrow(preview, url, content_type_uti, properties)
-extern "C" fn objc2_cfp_ql_preview_request_set_url_representation(preview : QLPreviewRequest, url : @CoreFoundation.CFURL, content_type_uti : @CoreFoundation.CFString, properties : @CoreFoundation.CFDictionary) -> Unit = "objc2_QLPreviewRequestSetURLRepresentation"
+extern "C" fn objc2_cfp_ql_preview_request_set_url_representation(
+  preview : QLPreviewRequest,
+  url : @CoreFoundation.CFURL,
+  content_type_uti : @CoreFoundation.CFString,
+  properties : @CoreFoundation.CFDictionary,
+) -> Unit = "objc2_QLPreviewRequestSetURLRepresentation"
 
 ///|
 /// Sets the preview request response with contents at url.
@@ -4176,16 +7048,30 @@ extern "C" fn objc2_cfp_ql_preview_request_set_url_representation(preview : QLPr
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestseturlrepresentation(_:_:_:_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] ql_preview_request_set_url_representation(preview : QLPreviewRequest, url : @CoreFoundation.CFURL, content_type_uti : S, properties : S2) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] ql_preview_request_set_url_representation(
+  preview : QLPreviewRequest,
+  url : @CoreFoundation.CFURL,
+  content_type_uti : S,
+  properties : S2,
+) -> Unit {
   let content_type_uti = content_type_uti.as_cfstring()
   let properties = properties.as_cfdictionary()
-  objc2_cfp_ql_preview_request_set_url_representation(preview, url, content_type_uti, properties)
+  objc2_cfp_ql_preview_request_set_url_representation(
+    preview, url, content_type_uti, properties,
+  )
 }
 
 ///|
 #borrow(preview, properties)
-extern "C" fn objc2_ffi_ql_preview_request_create_context(preview : QLPreviewRequest, size_f0 : Double, size_f1 : Double, is_bitmap : Bool, properties : @CoreFoundation.CFDictionary) -> @CoreGraphics.CGContext = "objc2_QLPreviewRequestCreateContext"
+extern "C" fn objc2_ffi_ql_preview_request_create_context(
+  preview : QLPreviewRequest,
+  size_f0 : Double,
+  size_f1 : Double,
+  is_bitmap : Bool,
+  properties : @CoreFoundation.CFDictionary,
+) -> @CoreGraphics.CGContext = "objc2_QLPreviewRequestCreateContext"
 
+///|
 /// Creates a context to draw the preview in. Context should be flushed with QLPreviewRequestFlushContext()
 ///
 /// Parameters:
@@ -4198,16 +7084,40 @@ extern "C" fn objc2_ffi_ql_preview_request_create_context(preview : QLPreviewReq
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcreatecontext(_:_:_:_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub fn[S : @CoreFoundation.AsCFDictionary] ql_preview_request_create_context(preview : QLPreviewRequest, size : @CoreFoundation.CGSize, is_bitmap : Bool, properties : S) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGContext]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] ql_preview_request_create_context(
+  preview : QLPreviewRequest,
+  size : @CoreFoundation.CGSize,
+  is_bitmap : Bool,
+  properties : S,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGContext]? raise @Objc2Runtime.CocoaError {
   let properties = properties.as_cfdictionary()
-  @Objc2Runtime.require_symbol("ql_preview_request_create_context", b"QLPreviewRequestCreateContext")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ql_preview_request_create_context(preview, size.width, size.height, is_bitmap, properties))
+  @Objc2Runtime.require_symbol(
+    "ql_preview_request_create_context", b"QLPreviewRequestCreateContext",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ql_preview_request_create_context(
+      preview,
+      size.width,
+      size.height,
+      is_bitmap,
+      properties,
+    ),
+  )
 }
 
 ///|
 #borrow(preview, auxiliary_info, properties)
-extern "C" fn objc2_ffi_ql_preview_request_create_pdf_context(preview : QLPreviewRequest, media_box_f0 : Double, media_box_f1 : Double, media_box_f2 : Double, media_box_f3 : Double, auxiliary_info : @CoreFoundation.CFDictionary, properties : @CoreFoundation.CFDictionary) -> @CoreGraphics.CGContext = "objc2_QLPreviewRequestCreatePDFContext"
+extern "C" fn objc2_ffi_ql_preview_request_create_pdf_context(
+  preview : QLPreviewRequest,
+  media_box_f0 : Double,
+  media_box_f1 : Double,
+  media_box_f2 : Double,
+  media_box_f3 : Double,
+  auxiliary_info : @CoreFoundation.CFDictionary,
+  properties : @CoreFoundation.CFDictionary,
+) -> @CoreGraphics.CGContext = "objc2_QLPreviewRequestCreatePDFContext"
 
+///|
 /// Creates a PDF context to draw the preview in, likely to be multi-pages. Context should be flushed with QLPreviewRequestFlushContext()
 ///
 /// Parameters:
@@ -4220,11 +7130,28 @@ extern "C" fn objc2_ffi_ql_preview_request_create_pdf_context(preview : QLPrevie
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcreatepdfcontext(_:_:_:_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFDictionary] ql_preview_request_create_pdf_context(preview : QLPreviewRequest, media_box : @CoreFoundation.CGRect, auxiliary_info : S, properties : S2) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGContext]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFDictionary] ql_preview_request_create_pdf_context(
+  preview : QLPreviewRequest,
+  media_box : @CoreFoundation.CGRect,
+  auxiliary_info : S,
+  properties : S2,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGContext]? raise @Objc2Runtime.CocoaError {
   let auxiliary_info = auxiliary_info.as_cfdictionary()
   let properties = properties.as_cfdictionary()
-  @Objc2Runtime.require_symbol("ql_preview_request_create_pdf_context", b"QLPreviewRequestCreatePDFContext")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ql_preview_request_create_pdf_context(preview, media_box.origin.x, media_box.origin.y, media_box.size.width, media_box.size.height, auxiliary_info, properties))
+  @Objc2Runtime.require_symbol(
+    "ql_preview_request_create_pdf_context", b"QLPreviewRequestCreatePDFContext",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ql_preview_request_create_pdf_context(
+      preview,
+      media_box.origin.x,
+      media_box.origin.y,
+      media_box.size.width,
+      media_box.size.height,
+      auxiliary_info,
+      properties,
+    ),
+  )
 }
 
 ///|
@@ -4239,12 +7166,22 @@ pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFDictionary] 
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestflushcontext(_:_:)
 #borrow(preview, context)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub extern "C" fn ql_preview_request_flush_context(preview : QLPreviewRequest, context : @CoreGraphics.CGContext) -> Unit = "objc2_QLPreviewRequestFlushContext"
+pub extern "C" fn ql_preview_request_flush_context(
+  preview : QLPreviewRequest,
+  context : @CoreGraphics.CGContext,
+) -> Unit = "objc2_QLPreviewRequestFlushContext"
 
 ///|
 #borrow(allocator, url, options)
-extern "C" fn objc2_ffi_ql_thumbnail_image_create(allocator : @CoreFoundation.CFAllocator, url : @CoreFoundation.CFURL, max_thumbnail_size_f0 : Double, max_thumbnail_size_f1 : Double, options : @CoreFoundation.CFDictionary) -> @CoreGraphics.CGImage = "objc2_QLThumbnailImageCreate"
+extern "C" fn objc2_ffi_ql_thumbnail_image_create(
+  allocator : @CoreFoundation.CFAllocator,
+  url : @CoreFoundation.CFURL,
+  max_thumbnail_size_f0 : Double,
+  max_thumbnail_size_f1 : Double,
+  options : @CoreFoundation.CFDictionary,
+) -> @CoreGraphics.CGImage = "objc2_QLThumbnailImageCreate"
 
+///|
 /// Creates a thumbnail for the designated file. Returns NULL if Quick Look does not support this file type.
 ///
 /// Parameters:
@@ -4261,126 +7198,235 @@ extern "C" fn objc2_ffi_ql_thumbnail_image_create(allocator : @CoreFoundation.CF
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing to generate thumbnails for files.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailimagecreate(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_image_create(allocator? : @CoreFoundation.CFAllocator, url : @CoreFoundation.CFURL, max_thumbnail_size : @CoreFoundation.CGSize, options : S) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_image_create(
+  allocator? : @CoreFoundation.CFAllocator,
+  url : @CoreFoundation.CFURL,
+  max_thumbnail_size : @CoreFoundation.CGSize,
+  options : S,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError {
   let options = options.as_cfdictionary()
-  @Objc2Runtime.require_symbol("ql_thumbnail_image_create", b"QLThumbnailImageCreate")
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_image_create", b"QLThumbnailImageCreate",
+  )
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ql_thumbnail_image_create(objc2_allocator_raw, url, max_thumbnail_size.width, max_thumbnail_size.height, options))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ql_thumbnail_image_create(
+      objc2_allocator_raw,
+      url,
+      max_thumbnail_size.width,
+      max_thumbnail_size.height,
+      options,
+    ),
+  )
 }
 
 ///|
 extern "C" fn objc2_ffi_ql_thumbnail_get_type_id() -> Int64 = "objc2_QLThumbnailGetTypeID"
 
+///|
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgettypeid()
 pub fn ql_thumbnail_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_thumbnail_get_type_id", b"QLThumbnailGetTypeID")
-  (objc2_ffi_ql_thumbnail_get_type_id()).reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_get_type_id", b"QLThumbnailGetTypeID",
+  )
+  objc2_ffi_ql_thumbnail_get_type_id().reinterpret_as_uint64()
 }
 
 ///|
 #borrow(allocator, url, options)
-extern "C" fn objc2_ffi_ql_thumbnail_create(allocator : @CoreFoundation.CFAllocator, url : @CoreFoundation.CFURL, max_thumbnail_size_f0 : Double, max_thumbnail_size_f1 : Double, options : @CoreFoundation.CFDictionary) -> QLThumbnail = "objc2_QLThumbnailCreate"
+extern "C" fn objc2_ffi_ql_thumbnail_create(
+  allocator : @CoreFoundation.CFAllocator,
+  url : @CoreFoundation.CFURL,
+  max_thumbnail_size_f0 : Double,
+  max_thumbnail_size_f1 : Double,
+  options : @CoreFoundation.CFDictionary,
+) -> QLThumbnail = "objc2_QLThumbnailCreate"
 
+///|
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QLThumbnailGenerationRequest in QuickLookThumbnailing to generate thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcreate(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_create(allocator? : @CoreFoundation.CFAllocator, url : @CoreFoundation.CFURL, max_thumbnail_size : @CoreFoundation.CGSize, options : S) -> @Objc2Runtime.CFRetained[QLThumbnail]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_create(
+  allocator? : @CoreFoundation.CFAllocator,
+  url : @CoreFoundation.CFURL,
+  max_thumbnail_size : @CoreFoundation.CGSize,
+  options : S,
+) -> @Objc2Runtime.CFRetained[QLThumbnail]? raise @Objc2Runtime.CocoaError {
   let options = options.as_cfdictionary()
   @Objc2Runtime.require_symbol("ql_thumbnail_create", b"QLThumbnailCreate")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ql_thumbnail_create(objc2_allocator_raw, url, max_thumbnail_size.width, max_thumbnail_size.height, options))
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ql_thumbnail_create(
+      objc2_allocator_raw,
+      url,
+      max_thumbnail_size.width,
+      max_thumbnail_size.height,
+      options,
+    ),
+  )
 }
 
 ///|
 #borrow(thumbnail)
-extern "C" fn objc2_ffi_ql_thumbnail_copy_document_url(thumbnail : QLThumbnail) -> @CoreFoundation.CFURL = "objc2_QLThumbnailCopyDocumentURL"
+extern "C" fn objc2_ffi_ql_thumbnail_copy_document_url(
+  thumbnail : QLThumbnail,
+) -> @CoreFoundation.CFURL = "objc2_QLThumbnailCopyDocumentURL"
 
+///|
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopydocumenturl(_:)
-pub fn ql_thumbnail_copy_document_url(thumbnail : QLThumbnail) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_thumbnail_copy_document_url", b"QLThumbnailCopyDocumentURL")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ql_thumbnail_copy_document_url(thumbnail))
+pub fn ql_thumbnail_copy_document_url(
+  thumbnail : QLThumbnail,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_copy_document_url", b"QLThumbnailCopyDocumentURL",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ql_thumbnail_copy_document_url(thumbnail),
+  )
 }
 
 ///|
-
 #borrow(thumbnail)
-extern "C" fn objc2_pack_ql_thumbnail_get_maximum_size(thumbnail : QLThumbnail) -> Double = "objc2_QLThumbnailGetMaximumSize_pack"
+extern "C" fn objc2_pack_ql_thumbnail_get_maximum_size(
+  thumbnail : QLThumbnail,
+) -> Double = "objc2_QLThumbnailGetMaximumSize_pack"
 
+///|
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QLThumbnailGenerationRequest in QuickLookThumbnailing.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgetmaximumsize(_:)
-pub fn ql_thumbnail_get_maximum_size(thumbnail : QLThumbnail) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_thumbnail_get_maximum_size", b"QLThumbnailGetMaximumSize")
+pub fn ql_thumbnail_get_maximum_size(
+  thumbnail : QLThumbnail,
+) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_get_maximum_size", b"QLThumbnailGetMaximumSize",
+  )
   let objc2_v0 = objc2_pack_ql_thumbnail_get_maximum_size(thumbnail)
-  ({ width: objc2_v0, height: @Objc2Runtime.lane_f64(1) } : @CoreFoundation.CGSize)
+  (
+    { width: objc2_v0, height: @Objc2Runtime.lane_f64(1), } :
+    @CoreFoundation.CGSize)
 }
 
 ///|
 #borrow(thumbnail)
-extern "C" fn objc2_ffi_ql_thumbnail_copy_options(thumbnail : QLThumbnail) -> @CoreFoundation.CFDictionary = "objc2_QLThumbnailCopyOptions"
+extern "C" fn objc2_ffi_ql_thumbnail_copy_options(
+  thumbnail : QLThumbnail,
+) -> @CoreFoundation.CFDictionary = "objc2_QLThumbnailCopyOptions"
 
+///|
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopyoptions(_:)
-pub fn ql_thumbnail_copy_options(thumbnail : QLThumbnail) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_thumbnail_copy_options", b"QLThumbnailCopyOptions")
-  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ql_thumbnail_copy_options(thumbnail))
+pub fn ql_thumbnail_copy_options(
+  thumbnail : QLThumbnail,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_copy_options", b"QLThumbnailCopyOptions",
+  )
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_ffi_ql_thumbnail_copy_options(thumbnail),
+  )
 }
 
 ///|
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QLThumbnailGenerator in QuickLookThumbnailing to generate thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnaildispatchasync(_:_:_:)
-pub fn ql_thumbnail_dispatch_async(thumbnail : QLThumbnail, queue : @Dispatch.DispatchQueue, completion : () -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_thumbnail_dispatch_async", b"QLThumbnailDispatchAsync")
-  ql_thumbnail_dispatch_async_raw(thumbnail, queue, @Objc2Runtime.block_void(completion).unwrap())
+pub fn ql_thumbnail_dispatch_async(
+  thumbnail : QLThumbnail,
+  queue : @Dispatch.DispatchQueue,
+  completion : () -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_dispatch_async", b"QLThumbnailDispatchAsync",
+  )
+  ql_thumbnail_dispatch_async_raw(
+    thumbnail,
+    queue,
+    @Objc2Runtime.block_void(completion).unwrap(),
+  )
 }
 
 ///|
 #borrow(thumbnail, queue, completion)
-extern "C" fn objc2_ffi_ql_thumbnail_dispatch_async(thumbnail : QLThumbnail, queue : Object, completion : @Objc2Runtime.Block) -> Unit = "objc2_QLThumbnailDispatchAsync"
+extern "C" fn objc2_ffi_ql_thumbnail_dispatch_async(
+  thumbnail : QLThumbnail,
+  queue : Object,
+  completion : @Objc2Runtime.Block,
+) -> Unit = "objc2_QLThumbnailDispatchAsync"
 
+///|
 /// Raw form of `ql_thumbnail_dispatch_async`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ql_thumbnail_dispatch_async_raw(thumbnail : QLThumbnail, queue : @Dispatch.DispatchQueue, completion : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_thumbnail_dispatch_async_raw", b"QLThumbnailDispatchAsync")
-  objc2_ffi_ql_thumbnail_dispatch_async(thumbnail, queue.as_object(), completion)
+pub fn ql_thumbnail_dispatch_async_raw(
+  thumbnail : QLThumbnail,
+  queue : @Dispatch.DispatchQueue,
+  completion : @Objc2Runtime.Block,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_dispatch_async_raw", b"QLThumbnailDispatchAsync",
+  )
+  objc2_ffi_ql_thumbnail_dispatch_async(
+    thumbnail,
+    queue.as_object(),
+    completion,
+  )
 }
 
 ///|
 #borrow(thumbnail)
-extern "C" fn objc2_ffi_ql_thumbnail_copy_image(thumbnail : QLThumbnail) -> @CoreGraphics.CGImage = "objc2_QLThumbnailCopyImage"
+extern "C" fn objc2_ffi_ql_thumbnail_copy_image(
+  thumbnail : QLThumbnail,
+) -> @CoreGraphics.CGImage = "objc2_QLThumbnailCopyImage"
 
+///|
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopyimage(_:)
-pub fn ql_thumbnail_copy_image(thumbnail : QLThumbnail) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_thumbnail_copy_image", b"QLThumbnailCopyImage")
+pub fn ql_thumbnail_copy_image(
+  thumbnail : QLThumbnail,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_copy_image", b"QLThumbnailCopyImage",
+  )
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_ql_thumbnail_copy_image(thumbnail))
 }
 
 ///|
-
 #borrow(thumbnail)
-extern "C" fn objc2_pack_ql_thumbnail_get_content_rect(thumbnail : QLThumbnail) -> Double = "objc2_QLThumbnailGetContentRect_pack"
+extern "C" fn objc2_pack_ql_thumbnail_get_content_rect(
+  thumbnail : QLThumbnail,
+) -> Double = "objc2_QLThumbnailGetContentRect_pack"
 
+///|
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgetcontentrect(_:)
-pub fn ql_thumbnail_get_content_rect(thumbnail : QLThumbnail) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol("ql_thumbnail_get_content_rect", b"QLThumbnailGetContentRect")
+pub fn ql_thumbnail_get_content_rect(
+  thumbnail : QLThumbnail,
+) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ql_thumbnail_get_content_rect", b"QLThumbnailGetContentRect",
+  )
   let objc2_v0 = objc2_pack_ql_thumbnail_get_content_rect(thumbnail)
-  ({ origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1) }, size: { width: @Objc2Runtime.lane_f64(2), height: @Objc2Runtime.lane_f64(3) } } : @CoreFoundation.CGRect)
+  (
+    {
+      origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1), },
+      size: {
+        width: @Objc2Runtime.lane_f64(2),
+        height: @Objc2Runtime.lane_f64(3),
+      },
+    } : @CoreFoundation.CGRect)
 }
 
 ///|
@@ -4402,7 +7448,11 @@ pub extern "C" fn ql_thumbnail_is_cancelled(thumbnail : QLThumbnail) -> Bool = "
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlthumbnailpropertyextensionkey
 pub fn k_ql_thumbnail_property_extension_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLThumbnailPropertyExtensionKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLThumbnailPropertyExtensionKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4410,7 +7460,11 @@ pub fn k_ql_thumbnail_property_extension_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlthumbnailpropertybadgeimagekey
 pub fn k_ql_thumbnail_property_badge_image_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLThumbnailPropertyBadgeImageKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLThumbnailPropertyBadgeImageKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4421,7 +7475,11 @@ pub fn k_ql_thumbnail_property_badge_image_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlthumbnailpropertybasebundlepathkey
 pub fn k_ql_thumbnail_property_base_bundle_path_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLThumbnailPropertyBaseBundlePathKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLThumbnailPropertyBaseBundlePathKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4429,7 +7487,11 @@ pub fn k_ql_thumbnail_property_base_bundle_path_key() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewpropertydisplaynamekey
 pub fn k_ql_preview_property_display_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLPreviewPropertyDisplayNameKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLPreviewPropertyDisplayNameKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4437,7 +7499,11 @@ pub fn k_ql_preview_property_display_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewpropertywidthkey
 pub fn k_ql_preview_property_width_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLPreviewPropertyWidthKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLPreviewPropertyWidthKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4445,7 +7511,11 @@ pub fn k_ql_preview_property_width_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewpropertyheightkey
 pub fn k_ql_preview_property_height_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLPreviewPropertyHeightKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLPreviewPropertyHeightKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4456,7 +7526,11 @@ pub fn k_ql_preview_property_height_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewpropertybasebundlepathkey
 pub fn k_ql_preview_property_base_bundle_path_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLPreviewPropertyBaseBundlePathKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLPreviewPropertyBaseBundlePathKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4464,7 +7538,11 @@ pub fn k_ql_preview_property_base_bundle_path_key() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewpropertystringencodingkey
 pub fn k_ql_preview_property_string_encoding_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLPreviewPropertyStringEncodingKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLPreviewPropertyStringEncodingKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4472,7 +7550,11 @@ pub fn k_ql_preview_property_string_encoding_key() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewpropertypdfstylekey
 pub fn k_ql_preview_property_pdf_style_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLPreviewPropertyPDFStyleKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLPreviewPropertyPDFStyleKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4482,7 +7564,11 @@ pub fn k_ql_preview_property_pdf_style_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewoptioncursorkey
 pub fn k_ql_preview_option_cursor_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLPreviewOptionCursorKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLPreviewOptionCursorKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4491,7 +7577,11 @@ pub fn k_ql_preview_option_cursor_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewpropertycursorkey
 pub fn k_ql_preview_property_cursor_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLPreviewPropertyCursorKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLPreviewPropertyCursorKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4499,7 +7589,11 @@ pub fn k_ql_preview_property_cursor_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewpropertymimetypekey
 pub fn k_ql_preview_property_mime_type_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLPreviewPropertyMIMETypeKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLPreviewPropertyMIMETypeKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4507,7 +7601,11 @@ pub fn k_ql_preview_property_mime_type_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewpropertytextencodingnamekey
 pub fn k_ql_preview_property_text_encoding_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLPreviewPropertyTextEncodingNameKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLPreviewPropertyTextEncodingNameKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4515,7 +7613,11 @@ pub fn k_ql_preview_property_text_encoding_name_key() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewpropertyattachmentdatakey
 pub fn k_ql_preview_property_attachment_data_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLPreviewPropertyAttachmentDataKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLPreviewPropertyAttachmentDataKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4527,7 +7629,11 @@ pub fn k_ql_preview_property_attachment_data_key() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewpropertyattachmentskey
 pub fn k_ql_preview_property_attachments_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLPreviewPropertyAttachmentsKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLPreviewPropertyAttachmentsKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4535,7 +7641,11 @@ pub fn k_ql_preview_property_attachments_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlpreviewcontentidscheme
 pub fn k_ql_preview_content_id_scheme() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLPreviewContentIDScheme").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLPreviewContentIDScheme").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4543,7 +7653,11 @@ pub fn k_ql_preview_content_id_scheme() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlthumbnailoptioniconmodekey
 pub fn k_ql_thumbnail_option_icon_mode_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLThumbnailOptionIconModeKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLThumbnailOptionIconModeKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
@@ -4551,33 +7665,80 @@ pub fn k_ql_thumbnail_option_icon_mode_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/kqlthumbnailoptionscalefactorkey
 pub fn k_ql_thumbnail_option_scale_factor_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kQLThumbnailOptionScaleFactorKey").as_ptr()))
+  @CoreFoundation.adopt_cfstring(
+    @CoreFoundation.CFString::from_ptr(
+      @Objc2Runtime.symbol_cf(b"kQLThumbnailOptionScaleFactorKey").as_ptr(),
+    ),
+  )
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_bool_of_oCGContext_id_err_ffi(
-  invoke : FuncRef[(((@CoreGraphics.CGContext, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError), @CoreGraphics.CGContext, @Objc2Runtime.NullableObject) -> Int],
+  invoke : FuncRef[
+    (
+      (@CoreGraphics.CGContext, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError,
+      @CoreGraphics.CGContext,
+      @Objc2Runtime.NullableObject,
+    ) -> Int32,
+  ],
   closure : (@CoreGraphics.CGContext, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError,
 ) -> @Objc2Runtime.NullableObject = "objc2_quick_look_blk_bool_of_oCGContext_id_err"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_bool_of_oCGContext_id_err(f : (@CoreGraphics.CGContext, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(objc2_blk_bool_of_oCGContext_id_err_ffi(fn(g, x0, x1) { try g(x0, @Objc2Runtime.adopt_object(x1)) catch { objc2_e => { @Objc2Runtime.block_error_out(objc2_e); 0 } } noraise { objc2_r => if objc2_r { 1 } else { 0 } } }, f))
+fn objc2_blk_bool_of_oCGContext_id_err(
+  f : (@CoreGraphics.CGContext, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError,
+) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(
+    objc2_blk_bool_of_oCGContext_id_err_ffi(
+      fn(g, x0, x1) {
+        try g(x0, @Objc2Runtime.adopt_object(x1)) catch {
+          objc2_e => {
+            @Objc2Runtime.block_error_out(objc2_e)
+            0
+          }
+        } noraise {
+          objc2_r => if objc2_r { 1 } else { 0 }
+        }
+      },
+      f,
+    ),
+  )
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_id_of_id_err_ffi(
-  invoke : FuncRef[(((@Objc2Runtime.Object?) -> @Objc2Runtime.Object? raise @Objc2Runtime.CocoaError), @Objc2Runtime.NullableObject) -> @Objc2Runtime.Object],
+  invoke : FuncRef[
+    (
+      (@Objc2Runtime.Object?) -> @Objc2Runtime.Object? raise @Objc2Runtime.CocoaError,
+      @Objc2Runtime.NullableObject,
+    ) -> @Objc2Runtime.Object,
+  ],
   closure : (@Objc2Runtime.Object?) -> @Objc2Runtime.Object? raise @Objc2Runtime.CocoaError,
 ) -> @Objc2Runtime.NullableObject = "objc2_quick_look_blk_id_of_id_err"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_id_of_id_err(f : (@Objc2Runtime.Object?) -> @Objc2Runtime.Object? raise @Objc2Runtime.CocoaError) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(objc2_blk_id_of_id_err_ffi(fn(g, x0) { try g(@Objc2Runtime.adopt_object(x0)) catch { objc2_e => { @Objc2Runtime.block_error_out(objc2_e); @Objc2Runtime.object_or_none(None) } } noraise { objc2_r => @Objc2Runtime.object_or_none(objc2_r) } }, f))
+fn objc2_blk_id_of_id_err(
+  f : (@Objc2Runtime.Object?) -> @Objc2Runtime.Object? raise @Objc2Runtime.CocoaError,
+) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(
+    objc2_blk_id_of_id_err_ffi(
+      fn(g, x0) {
+        try g(@Objc2Runtime.adopt_object(x0)) catch {
+          objc2_e => {
+            @Objc2Runtime.block_error_out(objc2_e)
+            @Objc2Runtime.object_or_none(None)
+          }
+        } noraise {
+          objc2_r => @Objc2Runtime.object_or_none(objc2_r)
+        }
+      },
+      f,
+    ),
+  )
 }
 
 ///|
@@ -4593,7 +7754,9 @@ fn objc2_blk_id_of_id_err(f : (@Objc2Runtime.Object?) -> @Objc2Runtime.Object? r
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcopyurl(_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn QLThumbnailRequest::copy_url(self : QLThumbnailRequest) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
+pub fn QLThumbnailRequest::copy_url(
+  self : QLThumbnailRequest,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
   ql_thumbnail_request_copy_url(self)
 }
 
@@ -4610,7 +7773,9 @@ pub fn QLThumbnailRequest::copy_url(self : QLThumbnailRequest) -> @Objc2Runtime.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcopyoptions(_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn QLThumbnailRequest::copy_options(self : QLThumbnailRequest) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn QLThumbnailRequest::copy_options(
+  self : QLThumbnailRequest,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   ql_thumbnail_request_copy_options(self)
 }
 
@@ -4627,7 +7792,9 @@ pub fn QLThumbnailRequest::copy_options(self : QLThumbnailRequest) -> @Objc2Runt
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcopycontentuti(_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn QLThumbnailRequest::copy_content_uti(self : QLThumbnailRequest) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn QLThumbnailRequest::copy_content_uti(
+  self : QLThumbnailRequest,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   ql_thumbnail_request_copy_content_uti(self)
 }
 
@@ -4644,38 +7811,56 @@ pub fn QLThumbnailRequest::copy_content_uti(self : QLThumbnailRequest) -> @Objc2
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestgetmaximumsize(_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn QLThumbnailRequest::maximum_size(self : QLThumbnailRequest) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
+pub fn QLThumbnailRequest::maximum_size(
+  self : QLThumbnailRequest,
+) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
   ql_thumbnail_request_get_maximum_size(self)
 }
 
 ///|
 /// Method form of `ql_thumbnail_request_get_generator_bundle`.
-pub fn QLThumbnailRequest::generator_bundle(self : QLThumbnailRequest) -> @CoreFoundation.CFBundle {
+pub fn QLThumbnailRequest::generator_bundle(
+  self : QLThumbnailRequest,
+) -> @CoreFoundation.CFBundle {
   ql_thumbnail_request_get_generator_bundle(self)
 }
 
 ///|
 /// Method form of `ql_thumbnail_request_set_document_object`.
-pub fn QLThumbnailRequest::set_document_object(self : QLThumbnailRequest, object : @Objc2Runtime.Ptr, callbacks : @Objc2Runtime.Ptr) -> Unit {
+pub fn QLThumbnailRequest::set_document_object(
+  self : QLThumbnailRequest,
+  object : @Objc2Runtime.Ptr,
+  callbacks : @Objc2Runtime.Ptr,
+) -> Unit {
   ql_thumbnail_request_set_document_object(self, object, callbacks)
 }
 
 ///|
 /// Method form of `ql_thumbnail_request_get_document_object`.
-pub fn QLThumbnailRequest::document_object(self : QLThumbnailRequest) -> @Objc2Runtime.Ptr {
+pub fn QLThumbnailRequest::document_object(
+  self : QLThumbnailRequest,
+) -> @Objc2Runtime.Ptr {
   ql_thumbnail_request_get_document_object(self)
 }
 
 ///|
 /// Method form of `ql_thumbnail_request_set_image`.
-pub fn[S : @CoreFoundation.AsCFDictionary] QLThumbnailRequest::set_image(self : QLThumbnailRequest, image : @CoreGraphics.CGImage, properties : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFDictionary] QLThumbnailRequest::set_image(
+  self : QLThumbnailRequest,
+  image : @CoreGraphics.CGImage,
+  properties : S,
+) -> Unit {
   let properties = properties.as_cfdictionary()
   ql_thumbnail_request_set_image(self, image, properties)
 }
 
 ///|
 /// Method form of `ql_thumbnail_request_set_image_with_data`.
-pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFDictionary] QLThumbnailRequest::set_image_with_data(self : QLThumbnailRequest, data : S, properties : S2) -> Unit {
+pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFDictionary] QLThumbnailRequest::set_image_with_data(
+  self : QLThumbnailRequest,
+  data : S,
+  properties : S2,
+) -> Unit {
   let data = data.as_cfdata()
   let properties = properties.as_cfdictionary()
   ql_thumbnail_request_set_image_with_data(self, data, properties)
@@ -4699,41 +7884,78 @@ pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFDictionary] QLThum
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcreatecontext(_:_:_:_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
-pub fn[S : @CoreFoundation.AsCFDictionary] QLThumbnailRequest::create_context(self : QLThumbnailRequest, size : @CoreFoundation.CGSize, is_bitmap : Bool, properties : S) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGContext]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] QLThumbnailRequest::create_context(
+  self : QLThumbnailRequest,
+  size : @CoreFoundation.CGSize,
+  is_bitmap : Bool,
+  properties : S,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGContext]? raise @Objc2Runtime.CocoaError {
   let properties = properties.as_cfdictionary()
   ql_thumbnail_request_create_context(self, size, is_bitmap, properties)
 }
 
 ///|
 /// Method form of `ql_thumbnail_request_flush_context`.
-pub fn QLThumbnailRequest::flush_context(self : QLThumbnailRequest, context : @CoreGraphics.CGContext) -> Unit {
+pub fn QLThumbnailRequest::flush_context(
+  self : QLThumbnailRequest,
+  context : @CoreGraphics.CGContext,
+) -> Unit {
   ql_thumbnail_request_flush_context(self, context)
 }
 
 ///|
 /// Method form of `ql_thumbnail_request_set_image_at_url`.
-pub fn[S : @CoreFoundation.AsCFDictionary] QLThumbnailRequest::set_image_at_url(self : QLThumbnailRequest, url : @CoreFoundation.CFURL, properties : S) -> Unit {
+pub fn[S : @CoreFoundation.AsCFDictionary] QLThumbnailRequest::set_image_at_url(
+  self : QLThumbnailRequest,
+  url : @CoreFoundation.CFURL,
+  properties : S,
+) -> Unit {
   let properties = properties.as_cfdictionary()
   ql_thumbnail_request_set_image_at_url(self, url, properties)
 }
 
 ///|
 /// Method form of `ql_thumbnail_request_set_thumbnail_with_data_representation`.
-pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFDictionary, S4 : @CoreFoundation.AsCFDictionary] QLThumbnailRequest::set_thumbnail_with_data_representation(self : QLThumbnailRequest, data : S, content_type_uti : S2, preview_properties : S3, properties : S4) -> Unit {
+pub fn[
+  S : @CoreFoundation.AsCFData,
+  S2 : @CoreFoundation.AsCFString,
+  S3 : @CoreFoundation.AsCFDictionary,
+  S4 : @CoreFoundation.AsCFDictionary,
+] QLThumbnailRequest::set_thumbnail_with_data_representation(
+  self : QLThumbnailRequest,
+  data : S,
+  content_type_uti : S2,
+  preview_properties : S3,
+  properties : S4,
+) -> Unit {
   let data = data.as_cfdata()
   let content_type_uti = content_type_uti.as_cfstring()
   let preview_properties = preview_properties.as_cfdictionary()
   let properties = properties.as_cfdictionary()
-  ql_thumbnail_request_set_thumbnail_with_data_representation(self, data, content_type_uti, preview_properties, properties)
+  ql_thumbnail_request_set_thumbnail_with_data_representation(
+    self, data, content_type_uti, preview_properties, properties,
+  )
 }
 
 ///|
 /// Method form of `ql_thumbnail_request_set_thumbnail_with_url_representation`.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary, S3 : @CoreFoundation.AsCFDictionary] QLThumbnailRequest::set_thumbnail_with_url_representation(self : QLThumbnailRequest, url : @CoreFoundation.CFURL, content_type_uti : S, preview_properties : S2, properties : S3) -> Unit {
+pub fn[
+  S : @CoreFoundation.AsCFString,
+  S2 : @CoreFoundation.AsCFDictionary,
+  S3 : @CoreFoundation.AsCFDictionary,
+] QLThumbnailRequest::set_thumbnail_with_url_representation(
+  self : QLThumbnailRequest,
+  url : @CoreFoundation.CFURL,
+  content_type_uti : S,
+  preview_properties : S2,
+  properties : S3,
+) -> Unit {
   let content_type_uti = content_type_uti.as_cfstring()
   let preview_properties = preview_properties.as_cfdictionary()
   let properties = properties.as_cfdictionary()
-  ql_thumbnail_request_set_thumbnail_with_url_representation(self, url, content_type_uti, preview_properties, properties)
+  ql_thumbnail_request_set_thumbnail_with_url_representation(
+    self, url, content_type_uti, preview_properties, properties,
+  )
 }
 
 ///|
@@ -4755,7 +7977,9 @@ pub fn QLThumbnailRequest::is_cancelled(self : QLThumbnailRequest) -> Bool {
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcopyurl(_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub fn QLPreviewRequest::copy_url(self : QLPreviewRequest) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
+pub fn QLPreviewRequest::copy_url(
+  self : QLPreviewRequest,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
   ql_preview_request_copy_url(self)
 }
 
@@ -4772,7 +7996,9 @@ pub fn QLPreviewRequest::copy_url(self : QLPreviewRequest) -> @Objc2Runtime.CFRe
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcopyoptions(_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub fn QLPreviewRequest::copy_options(self : QLPreviewRequest) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn QLPreviewRequest::copy_options(
+  self : QLPreviewRequest,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   ql_preview_request_copy_options(self)
 }
 
@@ -4789,25 +8015,35 @@ pub fn QLPreviewRequest::copy_options(self : QLPreviewRequest) -> @Objc2Runtime.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcopycontentuti(_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub fn QLPreviewRequest::copy_content_uti(self : QLPreviewRequest) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn QLPreviewRequest::copy_content_uti(
+  self : QLPreviewRequest,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   ql_preview_request_copy_content_uti(self)
 }
 
 ///|
 /// Method form of `ql_preview_request_get_generator_bundle`.
-pub fn QLPreviewRequest::generator_bundle(self : QLPreviewRequest) -> @CoreFoundation.CFBundle {
+pub fn QLPreviewRequest::generator_bundle(
+  self : QLPreviewRequest,
+) -> @CoreFoundation.CFBundle {
   ql_preview_request_get_generator_bundle(self)
 }
 
 ///|
 /// Method form of `ql_preview_request_set_document_object`.
-pub fn QLPreviewRequest::set_document_object(self : QLPreviewRequest, object : @Objc2Runtime.Ptr, callbacks : @Objc2Runtime.Ptr) -> Unit {
+pub fn QLPreviewRequest::set_document_object(
+  self : QLPreviewRequest,
+  object : @Objc2Runtime.Ptr,
+  callbacks : @Objc2Runtime.Ptr,
+) -> Unit {
   ql_preview_request_set_document_object(self, object, callbacks)
 }
 
 ///|
 /// Method form of `ql_preview_request_get_document_object`.
-pub fn QLPreviewRequest::document_object(self : QLPreviewRequest) -> @Objc2Runtime.Ptr {
+pub fn QLPreviewRequest::document_object(
+  self : QLPreviewRequest,
+) -> @Objc2Runtime.Ptr {
   ql_preview_request_get_document_object(self)
 }
 
@@ -4819,19 +8055,37 @@ pub fn QLPreviewRequest::is_cancelled(self : QLPreviewRequest) -> Bool {
 
 ///|
 /// Method form of `ql_preview_request_set_data_representation`.
-pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFDictionary] QLPreviewRequest::set_data_representation(self : QLPreviewRequest, data : S, content_type_uti : S2, properties : S3) -> Unit {
+pub fn[
+  S : @CoreFoundation.AsCFData,
+  S2 : @CoreFoundation.AsCFString,
+  S3 : @CoreFoundation.AsCFDictionary,
+] QLPreviewRequest::set_data_representation(
+  self : QLPreviewRequest,
+  data : S,
+  content_type_uti : S2,
+  properties : S3,
+) -> Unit {
   let data = data.as_cfdata()
   let content_type_uti = content_type_uti.as_cfstring()
   let properties = properties.as_cfdictionary()
-  ql_preview_request_set_data_representation(self, data, content_type_uti, properties)
+  ql_preview_request_set_data_representation(
+    self, data, content_type_uti, properties,
+  )
 }
 
 ///|
 /// Method form of `ql_preview_request_set_url_representation`.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] QLPreviewRequest::set_url_representation(self : QLPreviewRequest, url : @CoreFoundation.CFURL, content_type_uti : S, properties : S2) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] QLPreviewRequest::set_url_representation(
+  self : QLPreviewRequest,
+  url : @CoreFoundation.CFURL,
+  content_type_uti : S,
+  properties : S2,
+) -> Unit {
   let content_type_uti = content_type_uti.as_cfstring()
   let properties = properties.as_cfdictionary()
-  ql_preview_request_set_url_representation(self, url, content_type_uti, properties)
+  ql_preview_request_set_url_representation(
+    self, url, content_type_uti, properties,
+  )
 }
 
 ///|
@@ -4848,7 +8102,12 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] QLPr
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcreatecontext(_:_:_:_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub fn[S : @CoreFoundation.AsCFDictionary] QLPreviewRequest::create_context(self : QLPreviewRequest, size : @CoreFoundation.CGSize, is_bitmap : Bool, properties : S) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGContext]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary] QLPreviewRequest::create_context(
+  self : QLPreviewRequest,
+  size : @CoreFoundation.CGSize,
+  is_bitmap : Bool,
+  properties : S,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGContext]? raise @Objc2Runtime.CocoaError {
   let properties = properties.as_cfdictionary()
   ql_preview_request_create_context(self, size, is_bitmap, properties)
 }
@@ -4867,15 +8126,25 @@ pub fn[S : @CoreFoundation.AsCFDictionary] QLPreviewRequest::create_context(self
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcreatepdfcontext(_:_:_:_:)
 #deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
-pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFDictionary] QLPreviewRequest::create_pdf_context(self : QLPreviewRequest, media_box : @CoreFoundation.CGRect, auxiliary_info : S, properties : S2) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGContext]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFDictionary] QLPreviewRequest::create_pdf_context(
+  self : QLPreviewRequest,
+  media_box : @CoreFoundation.CGRect,
+  auxiliary_info : S,
+  properties : S2,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGContext]? raise @Objc2Runtime.CocoaError {
   let auxiliary_info = auxiliary_info.as_cfdictionary()
   let properties = properties.as_cfdictionary()
-  ql_preview_request_create_pdf_context(self, media_box, auxiliary_info, properties)
+  ql_preview_request_create_pdf_context(
+    self, media_box, auxiliary_info, properties,
+  )
 }
 
 ///|
 /// Method form of `ql_preview_request_flush_context`.
-pub fn QLPreviewRequest::flush_context(self : QLPreviewRequest, context : @CoreGraphics.CGContext) -> Unit {
+pub fn QLPreviewRequest::flush_context(
+  self : QLPreviewRequest,
+  context : @CoreGraphics.CGContext,
+) -> Unit {
   ql_preview_request_flush_context(self, context)
 }
 
@@ -4884,7 +8153,9 @@ pub fn QLPreviewRequest::flush_context(self : QLPreviewRequest, context : @CoreG
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopydocumenturl(_:)
-pub fn QLThumbnail::copy_document_url(self : QLThumbnail) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
+pub fn QLThumbnail::copy_document_url(
+  self : QLThumbnail,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
   ql_thumbnail_copy_document_url(self)
 }
 
@@ -4893,7 +8164,9 @@ pub fn QLThumbnail::copy_document_url(self : QLThumbnail) -> @Objc2Runtime.CFRet
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QLThumbnailGenerationRequest in QuickLookThumbnailing.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgetmaximumsize(_:)
-pub fn QLThumbnail::maximum_size(self : QLThumbnail) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
+pub fn QLThumbnail::maximum_size(
+  self : QLThumbnail,
+) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
   ql_thumbnail_get_maximum_size(self)
 }
 
@@ -4902,7 +8175,9 @@ pub fn QLThumbnail::maximum_size(self : QLThumbnail) -> @CoreFoundation.CGSize r
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopyoptions(_:)
-pub fn QLThumbnail::copy_options(self : QLThumbnail) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
+pub fn QLThumbnail::copy_options(
+  self : QLThumbnail,
+) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
   ql_thumbnail_copy_options(self)
 }
 
@@ -4911,7 +8186,11 @@ pub fn QLThumbnail::copy_options(self : QLThumbnail) -> @Objc2Runtime.CFRetained
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QLThumbnailGenerator in QuickLookThumbnailing to generate thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnaildispatchasync(_:_:_:)
-pub fn QLThumbnail::dispatch_async(self : QLThumbnail, queue : @Dispatch.DispatchQueue, completion : () -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn QLThumbnail::dispatch_async(
+  self : QLThumbnail,
+  queue : @Dispatch.DispatchQueue,
+  completion : () -> Unit,
+) -> Unit raise @Objc2Runtime.CocoaError {
   ql_thumbnail_dispatch_async(self, queue, completion)
 }
 
@@ -4919,7 +8198,11 @@ pub fn QLThumbnail::dispatch_async(self : QLThumbnail, queue : @Dispatch.Dispatc
 /// Method form of `ql_thumbnail_dispatch_async_raw`.
 /// Raw form of `ql_thumbnail_dispatch_async`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn QLThumbnail::dispatch_async_raw(self : QLThumbnail, queue : @Dispatch.DispatchQueue, completion : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn QLThumbnail::dispatch_async_raw(
+  self : QLThumbnail,
+  queue : @Dispatch.DispatchQueue,
+  completion : @Objc2Runtime.Block,
+) -> Unit raise @Objc2Runtime.CocoaError {
   ql_thumbnail_dispatch_async_raw(self, queue, completion)
 }
 
@@ -4928,7 +8211,9 @@ pub fn QLThumbnail::dispatch_async_raw(self : QLThumbnail, queue : @Dispatch.Dis
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopyimage(_:)
-pub fn QLThumbnail::copy_image(self : QLThumbnail) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError {
+pub fn QLThumbnail::copy_image(
+  self : QLThumbnail,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError {
   ql_thumbnail_copy_image(self)
 }
 
@@ -4937,7 +8222,9 @@ pub fn QLThumbnail::copy_image(self : QLThumbnail) -> @Objc2Runtime.CFRetained[@
 /// Deprecated in macOS 15.0, newer than the minimum OS (no warning while older systems are supported). Use QuickLookThumbnailing for thumbnails.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgetcontentrect(_:)
-pub fn QLThumbnail::content_rect(self : QLThumbnail) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError {
+pub fn QLThumbnail::content_rect(
+  self : QLThumbnail,
+) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError {
   ql_thumbnail_get_content_rect(self)
 }
 

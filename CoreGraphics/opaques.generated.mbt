@@ -3,7 +3,10 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(
+  a : @Objc2Runtime.Ptr,
+  b : @Objc2Runtime.Ptr,
+) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -72,12 +75,12 @@ pub fn CGFont::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGFont? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGFont with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGFont with fn as_cftype(self) {
   objc2_cgfont_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGFont with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGFont with fn from_cftype(cf) {
   objc2_cgfont_from_cftype(cf)
 }
 
@@ -92,7 +95,7 @@ pub fn retain_cgfont(p : CGFont) -> @Objc2Runtime.CFRetained[CGFont]? {
 }
 
 ///|
-pub impl Eq for CGFont with equal(self, other) {
+pub impl Eq for CGFont with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -166,12 +169,12 @@ pub fn CGPath::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGPath? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGPath with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGPath with fn as_cftype(self) {
   objc2_cgpath_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGPath with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGPath with fn from_cftype(cf) {
   objc2_cgpath_from_cftype(cf)
 }
 
@@ -186,7 +189,7 @@ pub fn retain_cgpath(p : CGPath) -> @Objc2Runtime.CFRetained[CGPath]? {
 }
 
 ///|
-pub impl Eq for CGPath with equal(self, other) {
+pub impl Eq for CGPath with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -260,17 +263,19 @@ pub fn CGColor::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGColor? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGColor with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGColor with fn as_cftype(self) {
   objc2_cgcolor_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGColor with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGColor with fn from_cftype(cf) {
   objc2_cgcolor_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgcolor_retained(p : CGColor) -> @Objc2Runtime.CFRetained[CGColor]? {
+pub fn adopt_cgcolor_retained(
+  p : CGColor,
+) -> @Objc2Runtime.CFRetained[CGColor]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -280,7 +285,7 @@ pub fn retain_cgcolor(p : CGColor) -> @Objc2Runtime.CFRetained[CGColor]? {
 }
 
 ///|
-pub impl Eq for CGColor with equal(self, other) {
+pub impl Eq for CGColor with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -354,17 +359,19 @@ pub fn CGEvent::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGEvent? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGEvent with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGEvent with fn as_cftype(self) {
   objc2_cgevent_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGEvent with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGEvent with fn from_cftype(cf) {
   objc2_cgevent_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgevent_retained(p : CGEvent) -> @Objc2Runtime.CFRetained[CGEvent]? {
+pub fn adopt_cgevent_retained(
+  p : CGEvent,
+) -> @Objc2Runtime.CFRetained[CGEvent]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -374,7 +381,7 @@ pub fn retain_cgevent(p : CGEvent) -> @Objc2Runtime.CFRetained[CGEvent]? {
 }
 
 ///|
-pub impl Eq for CGEvent with equal(self, other) {
+pub impl Eq for CGEvent with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -448,17 +455,19 @@ pub fn CGImage::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGImage? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGImage with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGImage with fn as_cftype(self) {
   objc2_cgimage_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGImage with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGImage with fn from_cftype(cf) {
   objc2_cgimage_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgimage_retained(p : CGImage) -> @Objc2Runtime.CFRetained[CGImage]? {
+pub fn adopt_cgimage_retained(
+  p : CGImage,
+) -> @Objc2Runtime.CFRetained[CGImage]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -468,7 +477,7 @@ pub fn retain_cgimage(p : CGImage) -> @Objc2Runtime.CFRetained[CGImage]? {
 }
 
 ///|
-pub impl Eq for CGImage with equal(self, other) {
+pub impl Eq for CGImage with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -542,17 +551,19 @@ pub fn CGLayer::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGLayer? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGLayer with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGLayer with fn as_cftype(self) {
   objc2_cglayer_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGLayer with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGLayer with fn from_cftype(cf) {
   objc2_cglayer_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cglayer_retained(p : CGLayer) -> @Objc2Runtime.CFRetained[CGLayer]? {
+pub fn adopt_cglayer_retained(
+  p : CGLayer,
+) -> @Objc2Runtime.CFRetained[CGLayer]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -562,7 +573,7 @@ pub fn retain_cglayer(p : CGLayer) -> @Objc2Runtime.CFRetained[CGLayer]? {
 }
 
 ///|
-pub impl Eq for CGLayer with equal(self, other) {
+pub impl Eq for CGLayer with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -613,7 +624,9 @@ extern "C" fn objc2_cgcontext_to_cftype(p : CGContext) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgcontext_from_cftype(p : @Objc2Runtime.CFType) -> CGContext = "objc2_assume_object"
+extern "C" fn objc2_cgcontext_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGContext = "objc2_assume_object"
 
 ///|
 pub fn CGContext::as_cftype(self : CGContext) -> @Objc2Runtime.CFType {
@@ -636,17 +649,19 @@ pub fn CGContext::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGContext? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGContext with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGContext with fn as_cftype(self) {
   objc2_cgcontext_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGContext with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGContext with fn from_cftype(cf) {
   objc2_cgcontext_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgcontext_retained(p : CGContext) -> @Objc2Runtime.CFRetained[CGContext]? {
+pub fn adopt_cgcontext_retained(
+  p : CGContext,
+) -> @Objc2Runtime.CFRetained[CGContext]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -656,7 +671,7 @@ pub fn retain_cgcontext(p : CGContext) -> @Objc2Runtime.CFRetained[CGContext]? {
 }
 
 ///|
-pub impl Eq for CGContext with equal(self, other) {
+pub impl Eq for CGContext with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -707,7 +722,9 @@ extern "C" fn objc2_cgpdfpage_to_cftype(p : CGPDFPage) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfpage_from_cftype(p : @Objc2Runtime.CFType) -> CGPDFPage = "objc2_assume_object"
+extern "C" fn objc2_cgpdfpage_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGPDFPage = "objc2_assume_object"
 
 ///|
 pub fn CGPDFPage::as_cftype(self : CGPDFPage) -> @Objc2Runtime.CFType {
@@ -730,17 +747,19 @@ pub fn CGPDFPage::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGPDFPage? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGPDFPage with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGPDFPage with fn as_cftype(self) {
   objc2_cgpdfpage_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGPDFPage with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGPDFPage with fn from_cftype(cf) {
   objc2_cgpdfpage_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgpdfpage_retained(p : CGPDFPage) -> @Objc2Runtime.CFRetained[CGPDFPage]? {
+pub fn adopt_cgpdfpage_retained(
+  p : CGPDFPage,
+) -> @Objc2Runtime.CFRetained[CGPDFPage]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -750,7 +769,7 @@ pub fn retain_cgpdfpage(p : CGPDFPage) -> @Objc2Runtime.CFRetained[CGPDFPage]? {
 }
 
 ///|
-pub impl Eq for CGPDFPage with equal(self, other) {
+pub impl Eq for CGPDFPage with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -801,7 +820,9 @@ extern "C" fn objc2_cgpattern_to_cftype(p : CGPattern) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpattern_from_cftype(p : @Objc2Runtime.CFType) -> CGPattern = "objc2_assume_object"
+extern "C" fn objc2_cgpattern_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGPattern = "objc2_assume_object"
 
 ///|
 pub fn CGPattern::as_cftype(self : CGPattern) -> @Objc2Runtime.CFType {
@@ -824,17 +845,19 @@ pub fn CGPattern::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGPattern? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGPattern with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGPattern with fn as_cftype(self) {
   objc2_cgpattern_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGPattern with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGPattern with fn from_cftype(cf) {
   objc2_cgpattern_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgpattern_retained(p : CGPattern) -> @Objc2Runtime.CFRetained[CGPattern]? {
+pub fn adopt_cgpattern_retained(
+  p : CGPattern,
+) -> @Objc2Runtime.CFRetained[CGPattern]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -844,7 +867,7 @@ pub fn retain_cgpattern(p : CGPattern) -> @Objc2Runtime.CFRetained[CGPattern]? {
 }
 
 ///|
-pub impl Eq for CGPattern with equal(self, other) {
+pub impl Eq for CGPattern with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -895,7 +918,9 @@ extern "C" fn objc2_cgshading_to_cftype(p : CGShading) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgshading_from_cftype(p : @Objc2Runtime.CFType) -> CGShading = "objc2_assume_object"
+extern "C" fn objc2_cgshading_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGShading = "objc2_assume_object"
 
 ///|
 pub fn CGShading::as_cftype(self : CGShading) -> @Objc2Runtime.CFType {
@@ -918,17 +943,19 @@ pub fn CGShading::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGShading? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGShading with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGShading with fn as_cftype(self) {
   objc2_cgshading_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGShading with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGShading with fn from_cftype(cf) {
   objc2_cgshading_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgshading_retained(p : CGShading) -> @Objc2Runtime.CFRetained[CGShading]? {
+pub fn adopt_cgshading_retained(
+  p : CGShading,
+) -> @Objc2Runtime.CFRetained[CGShading]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -938,7 +965,7 @@ pub fn retain_cgshading(p : CGShading) -> @Objc2Runtime.CFRetained[CGShading]? {
 }
 
 ///|
-pub impl Eq for CGShading with equal(self, other) {
+pub impl Eq for CGShading with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -985,11 +1012,15 @@ pub fn CGFunction::from_ptr(p : @Objc2Runtime.Ptr) -> CGFunction {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgfunction_to_cftype(p : CGFunction) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgfunction_to_cftype(
+  p : CGFunction,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgfunction_from_cftype(p : @Objc2Runtime.CFType) -> CGFunction = "objc2_assume_object"
+extern "C" fn objc2_cgfunction_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGFunction = "objc2_assume_object"
 
 ///|
 pub fn CGFunction::as_cftype(self : CGFunction) -> @Objc2Runtime.CFType {
@@ -1012,27 +1043,31 @@ pub fn CGFunction::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGFunction? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGFunction with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGFunction with fn as_cftype(self) {
   objc2_cgfunction_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGFunction with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGFunction with fn from_cftype(cf) {
   objc2_cgfunction_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgfunction_retained(p : CGFunction) -> @Objc2Runtime.CFRetained[CGFunction]? {
+pub fn adopt_cgfunction_retained(
+  p : CGFunction,
+) -> @Objc2Runtime.CFRetained[CGFunction]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgfunction(p : CGFunction) -> @Objc2Runtime.CFRetained[CGFunction]? {
+pub fn retain_cgfunction(
+  p : CGFunction,
+) -> @Objc2Runtime.CFRetained[CGFunction]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGFunction with equal(self, other) {
+pub impl Eq for CGFunction with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1079,11 +1114,15 @@ pub fn CGGradient::from_ptr(p : @Objc2Runtime.Ptr) -> CGGradient {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cggradient_to_cftype(p : CGGradient) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cggradient_to_cftype(
+  p : CGGradient,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cggradient_from_cftype(p : @Objc2Runtime.CFType) -> CGGradient = "objc2_assume_object"
+extern "C" fn objc2_cggradient_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGGradient = "objc2_assume_object"
 
 ///|
 pub fn CGGradient::as_cftype(self : CGGradient) -> @Objc2Runtime.CFType {
@@ -1106,27 +1145,31 @@ pub fn CGGradient::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGGradient? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGGradient with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGGradient with fn as_cftype(self) {
   objc2_cggradient_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGGradient with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGGradient with fn from_cftype(cf) {
   objc2_cggradient_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cggradient_retained(p : CGGradient) -> @Objc2Runtime.CFRetained[CGGradient]? {
+pub fn adopt_cggradient_retained(
+  p : CGGradient,
+) -> @Objc2Runtime.CFRetained[CGGradient]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cggradient(p : CGGradient) -> @Objc2Runtime.CFRetained[CGGradient]? {
+pub fn retain_cggradient(
+  p : CGGradient,
+) -> @Objc2Runtime.CFRetained[CGGradient]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGGradient with equal(self, other) {
+pub impl Eq for CGGradient with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1172,7 +1215,7 @@ pub fn CGPDFArray::from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFArray {
 }
 
 ///|
-pub impl Eq for CGPDFArray with equal(self, other) {
+pub impl Eq for CGPDFArray with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1218,7 +1261,7 @@ pub fn CGPDFObject::from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFObject {
 }
 
 ///|
-pub impl Eq for CGPDFObject with equal(self, other) {
+pub impl Eq for CGPDFObject with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1264,7 +1307,7 @@ pub fn CGPDFStream::from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFStream {
 }
 
 ///|
-pub impl Eq for CGPDFStream with equal(self, other) {
+pub impl Eq for CGPDFStream with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1310,7 +1353,7 @@ pub fn CGPDFString::from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFString {
 }
 
 ///|
-pub impl Eq for CGPDFString with equal(self, other) {
+pub impl Eq for CGPDFString with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1343,7 +1386,9 @@ extern "C" fn objc2_cgcolorspace_to_ptr(p : CGColorSpace) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgcolorspace_from_ptr(p : @Objc2Runtime.Ptr) -> CGColorSpace = "objc2_assume_object"
+extern "C" fn objc2_cgcolorspace_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGColorSpace = "objc2_assume_object"
 
 ///|
 pub fn CGColorSpace::as_ptr(self : CGColorSpace) -> @Objc2Runtime.Ptr {
@@ -1357,11 +1402,15 @@ pub fn CGColorSpace::from_ptr(p : @Objc2Runtime.Ptr) -> CGColorSpace {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgcolorspace_to_cftype(p : CGColorSpace) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgcolorspace_to_cftype(
+  p : CGColorSpace,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgcolorspace_from_cftype(p : @Objc2Runtime.CFType) -> CGColorSpace = "objc2_assume_object"
+extern "C" fn objc2_cgcolorspace_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGColorSpace = "objc2_assume_object"
 
 ///|
 pub fn CGColorSpace::as_cftype(self : CGColorSpace) -> @Objc2Runtime.CFType {
@@ -1375,7 +1424,9 @@ pub fn CGColorSpace::from_cftype(cf : @Objc2Runtime.CFType) -> CGColorSpace {
 
 ///|
 /// `Some` when `cf` really is a CGColorSpace (`CGColorSpaceGetTypeID`).
-pub fn CGColorSpace::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGColorSpace? {
+pub fn CGColorSpace::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGColorSpace? {
   if @Objc2Runtime.cf_is_type(cf, b"CGColorSpaceGetTypeID") {
     Some(objc2_cgcolorspace_from_cftype(cf))
   } else {
@@ -1384,27 +1435,31 @@ pub fn CGColorSpace::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGColorSpace?
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGColorSpace with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGColorSpace with fn as_cftype(self) {
   objc2_cgcolorspace_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGColorSpace with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGColorSpace with fn from_cftype(cf) {
   objc2_cgcolorspace_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgcolorspace_retained(p : CGColorSpace) -> @Objc2Runtime.CFRetained[CGColorSpace]? {
+pub fn adopt_cgcolorspace_retained(
+  p : CGColorSpace,
+) -> @Objc2Runtime.CFRetained[CGColorSpace]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgcolorspace(p : CGColorSpace) -> @Objc2Runtime.CFRetained[CGColorSpace]? {
+pub fn retain_cgcolorspace(
+  p : CGColorSpace,
+) -> @Objc2Runtime.CFRetained[CGColorSpace]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGColorSpace with equal(self, other) {
+pub impl Eq for CGColorSpace with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1437,7 +1492,9 @@ extern "C" fn objc2_cgpdfscanner_to_ptr(p : CGPDFScanner) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfscanner_from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFScanner = "objc2_assume_object"
+extern "C" fn objc2_cgpdfscanner_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGPDFScanner = "objc2_assume_object"
 
 ///|
 pub fn CGPDFScanner::as_ptr(self : CGPDFScanner) -> @Objc2Runtime.Ptr {
@@ -1450,7 +1507,7 @@ pub fn CGPDFScanner::from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFScanner {
 }
 
 ///|
-pub impl Eq for CGPDFScanner with equal(self, other) {
+pub impl Eq for CGPDFScanner with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1479,11 +1536,15 @@ pub fn adopt_cgdisplaymode(p : CGDisplayMode) -> CGDisplayMode? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplaymode_to_ptr(p : CGDisplayMode) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgdisplaymode_to_ptr(
+  p : CGDisplayMode,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplaymode_from_ptr(p : @Objc2Runtime.Ptr) -> CGDisplayMode = "objc2_assume_object"
+extern "C" fn objc2_cgdisplaymode_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGDisplayMode = "objc2_assume_object"
 
 ///|
 pub fn CGDisplayMode::as_ptr(self : CGDisplayMode) -> @Objc2Runtime.Ptr {
@@ -1497,11 +1558,15 @@ pub fn CGDisplayMode::from_ptr(p : @Objc2Runtime.Ptr) -> CGDisplayMode {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplaymode_to_cftype(p : CGDisplayMode) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgdisplaymode_to_cftype(
+  p : CGDisplayMode,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplaymode_from_cftype(p : @Objc2Runtime.CFType) -> CGDisplayMode = "objc2_assume_object"
+extern "C" fn objc2_cgdisplaymode_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGDisplayMode = "objc2_assume_object"
 
 ///|
 pub fn CGDisplayMode::as_cftype(self : CGDisplayMode) -> @Objc2Runtime.CFType {
@@ -1515,7 +1580,9 @@ pub fn CGDisplayMode::from_cftype(cf : @Objc2Runtime.CFType) -> CGDisplayMode {
 
 ///|
 /// `Some` when `cf` really is a CGDisplayMode (`CGDisplayModeGetTypeID`).
-pub fn CGDisplayMode::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGDisplayMode? {
+pub fn CGDisplayMode::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGDisplayMode? {
   if @Objc2Runtime.cf_is_type(cf, b"CGDisplayModeGetTypeID") {
     Some(objc2_cgdisplaymode_from_cftype(cf))
   } else {
@@ -1524,27 +1591,31 @@ pub fn CGDisplayMode::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGDisplayMod
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGDisplayMode with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGDisplayMode with fn as_cftype(self) {
   objc2_cgdisplaymode_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGDisplayMode with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGDisplayMode with fn from_cftype(cf) {
   objc2_cgdisplaymode_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgdisplaymode_retained(p : CGDisplayMode) -> @Objc2Runtime.CFRetained[CGDisplayMode]? {
+pub fn adopt_cgdisplaymode_retained(
+  p : CGDisplayMode,
+) -> @Objc2Runtime.CFRetained[CGDisplayMode]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgdisplaymode(p : CGDisplayMode) -> @Objc2Runtime.CFRetained[CGDisplayMode]? {
+pub fn retain_cgdisplaymode(
+  p : CGDisplayMode,
+) -> @Objc2Runtime.CFRetained[CGDisplayMode]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGDisplayMode with equal(self, other) {
+pub impl Eq for CGDisplayMode with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1573,11 +1644,15 @@ pub fn adopt_cgeventsource(p : CGEventSource) -> CGEventSource? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgeventsource_to_ptr(p : CGEventSource) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgeventsource_to_ptr(
+  p : CGEventSource,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgeventsource_from_ptr(p : @Objc2Runtime.Ptr) -> CGEventSource = "objc2_assume_object"
+extern "C" fn objc2_cgeventsource_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGEventSource = "objc2_assume_object"
 
 ///|
 pub fn CGEventSource::as_ptr(self : CGEventSource) -> @Objc2Runtime.Ptr {
@@ -1591,11 +1666,15 @@ pub fn CGEventSource::from_ptr(p : @Objc2Runtime.Ptr) -> CGEventSource {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgeventsource_to_cftype(p : CGEventSource) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgeventsource_to_cftype(
+  p : CGEventSource,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgeventsource_from_cftype(p : @Objc2Runtime.CFType) -> CGEventSource = "objc2_assume_object"
+extern "C" fn objc2_cgeventsource_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGEventSource = "objc2_assume_object"
 
 ///|
 pub fn CGEventSource::as_cftype(self : CGEventSource) -> @Objc2Runtime.CFType {
@@ -1609,7 +1688,9 @@ pub fn CGEventSource::from_cftype(cf : @Objc2Runtime.CFType) -> CGEventSource {
 
 ///|
 /// `Some` when `cf` really is a CGEventSource (`CGEventSourceGetTypeID`).
-pub fn CGEventSource::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGEventSource? {
+pub fn CGEventSource::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGEventSource? {
   if @Objc2Runtime.cf_is_type(cf, b"CGEventSourceGetTypeID") {
     Some(objc2_cgeventsource_from_cftype(cf))
   } else {
@@ -1618,27 +1699,31 @@ pub fn CGEventSource::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGEventSourc
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGEventSource with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGEventSource with fn as_cftype(self) {
   objc2_cgeventsource_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGEventSource with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGEventSource with fn from_cftype(cf) {
   objc2_cgeventsource_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgeventsource_retained(p : CGEventSource) -> @Objc2Runtime.CFRetained[CGEventSource]? {
+pub fn adopt_cgeventsource_retained(
+  p : CGEventSource,
+) -> @Objc2Runtime.CFRetained[CGEventSource]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgeventsource(p : CGEventSource) -> @Objc2Runtime.CFRetained[CGEventSource]? {
+pub fn retain_cgeventsource(
+  p : CGEventSource,
+) -> @Objc2Runtime.CFRetained[CGEventSource]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGEventSource with equal(self, other) {
+pub impl Eq for CGEventSource with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1667,11 +1752,15 @@ pub fn adopt_cgmutablepath(p : CGMutablePath) -> CGMutablePath? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgmutablepath_to_ptr(p : CGMutablePath) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgmutablepath_to_ptr(
+  p : CGMutablePath,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgmutablepath_from_ptr(p : @Objc2Runtime.Ptr) -> CGMutablePath = "objc2_assume_object"
+extern "C" fn objc2_cgmutablepath_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGMutablePath = "objc2_assume_object"
 
 ///|
 pub fn CGMutablePath::as_ptr(self : CGMutablePath) -> @Objc2Runtime.Ptr {
@@ -1694,11 +1783,15 @@ pub fn CGMutablePath::as_cgpath(self : CGMutablePath) -> CGPath {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgmutablepath_to_cftype(p : CGMutablePath) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgmutablepath_to_cftype(
+  p : CGMutablePath,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgmutablepath_from_cftype(p : @Objc2Runtime.CFType) -> CGMutablePath = "objc2_assume_object"
+extern "C" fn objc2_cgmutablepath_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGMutablePath = "objc2_assume_object"
 
 ///|
 pub fn CGMutablePath::as_cftype(self : CGMutablePath) -> @Objc2Runtime.CFType {
@@ -1712,7 +1805,9 @@ pub fn CGMutablePath::from_cftype(cf : @Objc2Runtime.CFType) -> CGMutablePath {
 
 ///|
 /// `Some` when `cf` really is a CGMutablePath (`CGPathGetTypeID`).
-pub fn CGMutablePath::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGMutablePath? {
+pub fn CGMutablePath::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGMutablePath? {
   if @Objc2Runtime.cf_is_type(cf, b"CGPathGetTypeID") {
     Some(objc2_cgmutablepath_from_cftype(cf))
   } else {
@@ -1721,27 +1816,31 @@ pub fn CGMutablePath::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGMutablePat
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGMutablePath with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGMutablePath with fn as_cftype(self) {
   objc2_cgmutablepath_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGMutablePath with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGMutablePath with fn from_cftype(cf) {
   objc2_cgmutablepath_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgmutablepath_retained(p : CGMutablePath) -> @Objc2Runtime.CFRetained[CGMutablePath]? {
+pub fn adopt_cgmutablepath_retained(
+  p : CGMutablePath,
+) -> @Objc2Runtime.CFRetained[CGMutablePath]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgmutablepath(p : CGMutablePath) -> @Objc2Runtime.CFRetained[CGMutablePath]? {
+pub fn retain_cgmutablepath(
+  p : CGMutablePath,
+) -> @Objc2Runtime.CFRetained[CGMutablePath]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGMutablePath with equal(self, other) {
+pub impl Eq for CGMutablePath with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1770,11 +1869,15 @@ pub fn adopt_cgpdfdocument(p : CGPDFDocument) -> CGPDFDocument? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfdocument_to_ptr(p : CGPDFDocument) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgpdfdocument_to_ptr(
+  p : CGPDFDocument,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfdocument_from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFDocument = "objc2_assume_object"
+extern "C" fn objc2_cgpdfdocument_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGPDFDocument = "objc2_assume_object"
 
 ///|
 pub fn CGPDFDocument::as_ptr(self : CGPDFDocument) -> @Objc2Runtime.Ptr {
@@ -1788,11 +1891,15 @@ pub fn CGPDFDocument::from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFDocument {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfdocument_to_cftype(p : CGPDFDocument) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgpdfdocument_to_cftype(
+  p : CGPDFDocument,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfdocument_from_cftype(p : @Objc2Runtime.CFType) -> CGPDFDocument = "objc2_assume_object"
+extern "C" fn objc2_cgpdfdocument_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGPDFDocument = "objc2_assume_object"
 
 ///|
 pub fn CGPDFDocument::as_cftype(self : CGPDFDocument) -> @Objc2Runtime.CFType {
@@ -1806,7 +1913,9 @@ pub fn CGPDFDocument::from_cftype(cf : @Objc2Runtime.CFType) -> CGPDFDocument {
 
 ///|
 /// `Some` when `cf` really is a CGPDFDocument (`CGPDFDocumentGetTypeID`).
-pub fn CGPDFDocument::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGPDFDocument? {
+pub fn CGPDFDocument::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGPDFDocument? {
   if @Objc2Runtime.cf_is_type(cf, b"CGPDFDocumentGetTypeID") {
     Some(objc2_cgpdfdocument_from_cftype(cf))
   } else {
@@ -1815,27 +1924,31 @@ pub fn CGPDFDocument::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGPDFDocumen
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGPDFDocument with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGPDFDocument with fn as_cftype(self) {
   objc2_cgpdfdocument_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGPDFDocument with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGPDFDocument with fn from_cftype(cf) {
   objc2_cgpdfdocument_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgpdfdocument_retained(p : CGPDFDocument) -> @Objc2Runtime.CFRetained[CGPDFDocument]? {
+pub fn adopt_cgpdfdocument_retained(
+  p : CGPDFDocument,
+) -> @Objc2Runtime.CFRetained[CGPDFDocument]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgpdfdocument(p : CGPDFDocument) -> @Objc2Runtime.CFRetained[CGPDFDocument]? {
+pub fn retain_cgpdfdocument(
+  p : CGPDFDocument,
+) -> @Objc2Runtime.CFRetained[CGPDFDocument]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGPDFDocument with equal(self, other) {
+pub impl Eq for CGPDFDocument with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1864,11 +1977,15 @@ pub fn adopt_cgpsconverter(p : CGPSConverter) -> CGPSConverter? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpsconverter_to_ptr(p : CGPSConverter) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgpsconverter_to_ptr(
+  p : CGPSConverter,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpsconverter_from_ptr(p : @Objc2Runtime.Ptr) -> CGPSConverter = "objc2_assume_object"
+extern "C" fn objc2_cgpsconverter_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGPSConverter = "objc2_assume_object"
 
 ///|
 pub fn CGPSConverter::as_ptr(self : CGPSConverter) -> @Objc2Runtime.Ptr {
@@ -1882,11 +1999,15 @@ pub fn CGPSConverter::from_ptr(p : @Objc2Runtime.Ptr) -> CGPSConverter {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpsconverter_to_cftype(p : CGPSConverter) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgpsconverter_to_cftype(
+  p : CGPSConverter,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpsconverter_from_cftype(p : @Objc2Runtime.CFType) -> CGPSConverter = "objc2_assume_object"
+extern "C" fn objc2_cgpsconverter_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGPSConverter = "objc2_assume_object"
 
 ///|
 pub fn CGPSConverter::as_cftype(self : CGPSConverter) -> @Objc2Runtime.CFType {
@@ -1900,7 +2021,9 @@ pub fn CGPSConverter::from_cftype(cf : @Objc2Runtime.CFType) -> CGPSConverter {
 
 ///|
 /// `Some` when `cf` really is a CGPSConverter (`CGPSConverterGetTypeID`).
-pub fn CGPSConverter::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGPSConverter? {
+pub fn CGPSConverter::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGPSConverter? {
   if @Objc2Runtime.cf_is_type(cf, b"CGPSConverterGetTypeID") {
     Some(objc2_cgpsconverter_from_cftype(cf))
   } else {
@@ -1909,27 +2032,31 @@ pub fn CGPSConverter::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGPSConverte
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGPSConverter with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGPSConverter with fn as_cftype(self) {
   objc2_cgpsconverter_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGPSConverter with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGPSConverter with fn from_cftype(cf) {
   objc2_cgpsconverter_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgpsconverter_retained(p : CGPSConverter) -> @Objc2Runtime.CFRetained[CGPSConverter]? {
+pub fn adopt_cgpsconverter_retained(
+  p : CGPSConverter,
+) -> @Objc2Runtime.CFRetained[CGPSConverter]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgpsconverter(p : CGPSConverter) -> @Objc2Runtime.CFRetained[CGPSConverter]? {
+pub fn retain_cgpsconverter(
+  p : CGPSConverter,
+) -> @Objc2Runtime.CFRetained[CGPSConverter]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGPSConverter with equal(self, other) {
+pub impl Eq for CGPSConverter with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1958,11 +2085,15 @@ pub fn adopt_cgdataconsumer(p : CGDataConsumer) -> CGDataConsumer? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdataconsumer_to_ptr(p : CGDataConsumer) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgdataconsumer_to_ptr(
+  p : CGDataConsumer,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdataconsumer_from_ptr(p : @Objc2Runtime.Ptr) -> CGDataConsumer = "objc2_assume_object"
+extern "C" fn objc2_cgdataconsumer_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGDataConsumer = "objc2_assume_object"
 
 ///|
 pub fn CGDataConsumer::as_ptr(self : CGDataConsumer) -> @Objc2Runtime.Ptr {
@@ -1976,11 +2107,15 @@ pub fn CGDataConsumer::from_ptr(p : @Objc2Runtime.Ptr) -> CGDataConsumer {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdataconsumer_to_cftype(p : CGDataConsumer) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgdataconsumer_to_cftype(
+  p : CGDataConsumer,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdataconsumer_from_cftype(p : @Objc2Runtime.CFType) -> CGDataConsumer = "objc2_assume_object"
+extern "C" fn objc2_cgdataconsumer_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGDataConsumer = "objc2_assume_object"
 
 ///|
 pub fn CGDataConsumer::as_cftype(self : CGDataConsumer) -> @Objc2Runtime.CFType {
@@ -1994,7 +2129,9 @@ pub fn CGDataConsumer::from_cftype(cf : @Objc2Runtime.CFType) -> CGDataConsumer 
 
 ///|
 /// `Some` when `cf` really is a CGDataConsumer (`CGDataConsumerGetTypeID`).
-pub fn CGDataConsumer::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGDataConsumer? {
+pub fn CGDataConsumer::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGDataConsumer? {
   if @Objc2Runtime.cf_is_type(cf, b"CGDataConsumerGetTypeID") {
     Some(objc2_cgdataconsumer_from_cftype(cf))
   } else {
@@ -2003,27 +2140,31 @@ pub fn CGDataConsumer::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGDataConsu
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGDataConsumer with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGDataConsumer with fn as_cftype(self) {
   objc2_cgdataconsumer_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGDataConsumer with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGDataConsumer with fn from_cftype(cf) {
   objc2_cgdataconsumer_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgdataconsumer_retained(p : CGDataConsumer) -> @Objc2Runtime.CFRetained[CGDataConsumer]? {
+pub fn adopt_cgdataconsumer_retained(
+  p : CGDataConsumer,
+) -> @Objc2Runtime.CFRetained[CGDataConsumer]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgdataconsumer(p : CGDataConsumer) -> @Objc2Runtime.CFRetained[CGDataConsumer]? {
+pub fn retain_cgdataconsumer(
+  p : CGDataConsumer,
+) -> @Objc2Runtime.CFRetained[CGDataConsumer]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGDataConsumer with equal(self, other) {
+pub impl Eq for CGDataConsumer with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2052,11 +2193,15 @@ pub fn adopt_cgdataprovider(p : CGDataProvider) -> CGDataProvider? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdataprovider_to_ptr(p : CGDataProvider) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgdataprovider_to_ptr(
+  p : CGDataProvider,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdataprovider_from_ptr(p : @Objc2Runtime.Ptr) -> CGDataProvider = "objc2_assume_object"
+extern "C" fn objc2_cgdataprovider_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGDataProvider = "objc2_assume_object"
 
 ///|
 pub fn CGDataProvider::as_ptr(self : CGDataProvider) -> @Objc2Runtime.Ptr {
@@ -2070,11 +2215,15 @@ pub fn CGDataProvider::from_ptr(p : @Objc2Runtime.Ptr) -> CGDataProvider {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdataprovider_to_cftype(p : CGDataProvider) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgdataprovider_to_cftype(
+  p : CGDataProvider,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdataprovider_from_cftype(p : @Objc2Runtime.CFType) -> CGDataProvider = "objc2_assume_object"
+extern "C" fn objc2_cgdataprovider_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGDataProvider = "objc2_assume_object"
 
 ///|
 pub fn CGDataProvider::as_cftype(self : CGDataProvider) -> @Objc2Runtime.CFType {
@@ -2088,7 +2237,9 @@ pub fn CGDataProvider::from_cftype(cf : @Objc2Runtime.CFType) -> CGDataProvider 
 
 ///|
 /// `Some` when `cf` really is a CGDataProvider (`CGDataProviderGetTypeID`).
-pub fn CGDataProvider::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGDataProvider? {
+pub fn CGDataProvider::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGDataProvider? {
   if @Objc2Runtime.cf_is_type(cf, b"CGDataProviderGetTypeID") {
     Some(objc2_cgdataprovider_from_cftype(cf))
   } else {
@@ -2097,27 +2248,31 @@ pub fn CGDataProvider::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGDataProvi
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGDataProvider with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGDataProvider with fn as_cftype(self) {
   objc2_cgdataprovider_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGDataProvider with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGDataProvider with fn from_cftype(cf) {
   objc2_cgdataprovider_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgdataprovider_retained(p : CGDataProvider) -> @Objc2Runtime.CFRetained[CGDataProvider]? {
+pub fn adopt_cgdataprovider_retained(
+  p : CGDataProvider,
+) -> @Objc2Runtime.CFRetained[CGDataProvider]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgdataprovider(p : CGDataProvider) -> @Objc2Runtime.CFRetained[CGDataProvider]? {
+pub fn retain_cgdataprovider(
+  p : CGDataProvider,
+) -> @Objc2Runtime.CFRetained[CGDataProvider]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGDataProvider with equal(self, other) {
+pub impl Eq for CGDataProvider with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2146,11 +2301,15 @@ pub fn adopt_cgdisplayconfig(p : CGDisplayConfig) -> CGDisplayConfig? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplayconfig_to_ptr(p : CGDisplayConfig) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgdisplayconfig_to_ptr(
+  p : CGDisplayConfig,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplayconfig_from_ptr(p : @Objc2Runtime.Ptr) -> CGDisplayConfig = "objc2_assume_object"
+extern "C" fn objc2_cgdisplayconfig_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGDisplayConfig = "objc2_assume_object"
 
 ///|
 pub fn CGDisplayConfig::as_ptr(self : CGDisplayConfig) -> @Objc2Runtime.Ptr {
@@ -2163,7 +2322,7 @@ pub fn CGDisplayConfig::from_ptr(p : @Objc2Runtime.Ptr) -> CGDisplayConfig {
 }
 
 ///|
-pub impl Eq for CGDisplayConfig with equal(self, other) {
+pub impl Eq for CGDisplayConfig with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2192,11 +2351,15 @@ pub fn adopt_cgdisplaystream(p : CGDisplayStream) -> CGDisplayStream? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplaystream_to_ptr(p : CGDisplayStream) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgdisplaystream_to_ptr(
+  p : CGDisplayStream,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplaystream_from_ptr(p : @Objc2Runtime.Ptr) -> CGDisplayStream = "objc2_assume_object"
+extern "C" fn objc2_cgdisplaystream_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGDisplayStream = "objc2_assume_object"
 
 ///|
 pub fn CGDisplayStream::as_ptr(self : CGDisplayStream) -> @Objc2Runtime.Ptr {
@@ -2210,25 +2373,35 @@ pub fn CGDisplayStream::from_ptr(p : @Objc2Runtime.Ptr) -> CGDisplayStream {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplaystream_to_cftype(p : CGDisplayStream) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgdisplaystream_to_cftype(
+  p : CGDisplayStream,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplaystream_from_cftype(p : @Objc2Runtime.CFType) -> CGDisplayStream = "objc2_assume_object"
+extern "C" fn objc2_cgdisplaystream_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGDisplayStream = "objc2_assume_object"
 
 ///|
-pub fn CGDisplayStream::as_cftype(self : CGDisplayStream) -> @Objc2Runtime.CFType {
+pub fn CGDisplayStream::as_cftype(
+  self : CGDisplayStream,
+) -> @Objc2Runtime.CFType {
   objc2_cgdisplaystream_to_cftype(self)
 }
 
 ///|
-pub fn CGDisplayStream::from_cftype(cf : @Objc2Runtime.CFType) -> CGDisplayStream {
+pub fn CGDisplayStream::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGDisplayStream {
   objc2_cgdisplaystream_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CGDisplayStream (`CGDisplayStreamGetTypeID`).
-pub fn CGDisplayStream::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGDisplayStream? {
+pub fn CGDisplayStream::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGDisplayStream? {
   if @Objc2Runtime.cf_is_type(cf, b"CGDisplayStreamGetTypeID") {
     Some(objc2_cgdisplaystream_from_cftype(cf))
   } else {
@@ -2237,27 +2410,31 @@ pub fn CGDisplayStream::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGDisplayS
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGDisplayStream with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGDisplayStream with fn as_cftype(self) {
   objc2_cgdisplaystream_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGDisplayStream with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGDisplayStream with fn from_cftype(cf) {
   objc2_cgdisplaystream_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgdisplaystream_retained(p : CGDisplayStream) -> @Objc2Runtime.CFRetained[CGDisplayStream]? {
+pub fn adopt_cgdisplaystream_retained(
+  p : CGDisplayStream,
+) -> @Objc2Runtime.CFRetained[CGDisplayStream]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgdisplaystream(p : CGDisplayStream) -> @Objc2Runtime.CFRetained[CGDisplayStream]? {
+pub fn retain_cgdisplaystream(
+  p : CGDisplayStream,
+) -> @Objc2Runtime.CFRetained[CGDisplayStream]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGDisplayStream with equal(self, other) {
+pub impl Eq for CGDisplayStream with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2286,11 +2463,15 @@ pub fn adopt_cgeventtapproxy(p : CGEventTapProxy) -> CGEventTapProxy? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgeventtapproxy_to_ptr(p : CGEventTapProxy) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgeventtapproxy_to_ptr(
+  p : CGEventTapProxy,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgeventtapproxy_from_ptr(p : @Objc2Runtime.Ptr) -> CGEventTapProxy = "objc2_assume_object"
+extern "C" fn objc2_cgeventtapproxy_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGEventTapProxy = "objc2_assume_object"
 
 ///|
 pub fn CGEventTapProxy::as_ptr(self : CGEventTapProxy) -> @Objc2Runtime.Ptr {
@@ -2303,7 +2484,7 @@ pub fn CGEventTapProxy::from_ptr(p : @Objc2Runtime.Ptr) -> CGEventTapProxy {
 }
 
 ///|
-pub impl Eq for CGEventTapProxy with equal(self, other) {
+pub impl Eq for CGEventTapProxy with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2332,11 +2513,15 @@ pub fn adopt_cgpdfdictionary(p : CGPDFDictionary) -> CGPDFDictionary? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfdictionary_to_ptr(p : CGPDFDictionary) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgpdfdictionary_to_ptr(
+  p : CGPDFDictionary,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfdictionary_from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFDictionary = "objc2_assume_object"
+extern "C" fn objc2_cgpdfdictionary_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGPDFDictionary = "objc2_assume_object"
 
 ///|
 pub fn CGPDFDictionary::as_ptr(self : CGPDFDictionary) -> @Objc2Runtime.Ptr {
@@ -2349,7 +2534,7 @@ pub fn CGPDFDictionary::from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFDictionary {
 }
 
 ///|
-pub impl Eq for CGPDFDictionary with equal(self, other) {
+pub impl Eq for CGPDFDictionary with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2378,11 +2563,15 @@ pub fn adopt_cgpdftagproperty(p : CGPDFTagProperty) -> CGPDFTagProperty? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdftagproperty_to_ptr(p : CGPDFTagProperty) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgpdftagproperty_to_ptr(
+  p : CGPDFTagProperty,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdftagproperty_from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFTagProperty = "objc2_assume_object"
+extern "C" fn objc2_cgpdftagproperty_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGPDFTagProperty = "objc2_assume_object"
 
 ///|
 pub fn CGPDFTagProperty::as_ptr(self : CGPDFTagProperty) -> @Objc2Runtime.Ptr {
@@ -2396,34 +2585,48 @@ pub fn CGPDFTagProperty::from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFTagProperty {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdftagproperty_to_cfstring(p : CGPDFTagProperty) -> @CoreFoundation.CFString = "objc2_assume_object"
+extern "C" fn objc2_cgpdftagproperty_to_cfstring(
+  p : CGPDFTagProperty,
+) -> @CoreFoundation.CFString = "objc2_assume_object"
 
 ///|
-pub fn CGPDFTagProperty::as_cfstring(self : CGPDFTagProperty) -> @CoreFoundation.CFString {
+pub fn CGPDFTagProperty::as_cfstring(
+  self : CGPDFTagProperty,
+) -> @CoreFoundation.CFString {
   objc2_cgpdftagproperty_to_cfstring(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdftagproperty_to_cftype(p : CGPDFTagProperty) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgpdftagproperty_to_cftype(
+  p : CGPDFTagProperty,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdftagproperty_from_cftype(p : @Objc2Runtime.CFType) -> CGPDFTagProperty = "objc2_assume_object"
+extern "C" fn objc2_cgpdftagproperty_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGPDFTagProperty = "objc2_assume_object"
 
 ///|
-pub fn CGPDFTagProperty::as_cftype(self : CGPDFTagProperty) -> @Objc2Runtime.CFType {
+pub fn CGPDFTagProperty::as_cftype(
+  self : CGPDFTagProperty,
+) -> @Objc2Runtime.CFType {
   objc2_cgpdftagproperty_to_cftype(self)
 }
 
 ///|
-pub fn CGPDFTagProperty::from_cftype(cf : @Objc2Runtime.CFType) -> CGPDFTagProperty {
+pub fn CGPDFTagProperty::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGPDFTagProperty {
   objc2_cgpdftagproperty_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CGPDFTagProperty (`CGPDFTagPropertyGetTypeID`).
-pub fn CGPDFTagProperty::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGPDFTagProperty? {
+pub fn CGPDFTagProperty::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGPDFTagProperty? {
   if @Objc2Runtime.cf_is_type(cf, b"CGPDFTagPropertyGetTypeID") {
     Some(objc2_cgpdftagproperty_from_cftype(cf))
   } else {
@@ -2432,27 +2635,31 @@ pub fn CGPDFTagProperty::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGPDFTagP
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGPDFTagProperty with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGPDFTagProperty with fn as_cftype(self) {
   objc2_cgpdftagproperty_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGPDFTagProperty with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGPDFTagProperty with fn from_cftype(cf) {
   objc2_cgpdftagproperty_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgpdftagproperty_retained(p : CGPDFTagProperty) -> @Objc2Runtime.CFRetained[CGPDFTagProperty]? {
+pub fn adopt_cgpdftagproperty_retained(
+  p : CGPDFTagProperty,
+) -> @Objc2Runtime.CFRetained[CGPDFTagProperty]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgpdftagproperty(p : CGPDFTagProperty) -> @Objc2Runtime.CFRetained[CGPDFTagProperty]? {
+pub fn retain_cgpdftagproperty(
+  p : CGPDFTagProperty,
+) -> @Objc2Runtime.CFRetained[CGPDFTagProperty]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGPDFTagProperty with equal(self, other) {
+pub impl Eq for CGPDFTagProperty with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2481,24 +2688,32 @@ pub fn adopt_cgpdfcontentstream(p : CGPDFContentStream) -> CGPDFContentStream? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfcontentstream_to_ptr(p : CGPDFContentStream) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgpdfcontentstream_to_ptr(
+  p : CGPDFContentStream,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfcontentstream_from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFContentStream = "objc2_assume_object"
+extern "C" fn objc2_cgpdfcontentstream_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGPDFContentStream = "objc2_assume_object"
 
 ///|
-pub fn CGPDFContentStream::as_ptr(self : CGPDFContentStream) -> @Objc2Runtime.Ptr {
+pub fn CGPDFContentStream::as_ptr(
+  self : CGPDFContentStream,
+) -> @Objc2Runtime.Ptr {
   objc2_cgpdfcontentstream_to_ptr(self)
 }
 
 ///|
-pub fn CGPDFContentStream::from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFContentStream {
+pub fn CGPDFContentStream::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGPDFContentStream {
   objc2_cgpdfcontentstream_from_ptr(p)
 }
 
 ///|
-pub impl Eq for CGPDFContentStream with equal(self, other) {
+pub impl Eq for CGPDFContentStream with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2527,24 +2742,32 @@ pub fn adopt_cgpdfoperatortable(p : CGPDFOperatorTable) -> CGPDFOperatorTable? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfoperatortable_to_ptr(p : CGPDFOperatorTable) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgpdfoperatortable_to_ptr(
+  p : CGPDFOperatorTable,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfoperatortable_from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFOperatorTable = "objc2_assume_object"
+extern "C" fn objc2_cgpdfoperatortable_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGPDFOperatorTable = "objc2_assume_object"
 
 ///|
-pub fn CGPDFOperatorTable::as_ptr(self : CGPDFOperatorTable) -> @Objc2Runtime.Ptr {
+pub fn CGPDFOperatorTable::as_ptr(
+  self : CGPDFOperatorTable,
+) -> @Objc2Runtime.Ptr {
   objc2_cgpdfoperatortable_to_ptr(self)
 }
 
 ///|
-pub fn CGPDFOperatorTable::from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFOperatorTable {
+pub fn CGPDFOperatorTable::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGPDFOperatorTable {
   objc2_cgpdfoperatortable_from_ptr(p)
 }
 
 ///|
-pub impl Eq for CGPDFOperatorTable with equal(self, other) {
+pub impl Eq for CGPDFOperatorTable with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2560,10 +2783,14 @@ pub extern "C" fn null_cgcolorconversioninfo() -> CGColorConversionInfo = "objc2
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgcolorconversioninfo_is_null(p : CGColorConversionInfo) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cgcolorconversioninfo_is_null(
+  p : CGColorConversionInfo,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cgcolorconversioninfo(p : CGColorConversionInfo) -> CGColorConversionInfo? {
+pub fn adopt_cgcolorconversioninfo(
+  p : CGColorConversionInfo,
+) -> CGColorConversionInfo? {
   if objc2_cgcolorconversioninfo_is_null(p) {
     None
   } else {
@@ -2573,43 +2800,61 @@ pub fn adopt_cgcolorconversioninfo(p : CGColorConversionInfo) -> CGColorConversi
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgcolorconversioninfo_to_ptr(p : CGColorConversionInfo) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgcolorconversioninfo_to_ptr(
+  p : CGColorConversionInfo,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgcolorconversioninfo_from_ptr(p : @Objc2Runtime.Ptr) -> CGColorConversionInfo = "objc2_assume_object"
+extern "C" fn objc2_cgcolorconversioninfo_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGColorConversionInfo = "objc2_assume_object"
 
 ///|
-pub fn CGColorConversionInfo::as_ptr(self : CGColorConversionInfo) -> @Objc2Runtime.Ptr {
+pub fn CGColorConversionInfo::as_ptr(
+  self : CGColorConversionInfo,
+) -> @Objc2Runtime.Ptr {
   objc2_cgcolorconversioninfo_to_ptr(self)
 }
 
 ///|
-pub fn CGColorConversionInfo::from_ptr(p : @Objc2Runtime.Ptr) -> CGColorConversionInfo {
+pub fn CGColorConversionInfo::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGColorConversionInfo {
   objc2_cgcolorconversioninfo_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgcolorconversioninfo_to_cftype(p : CGColorConversionInfo) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgcolorconversioninfo_to_cftype(
+  p : CGColorConversionInfo,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgcolorconversioninfo_from_cftype(p : @Objc2Runtime.CFType) -> CGColorConversionInfo = "objc2_assume_object"
+extern "C" fn objc2_cgcolorconversioninfo_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGColorConversionInfo = "objc2_assume_object"
 
 ///|
-pub fn CGColorConversionInfo::as_cftype(self : CGColorConversionInfo) -> @Objc2Runtime.CFType {
+pub fn CGColorConversionInfo::as_cftype(
+  self : CGColorConversionInfo,
+) -> @Objc2Runtime.CFType {
   objc2_cgcolorconversioninfo_to_cftype(self)
 }
 
 ///|
-pub fn CGColorConversionInfo::from_cftype(cf : @Objc2Runtime.CFType) -> CGColorConversionInfo {
+pub fn CGColorConversionInfo::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGColorConversionInfo {
   objc2_cgcolorconversioninfo_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CGColorConversionInfo (`CGColorConversionInfoGetTypeID`).
-pub fn CGColorConversionInfo::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGColorConversionInfo? {
+pub fn CGColorConversionInfo::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGColorConversionInfo? {
   if @Objc2Runtime.cf_is_type(cf, b"CGColorConversionInfoGetTypeID") {
     Some(objc2_cgcolorconversioninfo_from_cftype(cf))
   } else {
@@ -2618,27 +2863,35 @@ pub fn CGColorConversionInfo::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGCo
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGColorConversionInfo with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGColorConversionInfo with fn as_cftype(
+  self,
+) {
   objc2_cgcolorconversioninfo_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGColorConversionInfo with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGColorConversionInfo with fn from_cftype(
+  cf,
+) {
   objc2_cgcolorconversioninfo_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgcolorconversioninfo_retained(p : CGColorConversionInfo) -> @Objc2Runtime.CFRetained[CGColorConversionInfo]? {
+pub fn adopt_cgcolorconversioninfo_retained(
+  p : CGColorConversionInfo,
+) -> @Objc2Runtime.CFRetained[CGColorConversionInfo]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgcolorconversioninfo(p : CGColorConversionInfo) -> @Objc2Runtime.CFRetained[CGColorConversionInfo]? {
+pub fn retain_cgcolorconversioninfo(
+  p : CGColorConversionInfo,
+) -> @Objc2Runtime.CFRetained[CGColorConversionInfo]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGColorConversionInfo with equal(self, other) {
+pub impl Eq for CGColorConversionInfo with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2654,10 +2907,14 @@ pub extern "C" fn null_cgdisplaystreamupdate() -> CGDisplayStreamUpdate = "objc2
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplaystreamupdate_is_null(p : CGDisplayStreamUpdate) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cgdisplaystreamupdate_is_null(
+  p : CGDisplayStreamUpdate,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cgdisplaystreamupdate(p : CGDisplayStreamUpdate) -> CGDisplayStreamUpdate? {
+pub fn adopt_cgdisplaystreamupdate(
+  p : CGDisplayStreamUpdate,
+) -> CGDisplayStreamUpdate? {
   if objc2_cgdisplaystreamupdate_is_null(p) {
     None
   } else {
@@ -2667,43 +2924,61 @@ pub fn adopt_cgdisplaystreamupdate(p : CGDisplayStreamUpdate) -> CGDisplayStream
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplaystreamupdate_to_ptr(p : CGDisplayStreamUpdate) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgdisplaystreamupdate_to_ptr(
+  p : CGDisplayStreamUpdate,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplaystreamupdate_from_ptr(p : @Objc2Runtime.Ptr) -> CGDisplayStreamUpdate = "objc2_assume_object"
+extern "C" fn objc2_cgdisplaystreamupdate_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGDisplayStreamUpdate = "objc2_assume_object"
 
 ///|
-pub fn CGDisplayStreamUpdate::as_ptr(self : CGDisplayStreamUpdate) -> @Objc2Runtime.Ptr {
+pub fn CGDisplayStreamUpdate::as_ptr(
+  self : CGDisplayStreamUpdate,
+) -> @Objc2Runtime.Ptr {
   objc2_cgdisplaystreamupdate_to_ptr(self)
 }
 
 ///|
-pub fn CGDisplayStreamUpdate::from_ptr(p : @Objc2Runtime.Ptr) -> CGDisplayStreamUpdate {
+pub fn CGDisplayStreamUpdate::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGDisplayStreamUpdate {
   objc2_cgdisplaystreamupdate_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplaystreamupdate_to_cftype(p : CGDisplayStreamUpdate) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgdisplaystreamupdate_to_cftype(
+  p : CGDisplayStreamUpdate,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgdisplaystreamupdate_from_cftype(p : @Objc2Runtime.CFType) -> CGDisplayStreamUpdate = "objc2_assume_object"
+extern "C" fn objc2_cgdisplaystreamupdate_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGDisplayStreamUpdate = "objc2_assume_object"
 
 ///|
-pub fn CGDisplayStreamUpdate::as_cftype(self : CGDisplayStreamUpdate) -> @Objc2Runtime.CFType {
+pub fn CGDisplayStreamUpdate::as_cftype(
+  self : CGDisplayStreamUpdate,
+) -> @Objc2Runtime.CFType {
   objc2_cgdisplaystreamupdate_to_cftype(self)
 }
 
 ///|
-pub fn CGDisplayStreamUpdate::from_cftype(cf : @Objc2Runtime.CFType) -> CGDisplayStreamUpdate {
+pub fn CGDisplayStreamUpdate::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGDisplayStreamUpdate {
   objc2_cgdisplaystreamupdate_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CGDisplayStreamUpdate (`CGDisplayStreamUpdateGetTypeID`).
-pub fn CGDisplayStreamUpdate::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGDisplayStreamUpdate? {
+pub fn CGDisplayStreamUpdate::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGDisplayStreamUpdate? {
   if @Objc2Runtime.cf_is_type(cf, b"CGDisplayStreamUpdateGetTypeID") {
     Some(objc2_cgdisplaystreamupdate_from_cftype(cf))
   } else {
@@ -2712,27 +2987,35 @@ pub fn CGDisplayStreamUpdate::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGDi
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGDisplayStreamUpdate with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGDisplayStreamUpdate with fn as_cftype(
+  self,
+) {
   objc2_cgdisplaystreamupdate_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGDisplayStreamUpdate with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGDisplayStreamUpdate with fn from_cftype(
+  cf,
+) {
   objc2_cgdisplaystreamupdate_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgdisplaystreamupdate_retained(p : CGDisplayStreamUpdate) -> @Objc2Runtime.CFRetained[CGDisplayStreamUpdate]? {
+pub fn adopt_cgdisplaystreamupdate_retained(
+  p : CGDisplayStreamUpdate,
+) -> @Objc2Runtime.CFRetained[CGDisplayStreamUpdate]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgdisplaystreamupdate(p : CGDisplayStreamUpdate) -> @Objc2Runtime.CFRetained[CGDisplayStreamUpdate]? {
+pub fn retain_cgdisplaystreamupdate(
+  p : CGDisplayStreamUpdate,
+) -> @Objc2Runtime.CFRetained[CGDisplayStreamUpdate]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGDisplayStreamUpdate with equal(self, other) {
+pub impl Eq for CGDisplayStreamUpdate with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2748,10 +3031,14 @@ pub extern "C" fn null_cgpdfstructureelement() -> CGPDFStructureElement = "objc2
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfstructureelement_is_null(p : CGPDFStructureElement) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cgpdfstructureelement_is_null(
+  p : CGPDFStructureElement,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cgpdfstructureelement(p : CGPDFStructureElement) -> CGPDFStructureElement? {
+pub fn adopt_cgpdfstructureelement(
+  p : CGPDFStructureElement,
+) -> CGPDFStructureElement? {
   if objc2_cgpdfstructureelement_is_null(p) {
     None
   } else {
@@ -2761,24 +3048,32 @@ pub fn adopt_cgpdfstructureelement(p : CGPDFStructureElement) -> CGPDFStructureE
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfstructureelement_to_ptr(p : CGPDFStructureElement) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgpdfstructureelement_to_ptr(
+  p : CGPDFStructureElement,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfstructureelement_from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFStructureElement = "objc2_assume_object"
+extern "C" fn objc2_cgpdfstructureelement_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGPDFStructureElement = "objc2_assume_object"
 
 ///|
-pub fn CGPDFStructureElement::as_ptr(self : CGPDFStructureElement) -> @Objc2Runtime.Ptr {
+pub fn CGPDFStructureElement::as_ptr(
+  self : CGPDFStructureElement,
+) -> @Objc2Runtime.Ptr {
   objc2_cgpdfstructureelement_to_ptr(self)
 }
 
 ///|
-pub fn CGPDFStructureElement::from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFStructureElement {
+pub fn CGPDFStructureElement::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGPDFStructureElement {
   objc2_cgpdfstructureelement_from_ptr(p)
 }
 
 ///|
-pub impl Eq for CGPDFStructureElement with equal(self, other) {
+pub impl Eq for CGPDFStructureElement with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2794,10 +3089,14 @@ pub extern "C" fn null_cgpdfmarkedcontentitem() -> CGPDFMarkedContentItem = "obj
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfmarkedcontentitem_is_null(p : CGPDFMarkedContentItem) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cgpdfmarkedcontentitem_is_null(
+  p : CGPDFMarkedContentItem,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cgpdfmarkedcontentitem(p : CGPDFMarkedContentItem) -> CGPDFMarkedContentItem? {
+pub fn adopt_cgpdfmarkedcontentitem(
+  p : CGPDFMarkedContentItem,
+) -> CGPDFMarkedContentItem? {
   if objc2_cgpdfmarkedcontentitem_is_null(p) {
     None
   } else {
@@ -2807,24 +3106,32 @@ pub fn adopt_cgpdfmarkedcontentitem(p : CGPDFMarkedContentItem) -> CGPDFMarkedCo
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfmarkedcontentitem_to_ptr(p : CGPDFMarkedContentItem) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgpdfmarkedcontentitem_to_ptr(
+  p : CGPDFMarkedContentItem,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgpdfmarkedcontentitem_from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFMarkedContentItem = "objc2_assume_object"
+extern "C" fn objc2_cgpdfmarkedcontentitem_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGPDFMarkedContentItem = "objc2_assume_object"
 
 ///|
-pub fn CGPDFMarkedContentItem::as_ptr(self : CGPDFMarkedContentItem) -> @Objc2Runtime.Ptr {
+pub fn CGPDFMarkedContentItem::as_ptr(
+  self : CGPDFMarkedContentItem,
+) -> @Objc2Runtime.Ptr {
   objc2_cgpdfmarkedcontentitem_to_ptr(self)
 }
 
 ///|
-pub fn CGPDFMarkedContentItem::from_ptr(p : @Objc2Runtime.Ptr) -> CGPDFMarkedContentItem {
+pub fn CGPDFMarkedContentItem::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGPDFMarkedContentItem {
   objc2_cgpdfmarkedcontentitem_from_ptr(p)
 }
 
 ///|
-pub impl Eq for CGPDFMarkedContentItem with equal(self, other) {
+pub impl Eq for CGPDFMarkedContentItem with fn equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2840,10 +3147,14 @@ pub extern "C" fn null_cgrenderingbufferprovider() -> CGRenderingBufferProvider 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgrenderingbufferprovider_is_null(p : CGRenderingBufferProvider) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cgrenderingbufferprovider_is_null(
+  p : CGRenderingBufferProvider,
+) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cgrenderingbufferprovider(p : CGRenderingBufferProvider) -> CGRenderingBufferProvider? {
+pub fn adopt_cgrenderingbufferprovider(
+  p : CGRenderingBufferProvider,
+) -> CGRenderingBufferProvider? {
   if objc2_cgrenderingbufferprovider_is_null(p) {
     None
   } else {
@@ -2853,43 +3164,61 @@ pub fn adopt_cgrenderingbufferprovider(p : CGRenderingBufferProvider) -> CGRende
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgrenderingbufferprovider_to_ptr(p : CGRenderingBufferProvider) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cgrenderingbufferprovider_to_ptr(
+  p : CGRenderingBufferProvider,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgrenderingbufferprovider_from_ptr(p : @Objc2Runtime.Ptr) -> CGRenderingBufferProvider = "objc2_assume_object"
+extern "C" fn objc2_cgrenderingbufferprovider_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGRenderingBufferProvider = "objc2_assume_object"
 
 ///|
-pub fn CGRenderingBufferProvider::as_ptr(self : CGRenderingBufferProvider) -> @Objc2Runtime.Ptr {
+pub fn CGRenderingBufferProvider::as_ptr(
+  self : CGRenderingBufferProvider,
+) -> @Objc2Runtime.Ptr {
   objc2_cgrenderingbufferprovider_to_ptr(self)
 }
 
 ///|
-pub fn CGRenderingBufferProvider::from_ptr(p : @Objc2Runtime.Ptr) -> CGRenderingBufferProvider {
+pub fn CGRenderingBufferProvider::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> CGRenderingBufferProvider {
   objc2_cgrenderingbufferprovider_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgrenderingbufferprovider_to_cftype(p : CGRenderingBufferProvider) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cgrenderingbufferprovider_to_cftype(
+  p : CGRenderingBufferProvider,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cgrenderingbufferprovider_from_cftype(p : @Objc2Runtime.CFType) -> CGRenderingBufferProvider = "objc2_assume_object"
+extern "C" fn objc2_cgrenderingbufferprovider_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> CGRenderingBufferProvider = "objc2_assume_object"
 
 ///|
-pub fn CGRenderingBufferProvider::as_cftype(self : CGRenderingBufferProvider) -> @Objc2Runtime.CFType {
+pub fn CGRenderingBufferProvider::as_cftype(
+  self : CGRenderingBufferProvider,
+) -> @Objc2Runtime.CFType {
   objc2_cgrenderingbufferprovider_to_cftype(self)
 }
 
 ///|
-pub fn CGRenderingBufferProvider::from_cftype(cf : @Objc2Runtime.CFType) -> CGRenderingBufferProvider {
+pub fn CGRenderingBufferProvider::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGRenderingBufferProvider {
   objc2_cgrenderingbufferprovider_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CGRenderingBufferProvider (`CGRenderingBufferProviderGetTypeID`).
-pub fn CGRenderingBufferProvider::try_from_cftype(cf : @Objc2Runtime.CFType) -> CGRenderingBufferProvider? {
+pub fn CGRenderingBufferProvider::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> CGRenderingBufferProvider? {
   if @Objc2Runtime.cf_is_type(cf, b"CGRenderingBufferProviderGetTypeID") {
     Some(objc2_cgrenderingbufferprovider_from_cftype(cf))
   } else {
@@ -2898,30 +3227,37 @@ pub fn CGRenderingBufferProvider::try_from_cftype(cf : @Objc2Runtime.CFType) -> 
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGRenderingBufferProvider with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CGRenderingBufferProvider with fn as_cftype(
+  self,
+) {
   objc2_cgrenderingbufferprovider_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CGRenderingBufferProvider with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CGRenderingBufferProvider with fn from_cftype(
+  cf,
+) {
   objc2_cgrenderingbufferprovider_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cgrenderingbufferprovider_retained(p : CGRenderingBufferProvider) -> @Objc2Runtime.CFRetained[CGRenderingBufferProvider]? {
+pub fn adopt_cgrenderingbufferprovider_retained(
+  p : CGRenderingBufferProvider,
+) -> @Objc2Runtime.CFRetained[CGRenderingBufferProvider]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cgrenderingbufferprovider(p : CGRenderingBufferProvider) -> @Objc2Runtime.CFRetained[CGRenderingBufferProvider]? {
+pub fn retain_cgrenderingbufferprovider(
+  p : CGRenderingBufferProvider,
+) -> @Objc2Runtime.CFRetained[CGRenderingBufferProvider]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CGRenderingBufferProvider with equal(self, other) {
+pub impl Eq for CGRenderingBufferProvider with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend CGRenderingBufferProvider with Eq::{equal, not_equal}
-

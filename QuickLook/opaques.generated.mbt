@@ -42,11 +42,15 @@ pub fn QLThumbnail::from_ptr(p : @Objc2Runtime.Ptr) -> QLThumbnail {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_qlthumbnail_to_cftype(p : QLThumbnail) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_qlthumbnail_to_cftype(
+  p : QLThumbnail,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_qlthumbnail_from_cftype(p : @Objc2Runtime.CFType) -> QLThumbnail = "objc2_assume_object"
+extern "C" fn objc2_qlthumbnail_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> QLThumbnail = "objc2_assume_object"
 
 ///|
 pub fn QLThumbnail::as_cftype(self : QLThumbnail) -> @Objc2Runtime.CFType {
@@ -69,27 +73,31 @@ pub fn QLThumbnail::try_from_cftype(cf : @Objc2Runtime.CFType) -> QLThumbnail? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for QLThumbnail with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for QLThumbnail with fn as_cftype(self) {
   objc2_qlthumbnail_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for QLThumbnail with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for QLThumbnail with fn from_cftype(cf) {
   objc2_qlthumbnail_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_qlthumbnail_retained(p : QLThumbnail) -> @Objc2Runtime.CFRetained[QLThumbnail]? {
+pub fn adopt_qlthumbnail_retained(
+  p : QLThumbnail,
+) -> @Objc2Runtime.CFRetained[QLThumbnail]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_qlthumbnail(p : QLThumbnail) -> @Objc2Runtime.CFRetained[QLThumbnail]? {
+pub fn retain_qlthumbnail(
+  p : QLThumbnail,
+) -> @Objc2Runtime.CFRetained[QLThumbnail]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for QLThumbnail with equal(self, other) {
+pub impl Eq for QLThumbnail with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -118,11 +126,15 @@ pub fn adopt_qlpreviewrequest(p : QLPreviewRequest) -> QLPreviewRequest? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_qlpreviewrequest_to_ptr(p : QLPreviewRequest) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_qlpreviewrequest_to_ptr(
+  p : QLPreviewRequest,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_qlpreviewrequest_from_ptr(p : @Objc2Runtime.Ptr) -> QLPreviewRequest = "objc2_assume_object"
+extern "C" fn objc2_qlpreviewrequest_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> QLPreviewRequest = "objc2_assume_object"
 
 ///|
 pub fn QLPreviewRequest::as_ptr(self : QLPreviewRequest) -> @Objc2Runtime.Ptr {
@@ -136,25 +148,35 @@ pub fn QLPreviewRequest::from_ptr(p : @Objc2Runtime.Ptr) -> QLPreviewRequest {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_qlpreviewrequest_to_cftype(p : QLPreviewRequest) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_qlpreviewrequest_to_cftype(
+  p : QLPreviewRequest,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_qlpreviewrequest_from_cftype(p : @Objc2Runtime.CFType) -> QLPreviewRequest = "objc2_assume_object"
+extern "C" fn objc2_qlpreviewrequest_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> QLPreviewRequest = "objc2_assume_object"
 
 ///|
-pub fn QLPreviewRequest::as_cftype(self : QLPreviewRequest) -> @Objc2Runtime.CFType {
+pub fn QLPreviewRequest::as_cftype(
+  self : QLPreviewRequest,
+) -> @Objc2Runtime.CFType {
   objc2_qlpreviewrequest_to_cftype(self)
 }
 
 ///|
-pub fn QLPreviewRequest::from_cftype(cf : @Objc2Runtime.CFType) -> QLPreviewRequest {
+pub fn QLPreviewRequest::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> QLPreviewRequest {
   objc2_qlpreviewrequest_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a QLPreviewRequest (`QLPreviewRequestGetTypeID`).
-pub fn QLPreviewRequest::try_from_cftype(cf : @Objc2Runtime.CFType) -> QLPreviewRequest? {
+pub fn QLPreviewRequest::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> QLPreviewRequest? {
   if @Objc2Runtime.cf_is_type(cf, b"QLPreviewRequestGetTypeID") {
     Some(objc2_qlpreviewrequest_from_cftype(cf))
   } else {
@@ -163,27 +185,31 @@ pub fn QLPreviewRequest::try_from_cftype(cf : @Objc2Runtime.CFType) -> QLPreview
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for QLPreviewRequest with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for QLPreviewRequest with fn as_cftype(self) {
   objc2_qlpreviewrequest_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for QLPreviewRequest with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for QLPreviewRequest with fn from_cftype(cf) {
   objc2_qlpreviewrequest_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_qlpreviewrequest_retained(p : QLPreviewRequest) -> @Objc2Runtime.CFRetained[QLPreviewRequest]? {
+pub fn adopt_qlpreviewrequest_retained(
+  p : QLPreviewRequest,
+) -> @Objc2Runtime.CFRetained[QLPreviewRequest]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_qlpreviewrequest(p : QLPreviewRequest) -> @Objc2Runtime.CFRetained[QLPreviewRequest]? {
+pub fn retain_qlpreviewrequest(
+  p : QLPreviewRequest,
+) -> @Objc2Runtime.CFRetained[QLPreviewRequest]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for QLPreviewRequest with equal(self, other) {
+pub impl Eq for QLPreviewRequest with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -212,43 +238,61 @@ pub fn adopt_qlthumbnailrequest(p : QLThumbnailRequest) -> QLThumbnailRequest? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_qlthumbnailrequest_to_ptr(p : QLThumbnailRequest) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_qlthumbnailrequest_to_ptr(
+  p : QLThumbnailRequest,
+) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_qlthumbnailrequest_from_ptr(p : @Objc2Runtime.Ptr) -> QLThumbnailRequest = "objc2_assume_object"
+extern "C" fn objc2_qlthumbnailrequest_from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> QLThumbnailRequest = "objc2_assume_object"
 
 ///|
-pub fn QLThumbnailRequest::as_ptr(self : QLThumbnailRequest) -> @Objc2Runtime.Ptr {
+pub fn QLThumbnailRequest::as_ptr(
+  self : QLThumbnailRequest,
+) -> @Objc2Runtime.Ptr {
   objc2_qlthumbnailrequest_to_ptr(self)
 }
 
 ///|
-pub fn QLThumbnailRequest::from_ptr(p : @Objc2Runtime.Ptr) -> QLThumbnailRequest {
+pub fn QLThumbnailRequest::from_ptr(
+  p : @Objc2Runtime.Ptr,
+) -> QLThumbnailRequest {
   objc2_qlthumbnailrequest_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_qlthumbnailrequest_to_cftype(p : QLThumbnailRequest) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_qlthumbnailrequest_to_cftype(
+  p : QLThumbnailRequest,
+) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_qlthumbnailrequest_from_cftype(p : @Objc2Runtime.CFType) -> QLThumbnailRequest = "objc2_assume_object"
+extern "C" fn objc2_qlthumbnailrequest_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> QLThumbnailRequest = "objc2_assume_object"
 
 ///|
-pub fn QLThumbnailRequest::as_cftype(self : QLThumbnailRequest) -> @Objc2Runtime.CFType {
+pub fn QLThumbnailRequest::as_cftype(
+  self : QLThumbnailRequest,
+) -> @Objc2Runtime.CFType {
   objc2_qlthumbnailrequest_to_cftype(self)
 }
 
 ///|
-pub fn QLThumbnailRequest::from_cftype(cf : @Objc2Runtime.CFType) -> QLThumbnailRequest {
+pub fn QLThumbnailRequest::from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> QLThumbnailRequest {
   objc2_qlthumbnailrequest_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a QLThumbnailRequest (`QLThumbnailRequestGetTypeID`).
-pub fn QLThumbnailRequest::try_from_cftype(cf : @Objc2Runtime.CFType) -> QLThumbnailRequest? {
+pub fn QLThumbnailRequest::try_from_cftype(
+  cf : @Objc2Runtime.CFType,
+) -> QLThumbnailRequest? {
   if @Objc2Runtime.cf_is_type(cf, b"QLThumbnailRequestGetTypeID") {
     Some(objc2_qlthumbnailrequest_from_cftype(cf))
   } else {
@@ -257,30 +301,33 @@ pub fn QLThumbnailRequest::try_from_cftype(cf : @Objc2Runtime.CFType) -> QLThumb
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for QLThumbnailRequest with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for QLThumbnailRequest with fn as_cftype(self) {
   objc2_qlthumbnailrequest_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for QLThumbnailRequest with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for QLThumbnailRequest with fn from_cftype(cf) {
   objc2_qlthumbnailrequest_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_qlthumbnailrequest_retained(p : QLThumbnailRequest) -> @Objc2Runtime.CFRetained[QLThumbnailRequest]? {
+pub fn adopt_qlthumbnailrequest_retained(
+  p : QLThumbnailRequest,
+) -> @Objc2Runtime.CFRetained[QLThumbnailRequest]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_qlthumbnailrequest(p : QLThumbnailRequest) -> @Objc2Runtime.CFRetained[QLThumbnailRequest]? {
+pub fn retain_qlthumbnailrequest(
+  p : QLThumbnailRequest,
+) -> @Objc2Runtime.CFRetained[QLThumbnailRequest]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for QLThumbnailRequest with equal(self, other) {
+pub impl Eq for QLThumbnailRequest with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend QLThumbnailRequest with Eq::{equal, not_equal}
-

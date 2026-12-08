@@ -69,12 +69,12 @@ pub fn LSMMap::try_from_cftype(cf : @Objc2Runtime.CFType) -> LSMMap? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for LSMMap with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for LSMMap with fn as_cftype(self) {
   objc2_lsmmap_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for LSMMap with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for LSMMap with fn from_cftype(cf) {
   objc2_lsmmap_from_cftype(cf)
 }
 
@@ -89,7 +89,7 @@ pub fn retain_lsmmap(p : LSMMap) -> @Objc2Runtime.CFRetained[LSMMap]? {
 }
 
 ///|
-pub impl Eq for LSMMap with equal(self, other) {
+pub impl Eq for LSMMap with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -163,17 +163,19 @@ pub fn LSMText::try_from_cftype(cf : @Objc2Runtime.CFType) -> LSMText? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for LSMText with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for LSMText with fn as_cftype(self) {
   objc2_lsmtext_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for LSMText with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for LSMText with fn from_cftype(cf) {
   objc2_lsmtext_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_lsmtext_retained(p : LSMText) -> @Objc2Runtime.CFRetained[LSMText]? {
+pub fn adopt_lsmtext_retained(
+  p : LSMText,
+) -> @Objc2Runtime.CFRetained[LSMText]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -183,7 +185,7 @@ pub fn retain_lsmtext(p : LSMText) -> @Objc2Runtime.CFRetained[LSMText]? {
 }
 
 ///|
-pub impl Eq for LSMText with equal(self, other) {
+pub impl Eq for LSMText with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -234,7 +236,9 @@ extern "C" fn objc2_lsmresult_to_cftype(p : LSMResult) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_lsmresult_from_cftype(p : @Objc2Runtime.CFType) -> LSMResult = "objc2_assume_object"
+extern "C" fn objc2_lsmresult_from_cftype(
+  p : @Objc2Runtime.CFType,
+) -> LSMResult = "objc2_assume_object"
 
 ///|
 pub fn LSMResult::as_cftype(self : LSMResult) -> @Objc2Runtime.CFType {
@@ -257,17 +261,19 @@ pub fn LSMResult::try_from_cftype(cf : @Objc2Runtime.CFType) -> LSMResult? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for LSMResult with as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for LSMResult with fn as_cftype(self) {
   objc2_lsmresult_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for LSMResult with from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for LSMResult with fn from_cftype(cf) {
   objc2_lsmresult_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_lsmresult_retained(p : LSMResult) -> @Objc2Runtime.CFRetained[LSMResult]? {
+pub fn adopt_lsmresult_retained(
+  p : LSMResult,
+) -> @Objc2Runtime.CFRetained[LSMResult]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -277,10 +283,9 @@ pub fn retain_lsmresult(p : LSMResult) -> @Objc2Runtime.CFRetained[LSMResult]? {
 }
 
 ///|
-pub impl Eq for LSMResult with equal(self, other) {
+pub impl Eq for LSMResult with fn equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend LSMResult with Eq::{equal, not_equal}
-
