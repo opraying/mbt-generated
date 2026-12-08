@@ -23284,7 +23284,7 @@ fn objc2_st_sec_keychain_add_internet_password(
   account_name_length : UInt32,
   account_name : Bytes,
   path_length : UInt32,
-  path : Bytes,
+  path : String?,
   port : UInt16,
   protocol : SecProtocolType,
   authentication_type : SecAuthenticationType,
@@ -23304,7 +23304,7 @@ fn objc2_st_sec_keychain_add_internet_password(
     account_name_length.reinterpret_as_int(),
     account_name,
     path_length.reinterpret_as_int(),
-    path,
+    @Objc2Runtime.cstring_or_null(path),
     port.to_int(),
     @Objc2Runtime.enum_to_i32(protocol),
     @Objc2Runtime.enum_to_i32(authentication_type),
@@ -23324,7 +23324,7 @@ pub fn sec_keychain_add_internet_password_status(
   account_name_length : UInt32,
   account_name : Bytes,
   path_length : UInt32,
-  path : Bytes,
+  path : String?,
   port : UInt16,
   protocol : SecProtocolType,
   authentication_type : SecAuthenticationType,
@@ -23381,7 +23381,7 @@ pub fn sec_keychain_add_internet_password(
   account_name_length : UInt32,
   account_name : Bytes,
   path_length : UInt32,
-  path : Bytes,
+  path : String?,
   port : UInt16,
   protocol : SecProtocolType,
   authentication_type : SecAuthenticationType,
@@ -23460,7 +23460,7 @@ pub fn sec_keychain_find_internet_password(
   account_name_length : UInt32,
   account_name : Bytes,
   path_length : UInt32,
-  path : Bytes,
+  path : String?,
   port : UInt16,
   protocol : SecProtocolType,
   authentication_type : SecAuthenticationType,
@@ -23486,7 +23486,7 @@ pub fn sec_keychain_find_internet_password(
     account_name_length.reinterpret_as_int(),
     account_name,
     path_length.reinterpret_as_int(),
-    path,
+    @Objc2Runtime.cstring_or_null(path),
     port.to_int(),
     @Objc2Runtime.enum_to_i32(protocol),
     @Objc2Runtime.enum_to_i32(authentication_type),
@@ -26415,6 +26415,12 @@ fn sec_certificate_copy_ref(
 }
 
 ///|
+#borrow(metadata)
+extern "C" fn objc2_ffi_sec_protocol_metadata_get_negotiated_protocol(
+  metadata : Object,
+) -> Bytes = "objc2_sec_protocol_metadata_get_negotiated_protocol"
+
+///|
 ///      Get the application protocol negotiated, e.g., via the TLS ALPN extension.
 ///
 /// Parameters:
@@ -26426,10 +26432,17 @@ fn sec_certificate_copy_ref(
 /// Deprecated in macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_negotiated_protocol(_:)
+fn sec_protocol_metadata_get_negotiated_protocol(metadata : Object) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_sec_protocol_metadata_get_negotiated_protocol(metadata),
+  )
+}
+
+///|
 #borrow(metadata)
-extern "C" fn sec_protocol_metadata_get_negotiated_protocol(
+extern "C" fn objc2_ffi_sec_protocol_metadata_copy_negotiated_protocol(
   metadata : Object,
-) -> Bytes = "objc2_sec_protocol_metadata_get_negotiated_protocol"
+) -> Bytes = "objc2_sec_protocol_metadata_copy_negotiated_protocol"
 
 ///|
 ///      Copy the application protocol negotiated, e.g., via the TLS ALPN extension.
@@ -26446,7 +26459,7 @@ extern "C" fn sec_protocol_metadata_get_negotiated_protocol(
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_copy_negotiated_protocol(_:)
 fn sec_protocol_metadata_copy_negotiated_protocol(
   metadata : Object,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_protocol_metadata_copy_negotiated_protocol", b"sec_protocol_metadata_copy_negotiated_protocol",
   )
@@ -26454,14 +26467,10 @@ fn sec_protocol_metadata_copy_negotiated_protocol(
     "sec_protocol_metadata_copy_negotiated_protocol", 150500, 180500, 180500, 110500,
     20500, 180500,
   )
-  objc2_guarded_sec_protocol_metadata_copy_negotiated_protocol(metadata)
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_sec_protocol_metadata_copy_negotiated_protocol(metadata),
+  )
 }
-
-///|
-#borrow(metadata)
-extern "C" fn objc2_guarded_sec_protocol_metadata_copy_negotiated_protocol(
-  metadata : Object,
-) -> Bytes = "objc2_sec_protocol_metadata_copy_negotiated_protocol"
 
 ///|
 #borrow(metadata)
@@ -26650,6 +26659,12 @@ extern "C" fn sec_protocol_metadata_access_supported_signature_algorithms_raw(
 ) -> Bool = "objc2_sec_protocol_metadata_access_supported_signature_algorithms"
 
 ///|
+#borrow(metadata)
+extern "C" fn objc2_ffi_sec_protocol_metadata_get_server_name(
+  metadata : Object,
+) -> Bytes = "objc2_sec_protocol_metadata_get_server_name"
+
+///|
 ///      Obtain the server name offered by a client or server during
 ///      connection establishmet. This is the value commonly carried
 ///      in the TLS SNI extesion.
@@ -26664,8 +26679,17 @@ extern "C" fn sec_protocol_metadata_access_supported_signature_algorithms_raw(
 /// Deprecated in macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_server_name(_:)
+fn sec_protocol_metadata_get_server_name(metadata : Object) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_sec_protocol_metadata_get_server_name(metadata),
+  )
+}
+
+///|
 #borrow(metadata)
-extern "C" fn sec_protocol_metadata_get_server_name(metadata : Object) -> Bytes = "objc2_sec_protocol_metadata_get_server_name"
+extern "C" fn objc2_ffi_sec_protocol_metadata_copy_server_name(
+  metadata : Object,
+) -> Bytes = "objc2_sec_protocol_metadata_copy_server_name"
 
 ///|
 ///      Obtain a copy of the server name offered by a client or server during
@@ -26685,7 +26709,7 @@ extern "C" fn sec_protocol_metadata_get_server_name(metadata : Object) -> Bytes 
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_copy_server_name(_:)
 fn sec_protocol_metadata_copy_server_name(
   metadata : Object,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_protocol_metadata_copy_server_name", b"sec_protocol_metadata_copy_server_name",
   )
@@ -26693,14 +26717,10 @@ fn sec_protocol_metadata_copy_server_name(
     "sec_protocol_metadata_copy_server_name", 150500, 180500, 180500, 110500, 20500,
     180500,
   )
-  objc2_guarded_sec_protocol_metadata_copy_server_name(metadata)
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_sec_protocol_metadata_copy_server_name(metadata),
+  )
 }
-
-///|
-#borrow(metadata)
-extern "C" fn objc2_guarded_sec_protocol_metadata_copy_server_name(
-  metadata : Object,
-) -> Bytes = "objc2_sec_protocol_metadata_copy_server_name"
 
 ///|
 ///      Compare peer information for two `sec_protocol_metadata` instances.
@@ -35485,17 +35505,19 @@ extern "C" fn objc2_ffi_sec_trusted_application_create_from_path(
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustedapplicationcreatefrompath(_:_:)
 fn objc2_st_sec_trusted_application_create_from_path(
-  path : Bytes,
+  path : String?,
 ) -> @Objc2Runtime.CFRetained[SecTrustedApplication]? {
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_sec_trusted_application_create_from_path(path),
+    objc2_ffi_sec_trusted_application_create_from_path(
+      @Objc2Runtime.cstring_or_null(path),
+    ),
   )
 }
 
 ///|
 /// Raw form of `sec_trusted_application_create_from_path`: the `OSStatus` (0 = success) and the result.
 pub fn sec_trusted_application_create_from_path_status(
-  path : Bytes,
+  path : String?,
 ) -> (Int32, @Objc2Runtime.CFRetained[SecTrustedApplication]?) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_trusted_application_create_from_path_status", b"SecTrustedApplicationCreateFromPath",
@@ -35522,7 +35544,7 @@ pub fn sec_trusted_application_create_from_path_status(
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trusted_application_create_from_path_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_trusted_application_create_from_path(
-  path : Bytes,
+  path : String?,
 ) -> @Objc2Runtime.CFRetained[SecTrustedApplication]? raise {
   @Objc2Runtime.require_symbol(
     "sec_trusted_application_create_from_path", b"SecTrustedApplicationCreateFromPath",
@@ -51833,7 +51855,7 @@ pub fn SecCertificateObject::ref_(
 /// `sec_protocol_metadata_get_negotiated_protocol` as a method.
 pub fn SecProtocolMetadata::negotiated_protocol(
   self : SecProtocolMetadata,
-) -> Bytes {
+) -> String {
   sec_protocol_metadata_get_negotiated_protocol(self.0)
 }
 
@@ -51841,7 +51863,7 @@ pub fn SecProtocolMetadata::negotiated_protocol(
 /// `sec_protocol_metadata_copy_negotiated_protocol` as a method.
 pub fn SecProtocolMetadata::copy_negotiated_protocol(
   self : SecProtocolMetadata,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   sec_protocol_metadata_copy_negotiated_protocol(self.0)
 }
 
@@ -51907,7 +51929,7 @@ pub fn SecProtocolMetadata::access_supported_signature_algorithms(
 
 ///|
 /// `sec_protocol_metadata_get_server_name` as a method.
-pub fn SecProtocolMetadata::server_name(self : SecProtocolMetadata) -> Bytes {
+pub fn SecProtocolMetadata::server_name(self : SecProtocolMetadata) -> String {
   sec_protocol_metadata_get_server_name(self.0)
 }
 
@@ -51915,7 +51937,7 @@ pub fn SecProtocolMetadata::server_name(self : SecProtocolMetadata) -> Bytes {
 /// `sec_protocol_metadata_copy_server_name` as a method.
 pub fn SecProtocolMetadata::copy_server_name(
   self : SecProtocolMetadata,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   sec_protocol_metadata_copy_server_name(self.0)
 }
 
@@ -53568,7 +53590,7 @@ pub fn SecKeychain::add_internet_password(
   account_name_length : UInt32,
   account_name : Bytes,
   path_length : UInt32,
-  path : Bytes,
+  path : String?,
   port : UInt16,
   protocol : SecProtocolType,
   authentication_type : SecAuthenticationType,

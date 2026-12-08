@@ -49419,6 +49419,9 @@ pub extern "C" fn install_debug_assert_output_handler(
 ) -> Unit = "objc2_InstallDebugAssertOutputHandler"
 
 ///|
+extern "C" fn objc2_ffi_get_mac_os_status_error_string(err : Int32) -> Bytes = "objc2_GetMacOSStatusErrorString"
+
+///|
 /// Returns a const char\* string which corresponds to the textual constant for the given OSStatus code.
 ///
 ///    This function returns a text string which corresponds to the given OSStatus code, based on the errors in MacErrors.h.  For example, GetMacOSStatusErrorString( -43 ) returns "fnfErr", which
@@ -49436,20 +49439,18 @@ pub extern "C" fn install_debug_assert_output_handler(
 /// Docs: https://developer.apple.com/documentation/coreservices/1517786-getmacosstatuserrorstring
 pub fn get_mac_os_status_error_string(
   err : Int32,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "get_mac_os_status_error_string", b"GetMacOSStatusErrorString",
   )
   @Objc2Runtime.require_os(
     "get_mac_os_status_error_string", 0, 270000, 0, 0, 270000, 0,
   )
-  objc2_guarded_get_mac_os_status_error_string(err)
+  @Objc2Runtime.utf8_to_string(objc2_ffi_get_mac_os_status_error_string(err))
 }
 
 ///|
-extern "C" fn objc2_guarded_get_mac_os_status_error_string(
-  err : Int32,
-) -> Bytes = "objc2_GetMacOSStatusErrorString"
+extern "C" fn objc2_ffi_get_mac_os_status_comment_string(err : Int32) -> Bytes = "objc2_GetMacOSStatusCommentString"
 
 ///|
 /// Returns a const char\* string which corresponds to the descriptive string for the given OSStatus code.
@@ -49469,20 +49470,15 @@ extern "C" fn objc2_guarded_get_mac_os_status_error_string(
 /// Docs: https://developer.apple.com/documentation/coreservices/1517787-getmacosstatuscommentstring
 pub fn get_mac_os_status_comment_string(
   err : Int32,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "get_mac_os_status_comment_string", b"GetMacOSStatusCommentString",
   )
   @Objc2Runtime.require_os(
     "get_mac_os_status_comment_string", 0, 270000, 0, 0, 270000, 0,
   )
-  objc2_guarded_get_mac_os_status_comment_string(err)
+  @Objc2Runtime.utf8_to_string(objc2_ffi_get_mac_os_status_comment_string(err))
 }
-
-///|
-extern "C" fn objc2_guarded_get_mac_os_status_comment_string(
-  err : Int32,
-) -> Bytes = "objc2_GetMacOSStatusCommentString"
 
 ///|
 /// Deprecated (SDK): macOS 10.8.

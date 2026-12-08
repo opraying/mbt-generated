@@ -3397,7 +3397,7 @@ extern "C" fn objc2_ffi_aa_path_list_create_with_directory_contents(
 /// Returns: a new non-NULL instance on success, and NULL on failure
 pub fn aa_path_list_create_with_directory_contents(
   dir : String,
-  path : Bytes,
+  path : String?,
   msg_data : Bytes,
   msg_proc : @Objc2Runtime.Ptr,
   flags : UInt64,
@@ -3405,7 +3405,7 @@ pub fn aa_path_list_create_with_directory_contents(
 ) -> AAPathList {
   objc2_ffi_aa_path_list_create_with_directory_contents(
     @Objc2Runtime.cstring(dir),
-    path,
+    @Objc2Runtime.cstring_or_null(path),
     msg_data,
     msg_proc,
     flags.reinterpret_as_int64(),

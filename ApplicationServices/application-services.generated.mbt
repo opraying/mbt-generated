@@ -17873,7 +17873,7 @@ extern "C" fn objc2_ffi_pm_workflow_submit_pdf_with_options(
 pub fn pm_workflow_submit_pdf_with_options_status(
   workflow_item : @CoreFoundation.CFURL,
   title : @CoreFoundation.CFString?,
-  options : Bytes,
+  options : String?,
   pdf_file : @CoreFoundation.CFURL,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -17884,7 +17884,10 @@ pub fn pm_workflow_submit_pdf_with_options_status(
     None => @CoreFoundation.null_cfstring()
   }
   objc2_ffi_pm_workflow_submit_pdf_with_options(
-    workflow_item, objc2_title_raw, options, pdf_file,
+    workflow_item,
+    objc2_title_raw,
+    @Objc2Runtime.cstring_or_null(options),
+    pdf_file,
   )
 }
 
@@ -17895,7 +17898,7 @@ pub fn pm_workflow_submit_pdf_with_options_status(
 pub fn pm_workflow_submit_pdf_with_options(
   workflow_item : @CoreFoundation.CFURL,
   title : @CoreFoundation.CFString?,
-  options : Bytes,
+  options : String?,
   pdf_file : @CoreFoundation.CFURL,
 ) -> Unit raise {
   @Objc2Runtime.require_symbol(

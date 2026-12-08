@@ -1528,12 +1528,16 @@ extern "C" fn objc2_ffi_gss_krb5_ccache_name(
 ///|
 pub fn gss_krb5_ccache_name(
   minor_status : Ref[UInt32],
-  name : Bytes,
+  name : String?,
   out_name : @Objc2Runtime.Ptr,
 ) -> UInt32 {
   let objc2_minor_status_buf = @Objc2Runtime.ref_u32_buf(minor_status)
   defer @Objc2Runtime.ref_u32_back(objc2_minor_status_buf, minor_status)
-  objc2_ffi_gss_krb5_ccache_name(objc2_minor_status_buf, name, out_name).reinterpret_as_uint()
+  objc2_ffi_gss_krb5_ccache_name(
+    objc2_minor_status_buf,
+    @Objc2Runtime.cstring_or_null(name),
+    out_name,
+  ).reinterpret_as_uint()
 }
 
 ///|

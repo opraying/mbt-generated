@@ -5963,6 +5963,9 @@ pub fn sc_copy_last_error() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFError]
 pub extern "C" fn sc_error() -> Int32 = "objc2_SCError"
 
 ///|
+extern "C" fn objc2_ffi_sc_error_string(status : Int32) -> Bytes = "objc2_SCErrorString"
+
+///|
 /// Returns a pointer to the message string
 ///   associated with the specified status or error
 ///   number.
@@ -5973,7 +5976,9 @@ pub extern "C" fn sc_error() -> Int32 = "objc2_SCError"
 /// Returns: Returns a pointer to the error message string.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scerrorstring(_:)
-pub extern "C" fn sc_error_string(status : Int32) -> Bytes = "objc2_SCErrorString"
+pub fn sc_error_string(status : Int32) -> String {
+  @Objc2Runtime.utf8_to_string(objc2_ffi_sc_error_string(status))
+}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/kscdynamicstoreusesessionkeys

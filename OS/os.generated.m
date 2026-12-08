@@ -199,13 +199,13 @@ int32_t objc2_os_workgroup_copy_port(void *wg, void *mach_port_out) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_os_workgroup_create_with_port(void *name, int32_t mach_port) {
-  return objc2_wrap_returned(os_workgroup_create_with_port(name, mach_port), OBJC2_FAMILY_NEW);
+  return objc2_wrap_returned(os_workgroup_create_with_port(objc2_bytes_or_null(name), mach_port), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_os_workgroup_create_with_workgroup(void *name, void *wg) {
-  return objc2_wrap_returned(os_workgroup_create_with_workgroup(name, objc2_unwrap(wg)), OBJC2_FAMILY_NEW);
+  return objc2_wrap_returned(os_workgroup_create_with_workgroup(objc2_bytes_or_null(name), objc2_unwrap(wg)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -271,7 +271,7 @@ int32_t objc2_os_workgroup_interval_finish(void *wg, void *data) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_os_workgroup_parallel_create(void *name, void *attr) {
-  return objc2_wrap_returned(os_workgroup_parallel_create(name, attr), OBJC2_FAMILY_NEW);
+  return objc2_wrap_returned(os_workgroup_parallel_create(objc2_bytes_or_null(name), attr), OBJC2_FAMILY_NEW);
 }
 
 ///|

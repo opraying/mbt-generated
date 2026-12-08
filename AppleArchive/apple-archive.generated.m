@@ -173,7 +173,7 @@ int32_t objc2_AAHeaderGetFieldUInt(void *header, int32_t i, void *value) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_AAHeaderGetFieldString(void *header, int32_t i, int64_t capacity, void *value, void *length) {
-  return AAHeaderGetFieldString(header, i, capacity, value, objc2_bytes_or_null(length));
+  return AAHeaderGetFieldString(header, i, capacity, objc2_bytes_or_null(value), objc2_bytes_or_null(length));
 }
 
 ///|
@@ -237,19 +237,19 @@ int32_t objc2_AAEntryACLBlobSetEntry(void *acl, int32_t i, uint32_t ace_f0, uint
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_AAEntryXATBlobGetEntry(void *xat, int32_t i, int64_t key_capacity, void *key, void *key_length, int64_t data_capacity, void *data, void *data_size) {
-  return AAEntryXATBlobGetEntry(xat, i, key_capacity, key, objc2_bytes_or_null(key_length), data_capacity, data, objc2_bytes_or_null(data_size));
+  return AAEntryXATBlobGetEntry(xat, i, key_capacity, objc2_bytes_or_null(key), objc2_bytes_or_null(key_length), data_capacity, data, objc2_bytes_or_null(data_size));
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AAPathListCreateWithDirectoryContents(void *dir, void *path, void *msg_data, void *msg_proc, int64_t flags, int32_t n_threads) {
-  return AAPathListCreateWithDirectoryContents(dir, path, objc2_bytes_or_null(msg_data), msg_proc, flags, n_threads);
+  return AAPathListCreateWithDirectoryContents(dir, objc2_bytes_or_null(path), objc2_bytes_or_null(msg_data), msg_proc, flags, n_threads);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_AAPathListNodeGetPath(void *path_list, int64_t node, int64_t path_capacity, void *path, void *path_length) {
-  return AAPathListNodeGetPath(path_list, node, path_capacity, path, objc2_bytes_or_null(path_length));
+  return AAPathListNodeGetPath(path_list, node, path_capacity, objc2_bytes_or_null(path), objc2_bytes_or_null(path_length));
 }
 
 ///|
@@ -315,7 +315,7 @@ void objc2_AACustomArchiveStreamSetData(void *s, void *data) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_AEAAuthDataGetEntry(void *auth_data, int32_t i, int64_t key_capacity, void *key, void *key_length, int64_t data_capacity, void *data, void *data_size) {
-  return AEAAuthDataGetEntry(auth_data, i, key_capacity, key, objc2_bytes_or_null(key_length), data_capacity, data, objc2_bytes_or_null(data_size));
+  return AEAAuthDataGetEntry(auth_data, i, key_capacity, objc2_bytes_or_null(key), objc2_bytes_or_null(key_length), data_capacity, data, objc2_bytes_or_null(data_size));
 }
 
 ///|

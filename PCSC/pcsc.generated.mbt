@@ -1061,7 +1061,15 @@ pub const MSC_CAPABLE_ID_STATE : Int64 = 1L
 pub const MSC_CAPABLE_RANDOM_SEED : Int64 = 1L
 
 ///|
-pub extern "C" fn pcsc_stringify_error(err : Int32) -> Bytes = "objc2_pcsc_stringify_error"
+extern "C" fn objc2_ffi_pcsc_stringify_error(err : Int32) -> Bytes = "objc2_pcsc_stringify_error"
+
+///|
+pub fn pcsc_stringify_error(
+  err : Int32,
+) -> String raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("pcsc_stringify_error", b"pcsc_stringify_error")
+  @Objc2Runtime.utf8_to_string(objc2_ffi_pcsc_stringify_error(err))
+}
 
 ///|
 #borrow(pv_reserved1, pv_reserved2, ph_context)
@@ -2236,9 +2244,11 @@ pub fn msc_get_object_attributes(
 extern "C" fn objc2_ffi_msc_error(error_code : Int64) -> Bytes = "objc2_msc_error"
 
 ///|
-pub fn msc_error(error_code : UInt64) -> Bytes raise @Objc2Runtime.CocoaError {
+pub fn msc_error(error_code : UInt64) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("msc_error", b"msc_error")
-  objc2_ffi_msc_error(error_code.reinterpret_as_int64())
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_msc_error(error_code.reinterpret_as_int64()),
+  )
 }
 
 ///|
@@ -2262,6 +2272,12 @@ pub extern "C" fn msc_is_token_changed(
 ///|
 #borrow(p_connection)
 pub extern "C" fn msc_is_token_known(p_connection : @Objc2Runtime.Ptr) -> Int32 = "objc2_MSCIsTokenKnown"
+
+///|
+/// Whether `pcsc_stringify_error` is available on the running OS.
+pub fn pcsc_stringify_error_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"pcsc_stringify_error")
+}
 
 ///|
 /// Whether `s_card_establish_context` is available on the running OS.

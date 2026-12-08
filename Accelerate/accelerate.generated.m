@@ -16722,7 +16722,7 @@ void objc2_BNNSGraphCompileOptionsSetOutputPath(int64_t options_f0, uint64_t opt
   objc2_struct_anon_pQ options;
   options.f0 = (void *)(intptr_t)options_f0;
   options.f1 = options_f1;
-  BNNSGraphCompileOptionsSetOutputPath(options, path);
+  BNNSGraphCompileOptionsSetOutputPath(options, objc2_bytes_or_null(path));
 }
 
 ///|
@@ -16758,7 +16758,7 @@ int64_t objc2_BNNSGraphCompileFromFile_f0(void *filename, void *function, int64_
   objc2_struct_anon_pQ options;
   options.f0 = (void *)(intptr_t)options_f0;
   options.f1 = options_f1;
-  return (int64_t)(intptr_t)BNNSGraphCompileFromFile(filename, function, options).f0;
+  return (int64_t)(intptr_t)BNNSGraphCompileFromFile(filename, objc2_bytes_or_null(function), options).f0;
 }
 
 MOONBIT_FFI_EXPORT
@@ -16766,7 +16766,7 @@ uint64_t objc2_BNNSGraphCompileFromFile_f1(void *filename, void *function, int64
   objc2_struct_anon_pQ options;
   options.f0 = (void *)(intptr_t)options_f0;
   options.f1 = options_f1;
-  return BNNSGraphCompileFromFile(filename, function, options).f1;
+  return BNNSGraphCompileFromFile(filename, objc2_bytes_or_null(function), options).f1;
 }
 
 MOONBIT_FFI_EXPORT
@@ -16775,7 +16775,7 @@ int64_t objc2_BNNSGraphCompileFromFile_pack(void *filename, void *function, int6
   options.f0 = (void *)(intptr_t)options_f0;
   options.f1 = options_f1;
   objc2_set_lane_i64(1, 0);
-  objc2_struct_anon_pQ s = BNNSGraphCompileFromFile(filename, function, options);
+  objc2_struct_anon_pQ s = BNNSGraphCompileFromFile(filename, objc2_bytes_or_null(function), options);
   objc2_set_lane_i64(1, (int64_t)(s.f1));
   return (int64_t)((int64_t)(intptr_t)s.f0);
 }
@@ -16786,7 +16786,7 @@ int64_t objc2_BNNSGraphGetInputCount(int64_t graph_f0, uint64_t graph_f1, void *
   objc2_struct_anon_pQ graph;
   graph.f0 = (void *)(intptr_t)graph_f0;
   graph.f1 = graph_f1;
-  return BNNSGraphGetInputCount(graph, function);
+  return BNNSGraphGetInputCount(graph, objc2_bytes_or_null(function));
 }
 
 ///|
@@ -16795,7 +16795,7 @@ int64_t objc2_BNNSGraphGetOutputCount(int64_t graph_f0, uint64_t graph_f1, void 
   objc2_struct_anon_pQ graph;
   graph.f0 = (void *)(intptr_t)graph_f0;
   graph.f1 = graph_f1;
-  return BNNSGraphGetOutputCount(graph, function);
+  return BNNSGraphGetOutputCount(graph, objc2_bytes_or_null(function));
 }
 
 ///|
@@ -16804,7 +16804,7 @@ int64_t objc2_BNNSGraphGetArgumentCount(int64_t graph_f0, uint64_t graph_f1, voi
   objc2_struct_anon_pQ graph;
   graph.f0 = (void *)(intptr_t)graph_f0;
   graph.f1 = graph_f1;
-  return BNNSGraphGetArgumentCount(graph, function);
+  return BNNSGraphGetArgumentCount(graph, objc2_bytes_or_null(function));
 }
 
 ///|
@@ -16822,7 +16822,7 @@ int32_t objc2_BNNSGraphGetInputNames(int64_t graph_f0, uint64_t graph_f1, void *
   objc2_struct_anon_pQ graph;
   graph.f0 = (void *)(intptr_t)graph_f0;
   graph.f1 = graph_f1;
-  return BNNSGraphGetInputNames(graph, function, input_names_count, input_names);
+  return BNNSGraphGetInputNames(graph, objc2_bytes_or_null(function), input_names_count, input_names);
 }
 
 ///|
@@ -16831,7 +16831,7 @@ int32_t objc2_BNNSGraphGetOutputNames(int64_t graph_f0, uint64_t graph_f1, void 
   objc2_struct_anon_pQ graph;
   graph.f0 = (void *)(intptr_t)graph_f0;
   graph.f1 = graph_f1;
-  return BNNSGraphGetOutputNames(graph, function, output_names_count, output_names);
+  return BNNSGraphGetOutputNames(graph, objc2_bytes_or_null(function), output_names_count, output_names);
 }
 
 ///|
@@ -16840,7 +16840,7 @@ int32_t objc2_BNNSGraphGetArgumentNames(int64_t graph_f0, uint64_t graph_f1, voi
   objc2_struct_anon_pQ graph;
   graph.f0 = (void *)(intptr_t)graph_f0;
   graph.f1 = graph_f1;
-  return BNNSGraphGetArgumentNames(graph, function, argument_names_count, argument_names);
+  return BNNSGraphGetArgumentNames(graph, objc2_bytes_or_null(function), argument_names_count, argument_names);
 }
 
 ///|
@@ -16858,7 +16858,7 @@ int32_t objc2_BNNSGraphGetArgumentIntents(int64_t graph_f0, uint64_t graph_f1, v
   objc2_struct_anon_pQ graph;
   graph.f0 = (void *)(intptr_t)graph_f0;
   graph.f1 = graph_f1;
-  return BNNSGraphGetArgumentIntents(graph, function, argument_intents_count, objc2_bytes_or_null(argument_intents));
+  return BNNSGraphGetArgumentIntents(graph, objc2_bytes_or_null(function), argument_intents_count, objc2_bytes_or_null(argument_intents));
 }
 
 ///|
@@ -16867,7 +16867,7 @@ int64_t objc2_BNNSGraphGetArgumentPosition(int64_t graph_f0, uint64_t graph_f1, 
   objc2_struct_anon_pQ graph;
   graph.f0 = (void *)(intptr_t)graph_f0;
   graph.f1 = graph_f1;
-  return BNNSGraphGetArgumentPosition(graph, function, argument);
+  return BNNSGraphGetArgumentPosition(graph, objc2_bytes_or_null(function), argument);
 }
 
 ///|
@@ -16876,7 +16876,7 @@ int32_t objc2_BNNSGraphGetArgumentInterleaveFactors(int64_t graph_f0, uint64_t g
   objc2_struct_anon_pQ graph;
   graph.f0 = (void *)(intptr_t)graph_f0;
   graph.f1 = graph_f1;
-  return BNNSGraphGetArgumentInterleaveFactors(graph, function, argument_count, argument_interleave, objc2_bytes_or_null(argument_interleave_counts));
+  return BNNSGraphGetArgumentInterleaveFactors(graph, objc2_bytes_or_null(function), argument_count, argument_interleave, objc2_bytes_or_null(argument_interleave_counts));
 }
 
 ///|
@@ -16913,7 +16913,7 @@ int64_t objc2_BNNSGraphContextMakeStreaming_f0(int64_t graph_f0, uint64_t graph_
   objc2_struct_anon_pQ graph;
   graph.f0 = (void *)(intptr_t)graph_f0;
   graph.f1 = graph_f1;
-  return (int64_t)(intptr_t)BNNSGraphContextMakeStreaming(graph, function, initial_states_count, initial_states).f0;
+  return (int64_t)(intptr_t)BNNSGraphContextMakeStreaming(graph, objc2_bytes_or_null(function), initial_states_count, initial_states).f0;
 }
 
 MOONBIT_FFI_EXPORT
@@ -16921,7 +16921,7 @@ uint64_t objc2_BNNSGraphContextMakeStreaming_f1(int64_t graph_f0, uint64_t graph
   objc2_struct_anon_pQ graph;
   graph.f0 = (void *)(intptr_t)graph_f0;
   graph.f1 = graph_f1;
-  return BNNSGraphContextMakeStreaming(graph, function, initial_states_count, initial_states).f1;
+  return BNNSGraphContextMakeStreaming(graph, objc2_bytes_or_null(function), initial_states_count, initial_states).f1;
 }
 
 MOONBIT_FFI_EXPORT
@@ -16930,7 +16930,7 @@ int64_t objc2_BNNSGraphContextMakeStreaming_pack(int64_t graph_f0, uint64_t grap
   graph.f0 = (void *)(intptr_t)graph_f0;
   graph.f1 = graph_f1;
   objc2_set_lane_i64(1, 0);
-  objc2_struct_anon_pQ s = BNNSGraphContextMakeStreaming(graph, function, initial_states_count, initial_states);
+  objc2_struct_anon_pQ s = BNNSGraphContextMakeStreaming(graph, objc2_bytes_or_null(function), initial_states_count, initial_states);
   objc2_set_lane_i64(1, (int64_t)(s.f1));
   return (int64_t)((int64_t)(intptr_t)s.f0);
 }
@@ -16950,7 +16950,7 @@ int32_t objc2_BNNSGraphContextSetDynamicShapes(int64_t context_f0, uint64_t cont
   objc2_struct_anon_pQ context;
   context.f0 = (void *)(intptr_t)context_f0;
   context.f1 = context_f1;
-  return BNNSGraphContextSetDynamicShapes(context, function, shapes_count, shapes);
+  return BNNSGraphContextSetDynamicShapes(context, objc2_bytes_or_null(function), shapes_count, shapes);
 }
 
 ///|
@@ -16959,7 +16959,7 @@ int32_t objc2_BNNSGraphContextSetBatchSize(int64_t context_f0, uint64_t context_
   objc2_struct_anon_pQ context;
   context.f0 = (void *)(intptr_t)context_f0;
   context.f1 = context_f1;
-  return BNNSGraphContextSetBatchSize(context, function, batch_size);
+  return BNNSGraphContextSetBatchSize(context, objc2_bytes_or_null(function), batch_size);
 }
 
 ///|
@@ -16995,7 +16995,7 @@ int32_t objc2_BNNSGraphContextExecute(int64_t context_f0, uint64_t context_f1, v
   objc2_struct_anon_pQ context;
   context.f0 = (void *)(intptr_t)context_f0;
   context.f1 = context_f1;
-  return BNNSGraphContextExecute(context, function, argument_count, arguments, workspace_size, workspace);
+  return BNNSGraphContextExecute(context, objc2_bytes_or_null(function), argument_count, arguments, workspace_size, objc2_bytes_or_null(workspace));
 }
 
 ///|
@@ -17004,7 +17004,7 @@ int64_t objc2_BNNSGraphContextGetWorkspaceSize(int64_t context_f0, uint64_t cont
   objc2_struct_anon_pQ context;
   context.f0 = (void *)(intptr_t)context_f0;
   context.f1 = context_f1;
-  return BNNSGraphContextGetWorkspaceSize(context, function);
+  return BNNSGraphContextGetWorkspaceSize(context, objc2_bytes_or_null(function));
 }
 
 ///|
@@ -17013,7 +17013,7 @@ int32_t objc2_BNNSGraphContextGetTensor(int64_t context_f0, uint64_t context_f1,
   objc2_struct_anon_pQ context;
   context.f0 = (void *)(intptr_t)context_f0;
   context.f1 = context_f1;
-  return BNNSGraphContextGetTensor(context, function, argument, fill_known_dynamic_shapes, tensor);
+  return BNNSGraphContextGetTensor(context, objc2_bytes_or_null(function), argument, fill_known_dynamic_shapes, tensor);
 }
 
 ///|
@@ -17022,7 +17022,7 @@ int32_t objc2_BNNSGraphTensorFillStrides(int64_t graph_f0, uint64_t graph_f1, vo
   objc2_struct_anon_pQ graph;
   graph.f0 = (void *)(intptr_t)graph_f0;
   graph.f1 = graph_f1;
-  return BNNSGraphTensorFillStrides(graph, function, argument, tensor);
+  return BNNSGraphTensorFillStrides(graph, objc2_bytes_or_null(function), argument, tensor);
 }
 
 ///|

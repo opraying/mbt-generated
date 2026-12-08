@@ -290,6 +290,9 @@ pub fn xpc_endpoint_create(connection : Object) -> @Foundation.NSObject {
 }
 
 ///|
+extern "C" fn objc2_ffi_xpc_debugger_api_misuse_info() -> Bytes = "objc2_xpc_debugger_api_misuse_info"
+
+///|
 /// Returns a pointer to a string describing the reason XPC aborted the calling
 /// process. On OS X, this will be the same string present in the "Application
 /// Specific Information" section of the crash report.
@@ -301,7 +304,9 @@ pub fn xpc_endpoint_create(connection : Object) -> @Foundation.NSObject {
 ///
 /// This function is only callable from within a debugger. It is not meant to be
 /// called by the program directly.
-pub extern "C" fn xpc_debugger_api_misuse_info() -> Bytes = "objc2_xpc_debugger_api_misuse_info"
+pub fn xpc_debugger_api_misuse_info() -> String {
+  @Objc2Runtime.utf8_to_string(objc2_ffi_xpc_debugger_api_misuse_info())
+}
 
 ///|
 /// An integer property indicating the desired time interval (in seconds) of the
@@ -772,7 +777,7 @@ extern "C" fn objc2_ffi_xpc_peer_requirement_create_team_identity(
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 fn xpc_peer_requirement_create_team_identity(
-  signing_identifier : Bytes,
+  signing_identifier : String?,
   error_out : @Objc2Runtime.Ptr,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -784,7 +789,8 @@ fn xpc_peer_requirement_create_team_identity(
   )
   @Foundation.NSObject::adopt(
     objc2_ffi_xpc_peer_requirement_create_team_identity(
-      signing_identifier, error_out,
+      @Objc2Runtime.cstring_or_null(signing_identifier),
+      error_out,
     ),
   )
 }
@@ -821,7 +827,7 @@ extern "C" fn objc2_ffi_xpc_peer_requirement_create_platform_identity(
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 fn xpc_peer_requirement_create_platform_identity(
-  signing_identifier : Bytes,
+  signing_identifier : String?,
   error_out : @Objc2Runtime.Ptr,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -833,7 +839,8 @@ fn xpc_peer_requirement_create_platform_identity(
   )
   @Foundation.NSObject::adopt(
     objc2_ffi_xpc_peer_requirement_create_platform_identity(
-      signing_identifier, error_out,
+      @Objc2Runtime.cstring_or_null(signing_identifier),
+      error_out,
     ),
   )
 }
@@ -985,13 +992,13 @@ extern "C" fn objc2_ffi_xpc_connection_create(
 /// activated and not suspended in order to be safely released. It is
 /// a programming error to release an inactive or suspended connection.
 pub fn xpc_connection_create(
-  name : Bytes,
+  name : String?,
   targetq : @Dispatch.DispatchQueue?,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_xpc_connection_create(
-        name,
+        @Objc2Runtime.cstring_or_null(name),
         @Objc2Runtime.object_or_none(targetq.map(fn(x) { x.as_object() })),
       ),
       "xpc_connection_create",
@@ -1506,6 +1513,10 @@ pub fn xpc_connection_send_message_with_reply_sync(
 pub extern "C" fn xpc_connection_cancel(connection : Object) -> Unit = "objc2_xpc_connection_cancel"
 
 ///|
+#borrow(connection)
+extern "C" fn objc2_ffi_xpc_connection_get_name(connection : Object) -> Bytes = "objc2_xpc_connection_get_name"
+
+///|
 /// Returns the name of the service with which the connection was created.
 ///
 /// Parameters:
@@ -1515,8 +1526,9 @@ pub extern "C" fn xpc_connection_cancel(connection : Object) -> Unit = "objc2_xp
 /// Returns:
 /// The name of the remote service. If you obtained the connection through an
 /// invocation of another connection's event handler, NULL is returned.
-#borrow(connection)
-pub extern "C" fn xpc_connection_get_name(connection : Object) -> Bytes = "objc2_xpc_connection_get_name"
+pub fn xpc_connection_get_name(connection : Object) -> String {
+  @Objc2Runtime.utf8_to_string(objc2_ffi_xpc_connection_get_name(connection))
+}
 
 ///|
 #borrow(connection)
@@ -1805,6 +1817,13 @@ pub fn xpc_connection_set_peer_entitlement_matches_value_requirement(
 }
 
 ///|
+#borrow(connection, signing_identifier)
+extern "C" fn objc2_ffi_xpc_connection_set_peer_team_identity_requirement(
+  connection : Object,
+  signing_identifier : Bytes,
+) -> Int32 = "objc2_xpc_connection_set_peer_team_identity_requirement"
+
+///|
 /// Requires that the connection peer has the specified identity and is signed with the same team identifier
 /// as the current process.
 ///
@@ -1837,7 +1856,7 @@ pub fn xpc_connection_set_peer_entitlement_matches_value_requirement(
 /// Since: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
 pub fn xpc_connection_set_peer_team_identity_requirement(
   connection : Object,
-  signing_identifier : Bytes,
+  signing_identifier : String?,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "xpc_connection_set_peer_team_identity_requirement", b"xpc_connection_set_peer_team_identity_requirement",
@@ -1846,17 +1865,18 @@ pub fn xpc_connection_set_peer_team_identity_requirement(
     "xpc_connection_set_peer_team_identity_requirement", 140400, 170400, 170400,
     100400, 0, 170400,
   )
-  objc2_guarded_xpc_connection_set_peer_team_identity_requirement(
-    connection, signing_identifier,
+  objc2_ffi_xpc_connection_set_peer_team_identity_requirement(
+    connection,
+    @Objc2Runtime.cstring_or_null(signing_identifier),
   )
 }
 
 ///|
 #borrow(connection, signing_identifier)
-extern "C" fn objc2_guarded_xpc_connection_set_peer_team_identity_requirement(
+extern "C" fn objc2_ffi_xpc_connection_set_peer_platform_identity_requirement(
   connection : Object,
   signing_identifier : Bytes,
-) -> Int32 = "objc2_xpc_connection_set_peer_team_identity_requirement"
+) -> Int32 = "objc2_xpc_connection_set_peer_platform_identity_requirement"
 
 ///|
 /// Requires that the connection peer has the specified identity and is signed by Apple.
@@ -1889,7 +1909,7 @@ extern "C" fn objc2_guarded_xpc_connection_set_peer_team_identity_requirement(
 /// Since: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
 pub fn xpc_connection_set_peer_platform_identity_requirement(
   connection : Object,
-  signing_identifier : Bytes,
+  signing_identifier : String?,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "xpc_connection_set_peer_platform_identity_requirement", b"xpc_connection_set_peer_platform_identity_requirement",
@@ -1898,17 +1918,11 @@ pub fn xpc_connection_set_peer_platform_identity_requirement(
     "xpc_connection_set_peer_platform_identity_requirement", 140400, 170400, 170400,
     100400, 0, 170400,
   )
-  objc2_guarded_xpc_connection_set_peer_platform_identity_requirement(
-    connection, signing_identifier,
+  objc2_ffi_xpc_connection_set_peer_platform_identity_requirement(
+    connection,
+    @Objc2Runtime.cstring_or_null(signing_identifier),
   )
 }
-
-///|
-#borrow(connection, signing_identifier)
-extern "C" fn objc2_guarded_xpc_connection_set_peer_platform_identity_requirement(
-  connection : Object,
-  signing_identifier : Bytes,
-) -> Int32 = "objc2_xpc_connection_set_peer_platform_identity_requirement"
 
 ///|
 /// Requires that the connection peer has the specified lightweight code requirement.
@@ -2019,6 +2033,12 @@ extern "C" fn objc2_guarded_xpc_connection_set_peer_requirement(
 ) -> Unit = "objc2_xpc_connection_set_peer_requirement"
 
 ///|
+#borrow(connection)
+extern "C" fn objc2_ffi_xpc_connection_copy_invalidation_reason(
+  connection : Object,
+) -> Bytes = "objc2_xpc_connection_copy_invalidation_reason"
+
+///|
 /// Returns a description of why the connection was invalidated.
 ///
 /// Parameters:
@@ -2027,10 +2047,17 @@ extern "C" fn objc2_guarded_xpc_connection_set_peer_requirement(
 ///
 /// Returns:
 /// NULL if the connection has not been invalidated, otherwise a description for why the connection was invalidated.
-#borrow(connection)
-pub extern "C" fn xpc_connection_copy_invalidation_reason(
-  connection : Object,
-) -> Bytes = "objc2_xpc_connection_copy_invalidation_reason"
+pub fn xpc_connection_copy_invalidation_reason(connection : Object) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_xpc_connection_copy_invalidation_reason(connection),
+  )
+}
+
+///|
+#borrow(error)
+extern "C" fn objc2_ffi_xpc_rich_error_copy_description(
+  error : Object,
+) -> Bytes = "objc2_xpc_rich_error_copy_description"
 
 ///|
 /// Copy the string description of an error.
@@ -2044,8 +2071,9 @@ pub extern "C" fn xpc_connection_copy_invalidation_reason(
 /// disposed of with free(3) when done.
 ///
 /// This will return NULL if a string description could not be generated.
-#borrow(error)
-extern "C" fn xpc_rich_error_copy_description(error : Object) -> Bytes = "objc2_xpc_rich_error_copy_description"
+fn xpc_rich_error_copy_description(error : Object) -> String {
+  @Objc2Runtime.utf8_to_string(objc2_ffi_xpc_rich_error_copy_description(error))
+}
 
 ///|
 /// Whether the operation the error originated from can be retried.
@@ -2060,6 +2088,10 @@ extern "C" fn xpc_rich_error_copy_description(error : Object) -> Bytes = "objc2_
 extern "C" fn xpc_rich_error_can_retry(error : Object) -> Bool = "objc2_xpc_rich_error_can_retry"
 
 ///|
+#borrow(session)
+extern "C" fn objc2_ffi_xpc_session_copy_description(session : Object) -> Bytes = "objc2_xpc_session_copy_description"
+
+///|
 /// Copy the string description of the session.
 ///
 /// Parameters:
@@ -2070,8 +2102,9 @@ extern "C" fn xpc_rich_error_can_retry(error : Object) -> Bool = "objc2_xpc_rich
 /// The underlying C string description for the provided session. This string
 /// should be disposed of with free(3) when done. This will return NULL if a
 /// string description could not be generated.
-#borrow(session)
-extern "C" fn xpc_session_copy_description(session : Object) -> Bytes = "objc2_xpc_session_copy_description"
+fn xpc_session_copy_description(session : Object) -> String {
+  @Objc2Runtime.utf8_to_string(objc2_ffi_xpc_session_copy_description(session))
+}
 
 ///|
 #borrow(name, target_queue, error_out)
@@ -2564,6 +2597,12 @@ extern "C" fn objc2_guarded_xpc_session_set_peer_requirement(
 ) -> Unit = "objc2_xpc_session_set_peer_requirement"
 
 ///|
+#borrow(listener)
+extern "C" fn objc2_ffi_xpc_listener_copy_description(
+  listener : Object,
+) -> Bytes = "objc2_xpc_listener_copy_description"
+
+///|
 /// Copy the string description of the listener.
 ///
 /// Parameters:
@@ -2574,8 +2613,16 @@ extern "C" fn objc2_guarded_xpc_session_set_peer_requirement(
 /// The underlying C string description for the provided session. This string
 /// should be disposed of with free(3) when done. This will return NULL if a
 /// string description could not be generated.
-#borrow(listener)
-extern "C" fn xpc_listener_copy_description(listener : Object) -> Bytes = "objc2_xpc_listener_copy_description"
+fn xpc_listener_copy_description(
+  listener : Object,
+) -> String raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "xpc_listener_copy_description", b"xpc_listener_copy_description",
+  )
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_xpc_listener_copy_description(listener),
+  )
+}
 
 ///|
 /// Creates a listener with the service defined by the provided name.
@@ -2883,6 +2930,10 @@ pub extern "C" fn xpc_release(object : Object) -> Unit = "objc2_xpc_release"
 pub extern "C" fn xpc_get_type(object : Object) -> XpcType = "objc2_xpc_get_type"
 
 ///|
+#borrow(type_)
+extern "C" fn objc2_ffi_xpc_type_get_name(type_ : XpcType) -> Bytes = "objc2_xpc_type_get_name"
+
+///|
 /// Returns a string describing an XPC object type.
 ///
 /// Parameters:
@@ -2892,8 +2943,9 @@ pub extern "C" fn xpc_get_type(object : Object) -> XpcType = "objc2_xpc_get_type
 /// Returns:
 /// A string describing the type of an object, like "string" or "int64".
 /// This string should not be freed or modified.
-#borrow(type_)
-pub extern "C" fn xpc_type_get_name(type_ : XpcType) -> Bytes = "objc2_xpc_type_get_name"
+pub fn xpc_type_get_name(type_ : XpcType) -> String {
+  @Objc2Runtime.utf8_to_string(objc2_ffi_xpc_type_get_name(type_))
+}
 
 ///|
 #borrow(object)
@@ -2965,6 +3017,10 @@ pub fn xpc_hash(object : Object) -> UInt64 {
 }
 
 ///|
+#borrow(object)
+extern "C" fn objc2_ffi_xpc_copy_description(object : Object) -> Bytes = "objc2_xpc_copy_description"
+
+///|
 /// Copies a debug string describing the object.
 ///
 /// Parameters:
@@ -2974,8 +3030,9 @@ pub fn xpc_hash(object : Object) -> UInt64 {
 /// Returns:
 /// A string describing object which contains information useful for debugging.
 /// This string should be disposed of with free(3) when done.
-#borrow(object)
-pub extern "C" fn xpc_copy_description(object : Object) -> Bytes = "objc2_xpc_copy_description"
+pub fn xpc_copy_description(object : Object) -> String {
+  @Objc2Runtime.utf8_to_string(objc2_ffi_xpc_copy_description(object))
+}
 
 ///|
 extern "C" fn objc2_ffi_xpc_null_create() -> NullableObject = "objc2_xpc_null_create"
@@ -3405,6 +3462,10 @@ pub fn xpc_string_get_length(xstring : Object) -> UInt64 {
 }
 
 ///|
+#borrow(xstring)
+extern "C" fn objc2_ffi_xpc_string_get_string_ptr(xstring : Object) -> Bytes = "objc2_xpc_string_get_string_ptr"
+
+///|
 /// Returns a pointer to the internal storage of a string object.
 ///
 /// Parameters:
@@ -3414,8 +3475,9 @@ pub fn xpc_string_get_length(xstring : Object) -> UInt64 {
 /// Returns:
 /// A pointer to the string object's internal storage or NULL if the given object
 /// was not an XPC string object.
-#borrow(xstring)
-pub extern "C" fn xpc_string_get_string_ptr(xstring : Object) -> Bytes = "objc2_xpc_string_get_string_ptr"
+pub fn xpc_string_get_string_ptr(xstring : Object) -> String {
+  @Objc2Runtime.utf8_to_string(objc2_ffi_xpc_string_get_string_ptr(xstring))
+}
 
 ///|
 #borrow(uuid)
@@ -4307,8 +4369,10 @@ extern "C" fn objc2_ffi_xpc_array_get_string(
 /// Returns:
 /// The underlying C string at the specified index. NULL if the value at the
 /// specified index is not a C string value.
-pub fn xpc_array_get_string(xarray : Object, index : UInt64) -> Bytes {
-  objc2_ffi_xpc_array_get_string(xarray, index.reinterpret_as_int64())
+pub fn xpc_array_get_string(xarray : Object, index : UInt64) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_xpc_array_get_string(xarray, index.reinterpret_as_int64()),
+  )
 }
 
 ///|
@@ -5243,8 +5307,10 @@ extern "C" fn objc2_ffi_xpc_dictionary_get_string(
 /// The underlying C string for the specified key. NULL if the value for the
 /// specified key is not a C string value or if there is no value for the
 /// specified key.
-pub fn xpc_dictionary_get_string(xdict : Object, key : String) -> Bytes {
-  objc2_ffi_xpc_dictionary_get_string(xdict, @Objc2Runtime.cstring(key))
+pub fn xpc_dictionary_get_string(xdict : Object, key : String) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_xpc_dictionary_get_string(xdict, @Objc2Runtime.cstring(key)),
+  )
 }
 
 ///|
@@ -5757,7 +5823,7 @@ pub fn XPCPeerRequirement::entitlement_matches_value(
 ///|
 /// `xpc_peer_requirement_create_team_identity` as a method.
 pub fn XPCPeerRequirement::team_identity(
-  signing_identifier : Bytes,
+  signing_identifier : String?,
   error_out : @Objc2Runtime.Ptr,
 ) -> XPCPeerRequirement? raise @Objc2Runtime.CocoaError {
   xpc_peer_requirement_create_team_identity(signing_identifier, error_out).map(fn(
@@ -5770,7 +5836,7 @@ pub fn XPCPeerRequirement::team_identity(
 ///|
 /// `xpc_peer_requirement_create_platform_identity` as a method.
 pub fn XPCPeerRequirement::platform_identity(
-  signing_identifier : Bytes,
+  signing_identifier : String?,
   error_out : @Objc2Runtime.Ptr,
 ) -> XPCPeerRequirement? raise @Objc2Runtime.CocoaError {
   xpc_peer_requirement_create_platform_identity(signing_identifier, error_out).map(fn(
@@ -5804,7 +5870,7 @@ pub fn XPCPeerRequirement::match_received_message(
 
 ///|
 /// `xpc_rich_error_copy_description` as a method.
-pub fn XPCRichError::copy_description(error : Object) -> Bytes {
+pub fn XPCRichError::copy_description(error : Object) -> String {
   xpc_rich_error_copy_description(error)
 }
 
@@ -5816,7 +5882,7 @@ pub fn XPCRichError::can_retry(error : Object) -> Bool {
 
 ///|
 /// `xpc_session_copy_description` as a method.
-pub fn XPCSession::description(self : XPCSession) -> Bytes {
+pub fn XPCSession::description(self : XPCSession) -> String {
   xpc_session_copy_description(self.0)
 }
 
@@ -5946,7 +6012,9 @@ pub fn XPCSession::set_peer_requirement(
 
 ///|
 /// `xpc_listener_copy_description` as a method.
-pub fn XPCListener::description(self : XPCListener) -> Bytes {
+pub fn XPCListener::description(
+  self : XPCListener,
+) -> String raise @Objc2Runtime.CocoaError {
   xpc_listener_copy_description(self.0)
 }
 
@@ -6012,7 +6080,16 @@ pub fn XPCListener::set_peer_requirement(
 
 ///|
 /// Method form of `xpc_type_get_name`.
-pub fn XpcType::name(self : XpcType) -> Bytes {
+/// Returns a string describing an XPC object type.
+///
+/// Parameters:
+/// - `type`
+///   The type to describe.
+///
+/// Returns:
+/// A string describing the type of an object, like "string" or "int64".
+/// This string should not be freed or modified.
+pub fn XpcType::name(self : XpcType) -> String {
   xpc_type_get_name(self)
 }
 

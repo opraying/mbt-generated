@@ -43500,6 +43500,10 @@ fn ar_accessory_get_inherent_chirality(
 }
 
 ///|
+#borrow(accessory)
+extern "C" fn objc2_ffi_ar_accessory_get_name(accessory : Object) -> Bytes = "objc2_ar_accessory_get_name"
+
+///|
 /// Get an accessory's name.
 ///
 /// - Parameter accessory: The accessory.
@@ -43513,17 +43517,13 @@ fn ar_accessory_get_inherent_chirality(
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_get_name
 fn ar_accessory_get_name(
   accessory : Object,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_accessory_get_name", b"ar_accessory_get_name",
   )
   @Objc2Runtime.require_os("ar_accessory_get_name", 0, 0, 0, 0, 260000, 0)
-  objc2_guarded_ar_accessory_get_name(accessory)
+  @Objc2Runtime.utf8_to_string(objc2_ffi_ar_accessory_get_name(accessory))
 }
-
-///|
-#borrow(accessory)
-extern "C" fn objc2_guarded_ar_accessory_get_name(accessory : Object) -> Bytes = "objc2_ar_accessory_get_name"
 
 ///|
 #borrow(accessory)
@@ -45225,6 +45225,12 @@ fn ar_barcode_anchor_get_symbology(
 }
 
 ///|
+#borrow(barcode_anchor)
+extern "C" fn objc2_ffi_ar_barcode_anchor_get_payload_string_value(
+  barcode_anchor : Object,
+) -> Bytes = "objc2_ar_barcode_anchor_get_payload_string_value"
+
+///|
 /// Get the payload string value of a barcode anchor.
 ///
 /// - Parameter barcode_anchor: The barcode anchor.
@@ -45238,21 +45244,17 @@ fn ar_barcode_anchor_get_symbology(
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_anchor_get_payload_string_value
 fn ar_barcode_anchor_get_payload_string_value(
   barcode_anchor : Object,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_barcode_anchor_get_payload_string_value", b"ar_barcode_anchor_get_payload_string_value",
   )
   @Objc2Runtime.require_os(
     "ar_barcode_anchor_get_payload_string_value", 0, 0, 0, 0, 20000, 0,
   )
-  objc2_guarded_ar_barcode_anchor_get_payload_string_value(barcode_anchor)
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_ar_barcode_anchor_get_payload_string_value(barcode_anchor),
+  )
 }
-
-///|
-#borrow(barcode_anchor)
-extern "C" fn objc2_guarded_ar_barcode_anchor_get_payload_string_value(
-  barcode_anchor : Object,
-) -> Bytes = "objc2_ar_barcode_anchor_get_payload_string_value"
 
 ///|
 #borrow(barcode_anchor)
@@ -50647,6 +50649,13 @@ fn ar_reference_image_is_equal_to_reference_image(
 }
 
 ///|
+#borrow(reference_image, name)
+extern "C" fn objc2_ffi_ar_reference_image_set_name(
+  reference_image : Object,
+  name : Bytes,
+) -> Unit = "objc2_ar_reference_image_set_name"
+
+///|
 /// Set a reference image's name.
 ///
 /// - Parameters:
@@ -50654,11 +50663,24 @@ fn ar_reference_image_is_equal_to_reference_image(
 ///   - name: The name to identify the reference image with, or `NULL` to reset the name.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_image_set_name
-#borrow(reference_image, name)
-extern "C" fn ar_reference_image_set_name(
+fn ar_reference_image_set_name(
   reference_image : Object,
-  name : Bytes,
-) -> Unit = "objc2_ar_reference_image_set_name"
+  name : String?,
+) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ar_reference_image_set_name", b"ar_reference_image_set_name",
+  )
+  objc2_ffi_ar_reference_image_set_name(
+    reference_image,
+    @Objc2Runtime.cstring_or_null(name),
+  )
+}
+
+///|
+#borrow(reference_image)
+extern "C" fn objc2_ffi_ar_reference_image_get_name(
+  reference_image : Object,
+) -> Bytes = "objc2_ar_reference_image_get_name"
 
 ///|
 /// Get a reference image's name.
@@ -50670,8 +50692,22 @@ extern "C" fn ar_reference_image_set_name(
 /// - Returns: The name of the reference image, or `NULL` if no name is set.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_image_get_name
+fn ar_reference_image_get_name(
+  reference_image : Object,
+) -> String raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol(
+    "ar_reference_image_get_name", b"ar_reference_image_get_name",
+  )
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_ar_reference_image_get_name(reference_image),
+  )
+}
+
+///|
 #borrow(reference_image)
-extern "C" fn ar_reference_image_get_name(reference_image : Object) -> Bytes = "objc2_ar_reference_image_get_name"
+extern "C" fn objc2_ffi_ar_reference_image_get_resource_group_name(
+  reference_image : Object,
+) -> Bytes = "objc2_ar_reference_image_get_resource_group_name"
 
 ///|
 /// Get a reference image's resource group name.
@@ -50688,21 +50724,17 @@ extern "C" fn ar_reference_image_get_name(reference_image : Object) -> Bytes = "
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_image_get_resource_group_name
 fn ar_reference_image_get_resource_group_name(
   reference_image : Object,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_reference_image_get_resource_group_name", b"ar_reference_image_get_resource_group_name",
   )
   @Objc2Runtime.require_os(
     "ar_reference_image_get_resource_group_name", 0, 0, 0, 0, 20000, 0,
   )
-  objc2_guarded_ar_reference_image_get_resource_group_name(reference_image)
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_ar_reference_image_get_resource_group_name(reference_image),
+  )
 }
-
-///|
-#borrow(reference_image)
-extern "C" fn objc2_guarded_ar_reference_image_get_resource_group_name(
-  reference_image : Object,
-) -> Bytes = "objc2_ar_reference_image_get_resource_group_name"
 
 ///|
 /// Get the width of a reference image, in meters.
@@ -51862,6 +51894,12 @@ fn ar_reference_object_get_usdz_file_path(
 }
 
 ///|
+#borrow(reference_object)
+extern "C" fn objc2_ffi_ar_reference_object_get_name(
+  reference_object : Object,
+) -> Bytes = "objc2_ar_reference_object_get_name"
+
+///|
 /// Get a reference object's name.
 ///
 /// - Parameter reference_object: The reference object.
@@ -51875,19 +51913,15 @@ fn ar_reference_object_get_usdz_file_path(
 /// Docs: https://developer.apple.com/documentation/arkit/ar_reference_object_get_name
 fn ar_reference_object_get_name(
   reference_object : Object,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ar_reference_object_get_name", b"ar_reference_object_get_name",
   )
   @Objc2Runtime.require_os("ar_reference_object_get_name", 0, 0, 0, 0, 20000, 0)
-  objc2_guarded_ar_reference_object_get_name(reference_object)
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_ar_reference_object_get_name(reference_object),
+  )
 }
-
-///|
-#borrow(reference_object)
-extern "C" fn objc2_guarded_ar_reference_object_get_name(
-  reference_object : Object,
-) -> Bytes = "objc2_ar_reference_object_get_name"
 
 ///|
 extern "C" fn objc2_ffi_ar_reference_object_configuration_create() -> NullableObject = "objc2_ar_reference_object_configuration_create"
@@ -62794,7 +62828,7 @@ pub fn Accessory::inherent_chirality(
 /// `ar_accessory_get_name` as a method.
 pub fn Accessory::name(
   self : Accessory,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   ar_accessory_get_name(self.0)
 }
 
@@ -63234,7 +63268,7 @@ pub fn BarcodeAnchor::symbology(
 /// `ar_barcode_anchor_get_payload_string_value` as a method.
 pub fn BarcodeAnchor::payload_string_value(
   self : BarcodeAnchor,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   ar_barcode_anchor_get_payload_string_value(self.0)
 }
 
@@ -64752,13 +64786,18 @@ pub fn ReferenceImage::is_equal_to_reference_image(
 
 ///|
 /// `ar_reference_image_set_name` as a method.
-pub fn ReferenceImage::set_name(self : ReferenceImage, name : Bytes) -> Unit {
+pub fn ReferenceImage::set_name(
+  self : ReferenceImage,
+  name : String?,
+) -> Unit raise @Objc2Runtime.CocoaError {
   ar_reference_image_set_name(self.0, name)
 }
 
 ///|
 /// `ar_reference_image_get_name` as a method.
-pub fn ReferenceImage::name(self : ReferenceImage) -> Bytes {
+pub fn ReferenceImage::name(
+  self : ReferenceImage,
+) -> String raise @Objc2Runtime.CocoaError {
   ar_reference_image_get_name(self.0)
 }
 
@@ -64766,7 +64805,7 @@ pub fn ReferenceImage::name(self : ReferenceImage) -> Bytes {
 /// `ar_reference_image_get_resource_group_name` as a method.
 pub fn ReferenceImage::resource_group_name(
   self : ReferenceImage,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   ar_reference_image_get_resource_group_name(self.0)
 }
 
@@ -65121,7 +65160,7 @@ pub fn ReferenceObject::usdz_file_path(
 /// `ar_reference_object_get_name` as a method.
 pub fn ReferenceObject::name(
   self : ReferenceObject,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   ar_reference_object_get_name(self.0)
 }
 

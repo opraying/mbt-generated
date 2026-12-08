@@ -3222,15 +3222,15 @@ extern "C" fn objc2_ffi_nw_advertise_descriptor_create_bonjour_service(
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_advertise_descriptor_create_bonjour_service(_:_:_:)
 fn nw_advertise_descriptor_create_bonjour_service(
-  name : Bytes,
+  name : String?,
   type_ : String,
-  domain : Bytes,
+  domain : String?,
 ) -> @Foundation.NSObject? {
   @Foundation.NSObject::adopt(
     objc2_ffi_nw_advertise_descriptor_create_bonjour_service(
-      name,
+      @Objc2Runtime.cstring_or_null(name),
       @Objc2Runtime.cstring(type_),
-      domain,
+      @Objc2Runtime.cstring_or_null(domain),
     ),
   )
 }
@@ -3395,6 +3395,12 @@ fn nw_advertise_descriptor_create_application_service(
 }
 
 ///|
+#borrow(advertise_descriptor)
+extern "C" fn objc2_ffi_nw_advertise_descriptor_get_application_service_name(
+  advertise_descriptor : Object,
+) -> Bytes = "objc2_nw_advertise_descriptor_get_application_service_name"
+
+///|
 ///    Returns the service name of an application service advertise descriptor.
 ///
 /// Parameters:
@@ -3405,10 +3411,15 @@ fn nw_advertise_descriptor_create_application_service(
 ///    The service name or NULL if the advertise descriptor is not of the correct type.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_advertise_descriptor_get_application_service_name(_:)
-#borrow(advertise_descriptor)
-extern "C" fn nw_advertise_descriptor_get_application_service_name(
+fn nw_advertise_descriptor_get_application_service_name(
   advertise_descriptor : Object,
-) -> Bytes = "objc2_nw_advertise_descriptor_get_application_service_name"
+) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_nw_advertise_descriptor_get_application_service_name(
+      advertise_descriptor,
+    ),
+  )
+}
 
 ///|
 ///    Compare two protocol definitions to check if they represent the same protocol.
@@ -3512,6 +3523,10 @@ fn nw_interface_get_type(interface : Object) -> NwInterfaceType {
 }
 
 ///|
+#borrow(interface)
+extern "C" fn objc2_ffi_nw_interface_get_name(interface : Object) -> Bytes = "objc2_nw_interface_get_name"
+
+///|
 ///    Retrieves the name of an interface, to be used for reference or logging
 ///    purposes.
 ///
@@ -3524,8 +3539,9 @@ fn nw_interface_get_type(interface : Object) -> NwInterfaceType {
 ///    or NULL if the interface is NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_interface_get_name(_:)
-#borrow(interface)
-extern "C" fn nw_interface_get_name(interface : Object) -> Bytes = "objc2_nw_interface_get_name"
+fn nw_interface_get_name(interface : Object) -> String {
+  @Objc2Runtime.utf8_to_string(objc2_ffi_nw_interface_get_name(interface))
+}
 
 ///|
 #borrow(interface)
@@ -3613,6 +3629,10 @@ fn nw_endpoint_create_host(
 }
 
 ///|
+#borrow(endpoint)
+extern "C" fn objc2_ffi_nw_endpoint_get_hostname(endpoint : Object) -> Bytes = "objc2_nw_endpoint_get_hostname"
+
+///|
 ///    Retrieves the hostname string for a network endpoint with
 ///    the type nw_endpoint_type_host, nw_endpoint_type_address,
 ///    or nw_endpoint_type_url.
@@ -3627,8 +3647,15 @@ fn nw_endpoint_create_host(
 ///    nw_endpoint_type_address, or nw_endpoint_type_url.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_hostname(_:)
+fn nw_endpoint_get_hostname(endpoint : Object) -> String {
+  @Objc2Runtime.utf8_to_string(objc2_ffi_nw_endpoint_get_hostname(endpoint))
+}
+
+///|
 #borrow(endpoint)
-extern "C" fn nw_endpoint_get_hostname(endpoint : Object) -> Bytes = "objc2_nw_endpoint_get_hostname"
+extern "C" fn objc2_ffi_nw_endpoint_copy_port_string(
+  endpoint : Object,
+) -> Bytes = "objc2_nw_endpoint_copy_port_string"
 
 ///|
 ///    Returns an allocated port string for a network endpoint with
@@ -3644,8 +3671,9 @@ extern "C" fn nw_endpoint_get_hostname(endpoint : Object) -> Bytes = "objc2_nw_e
 ///    nw_endpoint_type_address. This string must be freed with free().
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_copy_port_string(_:)
-#borrow(endpoint)
-extern "C" fn nw_endpoint_copy_port_string(endpoint : Object) -> Bytes = "objc2_nw_endpoint_copy_port_string"
+fn nw_endpoint_copy_port_string(endpoint : Object) -> String {
+  @Objc2Runtime.utf8_to_string(objc2_ffi_nw_endpoint_copy_port_string(endpoint))
+}
 
 ///|
 #borrow(endpoint)
@@ -3751,6 +3779,12 @@ fn nw_endpoint_create_address(
 }
 
 ///|
+#borrow(endpoint)
+extern "C" fn objc2_ffi_nw_endpoint_copy_address_string(
+  endpoint : Object,
+) -> Bytes = "objc2_nw_endpoint_copy_address_string"
+
+///|
 ///    Returns an allocated IP address string for a network endpoint with
 ///    the type nw_endpoint_type_address.
 ///
@@ -3764,8 +3798,11 @@ fn nw_endpoint_create_address(
 ///    This string must be freed with free().
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_copy_address_string(_:)
-#borrow(endpoint)
-extern "C" fn nw_endpoint_copy_address_string(endpoint : Object) -> Bytes = "objc2_nw_endpoint_copy_address_string"
+fn nw_endpoint_copy_address_string(endpoint : Object) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_nw_endpoint_copy_address_string(endpoint),
+  )
+}
 
 ///|
 ///    Retrieves the sockaddr struct for a network endpoint with
@@ -3830,6 +3867,12 @@ fn nw_endpoint_create_bonjour_service(
 }
 
 ///|
+#borrow(endpoint)
+extern "C" fn objc2_ffi_nw_endpoint_get_bonjour_service_name(
+  endpoint : Object,
+) -> Bytes = "objc2_nw_endpoint_get_bonjour_service_name"
+
+///|
 ///    Retrieves the Bonjour Service name string for a network
 ///    endpoint with the type nw_endpoint_type_bonjour_service.
 ///
@@ -3842,8 +3885,17 @@ fn nw_endpoint_create_bonjour_service(
 ///    if the endpoint is not of type nw_endpoint_type_bonjour_service.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_bonjour_service_name(_:)
+fn nw_endpoint_get_bonjour_service_name(endpoint : Object) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_nw_endpoint_get_bonjour_service_name(endpoint),
+  )
+}
+
+///|
 #borrow(endpoint)
-extern "C" fn nw_endpoint_get_bonjour_service_name(endpoint : Object) -> Bytes = "objc2_nw_endpoint_get_bonjour_service_name"
+extern "C" fn objc2_ffi_nw_endpoint_get_bonjour_service_type(
+  endpoint : Object,
+) -> Bytes = "objc2_nw_endpoint_get_bonjour_service_type"
 
 ///|
 ///    Retrieves the Bonjour Service type string for a network
@@ -3858,8 +3910,17 @@ extern "C" fn nw_endpoint_get_bonjour_service_name(endpoint : Object) -> Bytes =
 ///    if the endpoint is not of type nw_endpoint_type_bonjour_service.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_bonjour_service_type(_:)
+fn nw_endpoint_get_bonjour_service_type(endpoint : Object) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_nw_endpoint_get_bonjour_service_type(endpoint),
+  )
+}
+
+///|
 #borrow(endpoint)
-extern "C" fn nw_endpoint_get_bonjour_service_type(endpoint : Object) -> Bytes = "objc2_nw_endpoint_get_bonjour_service_type"
+extern "C" fn objc2_ffi_nw_endpoint_get_bonjour_service_domain(
+  endpoint : Object,
+) -> Bytes = "objc2_nw_endpoint_get_bonjour_service_domain"
 
 ///|
 ///    Retrieves the Bonjour Service domain string for a network
@@ -3874,10 +3935,11 @@ extern "C" fn nw_endpoint_get_bonjour_service_type(endpoint : Object) -> Bytes =
 ///    if the endpoint is not of type nw_endpoint_type_bonjour_service.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_bonjour_service_domain(_:)
-#borrow(endpoint)
-extern "C" fn nw_endpoint_get_bonjour_service_domain(
-  endpoint : Object,
-) -> Bytes = "objc2_nw_endpoint_get_bonjour_service_domain"
+fn nw_endpoint_get_bonjour_service_domain(endpoint : Object) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_nw_endpoint_get_bonjour_service_domain(endpoint),
+  )
+}
 
 ///|
 #borrow(url)
@@ -3908,6 +3970,10 @@ fn nw_endpoint_create_url(url : String) -> @Foundation.NSObject {
 }
 
 ///|
+#borrow(endpoint)
+extern "C" fn objc2_ffi_nw_endpoint_get_url(endpoint : Object) -> Bytes = "objc2_nw_endpoint_get_url"
+
+///|
 ///    Retrieves the URL string from a network endpoint of type
 ///    nw_endpoint_type_url.
 ///
@@ -3920,8 +3986,9 @@ fn nw_endpoint_create_url(url : String) -> @Foundation.NSObject {
 ///    nw_endpoint_type_url.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_url(_:)
-#borrow(endpoint)
-extern "C" fn nw_endpoint_get_url(endpoint : Object) -> Bytes = "objc2_nw_endpoint_get_url"
+fn nw_endpoint_get_url(endpoint : Object) -> String {
+  @Objc2Runtime.utf8_to_string(objc2_ffi_nw_endpoint_get_url(endpoint))
+}
 
 ///|
 #borrow(endpoint)
@@ -4318,12 +4385,12 @@ extern "C" fn objc2_ffi_nw_proxy_config_set_username_and_password(
 fn nw_proxy_config_set_username_and_password(
   proxy_config : Object,
   username : String,
-  password : Bytes,
+  password : String?,
 ) -> Unit {
   objc2_ffi_nw_proxy_config_set_username_and_password(
     proxy_config,
     @Objc2Runtime.cstring(username),
-    password,
+    @Objc2Runtime.cstring_or_null(password),
   )
 }
 
@@ -6041,18 +6108,24 @@ extern "C" fn objc2_ffi_nw_browse_descriptor_create_bonjour_service(
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_descriptor_create_bonjour_service(_:_:)
 fn nw_browse_descriptor_create_bonjour_service(
   type_ : String,
-  domain : Bytes,
+  domain : String?,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_browse_descriptor_create_bonjour_service(
         @Objc2Runtime.cstring(type_),
-        domain,
+        @Objc2Runtime.cstring_or_null(domain),
       ),
       "nw_browse_descriptor_create_bonjour_service",
     ),
   )
 }
+
+///|
+#borrow(descriptor)
+extern "C" fn objc2_ffi_nw_browse_descriptor_get_bonjour_service_type(
+  descriptor : Object,
+) -> Bytes = "objc2_nw_browse_descriptor_get_bonjour_service_type"
 
 ///|
 ///    Returns the service type of a browse descriptor.
@@ -6065,10 +6138,17 @@ fn nw_browse_descriptor_create_bonjour_service(
 ///    The service type.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_descriptor_get_bonjour_service_type(_:)
+fn nw_browse_descriptor_get_bonjour_service_type(descriptor : Object) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_nw_browse_descriptor_get_bonjour_service_type(descriptor),
+  )
+}
+
+///|
 #borrow(descriptor)
-extern "C" fn nw_browse_descriptor_get_bonjour_service_type(
+extern "C" fn objc2_ffi_nw_browse_descriptor_get_bonjour_service_domain(
   descriptor : Object,
-) -> Bytes = "objc2_nw_browse_descriptor_get_bonjour_service_type"
+) -> Bytes = "objc2_nw_browse_descriptor_get_bonjour_service_domain"
 
 ///|
 ///    Returns the service domain of a browse descriptor, or NULL if NULL was
@@ -6082,10 +6162,13 @@ extern "C" fn nw_browse_descriptor_get_bonjour_service_type(
 ///    The service domain.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_descriptor_get_bonjour_service_domain(_:)
-#borrow(descriptor)
-extern "C" fn nw_browse_descriptor_get_bonjour_service_domain(
+fn nw_browse_descriptor_get_bonjour_service_domain(
   descriptor : Object,
-) -> Bytes = "objc2_nw_browse_descriptor_get_bonjour_service_domain"
+) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_nw_browse_descriptor_get_bonjour_service_domain(descriptor),
+  )
+}
 
 ///|
 ///    Set a flag to allow or prohibit the browser from querying for TXT records
@@ -6156,6 +6239,12 @@ fn nw_browse_descriptor_create_application_service(
 }
 
 ///|
+#borrow(descriptor)
+extern "C" fn objc2_ffi_nw_browse_descriptor_get_application_service_name(
+  descriptor : Object,
+) -> Bytes = "objc2_nw_browse_descriptor_get_application_service_name"
+
+///|
 ///    Returns the service name of an application service browse descriptor.
 ///
 /// Parameters:
@@ -6166,10 +6255,13 @@ fn nw_browse_descriptor_create_application_service(
 ///    The service name.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browse_descriptor_get_application_service_name(_:)
-#borrow(descriptor)
-extern "C" fn nw_browse_descriptor_get_application_service_name(
+fn nw_browse_descriptor_get_application_service_name(
   descriptor : Object,
-) -> Bytes = "objc2_nw_browse_descriptor_get_application_service_name"
+) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_nw_browse_descriptor_get_application_service_name(descriptor),
+  )
+}
 
 ///|
 #borrow(result)
@@ -6977,13 +7069,22 @@ fn nw_content_context_create(
 }
 
 ///|
+#borrow(context)
+extern "C" fn objc2_ffi_nw_content_context_get_identifier(
+  context : Object,
+) -> Bytes = "objc2_nw_content_context_get_identifier"
+
+///|
 /// Access the identifier description.
 ///
 /// Returns: Returns the context's identifier string.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_content_context_get_identifier(_:)
-#borrow(context)
-extern "C" fn nw_content_context_get_identifier(context : Object) -> Bytes = "objc2_nw_content_context_get_identifier"
+fn nw_content_context_get_identifier(context : Object) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_nw_content_context_get_identifier(context),
+  )
+}
 
 ///|
 /// Check if this is the final context for a connection. When receiving,
@@ -7798,6 +7899,12 @@ extern "C" fn nw_connection_batch_raw(
 ) -> Unit = "objc2_nw_connection_batch"
 
 ///|
+#borrow(connection)
+extern "C" fn objc2_ffi_nw_connection_copy_description(
+  connection : Object,
+) -> Bytes = "objc2_nw_connection_copy_description"
+
+///|
 ///    Copy a human-readable description of the connection.
 ///
 /// Parameters:
@@ -7809,8 +7916,11 @@ extern "C" fn nw_connection_batch_raw(
 ///    The caller must call free() on the string.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_copy_description(_:)
-#borrow(connection)
-extern "C" fn nw_connection_copy_description(connection : Object) -> Bytes = "objc2_nw_connection_copy_description"
+fn nw_connection_copy_description(connection : Object) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_nw_connection_copy_description(connection),
+  )
+}
 
 ///|
 #borrow(connection)
@@ -13532,6 +13642,12 @@ fn nw_quic_get_application_error(metadata : Object) -> UInt64 {
 }
 
 ///|
+#borrow(metadata)
+extern "C" fn objc2_ffi_nw_quic_get_application_error_reason(
+  metadata : Object,
+) -> Bytes = "objc2_nw_quic_get_application_error_reason"
+
+///|
 ///    Access the Application Error reason string received from the peer in a connection
 ///    close message.
 ///
@@ -13544,8 +13660,11 @@ fn nw_quic_get_application_error(metadata : Object) -> UInt64 {
 ///    or NULL if no error reason has been received.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_quic_get_application_error_reason(_:)
-#borrow(metadata)
-extern "C" fn nw_quic_get_application_error_reason(metadata : Object) -> Bytes = "objc2_nw_quic_get_application_error_reason"
+fn nw_quic_get_application_error_reason(metadata : Object) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_nw_quic_get_application_error_reason(metadata),
+  )
+}
 
 ///|
 #borrow(metadata, reason)
@@ -13573,12 +13692,12 @@ extern "C" fn objc2_ffi_nw_quic_set_application_error(
 fn nw_quic_set_application_error(
   metadata : Object,
   application_error : UInt64,
-  reason : Bytes,
+  reason : String?,
 ) -> Unit {
   objc2_ffi_nw_quic_set_application_error(
     metadata,
     application_error.reinterpret_as_int64(),
-    reason,
+    @Objc2Runtime.cstring_or_null(reason),
   )
 }
 
@@ -14782,13 +14901,13 @@ extern "C" fn objc2_ffi_nw_ws_response_create(
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_response_create(_:_:)
 fn nw_ws_response_create(
   status : NwWsResponseStatus,
-  selected_subprotocol : Bytes,
+  selected_subprotocol : String?,
 ) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
     @Objc2Runtime.nonnull_object(
       objc2_ffi_nw_ws_response_create(
         @Objc2Runtime.enum_to_i32(status),
-        selected_subprotocol,
+        @Objc2Runtime.cstring_or_null(selected_subprotocol),
       ),
       "nw_ws_response_create",
     ),
@@ -14821,6 +14940,12 @@ fn nw_ws_response_get_status(response : Object?) -> NwWsResponseStatus {
 }
 
 ///|
+#borrow(response)
+extern "C" fn objc2_ffi_nw_ws_response_get_selected_subprotocol(
+  response : Object,
+) -> Bytes = "objc2_nw_ws_response_get_selected_subprotocol"
+
+///|
 ///    Get the selected subprotocol from a WebSocket server's response.
 ///
 /// Parameters:
@@ -14831,10 +14956,11 @@ fn nw_ws_response_get_status(response : Object?) -> NwWsResponseStatus {
 ///    The status of the server's response.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_response_get_selected_subprotocol(_:)
-#borrow(response)
-extern "C" fn nw_ws_response_get_selected_subprotocol(
-  response : Object,
-) -> Bytes = "objc2_nw_ws_response_get_selected_subprotocol"
+fn nw_ws_response_get_selected_subprotocol(response : Object) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_nw_ws_response_get_selected_subprotocol(response),
+  )
+}
 
 ///|
 #borrow(response, name, value)
@@ -16075,9 +16201,9 @@ pub fn NWTxtRecord::is_dictionary(self : NWTxtRecord) -> Bool {
 ///|
 /// `nw_advertise_descriptor_create_bonjour_service` as a method.
 pub fn NWAdvertiseDescriptor::bonjour_service(
-  name : Bytes,
+  name : String?,
   type_ : String,
-  domain : Bytes,
+  domain? : String,
 ) -> NWAdvertiseDescriptor? {
   nw_advertise_descriptor_create_bonjour_service(name, type_, domain).map(fn(
     o,
@@ -16149,7 +16275,7 @@ pub fn NWAdvertiseDescriptor::application_service(
 /// `nw_advertise_descriptor_get_application_service_name` as a method.
 pub fn NWAdvertiseDescriptor::application_service_name(
   self : NWAdvertiseDescriptor,
-) -> Bytes {
+) -> String {
   nw_advertise_descriptor_get_application_service_name(self.0)
 }
 
@@ -16186,7 +16312,7 @@ pub fn NWInterface::type_(self : NWInterface) -> NwInterfaceType {
 
 ///|
 /// `nw_interface_get_name` as a method.
-pub fn NWInterface::name(self : NWInterface) -> Bytes {
+pub fn NWInterface::name(self : NWInterface) -> String {
   nw_interface_get_name(self.0)
 }
 
@@ -16210,13 +16336,13 @@ pub fn NWEndpoint::host(hostname : String, port : String) -> NWEndpoint {
 
 ///|
 /// `nw_endpoint_get_hostname` as a method.
-pub fn NWEndpoint::get_hostname(self : NWEndpoint) -> Bytes {
+pub fn NWEndpoint::hostname(self : NWEndpoint) -> String {
   nw_endpoint_get_hostname(self.0)
 }
 
 ///|
 /// `nw_endpoint_copy_port_string` as a method.
-pub fn NWEndpoint::copy_port_string(self : NWEndpoint) -> Bytes {
+pub fn NWEndpoint::port_string(self : NWEndpoint) -> String {
   nw_endpoint_copy_port_string(self.0)
 }
 
@@ -16253,7 +16379,7 @@ pub fn NWEndpoint::address(
 
 ///|
 /// `nw_endpoint_copy_address_string` as a method.
-pub fn NWEndpoint::copy_address_string(self : NWEndpoint) -> Bytes {
+pub fn NWEndpoint::address_string(self : NWEndpoint) -> String {
   nw_endpoint_copy_address_string(self.0)
 }
 
@@ -16277,19 +16403,19 @@ pub fn NWEndpoint::bonjour_service(
 
 ///|
 /// `nw_endpoint_get_bonjour_service_name` as a method.
-pub fn NWEndpoint::get_bonjour_service_name(self : NWEndpoint) -> Bytes {
+pub fn NWEndpoint::bonjour_service_name(self : NWEndpoint) -> String {
   nw_endpoint_get_bonjour_service_name(self.0)
 }
 
 ///|
 /// `nw_endpoint_get_bonjour_service_type` as a method.
-pub fn NWEndpoint::get_bonjour_service_type(self : NWEndpoint) -> Bytes {
+pub fn NWEndpoint::bonjour_service_type(self : NWEndpoint) -> String {
   nw_endpoint_get_bonjour_service_type(self.0)
 }
 
 ///|
 /// `nw_endpoint_get_bonjour_service_domain` as a method.
-pub fn NWEndpoint::get_bonjour_service_domain(self : NWEndpoint) -> Bytes {
+pub fn NWEndpoint::bonjour_service_domain(self : NWEndpoint) -> String {
   nw_endpoint_get_bonjour_service_domain(self.0)
 }
 
@@ -16301,7 +16427,7 @@ pub fn NWEndpoint::url(url : String) -> NWEndpoint {
 
 ///|
 /// `nw_endpoint_get_url` as a method.
-pub fn NWEndpoint::get_url(self : NWEndpoint) -> Bytes {
+pub fn NWEndpoint::get_url(self : NWEndpoint) -> String {
   nw_endpoint_get_url(self.0)
 }
 
@@ -16421,7 +16547,7 @@ pub fn NWProxyConfig::socksv5(proxy_endpoint : NWEndpoint) -> NWProxyConfig {
 pub fn NWProxyConfig::set_username_and_password(
   self : NWProxyConfig,
   username : String,
-  password : Bytes,
+  password? : String,
 ) -> Unit {
   nw_proxy_config_set_username_and_password(self.0, username, password)
 }
@@ -16990,7 +17116,7 @@ pub fn NWParameters::requires_dnssec_validation(self : NWParameters) -> Bool {
 /// `nw_browse_descriptor_create_bonjour_service` as a method.
 pub fn NWBrowseDescriptor::bonjour_service(
   type_ : String,
-  domain : Bytes,
+  domain? : String,
 ) -> NWBrowseDescriptor {
   NWBrowseDescriptor(
     nw_browse_descriptor_create_bonjour_service(type_, domain).as_object(),
@@ -17001,7 +17127,7 @@ pub fn NWBrowseDescriptor::bonjour_service(
 /// `nw_browse_descriptor_get_bonjour_service_type` as a method.
 pub fn NWBrowseDescriptor::bonjour_service_type(
   self : NWBrowseDescriptor,
-) -> Bytes {
+) -> String {
   nw_browse_descriptor_get_bonjour_service_type(self.0)
 }
 
@@ -17009,7 +17135,7 @@ pub fn NWBrowseDescriptor::bonjour_service_type(
 /// `nw_browse_descriptor_get_bonjour_service_domain` as a method.
 pub fn NWBrowseDescriptor::bonjour_service_domain(
   self : NWBrowseDescriptor,
-) -> Bytes {
+) -> String {
   nw_browse_descriptor_get_bonjour_service_domain(self.0)
 }
 
@@ -17044,7 +17170,7 @@ pub fn NWBrowseDescriptor::application_service(
 /// `nw_browse_descriptor_get_application_service_name` as a method.
 pub fn NWBrowseDescriptor::application_service_name(
   self : NWBrowseDescriptor,
-) -> Bytes {
+) -> String {
   nw_browse_descriptor_get_application_service_name(self.0)
 }
 
@@ -17294,7 +17420,7 @@ pub fn NWContentContext::new(context_identifier : String) -> NWContentContext {
 
 ///|
 /// `nw_content_context_get_identifier` as a method.
-pub fn NWContentContext::identifier(self : NWContentContext) -> Bytes {
+pub fn NWContentContext::identifier(self : NWContentContext) -> String {
   nw_content_context_get_identifier(self.0)
 }
 
@@ -17563,7 +17689,7 @@ pub fn NWConnection::batch(
 
 ///|
 /// `nw_connection_copy_description` as a method.
-pub fn NWConnection::description(self : NWConnection) -> Bytes {
+pub fn NWConnection::description(self : NWConnection) -> String {
   nw_connection_copy_description(self.0)
 }
 
@@ -19246,7 +19372,7 @@ pub fn NWProtocolMetadata::quic_get_application_error(
 /// `nw_quic_get_application_error_reason` as a method.
 pub fn NWProtocolMetadata::quic_get_application_error_reason(
   self : NWProtocolMetadata,
-) -> Bytes {
+) -> String {
   nw_quic_get_application_error_reason(self.0)
 }
 
@@ -19255,7 +19381,7 @@ pub fn NWProtocolMetadata::quic_get_application_error_reason(
 pub fn NWProtocolMetadata::quic_set_application_error(
   self : NWProtocolMetadata,
   application_error : UInt64,
-  reason : Bytes,
+  reason? : String,
 ) -> Unit {
   nw_quic_set_application_error(self.0, application_error, reason)
 }
@@ -19595,7 +19721,7 @@ pub fn NWWsRequest::enumerate_additional_headers(
 /// `nw_ws_response_create` as a method.
 pub fn NWWsResponse::new(
   status : NwWsResponseStatus,
-  selected_subprotocol : Bytes,
+  selected_subprotocol? : String,
 ) -> NWWsResponse {
   NWWsResponse(nw_ws_response_create(status, selected_subprotocol).as_object())
 }
@@ -19608,7 +19734,7 @@ pub fn NWWsResponse::status(response? : NWWsResponse) -> NwWsResponseStatus {
 
 ///|
 /// `nw_ws_response_get_selected_subprotocol` as a method.
-pub fn NWWsResponse::selected_subprotocol(self : NWWsResponse) -> Bytes {
+pub fn NWWsResponse::selected_subprotocol(self : NWWsResponse) -> String {
   nw_ws_response_get_selected_subprotocol(self.0)
 }
 

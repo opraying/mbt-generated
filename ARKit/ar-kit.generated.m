@@ -10469,7 +10469,7 @@ int32_t objc2_ar_reference_image_is_equal_to_reference_image(void *reference_ima
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_ar_reference_image_set_name(void *reference_image, void *name) {
-  ar_reference_image_set_name(objc2_unwrap(reference_image), name);
+  ar_reference_image_set_name(objc2_unwrap(reference_image), objc2_bytes_or_null(name));
 }
 
 ///|

@@ -340,6 +340,10 @@ pub fn da_disk_create_from_volume_path(
 }
 
 ///|
+#borrow(disk)
+extern "C" fn objc2_ffi_da_disk_get_bsd_name(disk : DADisk) -> Bytes = "objc2_DADiskGetBSDName"
+
+///|
 /// Obtains the BSD device name for the specified disk.
 ///
 /// Parameters:
@@ -350,8 +354,12 @@ pub fn da_disk_create_from_volume_path(
 /// The BSD device name can be used with opendev() to open the BSD device.
 ///
 /// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskgetbsdname(_:)
-#borrow(disk)
-pub extern "C" fn da_disk_get_bsd_name(disk : DADisk) -> Bytes = "objc2_DADiskGetBSDName"
+pub fn da_disk_get_bsd_name(
+  disk : DADisk,
+) -> String raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("da_disk_get_bsd_name", b"DADiskGetBSDName")
+  @Objc2Runtime.utf8_to_string(objc2_ffi_da_disk_get_bsd_name(disk))
+}
 
 ///|
 #borrow(disk)
@@ -1630,7 +1638,17 @@ pub fn[S : @CoreFoundation.AsCFString] DAApprovalSession::unschedule_from_run_lo
 
 ///|
 /// Method form of `da_disk_get_bsd_name`.
-pub fn DADisk::bsd_name(self : DADisk) -> Bytes {
+/// Obtains the BSD device name for the specified disk.
+///
+/// Parameters:
+/// - `disk`: The DADisk for which to obtain the BSD device name.
+///
+/// Returns: The disk's BSD device name.
+///
+/// The BSD device name can be used with opendev() to open the BSD device.
+///
+/// Docs: https://developer.apple.com/documentation/diskarbitration/dadiskgetbsdname(_:)
+pub fn DADisk::bsd_name(self : DADisk) -> String raise @Objc2Runtime.CocoaError {
   da_disk_get_bsd_name(self)
 }
 
@@ -1929,6 +1947,12 @@ pub fn da_disk_create_from_bsd_name_available() -> Bool {
 /// Whether `da_disk_create_from_volume_path` is available on the running OS.
 pub fn da_disk_create_from_volume_path_available() -> Bool {
   @Objc2Runtime.symbol_available(b"DADiskCreateFromVolumePath")
+}
+
+///|
+/// Whether `da_disk_get_bsd_name` is available on the running OS.
+pub fn da_disk_get_bsd_name_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"DADiskGetBSDName")
 }
 
 ///|

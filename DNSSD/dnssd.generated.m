@@ -318,7 +318,7 @@ int32_t objc2_DNSServiceAttributeSetHostKeyHash(void *attr, int32_t hostkeyhash)
 MOONBIT_FFI_EXPORT
 void *objc2_DNSServiceQueryRecordWithAttribute(int32_t flags, int32_t ifindex, void *name, int32_t rrtype, int32_t rrclass, void *attr, void *callback, void *context) {
   void *sd_ref = 0;
-  int32_t os_status = DNSServiceQueryRecordWithAttribute(&sd_ref, flags, ifindex, name, rrtype, rrclass, attr, callback, context);
+  int32_t os_status = DNSServiceQueryRecordWithAttribute(&sd_ref, flags, ifindex, objc2_bytes_or_null(name), rrtype, rrclass, attr, callback, context);
   objc2_set_last_status(os_status);
   if (os_status != 0) {
     return 0;
@@ -330,7 +330,7 @@ void *objc2_DNSServiceQueryRecordWithAttribute(int32_t flags, int32_t ifindex, v
 MOONBIT_FFI_EXPORT
 void *objc2_DNSServiceRegisterWithAttribute(int32_t flags, int32_t interface_index, void *name, void *regtype, void *domain, void *host, int32_t port_in_network_byte_order, int32_t txt_len, void *txt_record, void *attr, void *call_back, void *context) {
   void *sd_ref = 0;
-  int32_t os_status = DNSServiceRegisterWithAttribute(&sd_ref, flags, interface_index, name, regtype, domain, host, port_in_network_byte_order, txt_len, txt_record, attr, call_back, context);
+  int32_t os_status = DNSServiceRegisterWithAttribute(&sd_ref, flags, interface_index, objc2_bytes_or_null(name), objc2_bytes_or_null(regtype), objc2_bytes_or_null(domain), objc2_bytes_or_null(host), port_in_network_byte_order, txt_len, txt_record, attr, call_back, context);
   objc2_set_last_status(os_status);
   if (os_status != 0) {
     return 0;
@@ -342,7 +342,7 @@ void *objc2_DNSServiceRegisterWithAttribute(int32_t flags, int32_t interface_ind
 MOONBIT_FFI_EXPORT
 void *objc2_DNSServiceRegisterRecordWithAttribute(void *sd_ref, int32_t flags, int32_t interface_index, void *fullname, int32_t rrtype, int32_t rrclass, int32_t rdlen, void *rdata, int32_t ttl, void *attr, void *call_back, void *context) {
   void *record_ref = 0;
-  int32_t os_status = DNSServiceRegisterRecordWithAttribute(sd_ref, &record_ref, flags, interface_index, fullname, rrtype, rrclass, rdlen, objc2_bytes_or_null(rdata), ttl, attr, call_back, context);
+  int32_t os_status = DNSServiceRegisterRecordWithAttribute(sd_ref, &record_ref, flags, interface_index, objc2_bytes_or_null(fullname), rrtype, rrclass, rdlen, objc2_bytes_or_null(rdata), ttl, attr, call_back, context);
   objc2_set_last_status(os_status);
   if (os_status != 0) {
     return 0;

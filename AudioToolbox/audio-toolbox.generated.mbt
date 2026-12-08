@@ -41278,12 +41278,14 @@ pub fn au_parameter_format_value(
   in_parameter : @Objc2Runtime.Ptr,
   in_text_buffer : Bytes,
   in_digits : UInt32,
-) -> Bytes {
-  objc2_ffi_au_parameter_format_value(
-    in_parameter_value,
-    in_parameter,
-    in_text_buffer,
-    in_digits.reinterpret_as_int(),
+) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_au_parameter_format_value(
+      in_parameter_value,
+      in_parameter,
+      in_text_buffer,
+      in_digits.reinterpret_as_int(),
+    ),
   )
 }
 

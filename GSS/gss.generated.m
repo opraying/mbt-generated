@@ -1065,7 +1065,7 @@ int32_t objc2_gss_iter_creds_f(void *min_stat, int32_t flags, void *mech, void *
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_gss_krb5_ccache_name(void *minor_status, void *name, void *out_name) {
-  return gss_krb5_ccache_name(objc2_bytes_or_null(minor_status), name, out_name);
+  return gss_krb5_ccache_name(objc2_bytes_or_null(minor_status), objc2_bytes_or_null(name), out_name);
 }
 
 ///|

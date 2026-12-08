@@ -3869,7 +3869,7 @@ int32_t objc2_SecKeychainRemoveCallback(void *callback_function) {
 MOONBIT_FFI_EXPORT
 void *objc2_SecKeychainAddInternetPassword(void *keychain, int32_t server_name_length, void *server_name, int32_t security_domain_length, void *security_domain, int32_t account_name_length, void *account_name, int32_t path_length, void *path, int32_t port, int32_t protocol, int32_t authentication_type, int32_t password_length, void *password_data) {
   void *item_ref = 0;
-  int32_t os_status = SecKeychainAddInternetPassword(keychain, server_name_length, server_name, security_domain_length, security_domain, account_name_length, account_name, path_length, path, port, protocol, authentication_type, password_length, objc2_bytes_or_null(password_data), &item_ref);
+  int32_t os_status = SecKeychainAddInternetPassword(keychain, server_name_length, objc2_bytes_or_null(server_name), security_domain_length, objc2_bytes_or_null(security_domain), account_name_length, objc2_bytes_or_null(account_name), path_length, objc2_bytes_or_null(path), port, protocol, authentication_type, password_length, objc2_bytes_or_null(password_data), &item_ref);
   objc2_set_last_status(os_status);
   if (os_status != 0) {
     return 0;
@@ -3882,7 +3882,7 @@ MOONBIT_FFI_EXPORT
 void *objc2_SecKeychainFindInternetPassword(void *keychain_or_array, int32_t server_name_length, void *server_name, int32_t security_domain_length, void *security_domain, int32_t account_name_length, void *account_name, int32_t path_length, void *path, int32_t port, int32_t protocol, int32_t authentication_type, void *password_length) {
   void *password_data = 0;
   void *item_ref = 0;
-  int32_t os_status = SecKeychainFindInternetPassword(keychain_or_array, server_name_length, server_name, security_domain_length, security_domain, account_name_length, account_name, path_length, path, port, protocol, authentication_type, objc2_bytes_or_null(password_length), &password_data, &item_ref);
+  int32_t os_status = SecKeychainFindInternetPassword(keychain_or_array, server_name_length, objc2_bytes_or_null(server_name), security_domain_length, objc2_bytes_or_null(security_domain), account_name_length, objc2_bytes_or_null(account_name), path_length, objc2_bytes_or_null(path), port, protocol, authentication_type, objc2_bytes_or_null(password_length), &password_data, &item_ref);
   objc2_set_last_status(os_status);
   if (os_status != 0) {
     objc2_set_lane_i64(1, 0);
@@ -3896,7 +3896,7 @@ void *objc2_SecKeychainFindInternetPassword(void *keychain_or_array, int32_t ser
 MOONBIT_FFI_EXPORT
 void *objc2_SecKeychainAddGenericPassword(void *keychain, int32_t service_name_length, void *service_name, int32_t account_name_length, void *account_name, int32_t password_length, void *password_data) {
   void *item_ref = 0;
-  int32_t os_status = SecKeychainAddGenericPassword(keychain, service_name_length, service_name, account_name_length, account_name, password_length, objc2_bytes_or_null(password_data), &item_ref);
+  int32_t os_status = SecKeychainAddGenericPassword(keychain, service_name_length, objc2_bytes_or_null(service_name), account_name_length, objc2_bytes_or_null(account_name), password_length, objc2_bytes_or_null(password_data), &item_ref);
   objc2_set_last_status(os_status);
   if (os_status != 0) {
     return 0;
@@ -3909,7 +3909,7 @@ MOONBIT_FFI_EXPORT
 void *objc2_SecKeychainFindGenericPassword(void *keychain_or_array, int32_t service_name_length, void *service_name, int32_t account_name_length, void *account_name, void *password_length) {
   void *password_data = 0;
   void *item_ref = 0;
-  int32_t os_status = SecKeychainFindGenericPassword(keychain_or_array, service_name_length, service_name, account_name_length, account_name, objc2_bytes_or_null(password_length), &password_data, &item_ref);
+  int32_t os_status = SecKeychainFindGenericPassword(keychain_or_array, service_name_length, objc2_bytes_or_null(service_name), account_name_length, objc2_bytes_or_null(account_name), objc2_bytes_or_null(password_length), &password_data, &item_ref);
   objc2_set_last_status(os_status);
   if (os_status != 0) {
     objc2_set_lane_i64(1, 0);
@@ -6432,7 +6432,7 @@ int64_t objc2_SecTrustedApplicationGetTypeID(void) {
 MOONBIT_FFI_EXPORT
 void *objc2_SecTrustedApplicationCreateFromPath(void *path) {
   void *app = 0;
-  int32_t os_status = SecTrustedApplicationCreateFromPath(path, &app);
+  int32_t os_status = SecTrustedApplicationCreateFromPath(objc2_bytes_or_null(path), &app);
   objc2_set_last_status(os_status);
   if (os_status != 0) {
     return 0;
@@ -7353,7 +7353,7 @@ void *objc2_SSLGetConnection(void *context) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_SSLSetPeerDomainName(void *context, void *peer_name, int64_t peer_name_len) {
-  return SSLSetPeerDomainName(context, peer_name, peer_name_len);
+  return SSLSetPeerDomainName(context, objc2_bytes_or_null(peer_name), peer_name_len);
 }
 
 ///|

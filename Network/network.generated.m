@@ -1148,7 +1148,7 @@ int32_t objc2_nw_txt_record_is_dictionary(void *txt_record) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_advertise_descriptor_create_bonjour_service(void *name, void *type_, void *domain) {
-  return objc2_wrap_returned(nw_advertise_descriptor_create_bonjour_service(name, type_, domain), OBJC2_FAMILY_NEW);
+  return objc2_wrap_returned(nw_advertise_descriptor_create_bonjour_service(objc2_bytes_or_null(name), type_, objc2_bytes_or_null(domain)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -1399,7 +1399,7 @@ void *objc2_nw_proxy_config_create_socksv5(void *proxy_endpoint) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_nw_proxy_config_set_username_and_password(void *proxy_config, void *username, void *password) {
-  nw_proxy_config_set_username_and_password(objc2_unwrap(proxy_config), username, password);
+  nw_proxy_config_set_username_and_password(objc2_unwrap(proxy_config), username, objc2_bytes_or_null(password));
 }
 
 ///|
@@ -1807,7 +1807,7 @@ int32_t objc2_nw_parameters_requires_dnssec_validation(void *parameters) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_browse_descriptor_create_bonjour_service(void *type_, void *domain) {
-  return objc2_wrap_returned(nw_browse_descriptor_create_bonjour_service(type_, domain), OBJC2_FAMILY_NEW);
+  return objc2_wrap_returned(nw_browse_descriptor_create_bonjour_service(type_, objc2_bytes_or_null(domain)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -3337,7 +3337,7 @@ void *objc2_nw_quic_get_application_error_reason(void *metadata) {
 ///|
 MOONBIT_FFI_EXPORT
 void objc2_nw_quic_set_application_error(void *metadata, int64_t application_error, void *reason) {
-  nw_quic_set_application_error(objc2_unwrap(metadata), application_error, reason);
+  nw_quic_set_application_error(objc2_unwrap(metadata), application_error, objc2_bytes_or_null(reason));
 }
 
 ///|
@@ -3631,7 +3631,7 @@ int32_t objc2_nw_ws_request_enumerate_additional_headers(void *request, void *en
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_nw_ws_response_create(int32_t status, void *selected_subprotocol) {
-  return objc2_wrap_returned(nw_ws_response_create(status, selected_subprotocol), OBJC2_FAMILY_NEW);
+  return objc2_wrap_returned(nw_ws_response_create(status, objc2_bytes_or_null(selected_subprotocol)), OBJC2_FAMILY_NEW);
 }
 
 ///|

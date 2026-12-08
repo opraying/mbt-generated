@@ -7619,10 +7619,12 @@ extern "C" fn objc2_ffi_cg_data_provider_create_with_filename(
 ///|
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdataprovider/init(filename:)
 pub fn cg_data_provider_create_with_filename(
-  filename : Bytes,
+  filename : String?,
 ) -> @Objc2Runtime.CFRetained[CGDataProvider]? {
   @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cg_data_provider_create_with_filename(filename),
+    objc2_ffi_cg_data_provider_create_with_filename(
+      @Objc2Runtime.cstring_or_null(filename),
+    ),
   )
 }
 
@@ -19671,8 +19673,10 @@ extern "C" fn objc2_ffi_cgpdf_tag_type_get_name(tag_type : Int32) -> Bytes = "ob
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdftagtype/name
-pub fn cgpdf_tag_type_get_name(tag_type : CGPDFTagType) -> Bytes {
-  objc2_ffi_cgpdf_tag_type_get_name(@Objc2Runtime.enum_to_i32(tag_type))
+pub fn cgpdf_tag_type_get_name(tag_type : CGPDFTagType) -> String {
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_cgpdf_tag_type_get_name(@Objc2Runtime.enum_to_i32(tag_type)),
+  )
 }
 
 ///|
@@ -20403,14 +20407,18 @@ extern "C" fn objc2_ffi_cgpdf_operator_table_set_callback(
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdfoperatortablesetcallback(_:_:_:)
 pub fn cgpdf_operator_table_set_callback(
   table : CGPDFOperatorTable?,
-  name : Bytes,
+  name : String?,
   callback : @Objc2Runtime.Ptr,
 ) -> Unit {
   let objc2_table_raw = match table {
     Some(v) => v
     None => null_cgpdfoperatortable()
   }
-  objc2_ffi_cgpdf_operator_table_set_callback(objc2_table_raw, name, callback)
+  objc2_ffi_cgpdf_operator_table_set_callback(
+    objc2_table_raw,
+    @Objc2Runtime.cstring_or_null(name),
+    callback,
+  )
 }
 
 ///|
@@ -30496,7 +30504,7 @@ pub fn CGPDFScanner::stop(self : CGPDFScanner) -> Unit {
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdfoperatortablesetcallback(_:_:_:)
 pub fn CGPDFOperatorTable::set_callback(
   self : CGPDFOperatorTable,
-  name : Bytes,
+  name : String?,
   callback : @Objc2Runtime.Ptr,
 ) -> Unit {
   cgpdf_operator_table_set_callback(Some(self), name, callback)

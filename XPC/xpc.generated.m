@@ -659,13 +659,13 @@ void *objc2_xpc_peer_requirement_create_entitlement_matches_value(void *entitlem
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_xpc_peer_requirement_create_team_identity(void *signing_identifier, void *error_out) {
-  return objc2_wrap_returned(xpc_peer_requirement_create_team_identity(signing_identifier, error_out), OBJC2_FAMILY_NEW);
+  return objc2_wrap_returned(xpc_peer_requirement_create_team_identity(objc2_bytes_or_null(signing_identifier), error_out), OBJC2_FAMILY_NEW);
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_xpc_peer_requirement_create_platform_identity(void *signing_identifier, void *error_out) {
-  return objc2_wrap_returned(xpc_peer_requirement_create_platform_identity(signing_identifier, error_out), OBJC2_FAMILY_NEW);
+  return objc2_wrap_returned(xpc_peer_requirement_create_platform_identity(objc2_bytes_or_null(signing_identifier), error_out), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -683,7 +683,7 @@ int32_t objc2_xpc_peer_requirement_match_received_message(void *peer_requirement
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_xpc_connection_create(void *name, void *targetq) {
-  return objc2_wrap_returned(xpc_connection_create(name, objc2_unwrap(targetq)), OBJC2_FAMILY_NEW);
+  return objc2_wrap_returned(xpc_connection_create(objc2_bytes_or_null(name), objc2_unwrap(targetq)), OBJC2_FAMILY_NEW);
 }
 
 ///|
@@ -828,13 +828,13 @@ int32_t objc2_xpc_connection_set_peer_entitlement_matches_value_requirement(void
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_xpc_connection_set_peer_team_identity_requirement(void *connection, void *signing_identifier) {
-  return xpc_connection_set_peer_team_identity_requirement(objc2_unwrap(connection), signing_identifier);
+  return xpc_connection_set_peer_team_identity_requirement(objc2_unwrap(connection), objc2_bytes_or_null(signing_identifier));
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_xpc_connection_set_peer_platform_identity_requirement(void *connection, void *signing_identifier) {
-  return xpc_connection_set_peer_platform_identity_requirement(objc2_unwrap(connection), signing_identifier);
+  return xpc_connection_set_peer_platform_identity_requirement(objc2_unwrap(connection), objc2_bytes_or_null(signing_identifier));
 }
 
 ///|

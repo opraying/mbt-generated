@@ -111863,7 +111863,7 @@ extern "C" fn objc2_ffi_bnns_graph_compile_options_set_output_path(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 pub fn bnns_graph_compile_options_set_output_path(
   options : (@Objc2Runtime.Ptr, UInt64),
-  path : Bytes,
+  path : String?,
 ) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "bnns_graph_compile_options_set_output_path", b"BNNSGraphCompileOptionsSetOutputPath",
@@ -111875,7 +111875,7 @@ pub fn bnns_graph_compile_options_set_output_path(
   objc2_ffi_bnns_graph_compile_options_set_output_path(
     @Objc2Runtime.ptr_addr(options.0),
     options.1.reinterpret_as_int64(),
-    path,
+    @Objc2Runtime.cstring_or_null(path),
   )
 }
 
@@ -111891,7 +111891,7 @@ extern "C" fn objc2_ffi_bnns_graph_compile_options_get_output_path(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 pub fn bnns_graph_compile_options_get_output_path(
   options : (@Objc2Runtime.Ptr, UInt64),
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "bnns_graph_compile_options_get_output_path", b"BNNSGraphCompileOptionsGetOutputPath",
   )
@@ -111899,9 +111899,11 @@ pub fn bnns_graph_compile_options_get_output_path(
     "bnns_graph_compile_options_get_output_path", 150000, 180000, 180000, 110000,
     20000, 180000,
   )
-  objc2_ffi_bnns_graph_compile_options_get_output_path(
-    @Objc2Runtime.ptr_addr(options.0),
-    options.1.reinterpret_as_int64(),
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_bnns_graph_compile_options_get_output_path(
+      @Objc2Runtime.ptr_addr(options.0),
+      options.1.reinterpret_as_int64(),
+    ),
   )
 }
 
@@ -111993,7 +111995,7 @@ extern "C" fn objc2_pack_bnns_graph_compile_from_file(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 pub fn bnns_graph_compile_from_file(
   filename : String,
-  function : Bytes,
+  function : String?,
   options : (@Objc2Runtime.Ptr, UInt64),
 ) -> (@Objc2Runtime.Ptr, UInt64) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -112004,7 +112006,7 @@ pub fn bnns_graph_compile_from_file(
   )
   let objc2_v0 = objc2_pack_bnns_graph_compile_from_file(
     @Objc2Runtime.cstring(filename),
-    function,
+    @Objc2Runtime.cstring_or_null(function),
     @Objc2Runtime.ptr_addr(options.0),
     options.1.reinterpret_as_int64(),
   )
@@ -112035,7 +112037,7 @@ extern "C" fn objc2_ffi_bnns_graph_get_input_count(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 pub fn bnns_graph_get_input_count(
   graph : (@Objc2Runtime.Ptr, UInt64),
-  function : Bytes,
+  function : String?,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "bnns_graph_get_input_count", b"BNNSGraphGetInputCount",
@@ -112046,7 +112048,7 @@ pub fn bnns_graph_get_input_count(
   objc2_ffi_bnns_graph_get_input_count(
     @Objc2Runtime.ptr_addr(graph.0),
     graph.1.reinterpret_as_int64(),
-    function,
+    @Objc2Runtime.cstring_or_null(function),
   ).reinterpret_as_uint64()
 }
 
@@ -112071,7 +112073,7 @@ extern "C" fn objc2_ffi_bnns_graph_get_output_count(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 pub fn bnns_graph_get_output_count(
   graph : (@Objc2Runtime.Ptr, UInt64),
-  function : Bytes,
+  function : String?,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "bnns_graph_get_output_count", b"BNNSGraphGetOutputCount",
@@ -112082,7 +112084,7 @@ pub fn bnns_graph_get_output_count(
   objc2_ffi_bnns_graph_get_output_count(
     @Objc2Runtime.ptr_addr(graph.0),
     graph.1.reinterpret_as_int64(),
-    function,
+    @Objc2Runtime.cstring_or_null(function),
   ).reinterpret_as_uint64()
 }
 
@@ -112109,7 +112111,7 @@ extern "C" fn objc2_ffi_bnns_graph_get_argument_count(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 pub fn bnns_graph_get_argument_count(
   graph : (@Objc2Runtime.Ptr, UInt64),
-  function : Bytes,
+  function : String?,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "bnns_graph_get_argument_count", b"BNNSGraphGetArgumentCount",
@@ -112120,7 +112122,7 @@ pub fn bnns_graph_get_argument_count(
   objc2_ffi_bnns_graph_get_argument_count(
     @Objc2Runtime.ptr_addr(graph.0),
     graph.1.reinterpret_as_int64(),
-    function,
+    @Objc2Runtime.cstring_or_null(function),
   ).reinterpret_as_uint64()
 }
 
@@ -112413,7 +112415,7 @@ extern "C" fn objc2_ffi_bnns_graph_get_argument_position(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 pub fn bnns_graph_get_argument_position(
   graph : (@Objc2Runtime.Ptr, UInt64),
-  function : Bytes,
+  function : String?,
   argument : String,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -112425,7 +112427,7 @@ pub fn bnns_graph_get_argument_position(
   objc2_ffi_bnns_graph_get_argument_position(
     @Objc2Runtime.ptr_addr(graph.0),
     graph.1.reinterpret_as_int64(),
-    function,
+    @Objc2Runtime.cstring_or_null(function),
     @Objc2Runtime.cstring(argument),
   ).reinterpret_as_uint64()
 }
@@ -112947,7 +112949,7 @@ extern "C" fn objc2_ffi_bnns_graph_context_get_workspace_size(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 pub fn bnns_graph_context_get_workspace_size(
   context : (@Objc2Runtime.Ptr, UInt64),
-  function : Bytes,
+  function : String?,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "bnns_graph_context_get_workspace_size", b"BNNSGraphContextGetWorkspaceSize",
@@ -112959,7 +112961,7 @@ pub fn bnns_graph_context_get_workspace_size(
   objc2_ffi_bnns_graph_context_get_workspace_size(
     @Objc2Runtime.ptr_addr(context.0),
     context.1.reinterpret_as_int64(),
-    function,
+    @Objc2Runtime.cstring_or_null(function),
   ).reinterpret_as_uint64()
 }
 
@@ -112997,7 +112999,7 @@ extern "C" fn objc2_ffi_bnns_graph_context_get_tensor(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 pub fn bnns_graph_context_get_tensor(
   context : (@Objc2Runtime.Ptr, UInt64),
-  function : Bytes,
+  function : String?,
   argument : String,
   fill_known_dynamic_shapes : Bool,
   tensor : @Objc2Runtime.Ptr,
@@ -113011,7 +113013,7 @@ pub fn bnns_graph_context_get_tensor(
   objc2_ffi_bnns_graph_context_get_tensor(
     @Objc2Runtime.ptr_addr(context.0),
     context.1.reinterpret_as_int64(),
-    function,
+    @Objc2Runtime.cstring_or_null(function),
     @Objc2Runtime.cstring(argument),
     fill_known_dynamic_shapes,
     tensor,
@@ -113048,7 +113050,7 @@ extern "C" fn objc2_ffi_bnns_graph_tensor_fill_strides(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 pub fn bnns_graph_tensor_fill_strides(
   graph : (@Objc2Runtime.Ptr, UInt64),
-  function : Bytes,
+  function : String?,
   argument : String,
   tensor : @Objc2Runtime.Ptr,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -113061,7 +113063,7 @@ pub fn bnns_graph_tensor_fill_strides(
   objc2_ffi_bnns_graph_tensor_fill_strides(
     @Objc2Runtime.ptr_addr(graph.0),
     graph.1.reinterpret_as_int64(),
-    function,
+    @Objc2Runtime.cstring_or_null(function),
     @Objc2Runtime.cstring(argument),
     tensor,
   )

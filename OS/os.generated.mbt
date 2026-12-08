@@ -1754,7 +1754,7 @@ extern "C" fn objc2_ffi_os_workgroup_create_with_port(
 ///   The send right to create the workgroup from. No reference is consumed
 ///   on the specified send right.
 pub fn os_workgroup_create_with_port(
-  name : Bytes,
+  name : String?,
   mach_port : UInt32,
 ) -> OS_os_workgroup? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -1762,7 +1762,7 @@ pub fn os_workgroup_create_with_port(
   )
   OS_os_workgroup::adopt(
     objc2_ffi_os_workgroup_create_with_port(
-      name,
+      @Objc2Runtime.cstring_or_null(name),
       mach_port.reinterpret_as_int(),
     ),
   )
@@ -1789,11 +1789,14 @@ extern "C" fn objc2_ffi_os_workgroup_create_with_workgroup(
 /// - `wg`
 ///   The existing workgroup to create a new workgroup object from.
 pub fn os_workgroup_create_with_workgroup(
-  name : Bytes,
+  name : String?,
   wg : OS_os_workgroup,
 ) -> OS_os_workgroup? {
   OS_os_workgroup::adopt(
-    objc2_ffi_os_workgroup_create_with_workgroup(name, wg.as_object()),
+    objc2_ffi_os_workgroup_create_with_workgroup(
+      @Objc2Runtime.cstring_or_null(name),
+      wg.as_object(),
+    ),
   )
 }
 
@@ -2163,10 +2166,15 @@ extern "C" fn objc2_ffi_os_workgroup_parallel_create(
 ///   The requested set of workgroup attributes. NULL is to be specified for the
 ///   default set of attributes.
 pub fn os_workgroup_parallel_create(
-  name : Bytes,
+  name : String?,
   attr : @Objc2Runtime.Ptr,
 ) -> OS_os_workgroup? {
-  OS_os_workgroup::adopt(objc2_ffi_os_workgroup_parallel_create(name, attr))
+  OS_os_workgroup::adopt(
+    objc2_ffi_os_workgroup_parallel_create(
+      @Objc2Runtime.cstring_or_null(name),
+      attr,
+    ),
+  )
 }
 
 ///|

@@ -4596,7 +4596,7 @@ void *objc2_PMWorkflowCopyItems(void) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_PMWorkflowSubmitPDFWithOptions(void *workflow_item, void *title, void *options, void *pdf_file) {
-  return PMWorkflowSubmitPDFWithOptions(workflow_item, title, options, pdf_file);
+  return PMWorkflowSubmitPDFWithOptions(workflow_item, title, objc2_bytes_or_null(options), pdf_file);
 }
 
 ///|

@@ -43263,10 +43263,12 @@ pub fn NSValue::get_value_size(
 /// A C string containing the Objective-C type of the data contained in the value object, as encoded by the `@encode()` compiler directive.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsvalue/objctype
-pub fn NSValue::obj_c_type(self : NSValue) -> Bytes {
-  @Objc2Runtime.msg_send_cstr(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"objCType"),
+pub fn NSValue::obj_c_type(self : NSValue) -> String {
+  @Objc2Runtime.utf8_to_string(
+    @Objc2Runtime.msg_send_cstr(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"objCType"),
+    ),
   )
 }
 
@@ -56474,10 +56476,12 @@ pub fn NSString::enumerate_lines_using_block_raw(
 /// This C string is a pointer to a structure inside the string object, which may have a lifetime shorter than the string object and will certainly not have a longer lifetime. Therefore, you should copy the C string if it needs to be stored outside of the memory context in which you use this property.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/utf8string
-pub fn NSString::utf8_string(self : NSString) -> Bytes {
-  @Objc2Runtime.msg_send_cstr(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"UTF8String"),
+pub fn NSString::utf8_string(self : NSString) -> String {
+  @Objc2Runtime.utf8_to_string(
+    @Objc2Runtime.msg_send_cstr(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"UTF8String"),
+    ),
   )
 }
 
@@ -58138,10 +58142,12 @@ pub fn NSString::property_list_from_strings_file_format(
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/cstring()
 #deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -cStringUsingEncoding: instead.")
-pub fn NSString::c_string(self : NSString) -> Bytes {
-  @Objc2Runtime.msg_send_cstr(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"cString"),
+pub fn NSString::c_string(self : NSString) -> String {
+  @Objc2Runtime.utf8_to_string(
+    @Objc2Runtime.msg_send_cstr(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"cString"),
+    ),
   )
 }
 
@@ -58154,10 +58160,12 @@ pub fn NSString::c_string(self : NSString) -> Bytes {
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/lossycstring()
 #deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -cStringUsingEncoding: instead.")
-pub fn NSString::lossy_c_string(self : NSString) -> Bytes {
-  @Objc2Runtime.msg_send_cstr(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"lossyCString"),
+pub fn NSString::lossy_c_string(self : NSString) -> String {
+  @Objc2Runtime.utf8_to_string(
+    @Objc2Runtime.msg_send_cstr(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"lossyCString"),
+    ),
   )
 }
 
@@ -58930,10 +58938,12 @@ pub fn NSString::complete_path_into_string(
 /// The returned C string will be automatically freed just as a returned object would be released; your code should copy the representation or use ``NSString/getFileSystemRepresentation(_:maxLength:)`` if it needs to store it outside of the autorelease context. Raises ``NSExceptionName/characterConversionException`` if the receiver can't be represented in the file system's encoding.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/filesystemrepresentation
-pub fn NSString::file_system_representation(self : NSString) -> Bytes {
-  @Objc2Runtime.msg_send_cstr(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"fileSystemRepresentation"),
+pub fn NSString::file_system_representation(self : NSString) -> String {
+  @Objc2Runtime.utf8_to_string(
+    @Objc2Runtime.msg_send_cstr(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"fileSystemRepresentation"),
+    ),
   )
 }
 
@@ -123516,10 +123526,12 @@ pub fn NSDecimalNumber::set_default_behavior(
 /// Returns `"d"` (for `double`).
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdecimalnumber/objctype
-pub fn NSDecimalNumber::obj_c_type(self : NSDecimalNumber) -> Bytes {
-  @Objc2Runtime.msg_send_cstr(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"objCType"),
+pub fn NSDecimalNumber::obj_c_type(self : NSDecimalNumber) -> String {
+  @Objc2Runtime.utf8_to_string(
+    @Objc2Runtime.msg_send_cstr(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"objCType"),
+    ),
   )
 }
 
@@ -130128,10 +130140,12 @@ pub fn NSURL::get_file_system_representation(
 /// if you need to store the representation outside of the autorelease context.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurl/filesystemrepresentation
-pub fn NSURL::file_system_representation(self : NSURL) -> Bytes {
-  @Objc2Runtime.msg_send_cstr(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"fileSystemRepresentation"),
+pub fn NSURL::file_system_representation(self : NSURL) -> String {
+  @Objc2Runtime.utf8_to_string(
+    @Objc2Runtime.msg_send_cstr(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"fileSystemRepresentation"),
+    ),
   )
 }
 
@@ -136029,11 +136043,13 @@ extern "C" fn nsfilemanager_fileSystemRepresentationWithPath_(
 pub fn[S : ToNSString] NSFileManager::file_system_representation_with_path(
   self : NSFileManager,
   path : S,
-) -> Bytes {
+) -> String {
   let path = path.to_nsstring()
-  nsfilemanager_fileSystemRepresentationWithPath_(
-    self.as_object(),
-    path.as_object(),
+  @Objc2Runtime.utf8_to_string(
+    nsfilemanager_fileSystemRepresentationWithPath_(
+      self.as_object(),
+      path.as_object(),
+    ),
   )
 }
 
@@ -155237,10 +155253,12 @@ extern "C" fn nsmethodsignature_getArgumentTypeAtIndex_(
 pub fn NSMethodSignature::get_argument_type_at_index(
   self : NSMethodSignature,
   idx : UInt64,
-) -> Bytes {
-  nsmethodsignature_getArgumentTypeAtIndex_(
-    self.as_object(),
-    idx.reinterpret_as_int64(),
+) -> String {
+  @Objc2Runtime.utf8_to_string(
+    nsmethodsignature_getArgumentTypeAtIndex_(
+      self.as_object(),
+      idx.reinterpret_as_int64(),
+    ),
   )
 }
 
@@ -155270,10 +155288,14 @@ pub fn NSMethodSignature::is_oneway(self : NSMethodSignature) -> Bool {
 /// A C string encoding the return type of the method.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmethodsignature/methodreturntype
-pub fn NSMethodSignature::method_return_type(self : NSMethodSignature) -> Bytes {
-  @Objc2Runtime.msg_send_cstr(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"methodReturnType"),
+pub fn NSMethodSignature::method_return_type(
+  self : NSMethodSignature,
+) -> String {
+  @Objc2Runtime.utf8_to_string(
+    @Objc2Runtime.msg_send_cstr(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"methodReturnType"),
+    ),
   )
 }
 
@@ -285897,13 +285919,15 @@ pub fn ns_get_size_and_alignment(
   type_ptr : Bytes,
   sizep : Ref[UInt64]?,
   alignp : Ref[UInt64]?,
-) -> Bytes {
+) -> String {
   let objc2_sizep_buf = @Objc2Runtime.ref_opt_u64_buf(sizep)
   defer @Objc2Runtime.ref_opt_u64_back(objc2_sizep_buf, sizep)
   let objc2_alignp_buf = @Objc2Runtime.ref_opt_u64_buf(alignp)
   defer @Objc2Runtime.ref_opt_u64_back(objc2_alignp_buf, alignp)
-  objc2_ffi_ns_get_size_and_alignment(
-    type_ptr, objc2_sizep_buf, objc2_alignp_buf,
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_ns_get_size_and_alignment(
+      type_ptr, objc2_sizep_buf, objc2_alignp_buf,
+    ),
   )
 }
 

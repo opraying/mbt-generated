@@ -13404,12 +13404,14 @@ extern "C" fn objc2_ffi_iousb_host_ci_message_type_to_string(
 /// Docs: https://developer.apple.com/documentation/iousbhost/iousbhostcimessagetypetostring(_:)
 pub fn iousb_host_ci_message_type_to_string(
   type_ : IOUSBHostCIMessageType,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "iousb_host_ci_message_type_to_string", b"IOUSBHostCIMessageTypeToString",
   )
-  objc2_ffi_iousb_host_ci_message_type_to_string(
-    @Objc2Runtime.enum_to_i32(type_),
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_iousb_host_ci_message_type_to_string(
+      @Objc2Runtime.enum_to_i32(type_),
+    ),
   )
 }
 
@@ -13422,12 +13424,14 @@ extern "C" fn objc2_ffi_iousb_host_ci_message_status_to_string(
 /// Docs: https://developer.apple.com/documentation/iousbhost/iousbhostcimessagestatustostring(_:)
 pub fn iousb_host_ci_message_status_to_string(
   status : IOUSBHostCIMessageStatus,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "iousb_host_ci_message_status_to_string", b"IOUSBHostCIMessageStatusToString",
   )
-  objc2_ffi_iousb_host_ci_message_status_to_string(
-    @Objc2Runtime.enum_to_i32(status),
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_iousb_host_ci_message_status_to_string(
+      @Objc2Runtime.enum_to_i32(status),
+    ),
   )
 }
 
@@ -13440,12 +13444,14 @@ extern "C" fn objc2_ffi_iousb_host_ci_link_state_to_string(
 /// Docs: https://developer.apple.com/documentation/iousbhost/iousbhostcilinkstatetostring(_:)
 pub fn iousb_host_ci_link_state_to_string(
   link_state : IOUSBHostCILinkState,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "iousb_host_ci_link_state_to_string", b"IOUSBHostCILinkStateToString",
   )
-  objc2_ffi_iousb_host_ci_link_state_to_string(
-    @Objc2Runtime.enum_to_i32(link_state),
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_iousb_host_ci_link_state_to_string(
+      @Objc2Runtime.enum_to_i32(link_state),
+    ),
   )
 }
 
@@ -13458,12 +13464,14 @@ extern "C" fn objc2_ffi_iousb_host_ci_device_speed_to_string(
 /// Docs: https://developer.apple.com/documentation/iousbhost/iousbhostcidevicespeedtostring(_:)
 pub fn iousb_host_ci_device_speed_to_string(
   speed : IOUSBHostCIDeviceSpeed,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "iousb_host_ci_device_speed_to_string", b"IOUSBHostCIDeviceSpeedToString",
   )
-  objc2_ffi_iousb_host_ci_device_speed_to_string(
-    @Objc2Runtime.enum_to_i32(speed),
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_iousb_host_ci_device_speed_to_string(
+      @Objc2Runtime.enum_to_i32(speed),
+    ),
   )
 }
 
@@ -13476,12 +13484,14 @@ extern "C" fn objc2_ffi_iousb_host_ci_exception_type_to_string(
 /// Docs: https://developer.apple.com/documentation/iousbhost/iousbhostciexceptiontypetostring(_:)
 pub fn iousb_host_ci_exception_type_to_string(
   exception_type : IOUSBHostCIExceptionType,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "iousb_host_ci_exception_type_to_string", b"IOUSBHostCIExceptionTypeToString",
   )
-  objc2_ffi_iousb_host_ci_exception_type_to_string(
-    @Objc2Runtime.enum_to_i32(exception_type),
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_iousb_host_ci_exception_type_to_string(
+      @Objc2Runtime.enum_to_i32(exception_type),
+    ),
   )
 }
 
@@ -13494,12 +13504,14 @@ extern "C" fn objc2_ffi_iousb_host_ci_controller_state_to_string(
 /// Docs: https://developer.apple.com/documentation/iousbhost/iousbhostcicontrollerstatetostring(_:)
 pub fn iousb_host_ci_controller_state_to_string(
   controller_state : IOUSBHostCIControllerState,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "iousb_host_ci_controller_state_to_string", b"IOUSBHostCIControllerStateToString",
   )
-  objc2_ffi_iousb_host_ci_controller_state_to_string(
-    @Objc2Runtime.enum_to_i32(controller_state),
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_iousb_host_ci_controller_state_to_string(
+      @Objc2Runtime.enum_to_i32(controller_state),
+    ),
   )
 }
 
@@ -13512,12 +13524,14 @@ extern "C" fn objc2_ffi_iousb_host_ci_port_state_to_string(
 /// Docs: https://developer.apple.com/documentation/iousbhost/iousbhostciportstatetostring(_:)
 pub fn iousb_host_ci_port_state_to_string(
   port_state : IOUSBHostCIPortState,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "iousb_host_ci_port_state_to_string", b"IOUSBHostCIPortStateToString",
   )
-  objc2_ffi_iousb_host_ci_port_state_to_string(
-    @Objc2Runtime.enum_to_i32(port_state),
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_iousb_host_ci_port_state_to_string(
+      @Objc2Runtime.enum_to_i32(port_state),
+    ),
   )
 }
 
@@ -13530,12 +13544,14 @@ extern "C" fn objc2_ffi_iousb_host_ci_device_state_to_string(
 /// Docs: https://developer.apple.com/documentation/iousbhost/iousbhostcidevicestatetostring(_:)
 pub fn iousb_host_ci_device_state_to_string(
   device_state : IOUSBHostCIDeviceState,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "iousb_host_ci_device_state_to_string", b"IOUSBHostCIDeviceStateToString",
   )
-  objc2_ffi_iousb_host_ci_device_state_to_string(
-    @Objc2Runtime.enum_to_i32(device_state),
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_iousb_host_ci_device_state_to_string(
+      @Objc2Runtime.enum_to_i32(device_state),
+    ),
   )
 }
 
@@ -13548,12 +13564,14 @@ extern "C" fn objc2_ffi_iousb_host_ci_endpoint_state_to_string(
 /// Docs: https://developer.apple.com/documentation/iousbhost/iousbhostciendpointstatetostring(_:)
 pub fn iousb_host_ci_endpoint_state_to_string(
   endpoint_state : IOUSBHostCIEndpointState,
-) -> Bytes raise @Objc2Runtime.CocoaError {
+) -> String raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "iousb_host_ci_endpoint_state_to_string", b"IOUSBHostCIEndpointStateToString",
   )
-  objc2_ffi_iousb_host_ci_endpoint_state_to_string(
-    @Objc2Runtime.enum_to_i32(endpoint_state),
+  @Objc2Runtime.utf8_to_string(
+    objc2_ffi_iousb_host_ci_endpoint_state_to_string(
+      @Objc2Runtime.enum_to_i32(endpoint_state),
+    ),
   )
 }
 
